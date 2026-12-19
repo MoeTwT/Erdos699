@@ -10,7 +10,7 @@
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le33$、$i\notin\{28,29,31\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,12 +19,15 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=28,31,34$ 的全部合法三元组，以及 $21\le i\le34, n<8192$ | [Critical](Erdos699/Critical.lean)、[PowerSieve](Erdos699/PowerSieve.lean)、[ClippedGain](Erdos699/ClippedGain.lean) 和 [ShortColumns](Erdos699/ShortColumns.lean) |
 | $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
 | $j\le12i$ 的全部合法三元组 | [OmaBand](Erdos699/OmaBand.lean) |
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
+| $i=3$，$n=X^2$ 或 $2X^2$，且 $X-1,X+1$ 中至少一个是素数幂时成立 | [SquareNeighbors](Erdos699/SquareNeighbors.lean) 和[证明过程](research/SquareNeighbors.md) |
+| $i=3$ 的反例中，奇因子 $u\mid n$、素数幂 $P\mid n-1$、素数幂 $Q\mid(n-2)/2$ 满足 $27u^2P^6<4n^4$ 且 $Q^2<2n$ | [CubicNeighbors](Erdos699/CubicNeighbors.lean) |
 | $i=3$ 的反例要求 $(n-2)/2$ 至少有三个不同的素因子，余数 $0,1,2$ 各有一个对应的素因子 | [CubicGroups](Erdos699/CubicGroups.lean) |
 | $i=1,2$ 或 $j^2<n$ 时原命题成立 | [Small](Erdos699/Small.lean) 和 [LeeBasic](Erdos699/LeeBasic.lean) |
 | 若没有公共素因子 $p>i$，则每个 $2k\le i$ 都满足 $\binom nk\le n^{2\pi(i)}$ | [Split](Erdos699/Split.lean) |
@@ -98,11 +101,31 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 
 对每个素数，只保留在这组奇数中最大的对应素数幂。其余各项中的同一素数幂都整除它们到最大项的下标距离，合在一起可用 $(\lfloor i/2\rfloor-1)!$ 控制。由此得到 [Middle.gap](Erdos699/Middle.lean) 的一般乘积不等式。对于 $w\le3$，只须核验 $3\le i\le34$ 的常数，再使用 $n>24i$ 时的幂次比较。其他情形已有独立证明。
 
+### 第 28、31、34 列
+
+对 $n\ge8192$，设 $p\in\{2,3,5,7,11,13\}$。若第一列在模 $p^a$ 下发生进位且 $p^a>n/7$，则 $n$ 前面至多 33 个位置内（包括 $n$ 自身）有一个数 $up^b$，其中 $1\le u\le 6$ 且 $p\nmid u$。两个不同底数若都发生这种情况，就会给出两个至少为 8159、相差不超过 33 的数。
+
+[PowerSieve](Erdos699/PowerSieve.lean) 对 371 组底数与余因子排除了这种可能。开始时两个指数都遍历从最小可行值起的全体自然数。每个节点细分两条等差数列，验证选定模数下的周期恒等式。只有两个余数的环形距离不超过 33 时，才须继续检查子节点。2200 个节点覆盖所有指数，没有指数上限。
+
+因此至少五个素数的进位只会出现在 $p^a\le n/7$ 的位置。在三列的加权阶乘估计中，将每个底数的上限单独截断。记 $s$ 为小于 $i$ 的素数个数，$L$ 为这些底数不超过各自上限的最大幂的乘积。于是 $7^5L\le n^s$，而三个临界指数的比较只需 $16000L<n^s$。较小的行由 451 个相接的区间覆盖。另有 [Python 核对程序](scripts/verify_power_sieve.py) 独立重算证书及阶乘常数。
+
 ### 整个第 29 列
 
 在 $60\le n<18000$，每个小区间提供一个素数 $p>34$，使 $n<4p$ 且 $n\bmod p<29$。若 $j$ 列没有在模 $p$ 下进位，只可能有 $p\le j\le p+28$。需要时再提供一个素数 $q$，覆盖这个区间的所有列。Lean 内核检查 807 个区间及其衔接。
 
 在 $n\ge18000$，沿用 Open Math Agents 的阶乘估计，取 $K=19,m=29$。在 28 个端点之间用素数幂乘积的单调性比较两侧。最后一段的指数差为 $271-9\cdot29=10>0$，所以一次比较可覆盖剩余的全部自然数。
+
+### 三阶相邻两数的限制
+
+对反例的任一方向 $J\in\{j,n-j\}$，记 $C=n-J$。对每个奇因子 $u\mid n$，可得 $u(n-1)(n-2)\mid J(J-1)(J-2)$。若 $P$ 同时整除 $J$ 和 $n-1$，则
+
+$$
+ u(n-2)P^3\mid J(C-1)(n+C-2).
+$$
+
+把右边写成 $y(T^2-y^2)$，其中 $T=n-1,y=C-1$。利用 $4T^6-27y^2(T^2-y^2)^2=(T^2-3y^2)^2(4T^2-3y^2)$ 得 $27u^2P^6<4n^4$。当 $j$ 是偶数时可加强为 $108u^2P^6<n^4$。若 $2^d$ 同时整除 $n,j$，还可在前一个界中将 $u$ 换成 $2^d u$。
+
+设 $Q\mid (n-2)/2$。若 $Q\mid j-1$，则 $4Q^2<3n$。若 $Q\mid J$，则 $d=3J(n+J-2)/(Q^2(n-1))$ 为正整数，$u\mid d$ 且 $dQ^2<6n$。偶数列满足 $8\mid d$，奇数列满足 $d\equiv 3\pmod4$。所以 $Q^2<2n$，而 $Q^2\ge n$ 只能出现在 $d=3$、$u\in\{1,3\}$、$j$ 为奇数、$J=n-j$ 的情形。这些限制也适用于余数相同的一组素数幂的乘积。
 
 ### 三阶的无穷范围与有限检查
 
@@ -153,6 +176,7 @@ scripts/verify.sh --require-solution
 * [Open Math Agents 的 R3](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.lean)、[全体大指标证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.H2.R2.lean) 与[四倍范围证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/proofs/Erdos699.erdos_699.R3.H1.lean) 提供了素数区间、进位估计和相邻区间核验方法。这里移植了无条件证明，重做了十二倍范围和第 29 列的证书。各文件保留作者署名，见 [Apache 2.0](LICENSES/Apache-2.0.txt) 和 [上游 NOTICE](LICENSES/OpenMathAgents-NOTICE.txt)。
 * [Plasma AI 三阶余数分类](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups) 给出了三个类别均非空的结论。这里对两个外侧类别使用上面的乘积恒等式。
 * [van Doorn 和 Rocca 的加权乘积及四阶二次曲线](https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699/proposition_4_3) 是多项式构造的来源。这里直接对约去最大公约数后的整个商证明整除性。
+* [Foundation-0 的相邻因子界](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/cubic/README.md) 是两组素数幂估计的来源。这里用整除转移、整系数多项式和模 4 的余数证明。
 * [Foundation-0 三阶分析](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/frontier/README.md) 给出了奇数部分估计的思路。
 
 * [Liam Price 的结果汇总](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims) 已记载 $n=2j$ 等情形。
