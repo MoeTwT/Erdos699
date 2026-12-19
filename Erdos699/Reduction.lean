@@ -10,6 +10,9 @@ public import Erdos699.SquareNeighbors
 public import Erdos699.Critical
 public import Erdos699.SharpColumns
 public import Erdos699.CubicForm
+public import Erdos699.CubicExclusion
+public import Erdos699.CubicEvenSlope
+public import Erdos699.AsymColumns
 public import Erdos699.Column29
 public import Erdos699.Middle
 public import Erdos699.Rational
@@ -32,6 +35,9 @@ namespace Erdos699
 def CubicRestrictions (n j : ℕ) : Prop :=
   2 ^ 40 ∣ n ∧ 10 ^ 15 < n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
   3 ≤ ((n - 2) / 2).primeFactors.card ∧
+  80 * (n.gcd j)^4 < 27 * n ∧ (Odd (n.gcd j) → 128 * (n.gcd j)^4 < 9 * n) ∧
+  (∀ q a : ℕ, Even q → Odd a → 2 * a ≤ q → 2 ^ 151 * q ^ 60 ≤ n →
+    n ^ 9 < 2 ^ 53 * q * Nat.dist (q * j) (a * n) ^ 11) ∧
   (∀ u : ℕ, u ∣ n → Odd u → 127 * u ^ 4 < 27 * n) ∧
   (∀ u p k : ℕ, u ∣ n → Odd u → p.Prime → p ^ k ∣ n - 1 →
     27 * u ^ 2 * (p ^ k) ^ 6 < 4 * n ^ 4) ∧
@@ -60,6 +66,8 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
   obtain ⟨h40, h15⟩ := Erdos699I3.i3_large_row hj hn h
   exact ⟨h40, h15, h₂, Erdos699I3.i3_edge hj hn h,
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
+    (Erdos699I3.i3_gcd_ratio hj hn h).1, (Erdos699I3.i3_gcd_ratio hj hn h).2,
+    fun _ _ => Erdos699I3.i3_even_slope hj hn h,
     fun _ => Erdos699I3.i3_odd_ratio hj hn h,
     fun _ _ _ => Erdos699I3.i3_first_power hj hn h,
     fun _ _ hp hd => (Erdos699I3.i3_second_power hj hn h (one_dvd n) odd_one hp hd).1,
@@ -68,10 +76,12 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     (fun _ a hq => Erdos699I3.i3_all_slopes hj hn h hq a),
     fun _ _ => Erdos699I3.i3_rational_bound hj hn h⟩
 
-/-- The original conclusion for all i ≥ 26, and for the full column i = 23. -/
-theorem covered_columns {n i j : ℕ} (hi : i = 23 ∨ 26 ≤ i) (hij : i < j)
+/-- The original conclusion for all i ≥ 16 and the full columns i = 11 and 13. -/
+theorem covered_columns {n i j : ℕ} (hi : i = 11 ∨ i = 13 ∨ 16 ≤ i) (hij : i < j)
     (hj : j ≤ n / 2) :
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_cases hasym : i ≤ 25
+  · exact asym_columns (by omega) hij hj
   by_cases hil : 35 ≤ i
   · exact E699Whole.unbounded_columns n i j hil hij hj
   by_cases hcrit : i = 28 ∨ i = 31 ∨ i = 34
@@ -87,10 +97,10 @@ theorem covered_columns {n i j : ℕ} (hi : i = 23 ∨ 26 ≤ i) (hij : i < j)
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → i ≤ 25 → i ≠ 23 →
+      ∀ n i j : ℕ, 3 ≤ i → i ≤ 15 → i ≠ 11 → i ≠ 13 →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
-        (21 ≤ i → 8192 ≤ n) →
+        (11 ≤ i → 8192 ≤ n) →
         (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
           n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
         n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
@@ -100,12 +110,12 @@ theorem reduction :
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   constructor
-  · intro h n i j hi _ _ hj' hj _ _ _ _ _ _ _ _
+  · intro h n i j hi _ _ _ hj' hj _ _ _ _ _ _ _ _
     exact h n i j (by omega) (by omega) (by omega)
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
   · exact of_le_two hi hij hj hi2
-  by_cases hhigh : i = 23 ∨ 26 ≤ i
+  by_cases hhigh : i = 11 ∨ i = 13 ∨ 16 ≤ i
   · exact covered_columns hhigh hij hj
   by_cases hj' : j ≤ 12 * i
   · exact E699H1.twelve_mul n i j hi hij hj hj'
@@ -114,13 +124,13 @@ theorem reduction :
   by_cases ht : n ≤ 3 * j + 2 ∧ 3 * j ≤ n + i + 1
   · exact near_third hi hij hj ht.1 ht.2
   by_contra hbad
-  refine hbad (h n i j (by omega) (by omega) (by omega)
+  refine hbad (h n i j (by omega) (by omega) (by omega) (by omega)
     (by omega) (by omega) ?_ (by omega) ?_
     (fun _ _ => Rational.bound (by omega) hij hj hbad)
     (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
   · intro hip
-    exact le_of_not_gt fun hn => hbad (PowerSieve.early hip (by omega) hij hj hn)
+    exact le_of_not_gt fun hn => hbad (AsymEarly.early hip (by omega) hij hj hn)
   · rintro rfl
     exact cubic_constraints hij hj hbad
   · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad

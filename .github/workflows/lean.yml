@@ -56,3 +56,5 @@ jobs:
         run: python3 -I -B scripts/verify_pade.py
       - name: Check the common factor and the seven asymmetric prime pairs
         run: python3 -I -B scripts/verify_sharp.py
+      - name: Verify the asymmetric Padé branches and interval tables
+        run: python3 -I -B scripts/verify_asym.py

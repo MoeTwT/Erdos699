@@ -10,7 +10,7 @@
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le25$、$i\ne23$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,10,12,14,15\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,6 +19,7 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=11,13$ 和 $16\le i\le25$ 的全部合法三元组，另有 $11\le i\le25, n<8192$ | [AsymColumns](Erdos699/AsymColumns.lean)、[AsymEarly](Erdos699/AsymEarly.lean) 和 [AsymTail](Erdos699/AsymTail.lean) |
 | $i=23,26,32$ 的全部合法三元组 | [SharpColumns](Erdos699/SharpColumns.lean)、[中段](Erdos699/SharpIntervals.lean) 和[无穷段](Erdos699/SharpTail.lean) |
 | $i=27,30,33$ 的全部合法三元组 | [PadeColumns](Erdos699/PadeColumns.lean)、[中段](Erdos699/PadeIntervals.lean) 和[无穷段](Erdos699/PadeTail.lean) |
 | $i=28,31,34$ 的全部合法三元组，以及 $21\le i\le34, n<8192$ | [Critical](Erdos699/Critical.lean)、[PowerSieve](Erdos699/PowerSieve.lean)、[ClippedGain](Erdos699/ClippedGain.lean) 和 [ShortColumns](Erdos699/ShortColumns.lean) |
@@ -27,6 +28,8 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
+| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $80g^4<27n$。若 $g$ 为奇数，还有 $128g^4<9n$ | [CubicNorm](Erdos699/CubicNorm.lean)、[CubicGap](Erdos699/CubicGap.lean) 和 [CubicExclusion](Erdos699/CubicExclusion.lean) |
+| $i=3$ 的反例中，若 $q$ 偶、$a$ 奇、$2a\le q$ 且 $n\ge2^{151}q^{60}$，则 $n^9<2^{53}q\lvert qj-an\rvert^{11}$ | [CubicEvenSlope](Erdos699/CubicEvenSlope.lean) 和 [证明过程](research/CubicEvenSlope.md) |
 | $i=3$ 时，前 $2^{36k}$ 行中至多 $1171\cdot2^{7k}-1170$ 行可能有反例 | [CubicCover](Erdos699/CubicCover.lean)、[CubicInterpolation](Erdos699/CubicInterpolation.lean)、[CubicDifference](Erdos699/CubicDifference.lean) 和 [CubicFew](Erdos699/CubicFew.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
 | $i=3$，$n=X^2$ 或 $2X^2$，且 $X-1,X+1$ 中至少一个是素数幂时成立 | [SquareNeighbors](Erdos699/SquareNeighbors.lean) 和[证明过程](research/SquareNeighbors.md) |
@@ -83,7 +86,7 @@ $$
  \qquad 3q^2g^2+4CRg=12X^2+4C .
 $$
 
-当 $g\ge3$ 时，固定 $R,C$ 就能唯一确定行。先由立方差得 $X$ 落在长度小于 1 的区间内，再由第一个等式确定 $q$，最后一个等式的左侧随 $g$ 严格递增。
+固定 $R,C$ 后，[立方间隙引理](Erdos699/CubicGap.lean) 证明了行与列均唯一，适用于全部 $g\ge1$。先由立方差得 $X$ 落在长度小于 1 的区间内，再由第一个等式确定 $q$，最后一个等式的左侧随 $g$ 严格递增。
 
 固定 $R\le4A^{29}$。若 $g<16A^7$，直接按 $g$ 计数。否则 $64C<A^8$，并且整数 $X$ 与 $f(C)=(CR^2/4)^{1/3}$ 相差不超过 $7/A^{14}$。按 $\lfloor\sqrt{64A^6 C}\rfloor$ 分组，组号小于 $A^7$。假设同组存在五个不同的 $C$。对 $f$ 与插值多项式之差连续使用四次罗尔定理，可得四阶差商的绝对值介于两个严格界之间。下界保证把函数值换成相应整数 $X$ 后差商仍非零。上界保证把这个差商乘以五个节点间的十个差值之后，绝对值小于 1。但这个乘积已经消去全部分母，应为非零整数，矛盾。因此每组至多贡献四行。
 
@@ -125,9 +128,13 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 
 对每个素数，只保留在这组奇数中最大的对应素数幂。其余各项中的同一素数幂都整除它们到最大项的下标距离，合在一起可用 $(\lfloor i/2\rfloor-1)!$ 控制。由此得到 [Middle.gap](Erdos699/Middle.lean) 的一般乘积不等式。对于 $w\le3$，只须核验 $3\le i\le34$ 的常数，再使用 $n>24i$ 时的幂次比较。其他情形已有独立证明。
 
+### 第 11、13 列和第 16 到 25 列
+
+[AsymColumns](Erdos699/AsymColumns.lean) 将证明分成三段。$n<8192$ 时由 1149 个素数区间覆盖第 11 到 25 列。对 $8192\le n<2^{32768}$，使用 45 个分段和 783 个模逆元，递归验证每一次分支的两个子区间。无穷段将[整数帕德恒等式](Erdos699/AsymForm.lean) 的三个次数分开选取，并用截断的负二项式级数控制第二个多项式。对多个素数对的界做分支合并，得到下节素数幂乘积 $L$ 满足 $(2^c L)^3\le n^{3s-d}$。从第 11、13、16、18、20 列开始的五段分别取 $(c,d)=(3,2),(3,3),(6,3),(6,4),(9,5)$。最后与阶乘系数精确比较，得到上述各列的原结论。
+
 ### 第 23、26、32 列
 
-对下节的素数幂乘积 $L$，这三列需要更强的估计 $(1600 L)^3\le n^{3s-2}$。在 $8192\le n<2^{32768}$ 时使用 23 个区间的整数证书。在更大的行上，[公共因子引理](Erdos699/PadeDivisor.lean) 证明，次数为 $4r$ 或 $4r+1$ 的帕德多项式的每个系数乘以 $(4r+1)\binom{3r}{r}$ 后都能被 $\binom{6r}{2r}$ 整除。将其用于相邻两项的[分离估计](Erdos699/SharpBound.lean)，再合并七个有重叠的素数对给出的限制。与此前各列合并，[covered_columns](Erdos699/Reduction.lean) 覆盖 $i=23$ 和全部 $i\ge26$。
+对下节的素数幂乘积 $L$，这三列需要更强的估计 $(1600 L)^3\le n^{3s-2}$。在 $8192\le n<2^{32768}$ 时使用 23 个区间的整数证书。在更大的行上，[公共因子引理](Erdos699/PadeDivisor.lean) 证明，次数为 $4r$ 或 $4r+1$ 的帕德多项式的每个系数乘以 $(4r+1)\binom{3r}{r}$ 后都能被 $\binom{6r}{2r}$ 整除。将其用于相邻两项的[分离估计](Erdos699/SharpBound.lean)，再合并七个有重叠的素数对给出的限制。各列的统一入口是 [covered_columns](Erdos699/Reduction.lean)。
 
 ### 第 27、30、33 列
 
@@ -148,6 +155,18 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 在 $60\le n<18000$，每个小区间提供一个素数 $p>34$，使 $n<4p$ 且 $n\bmod p<29$。若 $j$ 列没有在模 $p$ 下进位，只可能有 $p\le j\le p+28$。需要时再提供一个素数 $q$，覆盖这个区间的所有列。Lean 内核检查 807 个区间及其衔接。
 
 在 $n\ge18000$，沿用 Open Math Agents 的阶乘估计，取 $K=19,m=29$。在 28 个端点之间用素数幂乘积的单调性比较两侧。最后一段的指数差为 $271-9\cdot29=10>0$，所以一次比较可覆盖剩余的全部自然数。
+
+### 三阶立方间隙与二次幂排除
+
+这里继续用 $g,R,X,C,q$ 表示三阶约化参数。由 $3q^2g^2+4CRg=12X^2+4C$ 得 $qg<2X$。对 $1\le w\le g^2$，[CubicGap](Erdos699/CubicGap.lean) 给出
+
+$$
+ 4(wX-1)^3<w^3CR^2<4(wX)^3.
+$$
+
+因此 $CR^2/4$ 不能是有理数的立方。另一个限制来自[范数方程](Erdos699/CubicNorm.lean)。若 $X$ 为奇数，$X^3=eA^2+3B^2$，$e\in\{1,2\}$，$A>0$ 且 $\gcd(X,A)=1$，则 $2^k\mid A$ 蕴含 $4^k\le X$。证明对 $Bu-Av$ 模 $X$ 的余数用抽屉原理，构造满足 $eu^2+3v^2=X$ 的整数对。将 $Bu-Av\equiv0\pmod X$ 立方并用范数恒等式，得到 $A^2=u^2(eu^2-9v^2)^2$。括号内是奇数，故 $2^k\mid u$。
+
+若 $C=eT^2$ 且 $\gcd(X,T)=1$，约化方程先排除 $3\mid R$，从而 $R$ 为二次幂。取 $A=TR/2$ 和 $B=q/2$，上述引理给出 $(R/2)^2\le X$，与 $X<R$ 和 $R>12$ 矛盾。特别地，$C$ 不能是任何二次幂。由 $C+3\equiv3g^2\pmod8$ 得 $C\ge5$，且 $g$ 为奇数时 $C\ge24$。再由 $4g^2X\le3n$ 得 $16Cg^4<27n$，从而得到表中的两个界。详见 [CubicExclusion](Erdos699/CubicExclusion.lean)。
 
 ### 三阶不可约性与任意分母的距离界
 
@@ -223,6 +242,7 @@ python3 -I -B scripts/verify_oma_band.py
 python3 -I -B scripts/verify_power_sieve.py
 python3 -I -B scripts/verify_pade.py
 python3 -I -B scripts/verify_sharp.py
+python3 -I -B scripts/verify_asym.py
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
