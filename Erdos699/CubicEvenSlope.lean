@@ -16,7 +16,7 @@ namespace Erdos699I3
 
 namespace EvenSlope
 
-private lemma arithmetic {n j m a b x z : ℤ}
+lemma arithmetic {n j m a b x z : ℤ}
     (hx : x = 2 * m * j - a * (n - 1) - m) (hb : b = m - a) (hz : z = n - 2)
     (h1 : n - 1 ∣ 3 * (j * (j - 1))) (h2 : n - 2 ∣ j * (j - 1) * (j - 2)) :
     1 + z ∣ 3 * (x ^ 2 - m ^ 2) ∧ z ∣ cubic m b x := by
@@ -53,10 +53,12 @@ private lemma distance {n m X d : ℤ} (hm : 0 < m)
   have ha := pow_le_pow_left₀ hx0.le (show X ≤ 2 * d by omega) 11
   linarith only [h', mul_le_mul_of_nonneg_left ha hm.le, show 0 < m * d ^ 11 by positivity]
 
-private lemma estimate {n j m a : ℤ} (hj : 3 < j) (hjn : 2 * j < n)
-    (h128 : 128 ∣ n) (h1 : n - 1 ∣ 3 * (j * (j - 1)))
+/-- A nonzero value of the slope polynomial implies the height bound. -/
+theorem value_bound {n j m a : ℤ} (hj : 3 < j) (hjn : 2 * j < n)
+    (h1 : n - 1 ∣ 3 * (j * (j - 1)))
     (h2 : n - 2 ∣ j * (j - 1) * (j - 2)) (hm : 0 < m)
-    (ha : 0 ≤ a) (ham : a ≤ m) (ho : Odd a) (hn : 2 ^ 211 * m ^ 60 ≤ n) :
+    (ha : 0 ≤ a) (ham : a ≤ m) (hn : 2 ^ 211 * m ^ 60 ≤ n)
+    (hne : eval terms m (m-a) (2*m*j-a*(n-1)-m) (n-2) ≠ 0) :
     n ^ 9 < 2 ^ 54 * m * |2 * m * j - a * n| ^ 11 := by
   let b := m - a
   let z := n - 2
@@ -64,13 +66,6 @@ private lemma estimate {n j m a : ℤ} (hj : 3 < j) (hjn : 2 * j < n)
   let X := max m |x|
   obtain ⟨hd, hf⟩ := arithmetic (m := m) (a := a) rfl rfl rfl h1 h2
   have hb : |b| ≤ m := by unfold b; rw [abs_le]; omega
-  have hxe : 2 ∣ x + b := by
-    obtain ⟨u, hu⟩ := h128
-    refine ⟨m * j - 64 * a * u, ?_⟩
-    unfold x b
-    linear_combination -a * hu
-  have hne := poly_ne (m := m) (b := b) (x := x) (z := z) (by unfold z; omega)
-    (by rwa [show m - b = a by unfold b; ring]) hxe
   have hmx : m ≤ X := le_max_left _ _
   have hxx : |x| ≤ X := le_max_right _ _
   have hX : X ≤ m * n := by
@@ -91,7 +86,24 @@ private lemma estimate {n j m a : ℤ} (hj : 3 < j) (hjn : 2 * j < n)
     hb hmx hxx hX (poly_dvd hd hf) hne
   exact distance hm hmx hx hn hu
 
-private lemma cast_dist (x y : ℕ) : (Nat.dist x y : ℤ) = |(x : ℤ) - y| := by
+private lemma estimate {n j m a : ℤ} (hj : 3 < j) (hjn : 2 * j < n)
+    (h128 : 128 ∣ n) (h1 : n - 1 ∣ 3 * (j * (j - 1)))
+    (h2 : n - 2 ∣ j * (j - 1) * (j - 2)) (hm : 0 < m)
+    (ha : 0 ≤ a) (ham : a ≤ m) (ho : Odd a) (hn : 2 ^ 211 * m ^ 60 ≤ n) :
+    n ^ 9 < 2 ^ 54 * m * |2 * m * j - a * n| ^ 11 := by
+  let b := m - a
+  let z := n - 2
+  let x := 2 * m * j - a * (n - 1) - m
+  have hxe : 2 ∣ x + b := by
+    obtain ⟨u, hu⟩ := h128
+    refine ⟨m * j - 64 * a * u, ?_⟩
+    unfold x b
+    linear_combination -a * hu
+  have hne := poly_ne (m := m) (b := b) (x := x) (z := z) (by unfold z; omega)
+    (by rwa [show m - b = a by unfold b; ring]) hxe
+  exact value_bound hj hjn h1 h2 hm ha ham hn hne
+
+lemma cast_dist (x y : ℕ) : (Nat.dist x y : ℤ) = |(x : ℤ) - y| := by
   rcases le_total x y with h | h
   · rw [Nat.dist_eq_sub_of_le h, Nat.cast_sub h,
       abs_of_nonpos (sub_nonpos.mpr (Int.ofNat_le.mpr h))]

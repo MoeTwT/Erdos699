@@ -58,3 +58,5 @@ jobs:
         run: python3 -I -B scripts/verify_sharp.py
       - name: Verify the asymmetric Padé branches and interval tables
         run: python3 -I -B scripts/verify_asym.py
+      - name: Verify the slot restrictions and both factorial comparisons
+        run: python3 -I -B scripts/verify_slot.py

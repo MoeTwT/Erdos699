@@ -36,9 +36,9 @@ structure Model (n j : ℕ) where
   left : 3 * (J : ℤ) * (N - (J : ℤ)) = ((G : ℤ) * N - 1) * X
   right : 2 * (X : ℤ) * (N - 2 * (J : ℤ)) = ((G : ℤ) * N - 2) * q
 
-theorem exists_model {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+theorem exists_data {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
-    Nonempty (Model n j) := by
+    ∃ m : Model n j, ∃ C : ℕ, 2 ∣ m.N ∧ Cover.Data m.G m.N m.X C m.q := by
   obtain ⟨G,N,J,K,X,C,q,hG,hn,hj',hN,hjk,hs,he,ho,hx,hu,hq,d⟩ :=
     i3_cover_coordinates hj hjn hg
   have h4 := (i3_constraints hj hjn hg).1
@@ -53,7 +53,7 @@ theorem exists_model {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     have := Nat.le_of_dvd d.gpos hd
     have := d.gpos
     omega
-  refine ⟨⟨G, N, J, X, q, hG, hn, hj', hs, hjodd, ho, h4, hu, d.error, ?_, ?_⟩⟩
+  refine ⟨⟨G, N, J, X, q, hG, hn, hj', hs, hjodd, ho, h4, hu, d.error, ?_, ?_⟩, C, he, d⟩
   · zify [show 1 ≤ n by omega] at hx
     have hn' : (G : ℤ) * N = n := by exact_mod_cast hn.symm
     have hk : (N : ℤ) - J = K := by omega
@@ -65,6 +65,12 @@ theorem exists_model {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     rw [show (G : ℤ) * N = n by exact_mod_cast hn.symm,
       show (N : ℤ) - 2 * J = K - (J : ℤ) by omega]
     exact hq'
+
+theorem exists_model {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
+    Nonempty (Model n j) := by
+  obtain ⟨m,_⟩ := exists_data hj hjn hg
+  exact ⟨m⟩
 
 variable {n j : ℕ}
 

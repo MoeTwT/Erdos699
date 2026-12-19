@@ -14,15 +14,15 @@ For the twelfth power we use `X ≤ mn`. The proof works throughout in ℤ.
 @[expose] public section
 namespace Erdos699I3.EvenSlope
 
-private def normCoeffs : List ℤ → ℤ
+def normCoeffs : List ℤ → ℤ
   | [] => 0
   | c :: cs => |c| + normCoeffs cs
 
-private def total : List Term → ℤ
+def total : List Term → ℤ
   | [] => 0
   | t :: ts => normCoeffs t.coeffs + total ts
 
-private def Good (t : Term) : Prop :=
+def Good (t : Term) : Prop :=
   t.j ≤ 6 ∧ 2 * (t.coeffs.length - 1) + 2 * t.e + 2 * t.j = 12 ∧
     ((2 * t.j + t.e ≤ 11 ∧ 4 * (2 * t.j + t.e) + 5 * (t.i + (6 - t.j)) ≤ 49) ∨
       (2 * t.j + t.e = 12 ∧ t.i + (6 - t.j) = 0))
@@ -59,10 +59,10 @@ private lemma hom_bound {m b : ℤ} (hb : |b| ≤ m) (cs : List ℤ) :
       simp only [List.length_cons, Nat.add_sub_cancel, pow_succ]
       exact le_of_eq (by ring)
 
-private def monomial (t : Term) (m n X : ℤ) : ℤ :=
+def monomial (t : Term) (m n X : ℤ) : ℤ :=
   m ^ (12 - (2 * t.j + t.e)) * X ^ (2 * t.j + t.e) * n ^ (t.i + (6 - t.j))
 
-private lemma term_bound {m n b x z X : ℤ} {t : Term}
+lemma term_bound {m n b x z X : ℤ} {t : Term}
     (ht : Good t) (hb : |b| ≤ m) (hm : m ≤ X) (hx : |x| ≤ X)
     (hz : 0 ≤ z) (hzn : 1 + z ≤ n) :
     |t.eval m b x z| ≤ normCoeffs t.coeffs * monomial t m n X := by
