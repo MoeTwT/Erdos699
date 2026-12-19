@@ -40,7 +40,7 @@
 | 存在统一的 $I$，当 $i\ge I$ 时，对任意合法 $n,j$ 均有公共素因子 $p>i$ | [LargeIndex](Erdos699/LargeIndex.lean) 和 [Linear](Erdos699/Linear.lean) |
 | 若 $i\ge122$，令 $k=\lfloor i/2\rfloor$，严格结论的反例必有 $n\le n^{k-2\pi(i)}\le k^k$。此范围内只有有限多个可能的反例行 | [IndexBound](Erdos699/IndexBound.lean) |
 | 当 $i=3$ 时，原命题的反例必有 $4\mid n$、$2j<n$、$(n-1)^2(n-2)^2<81j^5$ 和 $(n-1)^3(n-2)^2<1331(n-2j)^6$ | [CubicEdge](Erdos699/CubicEdge.lean) 和 [CubicCenter](Erdos699/CubicCenter.lean) |
-| $i=3$ 的反例必须满足 $2^{40}\mid n$ 且 $n>10^{15}$。每个奇因子 $u\mid n$ 还满足 $127u^4<27n$ | [CubicOdd](Erdos699/CubicOdd.lean)、[CubicValuation](Erdos699/CubicValuation.lean) 和 [CubicLarge](Erdos699/CubicLarge.lean) |
+| $i=3$ 的反例必须满足 $2^{40}\mid n$ 且 $n>10^{15}$。每个奇因子 $u\mid n$ 还满足 $128u^4<9n$ | [CubicOddSharp](Erdos699/CubicOddSharp.lean)、[CubicValuation](Erdos699/CubicValuation.lean) 和 [CubicLarge](Erdos699/CubicLarge.lean) |
 | 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
 | 严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
 | $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
@@ -168,6 +168,8 @@ $$
 
 若 $C=eT^2$ 且 $\gcd(X,T)=1$，约化方程先排除 $3\mid R$，从而 $R$ 为二次幂。取 $A=TR/2$ 和 $B=q/2$，上述引理给出 $(R/2)^2\le X$，与 $X<R$ 和 $R>12$ 矛盾。特别地，$C$ 不能是任何二次幂。由 $C+3\equiv3g^2\pmod8$ 得 $C\ge5$，且 $g$ 为奇数时 $C\ge24$。再由 $4g^2X\le3n$ 得 $16Cg^4<27n$，从而得到表中的两个界。详见 [CubicExclusion](Erdos699/CubicExclusion.lean)。
 
+对任意奇因子 $u\mid n$，当 $u\nmid g$ 时，三阶的素因子条件给出 $u\mid3g$、$3\mid R$ 和 $3\nmid j$。此时可写 $X=3x$，其中 $x\equiv1\pmod3$，又有 $81\mid C$。若 $C=81\cdot2^a$，约化方程变为 $x^3=eA^2+B^2$，其中 $e=3$ 或 $6$，且 $R/6$ 为整除 $A$ 的二次幂。此时用 [dyadic_swapped](Erdos699/CubicNorm.lean) 得出 $(R/6)^2\le x<R/3$，与 $R>12$ 矛盾。所以 $C\ge243$，若 $g$ 为奇数则 $C\ge1944$。两种整除情形合并后均有 $24u^4\le Cg^4$，由此得到 [CubicOddSharp](Erdos699/CubicOddSharp.lean) 中的 $128u^4<9n$。
+
 ### 三阶不可约性与任意分母的距离界
 
 沿用四阶差商一节的 $g,R,X,q$，并记 $J=j/g$。[CubicForm](Erdos699/CubicForm.lean) 证明，对任意整数 $a,w$，只要 $w\ne0$，就有
@@ -179,6 +181,14 @@ $$
 整除性来自 $3J^2-X=R(3J-gX)$ 和 $P(J,1)$ 的整除性。非零性使用 $Y^3-9XY+9q$ 在有理数域上的不可约性。若有有理根，它必为三的整数倍 $3y$。配方得到 $R\mid6(J-y)(2J+y)$，两个因子中恰有一个为奇数。利用 $R$ 的素因子限制和 $(gy)^2\le2n$，与分母 6 或 12 的有理逼近界矛盾。问题背景参见 [Plasma 的三次不可约性笔记](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_irreducibility)。
 
 对任意正整数 $w$ 和非负整数 $a$，记 $r=\lvert wj-an\rvert$。由上式得到 $gn^2<3r\max(r^2,nw^2)+3nw^3$。特别地，$r\le w$ 蕴含 $gn<6w^3$。这个结论不要求 $w$ 小于预先选定的上界。
+
+[CubicThreeCurve](Erdos699/CubicThreeCurve.lean) 还排除了 [Plasma 标签分类](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_label_families) 中的一整条三次曲线。若
+
+$$
+ -27j^3+27j^2n+27j^2-9jn^2-18j+n^3+5n^2-22n+16=0,
+$$
+
+则三阶原结论成立。证明用整除关系确定行的奇数部分与模 27 的剩余类，再用模 73 的矛盾排除所有行号。
 
 ### 三阶相邻两数的限制
 
@@ -194,7 +204,7 @@ $$
 
 ### 三阶的无穷范围与有限检查
 
-把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。奇数部分估计给出 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。
+把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。早期筛法使用较宽的奇数部分估计 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。
 
 再取 $18\le h<40$。对每个允许的奇数 $u$，[CubicSieve](Erdos699/CubicSieve.lean) 首先尝试用上面的 $P$ 或 $Q$ 排除整行。其余行从 $u\mid3j$ 出发，逐个加入 $n-1$ 的素数幂 $q$。由于 $n-1\mid3j(j-1)$ 且 $j$ 与 $j-1$ 互素，$3j$ 模 $q$ 只能是 0 或 3。每步都验证逆元并覆盖两种余数。最终模数 $m$ 满足 $4m>3n$，故对余数 $x$ 只需检查 $3j=x$ 或 $3j=x+m$。两种候选都须满足 $u(n-1)(n-2)\mid j(j-1)(j-2)$。
 

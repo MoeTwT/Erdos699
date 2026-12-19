@@ -6,7 +6,8 @@ public import Erdos699.CubicCover
 # A primitive cubic norm equation, by an elementary lattice argument
 
 If X is odd, A is nonzero, gcd(X,A)=1 and X³=eA²+3B² for e=1 or e=2, the square of
-the full 2-part of A is at most X. No factorization theorem for a
+the full 2-part of A is at most X. We also give a version for X³=3eA²+B²
+with X congruent to 1 modulo 3. No factorization theorem for a
 quadratic order is needed. We get a short vector by pigeonhole, then
 cube a congruence to recover the exact direction of the original point.
 -/
@@ -170,42 +171,78 @@ private theorem represent_two {X : ℕ} {A B : ℤ} (hx : 0 < X) (ho : ¬ 2 ∣ 
     apply ht'.dvd_of_dvd_mul_left
     rwa [show 2*(B*a-A*b) = B*(2*a)-A*(2*b) by ring]
 
-private theorem direction {X A B U V e : ℤ} (hx : 0 < X) (he' : 0 < e)
-    (he : X^3 = e*A^2 + 3*B^2) (hn : e*U^2 + 3*V^2 = X^3)
+private theorem direction {X A B U V e f : ℤ} (hx : 0 < X) (he' : 2 ≤ f*e)
+    (he : X^3 = e*A^2 + f*B^2) (hn : e*U^2 + f*V^2 = X^3)
     (hd : X^3 ∣ B*U - A*V) : U^2 = A^2 := by
-  have hm : (e*A*U+3*B*V)^2 + 3*e*(B*U-A*V)^2 = (X^3)^2 := by
+  have hm : (e*A*U+f*B*V)^2 + f*e*(B*U-A*V)^2 = (X^3)^2 := by
     calc
-      _ = (e*A^2+3*B^2) * (e*U^2+3*V^2) := by ring
+      _ = (e*A^2+f*B^2) * (e*U^2+f*V^2) := by ring
       _ = _ := by rw [← he, hn, sq (X^3)]
   have hz : B*U-A*V = 0 := by
     obtain ⟨z,hz⟩ := hd
     rw [hz, mul_pow] at hm
     by_contra h
-    have hh : 1 ≤ e*z^2 := by
+    have hh : 2 ≤ f*e*z^2 := by
       have hne : z ≠ 0 := by intro h0; simp [hz,h0] at h
-      have : 0 < e*z^2 := mul_pos he' (sq_pos_of_ne_zero hne)
-      omega
+      have hz2 : 1 ≤ z^2 := by have := sq_pos_of_ne_zero hne; omega
+      exact le_trans (show (2:ℤ) ≤ 2*1 by decide) (mul_le_mul he' hz2 (by decide) (by omega))
     have hi := mul_le_mul_of_nonneg_left hh (sq_nonneg (X^3))
     have hp : 0 < (X^3)^2 := by positivity
-    nlinarith only [hp,hm,hi,sq_nonneg (e*A*U+3*B*V)]
+    nlinarith only [hp,hm,hi,sq_nonneg (e*A*U+f*B*V)]
   have hi := congrArg (· ^ 2) (sub_eq_zero.mp hz)
   apply mul_left_cancel₀ (pow_ne_zero 3 hx.ne')
   calc
-    _ = (e*A^2+3*B^2) * U^2 := by rw [he]
-    _ = (e*U^2+3*V^2) * A^2 := by nlinarith only [hi]
+    _ = (e*A^2+f*B^2) * U^2 := by rw [he]
+    _ = (e*U^2+f*V^2) * A^2 := by nlinarith only [congrArg (f * ·) hi]
     _ = _ := by rw [hn]
 
-private theorem cube {X A B u v e : ℤ} (hx : 0 < X) (he' : 0 < e) (hc : IsCoprime X A)
-    (he : X^3 = e*A^2 + 3*B^2) (hu : e*u^2 + 3*v^2 = X) (hd : X ∣ B*u-A*v) :
-    (u*(e*u^2-9*v^2))^2 = A^2 := by
-  let U := u*(e*u^2-9*v^2)
-  let V := 3*e*u^2*v-3*v^3
-  have hn : e*U^2 + 3*V^2 = X^3 := by rw [← hu]; unfold U V; ring
+private theorem cube {X A B u v e f : ℤ} (hx : 0 < X) (he' : 2 ≤ f*e) (hc : IsCoprime X A)
+    (he : X^3 = e*A^2 + f*B^2) (hu : e*u^2 + f*v^2 = X) (hd : X ∣ B*u-A*v) :
+    (u*(e*u^2-3*f*v^2))^2 = A^2 := by
+  let U := u*(e*u^2-3*f*v^2)
+  let V := 3*e*u^2*v-f*v^3
+  have hn : e*U^2 + f*V^2 = X^3 := by rw [← hu]; unfold U V; ring
   apply direction hx he' he hn
   apply (hc.pow_left (m := 3) |>.pow_right (n := 2)).dvd_of_dvd_mul_left
-  rw [show A^2*(B*U-A*V) = X^3*(B*u^3-3*A*u^2*v)-3*(B*u-A*v)^3 by
+  rw [show A^2*(B*U-A*V) = X^3*(B*u^3-3*A*u^2*v)-f*(B*u-A*v)^3 by
     rw [he]; unfold U V; ring]
   exact dvd_sub (dvd_mul_right _ _) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd hd 3) _)
+
+
+private theorem dyadic_aux {X A k : ℕ} {B e f u v : ℤ} (ha : 0 < A)
+    (hx : 0 < X) (hu : ¬ 2 ∣ (X:ℤ)) (hi : IsCoprime (X:ℤ) (A:ℤ))
+    (he : (X:ℤ)^3 = e*A^2 + f*B^2) (hd : 2^k ∣ A) (hep : 0 < e) (hfp : 0 < f)
+    (hef : 2 ≤ f*e) (hn : e*u^2 + f*v^2 = X) (hd' : (X:ℤ) ∣ B*u-A*v) :
+    (2^k)^2 ≤ X := by
+  have hh := cube (by omega) hef hi he hn hd'
+  have hnz : u ≠ 0 := by
+    intro h
+    have hA : (0:ℤ) < (A:ℤ)^2 := by positivity
+    rw [h,zero_mul] at hh
+    nlinarith only [hA,hh]
+  have ho' : IsCoprime (2:ℤ) (e*u^2-3*f*v^2) := by
+    rw [Int.isCoprime_iff_nat_coprime]
+    change Nat.Coprime 2 _
+    rw [Nat.prime_two.coprime_iff_not_dvd]
+    intro h
+    have h' : (2:ℤ) ∣ e*u^2-3*f*v^2 := Int.natAbs_dvd_natAbs.mp h
+    have h0 : 2 ∣ (e*u^2 + f*v^2) := by
+      rw [show e*u^2 + f*v^2 = (e*u^2-3*f*v^2)+4*(f*v^2) by ring]; omega
+    exact hu (hn ▸ h0)
+  have hdiv : (2:ℤ)^k ∣ u := by
+    apply (ho'.pow_left (m := k)).dvd_of_dvd_mul_right
+    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2 ≠ 0)).mp
+    rw [hh]
+    exact pow_dvd_pow_of_dvd (by exact_mod_cast hd) _
+  have habs : (2:ℕ)^k ≤ u.natAbs := by
+    apply Nat.le_of_dvd (Int.natAbs_pos.mpr hnz)
+    simpa using Int.natAbs_dvd_natAbs.mpr hdiv
+  have hu' : u.natAbs^2 ≤ X := by
+    zify
+    rw [sq_abs]
+    have hpos := mul_nonneg (show (0:ℤ) ≤ e-1 by omega) (sq_nonneg u)
+    nlinarith only [hn,mul_nonneg hfp.le (sq_nonneg v),hpos]
+  exact le_trans (Nat.pow_le_pow_left habs 2) hu'
 
 /-- For a primitive solution, the entire power of two dividing the real
 component of the norm has square bounded by the odd cube base. -/
@@ -232,32 +269,74 @@ theorem dyadic {X A B k e : ℕ} (he' : e = 1 ∨ e = 2) (ho : Odd X) (ha : 0 < 
       exact represent_two hx hu hi (by exact_mod_cast h3) he
   obtain ⟨u,v,hn,hd'⟩ := hr
   have hep : (0:ℤ) < e := by omega
-  have hh := cube (by omega) hep hi he hn hd'
-  have hnz : u ≠ 0 := by
-    intro h
-    have hA : (0:ℤ) < (A:ℤ)^2 := by positivity
-    rw [h,zero_mul] at hh
-    nlinarith only [hA,hh]
-  have ho' : IsCoprime (2:ℤ) ((e:ℤ)*u^2-9*v^2) := by
-    rw [Int.isCoprime_iff_nat_coprime]
-    change Nat.Coprime 2 _
-    rw [Nat.prime_two.coprime_iff_not_dvd]
-    intro h
-    have h' : (2:ℤ) ∣ (e:ℤ)*u^2-9*v^2 := Int.natAbs_dvd_natAbs.mp h
-    omega
-  have hdiv : (2:ℤ)^k ∣ u := by
-    apply (ho'.pow_left (m := k)).dvd_of_dvd_mul_right
-    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2 ≠ 0)).mp
-    rw [hh]
-    exact pow_dvd_pow_of_dvd (by exact_mod_cast hd) _
-  have habs : (2:ℕ)^k ≤ u.natAbs := by
-    apply Nat.le_of_dvd (Int.natAbs_pos.mpr hnz)
-    simpa using Int.natAbs_dvd_natAbs.mpr hdiv
-  have hu' : u.natAbs^2 ≤ X := by
-    zify
-    rw [sq_abs]
-    have hpos := mul_nonneg (show (0:ℤ) ≤ e-1 by omega) (sq_nonneg u)
-    nlinarith only [hn,sq_nonneg v,hpos]
-  exact le_trans (Nat.pow_le_pow_left habs 2) hu'
+  exact dyadic_aux ha hx hu hi he hd hep (by decide) (by omega) hn hd'
+
+private theorem swapped {X : ℕ} {A B e : ℤ} (hx : X%3 = 1) (ho : Odd X)
+    (hu : e = 3 ∨ e = 6) (hc : IsCoprime (X:ℤ) A)
+    (he : (X:ℤ)^3 = e*A^2 + B^2) :
+    ∃ u v : ℤ, e*u^2 + v^2 = X ∧ (X:ℤ) ∣ B*u-A*v := by
+  have hp := ho.pos
+  have h0 : (0:ℤ) < X := by omega
+  obtain ⟨u,v,hs,ha,hb,hd⟩ := short_box hp A B (show X < ((X/2).sqrt+1)*((2*X).sqrt+1) by
+    rw [mul_comm]; exact rectangle X)
+  push_cast at hb
+  have hn : (X:ℤ) ∣ e*u^2 + v^2 := by
+    apply (hc.pow_right (n := 2)).dvd_of_dvd_mul_left
+    rw [show A^2*(e*u^2+v^2) = (X:ℤ)^3*u^2-(B*u-A*v)*(B*u+A*v) by
+      rw [he]; ring]
+    exact dvd_sub (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide : 3 ≠ 0)) _)
+      (dvd_mul_of_dvd_left hd _)
+  obtain ⟨k,hk⟩ := hn
+  have hsu := sq_nonneg u
+  have hsv := sq_nonneg v
+  have hl : 0 < k := pos_of_mul_pos_right (by rcases hu with rfl|rfl <;> omega : 0 < (X:ℤ)*k) h0.le
+  have hhi : k ≤ 5 := le_of_mul_le_mul_left (by rw [← hk]; rcases hu with rfl|rfl <;> omega) h0
+  have hsq := square_three v
+  have hposs : k = 1 ∨ k = 3 ∨ k = 4 := by
+    rcases hu with rfl|rfl <;> interval_cases k <;> omega
+  rcases hposs with rfl|rfl|rfl
+  · exact ⟨u,v,by simpa using hk,hd⟩
+  · have h3 : (3:ℤ) ∣ v := Int.prime_three.dvd_of_dvd_pow
+      (show 3 ∣ v^2 by rcases hu with rfl|rfl <;> omega)
+    obtain ⟨w,hw⟩ := h3
+    subst v
+    rcases hu with rfl|rfl
+    · refine ⟨w,-u,by nlinarith only [hk],?_⟩
+      have ht : IsCoprime (X:ℤ) 3 := by
+        rw [Int.isCoprime_iff_nat_coprime]
+        change X.Coprime 3
+        exact (Nat.prime_three.coprime_iff_not_dvd.mpr (by omega)).symm
+      apply hc.dvd_of_dvd_mul_left
+      apply ht.dvd_of_dvd_mul_left
+      rw [show 3*(A*(B*w-A*(-u))) = (X:ℤ)^3*u-B*(B*u-A*(3*w)) by rw [he]; ring]
+      exact dvd_sub (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide : 3 ≠ 0)) _)
+        (dvd_mul_of_dvd_right hd _)
+    · have h' : (X:ℤ) = 2*u^2+3*w^2 := by nlinarith only [hk]
+      have := square_three u
+      omega
+  · rcases hu with rfl|rfl
+    · omega
+    obtain ⟨b,hb'⟩ := Int.prime_two.dvd_of_dvd_pow (show (2:ℤ) ∣ v^2 by omega)
+    subst v
+    rw [mul_pow 2 b] at hk
+    obtain ⟨a,ha'⟩ := Int.prime_two.dvd_of_dvd_pow (show (2:ℤ) ∣ u^2 by omega)
+    subst u
+    refine ⟨a,b,by nlinarith only [hk],?_⟩
+    have ht : IsCoprime (X:ℤ) 2 := by
+      rw [Int.isCoprime_iff_nat_coprime]
+      exact Nat.coprime_two_right.mpr ho
+    apply ht.dvd_of_dvd_mul_left
+    rwa [show 2*(B*a-A*b) = B*(2*a)-A*(2*b) by ring]
+
+theorem dyadic_swapped {X A B k e : ℕ} (he' : e = 3 ∨ e = 6) (ho : Odd X) (hx : X%3 = 1)
+    (ha : 0 < A) (hc : X.Coprime A) (he : X^3 = e*A^2 + B^2) (hd : 2^k ∣ A) :
+    (2^k)^2 ≤ X := by
+  have hu : ¬ 2 ∣ (X:ℤ) := by exact_mod_cast ho.not_two_dvd_nat
+  have hi : IsCoprime (X:ℤ) (A:ℤ) := by simpa [Int.isCoprime_iff_nat_coprime]
+  zify at he
+  obtain ⟨u,v,hn,hd'⟩ := swapped hx ho (by omega) hi he
+  rw [← one_mul ((B:ℤ)^2)] at he
+  rw [← one_mul (v^2)] at hn
+  exact dyadic_aux ha ho.pos hu hi he hd (by omega) (by decide) (by omega) hn hd'
 
 end Erdos699I3.Norm

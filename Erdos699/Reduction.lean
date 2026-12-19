@@ -11,6 +11,8 @@ public import Erdos699.Critical
 public import Erdos699.SharpColumns
 public import Erdos699.CubicForm
 public import Erdos699.CubicExclusion
+public import Erdos699.CubicOddSharp
+public import Erdos699.CubicThreeCurve
 public import Erdos699.CubicEvenSlope
 public import Erdos699.AsymColumns
 public import Erdos699.Column29
@@ -35,10 +37,11 @@ namespace Erdos699
 def CubicRestrictions (n j : ℕ) : Prop :=
   2 ^ 40 ∣ n ∧ 10 ^ 15 < n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
   3 ≤ ((n - 2) / 2).primeFactors.card ∧
+  Erdos699I3.thirdCurve n j ≠ 0 ∧
   80 * (n.gcd j)^4 < 27 * n ∧ (Odd (n.gcd j) → 128 * (n.gcd j)^4 < 9 * n) ∧
   (∀ q a : ℕ, Even q → Odd a → 2 * a ≤ q → 2 ^ 151 * q ^ 60 ≤ n →
     n ^ 9 < 2 ^ 53 * q * Nat.dist (q * j) (a * n) ^ 11) ∧
-  (∀ u : ℕ, u ∣ n → Odd u → 127 * u ^ 4 < 27 * n) ∧
+  (∀ u : ℕ, u ∣ n → Odd u → 128 * u ^ 4 < 9 * n) ∧
   (∀ u p k : ℕ, u ∣ n → Odd u → p.Prime → p ^ k ∣ n - 1 →
     27 * u ^ 2 * (p ^ k) ^ 6 < 4 * n ^ 4) ∧
   (∀ p k : ℕ, p.Prime → p ^ k ∣ (n - 2) / 2 → (p ^ k) ^ 2 < 2 * n) ∧
@@ -66,9 +69,10 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
   obtain ⟨h40, h15⟩ := Erdos699I3.i3_large_row hj hn h
   exact ⟨h40, h15, h₂, Erdos699I3.i3_edge hj hn h,
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
+    Erdos699I3.i3_not_third_curve hj hn h,
     (Erdos699I3.i3_gcd_ratio hj hn h).1, (Erdos699I3.i3_gcd_ratio hj hn h).2,
     fun _ _ => Erdos699I3.i3_even_slope hj hn h,
-    fun _ => Erdos699I3.i3_odd_ratio hj hn h,
+    fun _ => Erdos699I3.i3_odd_sharp hj hn h,
     fun _ _ _ => Erdos699I3.i3_first_power hj hn h,
     fun _ _ hp hd => (Erdos699I3.i3_second_power hj hn h (one_dvd n) odd_one hp hd).1,
     fun _ _ _ => Erdos699I3.i3_square_labels hj hn h,

@@ -18,7 +18,7 @@ namespace Cover
 
 variable {G N X C q : ℕ}
 
-private theorem Data.three (d : Data G N X C q) (h3 : 3 ∣ N) : 3 ∣ C ∧ 3 ∣ X := by
+theorem Data.three (d : Data G N X C q) (h3 : 3 ∣ N) : 3 ∣ C ∧ 3 ∣ X := by
   have hm := d.mono
   have he := d.eqn
   obtain ⟨a,ha⟩ := h3
@@ -26,7 +26,7 @@ private theorem Data.three (d : Data G N X C q) (h3 : 3 ∣ N) : 3 ∣ C ∧ 3 �
   rw [ha,show C*(3*a)^2 = 9*(C*a^2) by ring] at he
   exact ⟨by omega, Nat.prime_three.dvd_of_dvd_pow (show 3 ∣ X^3 by omega)⟩
 
-private theorem Data.half (d : Data G N X C q) {D : ℕ} (he : N = 2*D) :
+theorem Data.half (d : Data G N X C q) {D : ℕ} (he : N = 2*D) :
     ∃ B : ℕ, X^3 = C*D^2 + 3*B^2 := by
   have h := d.eqn
   rw [he,show C*(2*D)^2 = 4*(C*D^2) by ring] at h
@@ -83,7 +83,7 @@ private theorem odd_square {a : ℕ} (ha : Odd a) : a^2 % 8 = 1 := by
   rw [show (2*b+1)^2 = 4*(b*(b+1))+1 by ring,ht]
   omega
 
-private theorem eight {a : ℕ} (hs : N ∣ 3*2^a) (hn : 12 < N) : 8 ∣ N := by
+theorem eight {a : ℕ} (hs : N ∣ 3*2^a) (hn : 12 < N) : 8 ∣ N := by
   obtain ⟨k,u,ho,hu⟩ := Nat.exists_eq_two_pow_mul_odd (by omega : N ≠ 0)
   have hud : u ∣ N := hu ▸ Nat.dvd_mul_left _ _
   have h3 := ((Nat.coprime_two_right.mpr ho).pow_right _).dvd_of_dvd_mul_right (hud.trans hs)
@@ -137,7 +137,7 @@ theorem Data.minimum (d : Data G N X C q) {a : ℕ} (hs : N ∣ 3*2^a)
   · have := ha hg
     omega
 
-private theorem sharp {n J K : ℕ} (d : Data G N X C q) (h4 : 4 ∣ n)
+theorem sharp {n J K : ℕ} (d : Data G N X C q) (h4 : 4 ∣ n)
     (hn : n = G*N) (hn' : 4 < n) (hN : N = J+K) (hx : 3*(J*K) = (n-1)*X) :
     16*C*G^4 < 27*n := by
   have ht : 4*G^2*X ≤ 3*n := by
