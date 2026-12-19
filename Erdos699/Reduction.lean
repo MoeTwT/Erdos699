@@ -18,7 +18,8 @@ public import Erdos699.CubicSlope
 public import Erdos699.CubicFifths
 public import Erdos699.TenColumn
 public import Erdos699.CubicLabelGCD
-public import Erdos699.CubicHessianSplit
+public import Erdos699.CubicHessianCore
+public import Erdos699.CubicHessianMinimum
 public import Erdos699.CubicSlopeGCD
 public import Erdos699.CubicSlopeConics
 public import Erdos699.RowPowers

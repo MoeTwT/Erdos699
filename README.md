@@ -6,7 +6,7 @@
 
 [上游原文](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean) 的主命题完整保存在 [Target.lean](Erdos699/Target.lean) 的 `Erdos699.Statement` 中。它是一个命题定义，没有被当作假设使用。上游另列的严格加强版允许有限个例外，要求 $p>i$。
 
-**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。两个结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
+**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。当 $N\ge2^{5301}$ 时，最新的上界为 $15855616N^{11/57}$。以上结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
 
 **所有平方自由行都满足原命题。** 更一般地，任何反例均要求某个素数 $p<i$ 满足 $p\le13$ 和 $p^2\mid n$，而且若选出的 $p>7$，还必须有 $p^{46}\mid n$。见 [统一结论](Erdos699/Reduction.lean) 和 [各列的证明](research/SixMethod.md)。
 
@@ -40,7 +40,7 @@
 | $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean)、[CubicHessianDescent](Erdos699/CubicHessianDescent.lean)、[奇素数幂下降](Erdos699/CubicHessianPrimes.lean) 和 [证明过程](research/CubicHessian.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
 | 令 $D=\gcd(n,j^2-1)$，三阶反例必须有 $4DB^2<3n$。若 $3\nmid n-1$ 则 $4DB^2<n$。若 $2Bj(n-j)=(n-1)(n-2)$ 则每个素数幂 $P\mid B$ 都满足 $P^5<n+4B^4$ | [CubicLabelGCD](Erdos699/CubicLabelGCD.lean) 和 [CubicLabelFifth](Erdos699/CubicLabelFifth.lean) |
-| 三阶判别式可消去与 6 互素的六次幂及满足惰性条件的平方。若 $e=z^2$ 则有素数 $p\mid z$ 且 $p\equiv1\pmod3$ | [CubicHessianSplit](Erdos699/CubicHessianSplit.lean) 和 [证明过程](research/CubicHessianFurther.md) |
+| 三阶判别式可消去与 6 互素的六次幂及满足惰性条件的平方。若 $e=z^2$ 则 $z$ 有因子 $r=u^2+27v^2\ge31$，其中 $u,v>0$ | [CubicHessianMinimum](Erdos699/CubicHessianMinimum.lean)、[CubicHessianCore](Erdos699/CubicHessianCore.lean) 和 [证明过程](research/CubicHessianFurther.md) |
 | $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
 | $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
@@ -114,6 +114,27 @@ $$
 $$
 
 任取 $N\ge2^{5256}$，取 $k=\lfloor\log_2 N/36\rfloor+1$，得到 $E(N)^{36}\le150016^{36}N^7$。[zpx320 的手稿第三节](https://github.com/zpx320/erdos-699/blob/fcc5e1a9ce9307a59f6701a2963b192e9bd5255b/paper/main.tex#L50-L86) 讨论了八点行列式与 $15/79+\varepsilon$ 的计数指数。这里的 Lean 证明只用五点，并给出显式常数。
+
+### 两层差商给出的 $11/57$ 指数
+
+固定 $R\le4A^{46}$。小于 $64A^{11}$ 的 $g$ 直接计数。其他行满足 $4096C<A^{13}$，并且 $X$ 与 $(CR^2/4)^{1/3}$ 的差至多为 $7/A^{22}$。将 $C$ 按 $\lfloor\sqrt{64A^9 C}\rfloor$ 分组，组数至多 $A^{11}$。
+
+假设一组中有 21 个不同的 $C$。升序排列后选取第 1、5、9、13、17、21 个，记首尾为 $c,d$，最小间距为 $S$。在达到最小间距的两个点之间，连同端点共有至少五个原始点。[四阶差商](Erdos699/CubicDifference.lean) 给出 $c^{11}\le2^{15} S^{30}R^2$。由此结合分组宽度可证
+
+$$
+ 2^{60}d^{14}<A^{66}S^{15}R^2,\qquad
+ 2^{18}(d-c)^{45}R^2<c^{14}.
+$$
+
+[五阶差商](Erdos699/CubicFifthDifference.lean) 中每个分母的绝对值至少为 $S^5$，所以第一条不等式保证误差小于主项。第二条保证乘上十五个间距之积后绝对值小于 1，与非零整数矛盾。详见 [六点插值](Erdos699/CubicSixNodes.lean) 和 [两层间距估计](Erdos699/CubicSixBounds.lean)。
+
+因此每组至多 20 行。对固定的 $R$ 至多有 $84A^{11}$ 行。[对所有层求和](Erdos699/CubicSixCount.lean)，再与四阶及以上的行数界合并，得到 [exceptional_count_six](Erdos699/Density.lean)
+
+$$
+ N\ge 2^{5301}\quad\Longrightarrow\quad E(N)^{57}\le15855616^{57}N^{11}.
+$$
+
+新指数小于 $7/36$，但常数更大，故保留此前的两个估计。任一估计都允许存在反例。
 
 ### 任意有理斜率与三分之一附近的完整区间
 

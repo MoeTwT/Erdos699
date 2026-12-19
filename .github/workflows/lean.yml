@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      revision:
+        description: Optional full commit SHA for a historical verification
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -15,11 +21,17 @@ jobs:
         id: list
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, re
           with open(os.environ["GITHUB_EVENT_PATH"]) as f:
               event = json.load(f)
           head = os.environ["GITHUB_SHA"]
           commits = [item["id"] for item in event.get("commits", [])]
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              revision = event.get("inputs", {}).get("revision", "")
+              if revision:
+                  if not re.fullmatch("[0-9a-f]{40}", revision):
+                      raise ValueError("Expected a full commit SHA")
+                  head = revision
           print("shas=" + json.dumps(list(dict.fromkeys(commits + [head]))),
                 file=open(os.environ["GITHUB_OUTPUT"], "a"))
           PY
@@ -39,6 +51,19 @@ jobs:
         with:
           ref: ${{ matrix.sha }}
           persist-credentials: false
+      - name: Confirm the exact revision
+        env:
+          EXPECTED_SHA: ${{ matrix.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Verified checkout of \`$EXPECTED_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Make room for Mathlib and compiled proof objects
+        if: runner.environment == 'github-hosted'
+        run: |
+          df -h "$GITHUB_WORKSPACE"
+          # These SDKs belong only to this disposable Linux runner.
+          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /usr/local/.ghcup /opt/ghc
+          df -h "$GITHUB_WORKSPACE"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: "false"
@@ -69,12 +94,15 @@ jobs:
       - name: Cross-check the necessary row congruences for columns four and five
         run: python3 -I -B scripts/verify_row.py Erdos699
       - name: Cross-check the necessary row congruences for columns six through eight
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_six.py') != ''
         run: |
           python3 -I -B scripts/verify_six.py Erdos699
           python3 -I -B scripts/verify_eight.py Erdos699
       - name: Cross-check the full periods for the cubic middle groups
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_labels.py') != ''
         run: python3 -I -B scripts/verify_labels.py Erdos699
       - name: Check arithmetic only in the separate research notes
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('research/verify_quartic.py') != ''
         run: |
           python3 -I -B research/verify_quartic.py
           python3 -I -B research/verify_nine_spectral.py
