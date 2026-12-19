@@ -38,7 +38,9 @@
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
 | $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean)、[CubicHessianDescent](Erdos699/CubicHessianDescent.lean)、[奇素数幂下降](Erdos699/CubicHessianPrimes.lean) 和 [证明过程](research/CubicHessian.md) |
-| $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge23$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelCover](Erdos699/CubicLabelCover.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
+| $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
+| 令 $D=\gcd(n,j^2-1)$，三阶反例必须有 $4DB^2<3n$。若 $3\nmid n-1$ 则 $4DB^2<n$。若 $2Bj(n-j)=(n-1)(n-2)$ 则每个素数幂 $P\mid B$ 都满足 $P^5<n+4B^4$ | [CubicLabelGCD](Erdos699/CubicLabelGCD.lean) 和 [CubicLabelFifth](Erdos699/CubicLabelFifth.lean) |
+| 三阶判别式可消去与 6 互素的六次幂及满足惰性条件的平方。若 $e=z^2$ 则有素数 $p\mid z$ 且 $p\equiv1\pmod3$ | [CubicHessianSplit](Erdos699/CubicHessianSplit.lean) 和 [证明过程](research/CubicHessianFurther.md) |
 | $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
 | $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
@@ -268,6 +270,9 @@ $$
 
 ## 尚未完整形式化的研究笔记
 
+* [第四列的多项式重数](research/QuarticObstruction.md) 给出三个位置的指数限制，配有独立的整数与有理数运算检查。
+* [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。两列的无穷段仍在 Lean 的待证范围内。
+
 * [三阶的六次覆盖](research/CubicCover.md) 给出一种可能的公因子估计。中间的谱高度不等式尚未核实，全体行的计数不依赖它。
 * [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
 * [三阶与固定曲线](research/CubicCurve.md) 讨论插值和代数斜率，涉及外部丢番图逼近定理。
@@ -293,6 +298,9 @@ python3 -I -B scripts/verify_nine.py Erdos699
 python3 -I -B scripts/verify_row.py Erdos699
 python3 -I -B scripts/verify_six.py Erdos699
 python3 -I -B scripts/verify_eight.py Erdos699
+python3 -I -B scripts/verify_labels.py Erdos699
+python3 -I -B research/verify_quartic.py
+python3 -I -B research/verify_nine_spectral.py
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```

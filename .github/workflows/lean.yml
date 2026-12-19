@@ -72,3 +72,9 @@ jobs:
         run: |
           python3 -I -B scripts/verify_six.py Erdos699
           python3 -I -B scripts/verify_eight.py Erdos699
+      - name: Cross-check the full periods for the cubic middle groups
+        run: python3 -I -B scripts/verify_labels.py Erdos699
+      - name: Check arithmetic only in the separate research notes
+        run: |
+          python3 -I -B research/verify_quartic.py
+          python3 -I -B research/verify_nine_spectral.py

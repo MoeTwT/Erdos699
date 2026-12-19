@@ -6,7 +6,7 @@ $$
  B=\gcd(M,j-1),\qquad A=M/B.
 $$
 
-因为 $(j-1)+(c-1)=2M$，所以 $B$ 也是 $\gcd(M,c-1)$。它收集了 $M$ 中对应中间余数 1 的因子。以下先证明 $B\ge11$，第 5 节再加强为 $B\ge23$。另一个结论有两个前提。若 $B$ 为素数幂且
+因为 $(j-1)+(c-1)=2M$，所以 $B$ 也是 $\gcd(M,c-1)$。它收集了 $M$ 中对应中间余数 1 的因子。以下先证明 $B\ge11$，第 5、6 节再加强为 $B\ge41$。另一个结论有两个前提。若 $B$ 为素数幂且
 
 $$
  2Bjc=(n-1)(n-2), \tag{1}
@@ -95,3 +95,40 @@ $$
 当 $B=15,R=3,gd=1$ 时，周期和非平方检验将最后一支限制为 $k\equiv5\pmod{22500}$，于是 $n\equiv32\pmod{3125}$。取整除 $n-32$ 的最高 5 次幂 $P$。由 Lucas 定理，$x=j\bmod P\le32$。由 $30x(32-x)\equiv31\cdot30\pmod{3125}$ 得 $x$ 只能为 1 或 31。于是 $P\mid(j-1)(c-1)$。代入 $(n-1)(n-32)=30(j-1)(c-1)$ 得 $5P\mid n-32$，矛盾。
 
 通用引理在 [CubicLabelSieve](../Erdos699/CubicLabelSieve.lean)，完整的剩余类证书和结论在 [CubicLabelCover](../Erdos699/CubicLabelCover.lean)。这里限制的是 $B$，指数 $k$ 和行号 $n$ 均无上界。
+
+## 6. 进一步覆盖至 41
+
+余下的 $23,25,27,29,31,33,35,37,39$ 沿用第 5 节的筛法。其中两支需要第 2 节给出的额外一位。若 $B$ 为素数且 $R=3$，由 (1) 得到第 2 节的模 $B^4$ 同余。
+
+* $B=23,R=3,gd=3$ 时，先得 $k\equiv4\pmod{5819}$，再得 $k\equiv87289\pmod{133837}$。考虑模 $4\cdot133837$ 的四个提升。素数 535349 排除第 0、1、3 个提升，素数 730021 排除第 2 个提升。
+* $B=31,R=3,gd=1$ 时，先得 $k\equiv6\pmod{4805}$，再得 $k\equiv4811\pmod{148955}$，这与模 297911 的平方检验矛盾。
+
+[额外数位](../Erdos699/CubicLabelExtra.lean) 和三组证书 [A](../Erdos699/CubicLabelCoverA.lean)、[B](../Erdos699/CubicLabelCoverB.lean)、[C](../Erdos699/CubicLabelCoverC.lean) 一起得到 [完整下界](../Erdos699/CubicLabelLarge.lean) $B\ge41$。独立程序 [verify_labels.py](../scripts/verify_labels.py) 重新枚举 $11\le B<41$ 的所有 204 个 $(B,R,gd)$，检查完整的联合周期。程序通过只说明本节和第 5 节的余数计算正确。必需的同余和覆盖任意指数的推理也已由 Lean 证明。
+
+若 $n$ 为平方，则 $2$ 是模 $B$ 的平方，雅可比符号的补充律给出 $B\equiv1,7\pmod8$。结合 (2) 得 $r\equiv5,3\pmod8$。由此对所有行都有 $R\ge3$。否则 $g=r=1$，且 $3\mid n-1$。既然 $n=d2^k$，必有 $d=1$ 且 $k$ 为偶数，与上述 $r$ 的限制矛盾。
+
+## 7. 两个任意大小的因子
+
+记 $D=\gcd(n,j^2-1)$。因为 $(j-1)(c-1)+(j^2-1)=n(j-1)$，所以 $D\mid(j-1)(c-1)$。又 $B^2\mid(j-1)(c-1)$，且 $D,B,n-1$ 两两互素。已知 $n-1\mid3(j-1)(c-1)$，合并并使用 $4(j-1)(c-1)<n(n-1)$ 可得
+
+$$
+ 4 D B^2 < 3n,\qquad 3\nmid n-1\ \Longrightarrow\ 4 D B^2 < n.
+$$
+
+若 $j$ 为奇数，则 $8\mid D$。若还有 $3\mid n,3\nmid j$，则 $24\mid D$，故 $96B^2<n$。详见 [CubicLabelGCD](../Erdos699/CubicLabelGCD.lean)。
+
+## 8. 合数中间因子的五次幂界
+
+假设 (1) 成立，$P=p^a\mid B$。则 $P^5<n+4B^4$。若 $P^3\le 2B+2$，结论直接成立。否则令 $z=n-(2B+2)>0$，有 $P^3\mid z$。素数 $p$ 整除 $\binom n3$，故 Lucas 定理给出 $j\bmod P^3\le2B+2$。结合 $P\mid j-1$ 可写
+
+$$
+ u=(j\bmod P^3)-1,\qquad v=2B-u,\qquad 0\le u,v\le2B.
+$$
+
+两者都是 $P$ 的倍数，且 $j-1\equiv u,c-1\equiv v\pmod{P^3}$。因此 $(j-1)(c-1)\equiv uv\pmod{P^4}$。代入 $(1+2B+z)z=2B(j-1)(c-1)$ 得
+
+$$
+ z+2Bz\equiv2Buv,\qquad 2Bz\equiv4B^2uv\pmod{P^5}.
+$$
+
+所以正整数 $z+(4B^2-2B)uv$ 被 $P^5$ 整除。由 $uv\le B^2$ 便得所求。见 [CubicLabelFifth](../Erdos699/CubicLabelFifth.lean)。

@@ -17,8 +17,8 @@ public import Erdos699.CubicThreeSlope
 public import Erdos699.CubicSlope
 public import Erdos699.CubicFifths
 public import Erdos699.TenColumn
-public import Erdos699.CubicLabelCover
-public import Erdos699.CubicHessianPrimes
+public import Erdos699.CubicLabelGCD
+public import Erdos699.CubicHessianSplit
 public import Erdos699.CubicSlopeGCD
 public import Erdos699.CubicSlopeConics
 public import Erdos699.RowPowers
@@ -55,7 +55,18 @@ namespace Erdos699
 def CubicRestrictions (n j : ℕ) : Prop :=
   2 ^ 54 ∣ n ∧ 10 ^ 20 < n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
   3 ≤ ((n - 2) / 2).primeFactors.card ∧
-  23 ≤ ((n-2)/2).gcd (j-1) ∧
+  41 ≤ ((n-2)/2).gcd (j-1) ∧
+  (let B := ((n-2)/2).gcd (j-1)
+   let D := n.gcd (j^2-1)
+   4*D*B^2 < 3*n ∧ (¬3 ∣ n-1 → 4*D*B^2 < n)) ∧
+  (let M := (n-2)/2
+   let B := M.gcd (j-1)
+   let G := n.gcd j
+   ∃ A r : ℕ, 0<A ∧ 0<r ∧ M=A*B ∧
+     3*(j*(n-j))=(n-1)*(G^2*r)*A ∧ 3 ≤ G^2*r ∧ 2*(G^2*r)<3*B ∧
+     (IsSquare n → (B%8=1 ∨ B%8=7) ∧ (r%8=3 ∨ r%8=5))) ∧
+  (∀ B p a : ℕ, B = ((n-2)/2).gcd (j-1) → p.Prime → p^a ∣ B →
+    2*B*(j*(n-j))=(n-1)*(n-2) → (p^a)^5 < n+4*B^4) ∧
   (∀ B p a : ℕ, B = ((n-2)/2).gcd (j-1) → p.Prime → B = p^a →
     2*B*(j*(n-j))=(n-1)*(n-2) → B^7 < n) ∧
   (∃ (a d e : ℕ) (f : Erdos699I3.Hessian.Binary),
@@ -114,7 +125,10 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
   obtain ⟨h54, h20⟩ := Erdos699I3.i3_frontier hj hn h
   exact ⟨h54, h20, h₂, Erdos699I3.i3_edge hj hn h,
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
-    Erdos699I3.i3_middle_twenty_three hj hn h,
+    Erdos699I3.i3_middle_forty_one hj hn h,
+    Erdos699I3.i3_middle_gcd hj hn h,
+    Erdos699I3.i3_middle_scale hj hn h,
+    fun _ _ _ => Erdos699I3.i3_middle_fifth hj hn h,
     fun _ _ _ => Erdos699I3.i3_middle_seventh hj hn h,
     Erdos699I3.i3_hessian_profile hj hn h,
     Erdos699I3.i3_not_third_curve hj hn h,
