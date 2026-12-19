@@ -1,0 +1,40 @@
+import Erdos699
+import Lean
+
+open Lean Elab Command
+
+-- Compare against the original type independently of how Statement is defined.
+example : Erdos699.Statement =
+    (∀ n i j : ℕ, 1 ≤ i → i < j → j ≤ n / 2 →
+      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)) := rfl
+
+run_cmd do
+  let env ← getEnv
+  for file in ← System.FilePath.readDir "Erdos699" do
+    if file.path.extension == some "lean" then
+      let modName := Name.str `Erdos699 (file.fileName.dropEnd 5).toString
+      if (env.getModuleIdx? modName).isNone then
+        throwError "Module is missing from the root imports: {modName}"
+  let mut checked : Nat := 0
+  let mut modules : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless (`Erdos699).isPrefixOf mod do continue
+    modules := modules + 1
+    for ci in data.constants do
+      if ci.isAxiom then throwError "Project axiom: {ci.name}"
+      unless ci.isTheorem do continue
+      let axs ← Lean.collectAxioms ci.name
+      for ax in axs do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+          throwError "{ci.name} depends on {ax}"
+      checked := checked + 1
+  if checked == 0 then throwError "No project theorems were audited"
+  logInfo m!"Audited {checked} theorem declarations in {modules} modules."
+  if let some decl := env.find? `Erdos699.erdos_699 then
+    unless decl.isTheorem do throwError "Expected a theorem for the main result"
+    let exactType ← liftTermElabM do
+      Meta.isDefEq decl.type (mkConst ``Erdos699.Statement)
+    unless exactType do throwError "The main theorem does not match the original statement"
+    logInfo "ERDOS699_STATUS=proved"
+  else
+    logInfo "ERDOS699_STATUS=open"

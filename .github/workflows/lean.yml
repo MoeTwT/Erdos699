@@ -1,0 +1,46 @@
+name: Lean verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  revisions:
+    runs-on: ubuntu-latest
+    outputs:
+      shas: ${{ steps.list.outputs.shas }}
+    steps:
+      - name: Include every commit in this push
+        id: list
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open(os.environ["GITHUB_EVENT_PATH"]) as f:
+              event = json.load(f)
+          head = os.environ["GITHUB_SHA"]
+          commits = [item["id"] for item in event.get("commits", [])]
+          print("shas=" + json.dumps(list(dict.fromkeys(commits + [head]))),
+                file=open(os.environ["GITHUB_OUTPUT"], "a"))
+          PY
+  verify:
+    needs: revisions
+    strategy:
+      fail-fast: false
+      matrix:
+        sha: ${{ fromJSON(needs.revisions.outputs.shas) }}
+    name: Build proofs and audit axioms · ${{ matrix.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          build: "false"
+      - name: Verify theorems and report the status of the original conjecture
+        run: scripts/verify.sh
