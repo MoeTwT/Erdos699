@@ -94,7 +94,7 @@ theorem Data.not_81_power (d : Data G N X C q) {x h : ℕ}
   rw [← hk] at hl
   nlinarith only [hl,hD',show x < 2*D by omega]
 
-private theorem odd_divisor_split {n j u : ℕ}
+theorem odd_divisor_split {n j u : ℕ}
     (hn : 0 < n) (hu : u ∣ n) (ho : Odd u) (h0 : cpart n ∣ j) :
     u ∣ n.gcd j ∨ (u ∣ 3*n.gcd j ∧ 3 ∣ n ∧ ¬ 3 ∣ j) := by
   have hc : cpart n ∣ n.gcd j := Nat.dvd_gcd (cpart_dvd n) h0
@@ -119,11 +119,11 @@ private theorem lower243 (hc : 0 < C) (hd : 81 ∣ C)
 private theorem lower1944 (hc : 0 < C) (hd : 648 ∣ C)
     (h1 : C ≠ 648) (h2 : C ≠ 1296) : 1944 ≤ C := by omega
 
-private theorem Data.large_factor {n j J K a : ℕ} (d : Data G N X C q)
+theorem Data.large_factor {n j J K a : ℕ} (d : Data G N X C q)
     (hs : N ∣ 3*2^a) (hn : 12 < N) (ho : Odd X) (hu : X < N)
     (hrow : n = G*N) (hcol : j = G*J) (hjk : N = J+K)
     (hX : 3*(J*K) = (n-1)*X) (h3 : 3 ∣ n) (hj3 : ¬ 3 ∣ j) :
-    243 ≤ C ∧ (Odd G → 1944 ≤ C) := by
+    81 ∣ C ∧ 3 ∣ X ∧ 243 ≤ C ∧ (Odd G → 1944 ≤ C) := by
   have hg : ¬ 3 ∣ G := fun h => hj3 (hcol ▸ dvd_mul_of_dvd_left h J)
   have hj : ¬ 3 ∣ J := fun h => hj3 (hcol ▸ dvd_mul_of_dvd_right h G)
   have hN : 3 ∣ N := (Nat.prime_three.coprime_iff_not_dvd.mpr hg).dvd_of_dvd_mul_left
@@ -134,18 +134,11 @@ private theorem Data.large_factor {n j J K a : ℕ} (d : Data G N X C q)
   have h81 := d.factor81 hN hg hx hx3
   have hn' := d.not_81_power hs hn hN ho hx hx3 hu
   have hc := d.cpos
-  constructor
+  refine ⟨h81,⟨x,hx⟩,?_,?_⟩
   · exact lower243 hc h81 (hn' 0) (hn' 1)
   · intro hodd
     have hm := d.mod_eight (eight hs hn) ho
-    have hg8 : G^2 % 8 = 1 := by
-      obtain ⟨b,hb⟩ := hodd
-      obtain ⟨t,ht⟩ : 2 ∣ b*(b+1) := by
-        rcases Nat.even_or_odd b with h|h
-        · exact dvd_mul_of_dvd_left (even_iff_two_dvd.mp h) _
-        · exact dvd_mul_of_dvd_right (by have := Nat.odd_iff.mp h; omega) _
-      rw [hb,show (2*b+1)^2 = 4*(b*(b+1))+1 by ring,ht]
-      omega
+    have hg8 := odd_square hodd
     have h8 : 8 ∣ C := by omega
     have hd := (by decide : Nat.Coprime 8 81).mul_dvd_of_dvd_of_dvd h8 h81
     exact lower1944 hc hd (hn' 3) (hn' 4)
@@ -196,7 +189,7 @@ theorem i3_odd_sharp {n j u : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
     rcases hdiv with h|⟨h,h3,hj3⟩
     · obtain ⟨hc1,hc2⟩ := d.minimum hs hL hodd hsmall
       exact Cover.scaled hp (by decide : 0 < 1) ho (by simpa) (by omega) (by simpa)
-    · obtain ⟨hc1,hc2⟩ := d.large_factor hs hL hodd hsmall hn hcol hN hx h3 hj3
+    · obtain ⟨-,-,hc1,hc2⟩ := d.large_factor hs hL hodd hsmall hn hcol hN hx h3 hj3
       exact Cover.scaled hp (by decide : 0 < 3) ho h hc1 hc2
   have hb := Cover.sharp d (i3_constraints hj hjn hg).1 hn (by omega) hN hx
   nlinarith only [hbound,hb]

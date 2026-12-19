@@ -29,7 +29,8 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
-| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $128g^4<9n$。若 $g$ 为偶数，还有 $464g^4<27n$ | [CubicLattice](Erdos699/CubicLattice.lean)、[CubicDescent](Erdos699/CubicDescent.lean)、[CubicFilter](Erdos699/CubicFilter.lean) 和 [证明过程](research/CubicLattice.md) |
+| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $128u^4<n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
+| $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
 | $i=3$ 的反例中，若 $1\le q$、$2a\le q$ 且 $n\ge2^{212}q^{60}$，则 $n^4<2^{64}q\lvert qj-an\rvert^5$。若 $n\ge2^{307}$，则 $n^9<2^{67}\lvert3j-n\rvert^{11}$ | [CubicSlope](Erdos699/CubicSlope.lean) 和 [CubicThreeSlope](Erdos699/CubicThreeSlope.lean) |
 | $i=3$ 的反例中，若 $q$ 偶、$a$ 奇、$2a\le q$ 且 $n\ge2^{151}q^{60}$，则 $n^9<2^{53}q\lvert qj-an\rvert^{11}$ | [CubicEvenSlope](Erdos699/CubicEvenSlope.lean) 和 [证明过程](research/CubicEvenSlope.md) |
 | $i=3$ 时，前 $2^{36k}$ 行中至多 $1171\cdot2^{7k}-1170$ 行可能有反例 | [CubicCover](Erdos699/CubicCover.lean)、[CubicInterpolation](Erdos699/CubicInterpolation.lean)、[CubicDifference](Erdos699/CubicDifference.lean) 和 [CubicFew](Erdos699/CubicFew.lean) |
@@ -42,7 +43,7 @@
 | 存在统一的 $I$，当 $i\ge I$ 时，对任意合法 $n,j$ 均有公共素因子 $p>i$ | [LargeIndex](Erdos699/LargeIndex.lean) 和 [Linear](Erdos699/Linear.lean) |
 | 若 $i\ge122$，令 $k=\lfloor i/2\rfloor$，严格结论的反例必有 $n\le n^{k-2\pi(i)}\le k^k$。此范围内只有有限多个可能的反例行 | [IndexBound](Erdos699/IndexBound.lean) |
 | 当 $i=3$ 时，原命题的反例必有 $4\mid n$、$2j<n$、$(n-1)^2(n-2)^2<81j^5$ 和 $(n-1)^3(n-2)^2<1331(n-2j)^6$ | [CubicEdge](Erdos699/CubicEdge.lean) 和 [CubicCenter](Erdos699/CubicCenter.lean) |
-| $i=3$ 的反例必须满足 $2^{40}\mid n$ 且 $n>10^{15}$。每个奇因子 $u\mid n$ 还满足 $128u^4<9n$ | [CubicOddSharp](Erdos699/CubicOddSharp.lean)、[CubicValuation](Erdos699/CubicValuation.lean) 和 [CubicLarge](Erdos699/CubicLarge.lean) |
+| $i=3$ 的反例必须满足 $2^{54}\mid n$ 且 $n>10^{20}$ | [CubicLarge](Erdos699/CubicLarge.lean)、[CubicScaled](Erdos699/CubicScaled.lean)、[CubicGapSieve](Erdos699/CubicGapSieve.lean) 和 [CubicFrontier](Erdos699/CubicFrontier.lean) |
 | 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
 | 严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
 | $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
@@ -178,6 +179,8 @@ $$
 
 进一步，[最短向量与三次式](research/CubicLattice.md) 给出只涉及较小参数的必要条件。对 $C=ew^2$ 且 $\gcd(X,w)=1$ 的每一种分解，都必须存在正整数 $k,p,d$ 使 $k^2\le4e$ 且 $k^3=p^2+3ed^2$。不可约性在这里保证 $p,d$ 均不为零。结合模 8 的限制得到 $C\ge24$，若 $g$ 偶则 $C\ge29$。代入 $16Cg^4<27n$ 就是结果表中的统一公因子界。
 
+再用 [三整除性](Erdos699/CubicThreeQ.lean) 得 $3\mid q$。这使小范数方程中 $3ed^2$ 在两类情形下变为 $27ed^2$。由此得到 $C\ge77$，若 $g$ 为奇数则 $C\ge216$。对任意奇因子 $u\mid n$，包括 $u\nmid g$ 时，均有 $216u^4\le Cg^4$。代入 $16Cg^4<27n$ 得 $128u^4<n$。详见[小范数推导](research/CubicLattice.md)的第五节。
+
 ### 三阶不可约性与任意分母的距离界
 
 沿用四阶差商一节的 $g,R,X,q$，并记 $J=j/g$。[CubicForm](Erdos699/CubicForm.lean) 证明，对任意整数 $a,w$，只要 $w\ne0$，就有
@@ -219,6 +222,16 @@ $$
 这一段有 11776 条行证书。再用 909 条证书覆盖 $40\le h<50, n\le10^{15}$ 的候选行。所有素性都通过阶乘最大公因数或递归 Lucas 证书证明。区间起止、每个奇数的覆盖、所有分支及终点不等式均由 Lean 检查。可在安装 GNU Coreutils 的环境用 `python3 -I -B scripts/generate_cubic_rows.py` 重建并比对输入。运行 Lean 无需调用生成程序。
 
 因此 [i3_certified](Erdos699/CubicLarge.lean) 给出两个结论。$2^{40}\nmid n$ 时，无论 $n$ 多大，三阶成立。$n\le10^{15}$ 时，无论二进赋值多高，三阶也成立。
+
+[进一步的证书](Erdos699/CubicFrontier.lean) 利用两种互补的检查。写 $n=Hu$，其中 $H=2^h$，$u$ 为奇数。对任意反例，[整数缩放](Erdos699/CubicScaled.lean) 给出正整数 $F,W,y$，满足
+
+$$
+ W^3=54FH^2+y^2,\quad yu<3W,\quad 128Fu^3<27H.
+$$
+
+对 $40\le h<54$ 的每一层，选取整数 $b\ge3$，较小的 $u<b$ 仍用行证书。当 $u\ge b$ 时，$y<W$，故 $(W-1)^3\le 54FH^2<W^3$，确定了唯一的 $W$。每个可能的 $F$ 都有一个经 Lean 检查的整数 $w$ 满足该区间条件和 $9w^2\le b^2(w^3-54FH^2)$，与 $yu<3W$ 矛盾。对 $54\le h\le66$ 则只检查 $n\le10^{20}$ 的行。更高赋值自动有 $n>10^{20}$。
+
+新增的 23,355 条行证书和 39,311 条立方间隙证书均由 Lean 内核检查。用 `python3 -I -B scripts/generate_cubic_extension.py` 可另行重建并比对。由此得到 $2^{54}\mid n$ 和 $n>10^{20}$ 两项必要条件。二进赋值仍未得到上界。
 
 令 $M=(n-2)/2$。若 $M$ 的某个外侧余数类别缺失，则取 $x=j$ 或 $x=n-j$，可得 $3x(x-1)=2aM(2M+1)$，其中 $a\in\{1,2\}$。将 $M=AB$ 按整除 $x$ 或 $x-1$ 拆分。正整数 $D=(3x+2aM)/A^2$ 和 $E=(3(x-1)-2aM)/B^2$ 满足 $DE=8$。另一方面，二次互反律的补充律给出 $A^2\equiv B^2\equiv1\pmod{16}$。于是 $D-E\equiv3-4a\pmod{16}$，与 8 的所有因数分解矛盾。中间余数类别由模 8 的计算单独处理。
 

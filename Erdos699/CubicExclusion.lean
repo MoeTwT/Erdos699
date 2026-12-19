@@ -74,7 +74,7 @@ theorem Data.not_power_two (d : Data G N X C q)
     rw [hk,show (2:ℕ)^(2*k+1) = 2*(2^k)^2 by rw [pow_succ, mul_comm 2 k,pow_mul,mul_comm]]
     exact d.not_primitive_square hs hn he ho hx (Or.inr rfl) ht
 
-private theorem odd_square {a : ℕ} (ha : Odd a) : a^2 % 8 = 1 := by
+theorem odd_square {a : ℕ} (ha : Odd a) : a^2 % 8 = 1 := by
   obtain ⟨b,rfl⟩ := ha
   obtain ⟨t,ht⟩ : 2 ∣ b*(b+1) := by
     rcases Nat.even_or_odd b with h|h

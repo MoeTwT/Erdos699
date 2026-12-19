@@ -47,7 +47,8 @@ private theorem norm {e X D Y u v k : ℤ} (hx : 0 < X) (hn : X^3 = e*D^2+3*Y^2)
     (hd : X^3 ∣ Y*(u*(e*u^2-9*v^2))-D*(3*e*u^2*v-3*v^3))
     (hne : Y*(u*(e*u^2-9*v^2))-D*(3*e*u^2*v-3*v^3) ≠ 0)
     (hpn : e*D*(u*(e*u^2-9*v^2))+3*Y*(3*e*u^2*v-3*v^3) ≠ 0) :
-    ∃ p d : ℤ, p ≠ 0 ∧ d ≠ 0 ∧ k^3 = p^2+3*e*d^2 := by
+    ∃ p d : ℤ, p ≠ 0 ∧ d ≠ 0 ∧ k^3 = p^2+3*e*d^2 ∧
+      Y*(u*(e*u^2-9*v^2))-D*(3*e*u^2*v-3*v^3) = X^3*d := by
   let U := u*(e*u^2-9*v^2)
   let V := 3*e*u^2*v-3*v^3
   have h : (e*D*U+3*Y*V)^2+3*e*(Y*U-D*V)^2 = (X^3)^2*k^3 := by
@@ -65,7 +66,7 @@ private theorem norm {e X D Y u v k : ℤ} (hx : 0 < X) (hn : X^3 = e*D^2+3*Y^2)
   obtain ⟨p,hp⟩ := hp
   change e*D*U+3*Y*V ≠ 0 at hpn
   rw [hp] at hpn
-  refine ⟨p,d,right_ne_zero_of_mul hpn,right_ne_zero_of_mul hne,?_⟩
+  refine ⟨p,d,right_ne_zero_of_mul hpn,right_ne_zero_of_mul hne,?_,hd⟩
   rw [hp] at h
   apply mul_left_cancel₀ (show (X^3)^2 ≠ 0 by positivity)
   linear_combination -h
@@ -76,7 +77,9 @@ private theorem transfer {e X D Y J w z : ℤ} (hx : 0 < X) (hD : 0 < D)
     (hf : ∀ u t, D^2 ∣ 2*F X Y (J*u-D*t) u)
     (hirr : ∀ r u, u ≠ 0 → F X Y r u ≠ 0) :
     ∃ u v k p d : ℤ, (¬2 ∣ u ∨ ¬2 ∣ v) ∧ 0 < k ∧ k^2 ≤ 4*e ∧
-      e*u^2+3*v^2 = k*X ∧ p ≠ 0 ∧ d ≠ 0 ∧ k^3 = p^2+3*e*d^2 := by
+      e*u^2+3*v^2 = k*X ∧ p ≠ 0 ∧ d ≠ 0 ∧ k^3 = p^2+3*e*d^2 ∧
+      Y*(u*(e*u^2-9*v^2))-w*D*(3*e*u^2*v-3*v^3) = X^3*d ∧
+      (3 ∣ X → 3 ∣ z → 3 ∣ v) := by
   obtain ⟨a,b,hab⟩ := hw
   let s := z*b
   let l := -a*z
@@ -120,8 +123,11 @@ private theorem transfer {e X D Y J w z : ℤ} (hx : 0 < X) (hD : 0 < D)
     refine ⟨-b',?_⟩
     apply mul_left_cancel₀ (pow_ne_zero 2 hD.ne')
     linear_combination 2*hL - X^3*hb
-  obtain ⟨p,d,hp,hd',hh⟩ := norm hx hn heq hd hne hpn
-  exact ⟨u,v,k,p,d,hpar,hk,hk',heq,hp,hd',hh⟩
+  obtain ⟨p,d,hp,hd',hh,hdv⟩ := norm hx hn heq hd hne hpn
+  refine ⟨u,v,k,p,d,hpar,hk,hk',heq,hp,hd',hh,hdv,?_⟩
+  intro h3 hz3
+  rw [hv]
+  exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hz3 b) u) (dvd_mul_of_dvd_left h3 t)
 
 private theorem square_parity (x : ℤ) : 4 ∣ x^2 ∨ x^2%8 = 1 := by
   rcases Int.even_or_odd x with ⟨a,ha⟩|⟨a,ha⟩
@@ -170,10 +176,16 @@ private theorem norm_congruence {X C D G Y : ℤ}
   rw [show C+3*(G*Y-X)^2 = X*(6*X-6*G*Y)-2*(C*(G*D-1)) by linear_combination hm]
   exact dvd_sub (dvd_mul_right _ _) (dvd_mul_of_dvd_right h _)
 
-theorem witness {n j C e w : ℕ} (m : Form.Model n j) (hj : 3 < j) (hjn : 2*j ≤ n)
+theorem evidence {n j C e w : ℕ} (m : Form.Model n j) (hj : 3 < j) (hjn : 2*j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
     (heven : 2 ∣ m.N) (d : Cover.Data m.G m.N m.X C m.q)
-    (hc : C = e*w^2) (hw : m.X.Coprime w) : Witness e := by
+    (hc : C = e*w^2) (hw : m.X.Coprime w) :
+    ∃ (D Y : ℕ) (u v k p b : ℤ), m.N = 2*D ∧ m.q = 2*Y ∧
+      0 < k ∧ k^2 ≤ 4*(e:ℤ) ∧ (e:ℤ)*u^2+3*v^2 = k*m.X ∧ p ≠ 0 ∧ b ≠ 0 ∧
+      k^3 = p^2+3*(e:ℤ)*b^2 ∧
+      (Y:ℤ)*(u*(e*u^2-9*v^2))-w*(D:ℤ)*(3*e*u^2*v-3*v^3) = (m.X:ℤ)^3*b ∧
+      (3 ∣ (m.X:ℤ) → 3 ∣ (m.G:ℤ)*Y-m.X → 3 ∣ v) ∧
+      ((e:ℤ)%4 = 1 → k%4 ≠ 2) ∧ ((e:ℤ)%8 = 5 → k%8 ≠ 4) := by
   obtain ⟨D,hD⟩ := heven
   have h0 := d.eqn
   rw [hD,show C*(2*D)^2 = 4*(C*D^2) by ring] at h0
@@ -224,9 +236,16 @@ theorem witness {n j C e w : ℕ} (m : Form.Model n j) (hj : 3 < j) (hjn : 2*j �
     have : w = 0 := by omega
     simp [this] at hc
     omega
-  obtain ⟨u,v,k,p,b,hpar,hk,hb,hu,hp,hd,hq⟩ :=
+  obtain ⟨u,v,k,p,b,hpar,hk,hb,hu,hp,hd,hq,hdv,hv3⟩ :=
     transfer (by omega) (by omega) (by omega) hodd (by omega) hw' he hz hcon hf hirr
-  obtain ⟨h4,h8⟩ := parity hodd hpar hu
+  exact ⟨D,Y,u,v,k,p,b,hD,hY,hk,hb,hu,hp,hd,hq,hdv,hv3,parity hodd hpar hu⟩
+
+theorem witness {n j C e w : ℕ} (m : Form.Model n j) (hj : 3 < j) (hjn : 2*j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
+    (heven : 2 ∣ m.N) (d : Cover.Data m.G m.N m.X C m.q)
+    (hc : C = e*w^2) (hw : m.X.Coprime w) : Witness e := by
+  obtain ⟨_,_,_,_,k,p,b,-,-,hk,hb,-,hp,hd,hq,-,-,h4,h8⟩ :=
+    evidence m hj hjn hg heven d hc hw
   refine ⟨k.toNat,p.natAbs,b.natAbs,by omega,?_,Int.natAbs_pos.mpr hp,Int.natAbs_pos.mpr hd,?_,?_,?_⟩
   · zify
     rw [Int.toNat_of_nonneg hk.le]
