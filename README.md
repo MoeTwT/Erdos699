@@ -8,6 +8,8 @@
 
 ## 已经通过 Lean 的结果
 
+以下记 $G=\gcd(\binom ni,\binom nj)$。反例指满足下标条件却没有大于等于 $i$ 的公共素因子的三元组。
+
 | 结果 | 代码 |
 |---|---|
 | $i=1,2$ 或 $j^2<n$ 时原命题成立 | [Small](Erdos699/Small.lean) 和 [LeeBasic](Erdos699/LeeBasic.lean) |
@@ -15,8 +17,24 @@
 | 存在统一的 $I$，当 $i\ge I$ 时，对任意合法 $n,j$ 均有公共素因子 $p>i$ | [LargeIndex](Erdos699/LargeIndex.lean) 和 [Linear](Erdos699/Linear.lean) |
 | 若 $i\ge122$，令 $k=\lfloor i/2\rfloor$，严格结论的反例必有 $n\le n^{k-2\pi(i)}\le k^k$。此范围内只有有限多个可能的反例行 | [IndexBound](Erdos699/IndexBound.lean) |
 | 当 $i=3$ 时，原命题的反例必有 $4\mid n$、$2j<n$、$(n-1)^2(n-2)^2<81j^5$ 和 $(n-1)^3(n-2)^2<1331(n-2j)^6$ | [CubicEdge](Erdos699/CubicEdge.lean) 和 [CubicCenter](Erdos699/CubicCenter.lean) |
+| $i=3$ 的反例必须满足 $2^{18}\mid n$。每个奇因子 $u\mid n$ 还满足 $127u^4<27n$ | [CubicOdd](Erdos699/CubicOdd.lean) 和 [CubicValuation](Erdos699/CubicValuation.lean) |
+| 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
+| 在 $i=29$ 或 $i\ge35$ 的范围内，至多有有限多个反例。严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
+| $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
+| 对任意 $k\ge1$，区间 $[2^{1024k},2^{1088k}]$ 中存在 $4\le i<35$ 反例的行数至多为 $(35\cdot1089)^{35}$。充分大的 $k$ 时同一界覆盖全部 $i\ge4$ | [Spacing](Erdos699/Spacing.lean) |
+| $i=8,\ n\ge256$ 时 $n^{19}<2^{72}(8G)^8$。$8G$ 中每个素数对应的最高幂都整除 $n,n-1,\ldots,n-7$ 中的一项 | [Eighth](Erdos699/Eighth.lean) |
 
-[Reduction](Erdos699/Reduction.lean) 证明了原命题与剩余情形的**双向等价**。它没有证明剩余情形。大指标的统一阈值没有算出，有限性也不能排除全部例外。
+[Reduction](Erdos699/Reduction.lean) 证明了原命题与剩余情形的**双向等价**。它没有证明剩余情形。两个公共素因子可能都小于所需门槛。反例行数的上界也不能排除全部例外。
+
+### 三阶的无穷范围与有限检查
+
+把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。奇数部分估计给出 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。更高赋值仍需处理。
+
+### 加权乘积与行距
+
+对质数 $p$，令 $e$ 是 $\binom ni/G$ 中 $p$ 的指数。若 $e>0$，比较两个二项式系数的进位个数，可以找到 $s+t<i$，使 $p^e$ 同时整除 $j-s,n-j-t,n-s-t$。为每个方向按位置赋予递减权重，相乘后就控制了整个商。四阶增加 van Doorn 和 Rocca 的二次因子，得到 $\binom n4^6\le n^{17}G^6$。
+
+对 $4\le i<35$ 的反例，按每个小素数记录 $G$ 中相应素数幂的二进对数所处的小区间以及 $n$ 对该幂的余数。两行记录相同，则每个素数对应的较小幂都整除行号之差。把这些下界相乘，再利用 $G^8\ge n^9$，即可排除同一区间内的重复记录。
 
 ### 与第二个下标无关的估计
 
@@ -26,6 +44,12 @@
 * 若 $p\mid A$，长度为 $i$ 的连续整数中至多有一个 $p$ 的倍数。于是 $p\nmid\binom{n-k}{i-k}$，且 $v_p(W)=v_p(A)$。通过二项式系数乘法恒等式，$X$ 的两个因子各自至少含有 $p^{v_p(A)}$。
 
 所以 $WA$ 中由 $p>i$ 组成的部分整除 $X$。其余每个素数对 $W,A$ 分别贡献至多 $n$，消去 $W$ 即得估计。取 $k=\lfloor i/2\rfloor$，结合切比雪夫素数计数上界可得随 $i$ 增大的反例必须有 $n/i$ 有界。弱素数定理保证此时充分大的 $n$ 在 $(n-i,n]$ 内有素数，产生矛盾。
+
+## 尚未完整形式化的研究笔记
+
+* [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
+* [三阶与固定曲线](research/CubicCurve.md) 讨论插值和代数斜率，涉及外部丢番图逼近定理。
+* [八阶的谱高度论证](research/IndexEight.md) 尝试将 OpenAI 的谱高度预印本与[整数验证器](research/check_index_eight.py) 衔接。有限计算已经复跑，尚未在 Lean 中证明谱高度输入和整个区间覆盖。这部分不用于推导仓库内的 Lean 定理。
 
 ## 复核
 
@@ -40,6 +64,9 @@ scripts/verify.sh --require-solution
 最后一条会在原定理缺失时返回非零。审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
 
 ## 来源和范围
+
+* [van Doorn 和 Rocca 的加权乘积及四阶二次曲线](https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699/proposition_4_3) 是多项式构造的来源。这里直接对约去最大公约数后的整个商证明整除性。
+* [Foundation-0 三阶分析](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/frontier/README.md) 给出了奇数部分估计的思路。
 
 * [Erdős Problems #699](https://www.erdosproblems.com/699) 收录了原问题和部分进展。
 * [Paul Lee 的 Lean 证明](https://github.com/Paulee314/erdos699-lean/tree/b45542b556275d0dbcd9275ca9b4b341d0f47337/Erdos699) 提供了 LeeBasic 和 LeeI3。后者改用 Mathlib 4.36 的赋值接口。上游题目与这两个文件沿用 [Apache 2.0 许可](LICENSES/Apache-2.0.txt)。

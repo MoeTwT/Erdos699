@@ -32,6 +32,8 @@ jobs:
     name: Build proofs and audit axioms · ${{ matrix.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -44,3 +46,5 @@ jobs:
           build: "false"
       - name: Verify theorems and report the status of the original conjecture
         run: scripts/verify.sh
+      - name: Replay the separate finite calculation for column eight
+        run: python3 -I -B research/check_index_eight.py
