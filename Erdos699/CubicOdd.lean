@@ -74,9 +74,9 @@ private lemma odd_eight_dvd {j c : ℕ} (hj : 3 < j) (h4 : 4 ∣ j + c) :
       · exact Nat.mul_dvd_mul (show 2 ∣ j - 1 by omega) ht
     exact h.mul_left _
 
-private lemma odd_prev_dvd {n j c : ℕ} (hj : 3 < j) (hc : j < c)
+private lemma odd_prev_pair {n j c : ℕ} (hj : 3 < j) (hc : j < c)
     (hn : j + c = n) (h1 : n - 1 ∣ 3 * (j * (j - 1))) :
-    (n - 1) ^ 3 ∣ 27 * oddProduct j c := by
+    n - 1 ∣ 3 * (j * c) ∧ n - 1 ∣ 3 * ((j - 1) * (c - 1)) := by
   have ha : n - 1 ∣ 3 * (j * c) := by
     apply (Nat.dvd_add_left h1).mp
     rw [show 3 * (j * c) + 3 * (j * (j - 1)) = (n - 1) * (3 * j) by
@@ -89,6 +89,12 @@ private lemma odd_prev_dvd {n j c : ℕ} (hj : 3 < j) (hc : j < c)
       zify [show 1 ≤ j by omega, show 1 ≤ c by omega, show 1 ≤ n by omega]
       rw [← hn]; push_cast; ring]
     exact ha
+  exact ⟨ha, hb⟩
+
+private lemma odd_prev_dvd {n j c : ℕ} (hj : 3 < j) (hc : j < c)
+    (hn : j + c = n) (h1 : n - 1 ∣ 3 * (j * (j - 1))) :
+    (n - 1) ^ 3 ∣ 27 * oddProduct j c := by
+  obtain ⟨ha, hb⟩ := odd_prev_pair hj hc hn h1
   have hd := Nat.mul_dvd_mul (pow_dvd_pow_of_dvd ha 2) hb
   rw [← pow_succ, show (3 * (j * c)) ^ 2 * (3 * ((j - 1) * (c - 1))) =
     27 * oddProduct j c by unfold oddProduct; ring] at hd
@@ -229,5 +235,49 @@ theorem i3_odd_part {n j h u : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
     (hn : n = 2 ^ h * u) (ho : Odd u) : 3 * u ^ 4 < n :=
   i3_odd_divisor hj hjn hg (hn ▸ Nat.dvd_mul_left u (2 ^ h)) ho
+
+
+/-- A single integer quotient controls the cubic approximation. Here P+3 is
+3j(n−j)/(n−1), and M is (n−2)/2. No factorization of M is needed. -/
+theorem i3_cubic_quotient {n j u : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
+    (hu : u ∣ n) (ho : Odd u) :
+    ∃ M P F : ℕ, 2 * M + 2 = n ∧ 0 < P ∧ P + 3 ≤ 2 * M ∧ 0 < F ∧
+      (P + 3) ^ 2 * P = 8 * F * u ^ 4 * M ^ 2 := by
+  obtain ⟨h4, hjn', h1, h2⟩ := i3_constraints hj hjn hg
+  let c := n - j
+  let M := (n - 2) / 2
+  have hM : 2 * M = n - 2 := by unfold M; omega
+  have hc : j < c := by unfold c; omega
+  have hn : j + c = n := by unfold c; omega
+  have h0 : cpart n ∣ j := by
+    simpa using cpart_dvd_prod (k := 0) (by norm_num) (by omega) (show j ≤ n by omega) hg
+  obtain ⟨P, hp⟩ := (odd_prev_pair hj hc hn h1).2
+  obtain ⟨F, hf⟩ := odd_product_dvd hj hc hn h4 hM hu ho h0 h1 h2
+  have hj1 : 0 < j - 1 := by omega
+  have hc1 : 0 < c - 1 := by omega
+  have hp0 : 0 < P := Nat.pos_of_mul_pos_left (hp ▸ (by positivity : 0 < 3 * ((j-1)*(c-1))))
+  have hz : 3 * (j * c) = (n - 1) * (P + 3) := by
+    rw [mul_add, ← hp]
+    zify [show 1 ≤ j by omega, show 1 ≤ c by omega, show 1 ≤ n by omega]
+    rw [← hn]; push_cast; ring
+  have hz' : P + 3 ≤ 2 * M := by
+    apply Nat.le_of_mul_le_mul_left _ (by omega : 0 < n - 1)
+    rw [← hz, hM]
+    have hn12 : 12 ≤ n := by omega
+    zify [show 2 ≤ n by omega, show 1 ≤ n by omega] at *
+    nlinarith only [sq_nonneg ((j : ℤ) - c), congrArg (fun a : ℤ => a ^ 2) hn,
+      mul_nonneg (show 0 ≤ (n : ℤ) by omega) (show 0 ≤ (n : ℤ) - 12 by omega)]
+  have hEq : (P + 3) ^ 2 * P = 8 * F * u ^ 4 * M ^ 2 := by
+    apply Nat.eq_of_mul_eq_mul_left (pow_pos (by omega : 0 < n - 1) 3)
+    calc
+      _ = ((n - 1) * (P + 3)) ^ 2 * ((n - 1) * P) := by ring
+      _ = 27 * oddProduct j c := by rw [← hz, ← hp]; unfold oddProduct; ring
+      _ = _ := by rw [hf]; ring
+  refine ⟨M, P, F, by omega, hp0, hz', ?_, hEq⟩
+  by_contra! h
+  have hf0 : F = 0 := by omega
+  rw [hf0, mul_zero, zero_mul, zero_mul] at hEq
+  exact (by positivity : 0 < (P + 3) ^ 2 * P).ne' hEq
 
 end Erdos699I3

@@ -6,9 +6,11 @@
 
 [上游原文](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean) 的主命题完整保存在 [Target.lean](Erdos699/Target.lean) 的 `Erdos699.Statement` 中。它是一个命题定义，没有被当作假设使用。上游另列的严格加强版允许有限个例外，要求 $p>i$。
 
+**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。这个结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
+
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j\le n/2$、$n\le j^2$ 且满足额外算术条件的三元组。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,6 +21,8 @@
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
 | $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
 | $j\le12i$ 的全部合法三元组 | [OmaBand](Erdos699/OmaBand.lean) |
+| 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
+| $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
 | $i=3$ 的反例要求 $(n-2)/2$ 至少有三个不同的素因子，余数 $0,1,2$ 各有一个对应的素因子 | [CubicGroups](Erdos699/CubicGroups.lean) |
 | $i=1,2$ 或 $j^2<n$ 时原命题成立 | [Small](Erdos699/Small.lean) 和 [LeeBasic](Erdos699/LeeBasic.lean) |
 | 若没有公共素因子 $p>i$，则每个 $2k\le i$ 都满足 $\binom nk\le n^{2\pi(i)}$ | [Split](Erdos699/Split.lean) |
@@ -29,10 +33,44 @@
 | 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
 | 严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
 | $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
-| 对任意 $k\ge1$，区间 $[2^{1024k},2^{1088k}]$ 中存在 $4\le i<35$ 反例的行数至多为 $(35\cdot1089)^{35}$。充分大的 $k$ 时同一界覆盖全部 $i\ge4$ | [Spacing](Erdos699/Spacing.lean) |
+| 对所有 $i\ge4$ 合并计数，在 $n\le 2^{1024\cdot2^t}$ 的范围内至多有 $2^{1024}+16t(35\cdot2049)^{11}$ 个例外行 | [Spacing](Erdos699/Spacing.lean) |
 | $i=8,\ n\ge256$ 时 $n^{19}<2^{72}(8G)^8$。$8G$ 中每个素数对应的最高幂都整除 $n,n-1,\ldots,n-7$ 中的一项 | [Eighth](Erdos699/Eighth.lean) |
 
 [Reduction](Erdos699/Reduction.lean) 证明了原命题与剩余情形的**双向等价**。它没有证明剩余情形。两个公共素因子可能都小于所需门槛。反例行数的上界也不能排除全部例外。
+
+### 对所有下标同时计数
+
+把有至少一对下标违反原命题的行记为例外行，一行只计一次。令 $E(N)$ 表示前 $N$ 行中例外行的数量。[Density](Erdos699/Density.lean) 中的 `exceptional_count` 证明了
+
+$$
+ N\ge 2^{5125}\quad\Longrightarrow\quad E(N)^5\le 20^5 N.
+$$
+
+因此 $E(N)/N\to0$，代码中的 `density_one` 直接验证了这个极限的量词形式。这个估计允许例外行存在。原问题要求对所有 $N$ 都有 $E(N)=0$。
+
+三阶使用 [Foundation-0 的五次根计数思路](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/approximation/counting.md)。这里用一个整数 $F$ 给候选行分组。设 $n=Hu$，$H=2^h$，$u$ 为奇数，$M=(n-2)/2$，$Z=3j(n-j)/(n-1)$。在反例条件下 $Z$ 是整数，$3<Z\le2M$，且存在正整数 $F$ 满足
+
+$$
+ Z^2(Z-3)=8Fu^4 M^2.
+$$
+
+写 $L=8F$。由于 $Z^2$ 整除 $(Lu^2M)^2$，故 $b=Lu^2M/Z$ 为整数，满足 $b^2=L(Z-3)$。代入得到
+
+$$
+ 2b^3+6Lb+2L^2u^2=HL^2u^3,\qquad Lu^2\le 2b,\qquad 2Fu^3<H.
+$$
+
+固定 $H,F$。若两行的奇数部分为 $u<v$，对应整数为 $b,c$，则两式交叉相乘后得到 $bv<cu$。代入 $bv+1\le cu$，比较立方差，可得 $u^2<4v$。
+
+取 $4a\le h\le4a+3$，令 $A=2^a$。小于 $2A$ 的正奇数至多有 $A$ 个。若 $u\ge2A$，则 $F<A$，上面的间距保证每个 $F$ 至多对应一行。对 $a<k$ 求和，再加上 $2^{5k}$ 以内被 $2^{4k}$ 整除的行，得到至多 $9\cdot 2^k-8$ 行。
+
+四阶及以上的计数见下文的行距估计。两部分相加得出，当 $k\ge1025$ 时，$E(2^{5k})+8\le10\cdot 2^k$。在相邻两个端点之间取上端点，即得开头对任意 $N$ 的结论。
+
+### 靠近中央的两列
+
+令 $w=n-2j$，考虑 $n-i+1,\ldots,n$ 中最大的 $\lfloor i/2\rfloor$ 个奇数。如果某个奇数 $n-t$ 有一个素数幂因子 $q=p^e>i$，其中 $p\ge i$，第一列在模 $q$ 时必进位。反例要求 $s=j\bmod q\le t$。所以 $q$ 整除 $2s+w-t$。这个数为奇数且大于 $-q$，因而是正数，并且落在 $[w-i+1,w+i-1]$ 中。
+
+对每个素数，只保留在这组奇数中最大的对应素数幂。其余各项中的同一素数幂都整除它们到最大项的下标距离，合在一起可用 $(\lfloor i/2\rfloor-1)!$ 控制。由此得到 [Middle.gap](Erdos699/Middle.lean) 的一般乘积不等式。对于 $w\le3$，只须核验 $3\le i\le34$ 的常数，再使用 $n>24i$ 时的幂次比较。其他情形已有独立证明。
 
 ### 整个第 29 列
 
@@ -46,13 +84,13 @@
 
 令 $M=(n-2)/2$。若 $M$ 的某个外侧余数类别缺失，则取 $x=j$ 或 $x=n-j$，可得 $3x(x-1)=2aM(2M+1)$，其中 $a\in\{1,2\}$。将 $M=AB$ 按整除 $x$ 或 $x-1$ 拆分。正整数 $D=(3x+2aM)/A^2$ 和 $E=(3(x-1)-2aM)/B^2$ 满足 $DE=8$。另一方面，二次互反律的补充律给出 $A^2\equiv B^2\equiv1\pmod{16}$。于是 $D-E\equiv3-4a\pmod{16}$，与 8 的所有因数分解矛盾。中间余数类别由模 8 的计算单独处理。
 
-当 $n=\delta X^2$ 且 $\delta\in\{1,2\}$ 时，[CubicRational](Erdos699/CubicRational.lean) 还证明三阶反例要求每个整除 $X-1$ 的素数幂 $Q$ 都满足 $Q^8<2^{30}n^3$。
+当 $n=\delta X^2$ 且 $\delta\in\{1,2\}$ 时，[CubicRational](Erdos699/CubicRational.lean) 还证明三阶反例要求每个整除 $X-1$ 的素数幂 $Q$ 都满足 $Q^8<2^{16}n^3$。结合 $2^{18}\mid n$ 及更精确的余因子估计，可排除全部 $n=(p^k+1)^2$、$n=2(p^k+1)^2$，其中 $p$ 为素数。
 
 ### 加权乘积与行距
 
 对质数 $p$，令 $e$ 是 $\binom ni/G$ 中 $p$ 的指数。若 $e>0$，比较两个二项式系数的进位个数，可以找到 $s+t<i$，使 $p^e$ 同时整除 $j-s,n-j-t,n-s-t$。为每个方向按位置赋予递减权重，相乘后就控制了整个商。四阶增加 van Doorn 和 Rocca 的二次因子，得到 $\binom n4^6\le n^{17}G^6$。
 
-对 $4\le i<35$ 的反例，按每个小素数记录 $G$ 中相应素数幂的二进对数所处的小区间以及 $n$ 对该幂的余数。两行记录相同，则每个素数对应的较小幂都整除行号之差。把这些下界相乘，再利用 $G^8\ge n^9$，即可排除同一区间内的重复记录。
+对 $4\le i<35$ 的反例，按每个小素数记录 $G$ 中相应素数幂的二进对数所处的小区间以及 $n$ 对该幂的余数。两行记录相同，则每个素数对应的较小幂都整除行号之差。把这些下界相乘，再利用 $G^8\ge n^9$，即可排除同一区间内的重复记录。35 以下共有 11 个素数。每次把行号的二进制位数上限翻倍，只需增加 16 个区间，每个区间至多有 $(35\cdot2049)^{11}$ 种记录。
 
 ### 与第二个下标无关的估计
 
@@ -90,6 +128,7 @@ scripts/verify.sh --require-solution
 * [van Doorn 和 Rocca 的加权乘积及四阶二次曲线](https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699/proposition_4_3) 是多项式构造的来源。这里直接对约去最大公约数后的整个商证明整除性。
 * [Foundation-0 三阶分析](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/frontier/README.md) 给出了奇数部分估计的思路。
 
+* [Liam Price 的结果汇总](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims) 已记载 $n=2j$ 等情形。
 * [Erdős Problems #699](https://www.erdosproblems.com/699) 收录了原问题和部分进展。
 * [Paul Lee 的 Lean 证明](https://github.com/Paulee314/erdos699-lean/tree/b45542b556275d0dbcd9275ca9b4b341d0f47337/Erdos699) 提供了 LeeBasic 和 LeeI3。后者改用 Mathlib 4.36 的赋值接口。上游题目与这两个文件沿用 [Apache 2.0 许可](LICENSES/Apache-2.0.txt)。
 * [Edwin Jongsma](https://github.com/dionyziuz/erdos699-palomar) 已形式化有界比值情形。此处用 Mathlib 4.36 的弱素数定理直接推导了严格版本。

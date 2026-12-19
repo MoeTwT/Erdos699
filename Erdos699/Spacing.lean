@@ -1,6 +1,6 @@
 module
 
-public import Erdos699.Finite
+public import Erdos699.OmaThirtyFive
 public import Erdos699.Growth
 
 /-!
@@ -34,16 +34,18 @@ theorem prime_power_position {g n i p : ℕ} (hi : 0 < i) (hin : i ≤ n)
   have hl := Nat.le_of_dvd (show 0 < n - (s + t) by omega) hv
   exact ⟨hr'.trans_lt ((Nat.mod_le _ _).trans_lt hr), by omega⟩
 
-private abbrev Record := Fin 35 → Fin 35 × Fin 1089
+private abbrev bases := (range 35).filter Nat.Prime
+
+private abbrev Record := ↥bases → Fin 35 × Fin 2049
 
 private def record (k n g : ℕ) : Record := fun p =>
   let q := p.val ^ g.factorization p.val
   (⟨n % q % 35, Nat.mod_lt _ (by decide)⟩,
-   ⟨Nat.log 2 q / k % 1089, Nat.mod_lt _ (by decide)⟩)
+   ⟨Nat.log 2 q / k % 2049, Nat.mod_lt _ (by decide)⟩)
 
 private structure Candidate (k n g : ℕ) : Prop where
   lo : 2 ^ (1024 * k) ≤ n
-  hi : n ≤ 2 ^ (1088 * k)
+  hi : n ≤ 2 ^ (2048 * k)
   pos : g ≠ 0
   gain : n ^ 9 ≤ g ^ 8
   small : ∀ p ∈ g.primeFactors, p < 35
@@ -51,11 +53,11 @@ private structure Candidate (k n g : ℕ) : Prop where
 
 private theorem Candidate.entry {k n g p : ℕ} (h : Candidate k n g) (hk : 0 < k)
     (hp : p.Prime) (hp' : p < 35) :
-    ((record k n g ⟨p, hp'⟩).1.val, (record k n g ⟨p, hp'⟩).2.val) =
+    ((record k n g ⟨p, mem_filter.mpr ⟨mem_range.mpr hp', hp⟩⟩).1.val, (record k n g ⟨p, mem_filter.mpr ⟨mem_range.mpr hp', hp⟩⟩).2.val) =
       (n % p ^ g.factorization p, Nat.log 2 (p ^ g.factorization p) / k) := by
   have hlog := Nat.log_mono_right (b := 2) ((h.loc p hp).2.trans h.hi)
   rw [Nat.log_pow (by decide)] at hlog
-  have hl : Nat.log 2 (p ^ g.factorization p) / k < 1089 :=
+  have hl : Nat.log 2 (p ^ g.factorization p) / k < 2049 :=
     (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
   exact Prod.ext (Nat.mod_eq_of_lt (h.loc p hp).1) (Nat.mod_eq_of_lt hl)
 
@@ -127,13 +129,14 @@ private theorem compare_rows {k n g n' g' : ℕ} (hk : 0 < k) (h : Candidate k n
       Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right _ hc))
         (Nat.le_of_dvd (Nat.sub_pos_of_lt hn) hd)
 
-private theorem no_repeat {k n g n' g' : ℕ} (hk : 0 < k) (h : Candidate k n g)
-    (h' : Candidate k n' g') (he : record k n g = record k n' g') : ¬ n < n' := by
+private theorem no_repeat {k a n g n' g' : ℕ} (hk : 0 < k) (ha : 1024 * k ≤ a)
+    (h : Candidate k n g) (h' : Candidate k n' g') (hl : 2 ^ a ≤ n)
+    (hh : n' ≤ 2 ^ (a + 64 * k)) (he : record k n g = record k n' g') : ¬ n < n' := by
   intro hlt
   have hu := (compare_rows hk h h' he hlt).trans
-    (Nat.mul_le_mul_left _ ((Nat.sub_le n' n).trans h'.hi))
+    (Nat.mul_le_mul_left _ ((Nat.sub_le n' n).trans hh))
   rw [← pow_add] at hu
-  have hw := ((Nat.pow_le_pow_left h.lo 9).trans h.gain).trans (Nat.pow_le_pow_left hu 8)
+  have hw := ((Nat.pow_le_pow_left hl 9).trans h.gain).trans (Nat.pow_le_pow_left hu 8)
   rw [← pow_mul, ← pow_mul] at hw
   have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hw
   omega
@@ -145,7 +148,7 @@ def MiddleBad (n : ℕ) : Prop :=
 
 set_option exponentiation.threshold 2048 in
 private theorem candidate_of_bad {k n : ℕ} (hk : 0 < k) (hl : 2 ^ (1024 * k) ≤ n)
-    (hu : n ≤ 2 ^ (1088 * k)) (hb : MiddleBad n) : ∃ g : ℕ, Candidate k n g := by
+    (hu : n ≤ 2 ^ (2048 * k)) (hb : MiddleBad n) : ∃ g : ℕ, Candidate k n g := by
   obtain ⟨i, j, hi, hi', hij, hj, hbad⟩ := hb
   let g := Nat.gcd (n.choose i) (n.choose j)
   have hg : g ≠ 0 := (Nat.gcd_pos_of_pos_left _ (Nat.choose_pos (by omega : i ≤ n))).ne'
@@ -162,17 +165,22 @@ private theorem candidate_of_bad {k n : ℕ} (hk : 0 < k) (hl : 2 ^ (1024 * k) �
       (show g ∣ n.choose i from Nat.gcd_dvd_left _ _)
     exact ⟨ha.trans hi', hc⟩
 
-/-- For every k ≥ 1, a single constant bounds the number of exceptional rows
-in [2^(1024 k), 2^(1088 k)] at all the middle indices together. -/
-theorem middle_spacing (k : ℕ) (hk : 0 < k) (S : Finset ℕ)
-    (hS : ∀ n ∈ S, 2 ^ (1024 * k) ≤ n ∧ n ≤ 2 ^ (1088 * k) ∧ MiddleBad n) :
-    S.card ≤ (35 * 1089) ^ 35 := by
+/-- Count only the eleven primes below 35. -/
+def recordCount : ℕ := (35 * 2049) ^ 11
+
+/-- A bound independent of the position of the interval. -/
+theorem middle_spacing {k a : ℕ} (hk : 0 < k) (ha : 1024 * k ≤ a)
+    (ha' : a + 64 * k ≤ 2048 * k) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 2 ^ a ≤ n ∧ n ≤ 2 ^ (a + 64 * k) ∧ MiddleBad n) :
+    S.card ≤ recordCount := by
   classical
   have hw : ∀ n : ℕ, ∃ g : ℕ, n ∈ S → Candidate k n g := by
     intro n
     by_cases hn : n ∈ S
     · obtain ⟨hl, hu, hb⟩ := hS n hn
-      obtain ⟨g, hg⟩ := candidate_of_bad hk hl hu hb
+      obtain ⟨g, hg⟩ := candidate_of_bad hk
+        ((Nat.pow_le_pow_right (by decide) ha).trans hl)
+        (hu.trans (Nat.pow_le_pow_right (by decide) ha')) hb
       exact ⟨g, fun _ => hg⟩
     exact ⟨1, fun h => (hn h).elim⟩
   choose g hg using hw
@@ -180,31 +188,96 @@ theorem middle_spacing (k : ℕ) (hk : 0 < k) (S : Finset ℕ)
   have hf : Function.Injective f := by
     intro n m he
     apply Subtype.ext
-    have ha := hg n.val n.property
+    have hn' := hg n.val n.property
     have hb := hg m.val m.property
-    exact le_antisymm (le_of_not_gt (no_repeat hk hb ha he.symm))
-      (le_of_not_gt (no_repeat hk ha hb he))
+    have hn := hS n.val n.property
+    have hm := hS m.val m.property
+    exact le_antisymm (le_of_not_gt (no_repeat hk ha hb hn' hm.1 hn.2.1 he.symm))
+      (le_of_not_gt (no_repeat hk ha hn' hb hn.1 hm.2.1 he))
   have hc := Fintype.card_le_of_injective f hf
+  have hp : bases.card = 11 := by decide +kernel
   simpa only [Record, Fintype.card_coe, Fintype.card_fun, Fintype.card_prod,
-    Fintype.card_fin] using hc
+    Fintype.card_fin, hp, recordCount] using hc
 
-/-- The same uniform bound eventually applies to all indices from four on.
-The cubic case is deliberately excluded. -/
-theorem spacing :
-    ∃ K : ℕ, ∀ k : ℕ, K ≤ k → ∀ S : Finset ℕ,
-      (∀ n ∈ S, 2 ^ (1024 * k) ≤ n ∧ n ≤ 2 ^ (1088 * k) ∧
-        ∃ i j : ℕ, 4 ≤ i ∧ i < j ∧ j ≤ n / 2 ∧
-          ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) →
-      S.card ≤ (35 * 1089) ^ 35 := by
-  obtain ⟨N, hN⟩ := eventual_rows_from_35
-  refine ⟨N + 1, ?_⟩
-  intro k hk S hS
-  apply middle_spacing k (by omega)
+/-- A failure in any column from the fourth onwards. -/
+def HigherBad (n : ℕ) : Prop :=
+  ∃ i j : ℕ, 4 ≤ i ∧ i < j ∧ j ≤ n / 2 ∧
+    ¬ ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)
+
+theorem spacing {k a : ℕ} (hk : 0 < k) (ha : 1024 * k ≤ a)
+    (ha' : a + 64 * k ≤ 2048 * k) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 2 ^ a ≤ n ∧ n ≤ 2 ^ (a + 64 * k) ∧ HigherBad n) :
+    S.card ≤ recordCount := by
+  apply middle_spacing hk ha ha'
   intro n hn
   obtain ⟨hl, hu, i, j, hi, hij, hj, hb⟩ := hS n hn
-  have hlarge : N < n :=
-    (show N < 1024 * k by omega).trans ((Nat.lt_two_pow_self).trans_le hl)
-  exact ⟨hl, hu, i, j, hi, lt_of_not_ge (fun h => hb (hN n i j hlarge (Or.inl h) hij hj)),
-    hij, hj, hb⟩
+  exact ⟨hl, hu, i, j, hi, lt_of_not_ge (fun h =>
+    hb (E699Whole.unbounded_columns n i j h hij hj)), hij, hj, hb⟩
+
+private theorem slices {k r : ℕ} (hk : 0 < k) (hr : r ≤ 16) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 2 ^ (1024 * k) < n ∧ n ≤ 2 ^ (1024 * k + r * (64 * k)) ∧
+      HigherBad n) : S.card ≤ r * recordCount := by
+  classical
+  induction r generalizing S with
+  | zero =>
+    have he : S = ∅ := eq_empty_of_forall_notMem fun n hn => by
+      obtain ⟨hl, hu, -⟩ := hS n hn
+      exact hl.not_ge (by simpa using hu)
+    simp [he]
+  | succ r ih =>
+    let a := 1024 * k + r * (64 * k)
+    have he : 1024 * k + (r + 1) * (64 * k) = a + 64 * k := by unfold a; ring
+    have ha : 1024 * k ≤ a := Nat.le_add_right _ _
+    have hu : a + 64 * k ≤ 2048 * k := by
+      rw [← he]
+      have ht := Nat.mul_le_mul_right (64 * k) hr
+      omega
+    have h₁ := ih (by omega) (S.filter fun n => n ≤ 2 ^ a) (by
+      intro n hn
+      obtain ⟨h, h'⟩ := mem_filter.mp hn
+      exact ⟨(hS n h).1, h', (hS n h).2.2⟩)
+    have h₂ := spacing hk ha hu (S.filter fun n => ¬ n ≤ 2 ^ a) (by
+      intro n hn
+      obtain ⟨h, h'⟩ := mem_filter.mp hn
+      exact ⟨le_of_not_ge h', he ▸ (hS n h).2.1, (hS n h).2.2⟩)
+    have heq := card_filter_add_card_filter_not (s := S) (fun n => n ≤ 2 ^ a)
+    rw [Nat.succ_mul]
+    omega
+
+set_option exponentiation.threshold 2048 in
+/-- There are at most 16 times the fixed record count per doubling of the
+number of bits. This covers all lower indices i ≥ 4 and every positive row. -/
+theorem higher_count (t : ℕ) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, n ≤ 2 ^ (1024 * 2 ^ t) ∧ HigherBad n) :
+    S.card ≤ 2 ^ 1024 + t * (16 * recordCount) := by
+  classical
+  induction t generalizing S with
+  | zero =>
+    have hsub : S ⊆ Icc 1 (2 ^ 1024) := by
+      intro n hn
+      obtain ⟨hu, i, j, hi, hij, hj, -⟩ := hS n hn
+      exact mem_Icc.mpr ⟨by omega, by simpa using hu⟩
+    have := card_le_card hsub
+    rw [Nat.card_Icc] at this
+    simp only [zero_mul, add_zero]
+    omega
+  | succ t ih =>
+    let k := 2 ^ t
+    have he : 1024 * 2 ^ (t + 1) = 1024 * k + 16 * (64 * k) := by
+      unfold k
+      rw [pow_succ]
+      ring
+    have h₁ := ih (S.filter fun n => n ≤ 2 ^ (1024 * k)) (by
+      intro n hn
+      obtain ⟨h, h'⟩ := mem_filter.mp hn
+      exact ⟨h', (hS n h).2⟩)
+    have h₂ := slices (by unfold k; positivity : 0 < k) (by decide : 16 ≤ 16)
+      (S.filter fun n => ¬ n ≤ 2 ^ (1024 * k)) (by
+        intro n hn
+        obtain ⟨h, h'⟩ := mem_filter.mp hn
+        exact ⟨lt_of_not_ge h', he ▸ (hS n h).1, (hS n h).2⟩)
+    have heq := card_filter_add_card_filter_not (s := S) (fun n => n ≤ 2 ^ (1024 * k))
+    rw [Nat.succ_mul]
+    omega
 
 end Erdos699

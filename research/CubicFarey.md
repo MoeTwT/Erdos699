@@ -10,7 +10,7 @@ $\binom n3$ 和 $\binom nj$ 没有共同的奇素因子。
 [Plasma AI 的第三阶研究指南](https://erdosproblems.ai/wiki/research/erdos_699/remaining/index_three)
 及其[分组证明](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups)。
 下文重证所需的基础事实，给出有理斜率的两个多项式和高位推论。
-证明只用整数代数、Lucas 定理和二次互反律的第二补充律，不依赖有限搜索。
+第 1 至 6 节及 (13) 只用整数代数、Lucas 定理和二次互反律的第二补充律。第 7 节末的推论另用已由 Lean 内核核验的小赋值排除结果。
 
 ## 结论
 
@@ -78,6 +78,7 @@ $$
   `i3_edge` 证明 $n^4<192j^5$，处理了 (1) 第二条的零斜率。
 - [CubicRational.lean](../Erdos699/CubicRational.lean) 中的
   `i3_square_cofactor`、`i3_square_power` 证明了第 7 节的 (13)。
+  `i3_square_predecessor` 直接给出该节最后两类行所需的公共素数。
 - (1)、(3) 第二条的一般情形、第 6 节对 (4) 的推导和第 3 至 5 节的多项式论证仍为纸笔证明。
   已形式化的中心界采用独立证明。
 
@@ -545,7 +546,7 @@ $$
 是素数幂，则每个坏对都满足
 
 $$
- X<2^{15}D^4,\qquad Q^8<2^{30}n^3.                         \tag{13}
+ X<2^8D^4,\qquad Q^8<2^{16}n^3.                         \tag{13}
 $$
 
 第二个不等式将 (4) 平方行中的指数降为 $3/8$。
@@ -553,7 +554,7 @@ $$
 也研究了 $X\pm1$ 的同余分组。那里的界适用于共享余数的素数幂乘积。
 这里限制为 $X-1$ 的单个素数幂，因而可同时使用模 $Q$ 和模 $Q^2$ 的高位条件。
 
-反设 $X\ge2^{15}D^4$。由 $4\mid n$ 知 $X$ 偶、$D$ 奇，且 $Q>8D$。
+反设 $X\ge2^8D^4$。由 $4\mid n$ 知 $X$ 偶、$D$ 奇，且 $Q>8D$。
 这也排除了 $Q=1,3$，故 $p$ 是活跃素数。在
 
 $$
@@ -580,17 +581,33 @@ $$
  L=\delta B(2C-\delta D^2),\qquad H=\delta B^2+C(C-\delta D^2).
 $$
 
-上面的数码界给出 $|B|\le4D^2$、$|C|,|C-\delta D^2|\le12D^2$，
-故 $|L|,|H|\le300D^4$。由 $X\ge2^{15}D^4$ 得
-$3|LX+H|<X^2-1\le n-1$，所以 $LX+H=0$。又 $|H|<X$，可知 $L=H=0$。
+上面的数码界给出 $|B|\le4D^2$、$|C|,|C-\delta D^2|\le5\delta D^2$，
+故 $|L|,|H|\le80\delta D^4$。由 $X\ge2^8D^4$ 得
+$3|LX+H|<\delta X^2-1=n-1$，所以 $LX+H=0$。又 $|H|<X$，可知 $L=H=0$。
 若 $B\ne0$，则 $2C=\delta D^2$，由 $H=0$ 推出 $4B^2=\delta D^4$，
 与 $D$ 为奇数矛盾。故 $tD=2a$。
 
-取 $q=2\delta D$。有 $2t\le q$、$2^{18}q^6\le X^2\le n$，且
+由 $tD=2a$ 得 $D^2j=a(X^2-1)+rD^2$。若 $a=0$ 则 $j=r\le2$，不可能。
+令
 
 $$
- |qj-tn|=|\delta(2rD-t)|\le8D.
+ m=n+\delta-3,\quad T=\delta D^2,\quad S=(3-2\delta)a+rT.
 $$
 
-这与 (1) 第一条给出的 $n^2<8|qj-tn|^3$ 矛盾，故 $X<2^{15}D^4$。
-最后将 $(DQ)^4<X^4<2^{15}D^4X^3$ 约去 $D^4$ 并平方，即得 (13) 的第二条。
+于是 $Tj\equiv S\pmod m$。因 $m$ 等于 $n-1$ 或 $n-2$，
+低位整除条件给出 $m\mid3j(j-1)(j-2)$，从而
+
+$$
+ m\mid 3S(S-T)(S-2T).
+$$
+
+由于 $0<a\le T/2$，且 $3-2\delta=\pm1$，三个因子都非零。
+由 $0\le r\le2$ 得每个因子的绝对值至多为 $5D^2$。
+故 $X^2-2\le m\le375D^6$，与 $X\ge2^8D^4$ 矛盾。
+最后将 $(DQ)^4<X^4<2^8D^4X^3$ 约去 $D^4$ 并平方，即得 (13) 的第二条。
+
+**推论**　对任意素数 $p$ 和非负整数 $b$，若 $n=(p^b+1)^2$ 或
+$n=2(p^b+1)^2$，则每个 $3<j\le n/2$ 都有满足原题要求的公共奇素数。
+事实上，若有坏对，取 $D=1$，由 (13) 得 $X<2^8$，于是 $n<2^{17}$。
+但 [CubicValuation.lean](../Erdos699/CubicValuation.lean) 中的
+`i3_two_power` 已证明 $2^{18}\mid n$，矛盾。

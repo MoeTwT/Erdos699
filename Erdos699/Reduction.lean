@@ -3,7 +3,7 @@ module
 public import Erdos699.CubicRational
 public import Erdos699.CubicGroups
 public import Erdos699.Column29
-public import Erdos699.OmaBand
+public import Erdos699.Middle
 public import Erdos699.Growth
 public import Erdos699.Finite
 public import Erdos699.Small
@@ -46,15 +46,17 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → i < 35 → i ≠ 29 → 12 * i < j → j ≤ n / 2 → n ≤ j ^ 2 →
+      ∀ n i j : ℕ, 3 ≤ i → i < 35 → i ≠ 29 → 12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (29 ≤ i → 18000 ≤ n) →
         n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
+        (n - i) ^ (i / 2) ≤ Middle.diagonal i * n ^ (Middle.small i).card *
+          Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
         (i = 3 → CubicRestrictions n j) →
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   constructor
-  · intro h n i j hi _ _ hj' hj _ _ _ _ _
-    exact h n i j (by omega) (by omega) hj
+  · intro h n i j hi _ _ hj' hj _ _ _ _ _ _
+    exact h n i j (by omega) (by omega) (by omega)
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
   · exact of_le_two hi hij hj hi2
@@ -65,9 +67,11 @@ theorem reduction :
     exact column_29 hij hj
   by_cases hj' : j ≤ 12 * i
   · exact E699H1.twelve_mul n i j hi hij hj hj'
+  by_cases hm : n / 2 ≤ j + 1
+  · exact near_middle hi hij hj hm
   by_contra hbad
-  refine hbad (h n i j (by omega) (by omega) h29 (by omega) hj ?_ ?_
-    (split_bound hij hj (by omega) hbad) ?_ ?_)
+  refine hbad (h n i j (by omega) (by omega) h29 (by omega) (by omega) ?_ ?_
+    (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
   · intro hip
     exact le_of_not_gt fun hn => hbad (Col29.early hip (by omega) hij hj hn)
