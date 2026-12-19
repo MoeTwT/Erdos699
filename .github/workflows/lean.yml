@@ -60,3 +60,5 @@ jobs:
         run: python3 -I -B scripts/verify_asym.py
       - name: Verify the slot restrictions and both factorial comparisons
         run: python3 -I -B scripts/verify_slot.py
+      - name: Cross-check the weighted bounds and all intervals for column ten
+        run: python3 -I -B scripts/verify_ten.py Erdos699

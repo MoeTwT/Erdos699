@@ -1,12 +1,12 @@
 module
 
-public import Erdos699.CubicStrong
+public import Erdos699.CubicTwist
 
 /-!
 # A stronger lower bound for the cubic parameter
 
 The reduced norm bounds the search by k² ≤ 4e and 27d² ≤ 4k.
-The proof of the parameter bound uses only e below 77.
+The proof of the parameter bound uses only e below 98.
 -/
 @[expose] public section
 namespace Erdos699I3
@@ -77,14 +77,35 @@ theorem Eligible.bound {C G : ℕ} (h : Eligible C) (hC : 0 < C)
     apply low
     omega
 
+private theorem small98 {e : ℕ} (h : StrongWitness e) (he : e < 98) :
+    e = 24 ∨ e = 52 ∨ e = 68 ∨ e = 77 ∨ e = 79 ∨ e = 80 := by
+  have ht : (List.range 98).filter strongTest = [24,52,68,77,79,80] := by decide +kernel
+  have hm : e ∈ (List.range 98).filter strongTest :=
+    List.mem_filter.mpr ⟨List.mem_range.mpr he,h.passes⟩
+  rw [ht] at hm
+  simpa using hm
+
+theorem large_odd {C G : ℕ}
+    (h : (27 ∣ C ∧ C ≠ 216) ∨ ∀ e a : ℕ, C = e*(2^a)^2 → StrongWitness e)
+    (hC : 0 < C) (hm : (C+3)%8 = (3*G^2)%8) (ho : Odd G) : 392 ≤ C := by
+  have h8 := Cover.odd_square ho
+  have hc : 8 ∣ C := by omega
+  by_contra! ht
+  rcases h with h|h
+  · omega
+  have h1 := small98 (h (C/4) 1 (by norm_num; omega)) (by omega)
+  have h2 := small_strong (h (C/16) 2 (by norm_num; omega)) (by omega)
+  have h3 := small_strong (h (C/64) 3 (by norm_num; omega)) (by omega)
+  omega
+
 end Lattice
 
 namespace Cover
 variable {G C : ℕ}
 
 private theorem scaled_strong {u b : ℕ} (hg : 0 < G) (hb : 0 < b) (ho : Odd u)
-    (hd : u ∣ b*G) (hc : 77*b^4 ≤ C) (hc' : Odd G → 216*b^4 ≤ C) :
-    216*u^4 ≤ C*G^4 := by
+    (hd : u ∣ b*G) (hc : 77*b^4 ≤ C) (hc' : Odd G → 392*b^4 ≤ C) :
+    392*u^4 ≤ C*G^4 := by
   rcases Nat.even_or_odd G with h|h
   · have h2 : 2 ∣ b*G := dvd_mul_of_dvd_right (even_iff_two_dvd.mp h) _
     have hd' := (Nat.coprime_two_left.mpr ho).mul_dvd_of_dvd_of_dvd h2 hd
@@ -105,8 +126,8 @@ theorem i3_strong_profile {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
     ∃ N X C q : ℕ, n = n.gcd j*N ∧ N ∣ 3*2^n.factorization 2 ∧
       Odd X ∧ Cover.Data (n.gcd j) N X C q ∧ 3 ∣ q ∧
-      16*C*(n.gcd j)^4 < 27*n ∧ 77 ≤ C ∧ (Odd (n.gcd j) → 216 ≤ C) ∧
-      (∀ u : ℕ, u ∣ n → Odd u → 216*u^4 ≤ C*(n.gcd j)^4) ∧
+      16*C*(n.gcd j)^4 < 27*n ∧ 77 ≤ C ∧ (Odd (n.gcd j) → 392 ≤ C) ∧
+      (∀ u : ℕ, u ∣ n → Odd u → 392*u^4 ≤ C*(n.gcd j)^4) ∧
       (∀ e w : ℕ, C = e*w^2 → X.Coprime w → Lattice.Witness e ∧ Lattice.test e = true) ∧
       (¬3 ∣ X → ∀ e w : ℕ, C = e*w^2 → X.Coprime w → Lattice.StrongWitness e) ∧
       (3 ∣ N → ∀ e w : ℕ, C = 81*e*w^2 → X.Coprime w → Lattice.StrongWitness e) := by
@@ -145,7 +166,12 @@ theorem i3_strong_profile {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
     · exact Or.inl (d.factor27 hq hx)
     exact Or.inr fun _ a h => Lattice.strong m hj hjn hg he d h (hco a) hx
   have hmod := d.mod_eight (Cover.eight m.support hL) m.oddX
-  obtain ⟨hb1,hb2⟩ := hmain.bound hcp hmod
+  have hb1 := (hmain.bound hcp hmod).1
+  have hb2 : Odd m.G → 392 ≤ C := by
+    apply Lattice.large_odd _ hcp hmod
+    rcases hmain with h|h
+    · exact Or.inl ⟨h,Lattice.Twist.not_dyadic m hj hjn hg he d 3⟩
+    · exact Or.inr h
   have hK := (Nat.add_sub_of_le hJ).symm
   rw [← m.gcd]
   refine ⟨m.N,m.X,C,m.q,hn,m.support,m.oddX,d,hq,
@@ -169,7 +195,13 @@ theorem i3_strong_profile {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
       apply Lattice.strong_scaled m hj hjn hg he d _ (hco a) hN3
       rw [hc',hea,mul_assoc]
     have hm' : (c+3)%8 = (3*m.G^2)%8 := by omega
-    obtain ⟨h1,h2⟩ := hmain'.bound (by omega) hm'
+    have h1 := (hmain'.bound (by omega) hm').1
+    have h2 : Odd m.G → 392 ≤ c := by
+      apply Lattice.large_odd _ (by omega) hm'
+      right
+      intro e a hea
+      apply Lattice.strong_scaled m hj hjn hg he d _ (hco a) hN3
+      rw [hc',hea,mul_assoc]
     exact Cover.scaled_strong hp (by decide : 0 < 3) ho h (by norm_num; omega)
       (fun hodd => by have := h2 hodd; norm_num; omega)
   · intro e w h hw
@@ -178,14 +210,20 @@ theorem i3_strong_profile {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
   · exact fun hx _ _ h hw => Lattice.strong m hj hjn hg he d h hw hx
   · exact fun h3 _ _ h hw => Lattice.strong_scaled m hj hjn hg he d h hw h3
 
-theorem i3_strong_bounds {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
+theorem i3_twist_bounds {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
-    1232*(n.gcd j)^4 < 27*n ∧ (∀ u : ℕ, u ∣ n → Odd u → 128*u^4 < n) := by
+    1232*(n.gcd j)^4 < 27*n ∧ (∀ u : ℕ, u ∣ n → Odd u → 6272*u^4 < 27*n) := by
   obtain ⟨_,_,C,_,-,-,-,-,-,hb,hc,-,hu,-⟩ := i3_strong_profile hj hjn hg
   constructor
   · have := Nat.mul_le_mul_right ((n.gcd j)^4) hc
     nlinarith only [hb,this]
   · intro u hd ho
     nlinarith only [hb,hu u hd ho]
+
+theorem i3_strong_bounds {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
+    1232*(n.gcd j)^4 < 27*n ∧ (∀ u : ℕ, u ∣ n → Odd u → 128*u^4 < n) := by
+  obtain ⟨h,h'⟩ := i3_twist_bounds hj hjn hg
+  exact ⟨h,fun u hd ho => by have := h' u hd ho; omega⟩
 
 end Erdos699I3

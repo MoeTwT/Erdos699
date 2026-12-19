@@ -10,7 +10,7 @@
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,10,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,6 +19,7 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=10$ 的全部合法三元组 | [TenColumn](Erdos699/TenColumn.lean)、[TenRamp](Erdos699/TenRamp.lean)、[TenHigh](Erdos699/TenHigh.lean) 和 [证明过程](research/TenMethod.md) |
 | $i=12,15$ 的全部合法三元组，另有 $i=14, n<16384$ | [SlotColumns](Erdos699/SlotColumns.lean)、[SlotEarly](Erdos699/SlotEarly.lean) 和 [SlotHigh](Erdos699/SlotHigh.lean) |
 | $i=11,13$ 和 $16\le i\le25$ 的全部合法三元组，另有 $11\le i\le25, n<8192$ | [AsymColumns](Erdos699/AsymColumns.lean)、[AsymEarly](Erdos699/AsymEarly.lean) 和 [AsymTail](Erdos699/AsymTail.lean) |
 | $i=23,26,32$ 的全部合法三元组 | [SharpColumns](Erdos699/SharpColumns.lean)、[中段](Erdos699/SharpIntervals.lean) 和[无穷段](Erdos699/SharpTail.lean) |
@@ -29,9 +30,10 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
-| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $128u^4<n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
+| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
 | $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
 | $i=3$ 的反例中，若 $1\le q$、$2a\le q$ 且 $n\ge2^{212}q^{60}$，则 $n^4<2^{64}q\lvert qj-an\rvert^5$。若 $n\ge2^{307}$，则 $n^9<2^{67}\lvert3j-n\rvert^{11}$ | [CubicSlope](Erdos699/CubicSlope.lean) 和 [CubicThreeSlope](Erdos699/CubicThreeSlope.lean) |
+| $i=3$ 的反例中，对任意 $q\ge1, 2a\le q$，当 $n\ge 2^{212}q^{60}$ 时有 $n^9<2^{67}q\lvert qj-an\rvert^{11}$ | [CubicFifths](Erdos699/CubicFifths.lean)、[CubicSlopeNine](Erdos699/CubicSlopeNine.lean) 和 [证明过程](research/CubicSlopeNine.md) |
 | $i=3$ 的反例中，若 $q$ 偶、$a$ 奇、$2a\le q$ 且 $n\ge2^{151}q^{60}$，则 $n^9<2^{53}q\lvert qj-an\rvert^{11}$ | [CubicEvenSlope](Erdos699/CubicEvenSlope.lean) 和 [证明过程](research/CubicEvenSlope.md) |
 | $i=3$ 时，前 $2^{36k}$ 行中至多 $1171\cdot2^{7k}-1170$ 行可能有反例 | [CubicCover](Erdos699/CubicCover.lean)、[CubicInterpolation](Erdos699/CubicInterpolation.lean)、[CubicDifference](Erdos699/CubicDifference.lean) 和 [CubicFew](Erdos699/CubicFew.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
@@ -179,7 +181,7 @@ $$
 
 进一步，[最短向量与三次式](research/CubicLattice.md) 给出只涉及较小参数的必要条件。对 $C=ew^2$ 且 $\gcd(X,w)=1$ 的每一种分解，都必须存在正整数 $k,p,d$ 使 $k^2\le4e$ 且 $k^3=p^2+3ed^2$。不可约性在这里保证 $p,d$ 均不为零。结合模 8 的限制得到 $C\ge24$，若 $g$ 偶则 $C\ge29$。代入 $16Cg^4<27n$ 就是结果表中的统一公因子界。
 
-再用 [三整除性](Erdos699/CubicThreeQ.lean) 得 $3\mid q$。这使小范数方程中 $3ed^2$ 在两类情形下变为 $27ed^2$。由此得到 $C\ge77$，若 $g$ 为奇数则 $C\ge216$。对任意奇因子 $u\mid n$，包括 $u\nmid g$ 时，均有 $216u^4\le Cg^4$。代入 $16Cg^4<27n$ 得 $128u^4<n$。详见[小范数推导](research/CubicLattice.md)的第五节。
+再用 [三整除性](Erdos699/CubicThreeQ.lean) 得 $3\mid q$。这使小范数方程中 $3ed^2$ 在两类情形下变为 $27ed^2$。由此得到 $C\ge77$，若 $g$ 为奇数则 $C\ge216$。对任意奇因子 $u\mid n$，包括 $u\nmid g$ 时，均有 $216u^4\le Cg^4$。代入 $16Cg^4<27n$ 得 $128u^4<n$。再对 $27\mid C$ 的情形除以 27，新的格排除 $C=27\cdot 2^a$ 的整个族。重新使用小参数检验得到 $392u^4\le Cg^4$，故 $6272u^4<27n$。详见[小范数推导](research/CubicLattice.md)的第五、六节。
 
 ### 三阶不可约性与任意分母的距离界
 

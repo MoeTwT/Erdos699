@@ -15,6 +15,8 @@ public import Erdos699.CubicOddSharp
 public import Erdos699.CubicThreeCurve
 public import Erdos699.CubicThreeSlope
 public import Erdos699.CubicSlope
+public import Erdos699.CubicFifths
+public import Erdos699.TenColumn
 public import Erdos699.CubicStrongBound
 public import Erdos699.CubicFrontier
 public import Erdos699.CubicConductor
@@ -47,8 +49,8 @@ def CubicRestrictions (n j : ℕ) : Prop :=
   1232 * (n.gcd j)^4 < 27 * n ∧
   (∃ N X C q : ℕ, n = n.gcd j*N ∧ N ∣ 3*2^n.factorization 2 ∧
     Odd X ∧ Erdos699I3.Cover.Data (n.gcd j) N X C q ∧ 3 ∣ q ∧
-    16*C*(n.gcd j)^4 < 27*n ∧ 77 ≤ C ∧ (Odd (n.gcd j) → 216 ≤ C) ∧
-    (∀ u : ℕ, u ∣ n → Odd u → 216*u^4 ≤ C*(n.gcd j)^4) ∧
+    16*C*(n.gcd j)^4 < 27*n ∧ 77 ≤ C ∧ (Odd (n.gcd j) → 392 ≤ C) ∧
+    (∀ u : ℕ, u ∣ n → Odd u → 392*u^4 ≤ C*(n.gcd j)^4) ∧
     (∀ e w : ℕ, C = e*w^2 → X.Coprime w →
       Erdos699I3.Lattice.Witness e ∧ Erdos699I3.Lattice.test e = true) ∧
     (¬3 ∣ X → ∀ e w : ℕ, C = e*w^2 → X.Coprime w → Erdos699I3.Lattice.StrongWitness e) ∧
@@ -59,9 +61,14 @@ def CubicRestrictions (n j : ℕ) : Prop :=
   (2 ^ 307 ≤ n → n ^ 9 < 2 ^ 67 * Nat.dist (3*j) n ^ 11) ∧
   (∀ q a : ℕ, 1 ≤ q → 2 * a ≤ q → 2 ^ 212 * q ^ 60 ≤ n →
     n ^ 4 < 2 ^ 64 * q * Nat.dist (q * j) (a * n) ^ 5) ∧
+  (∀ q a : ℕ, 1 ≤ q → 2 * a ≤ q → 2 ^ 212 * q ^ 60 ≤ n →
+    n ^ 9 < 2 ^ 67 * q * Nat.dist (q * j) (a * n) ^ 11) ∧
+  (∀ p k : ℕ, p.Prime → p ≠ 2 → p ∣ n.choose 3 → 1 ≤ n / p^k →
+    2^212 * (n / p^k)^60 ≤ n →
+    n^9 < 2^67 * (n / p^k) * ((n / p^k) * (n % p^k))^11) ∧
   (∀ q a : ℕ, Even q → Odd a → 2 * a ≤ q → 2 ^ 151 * q ^ 60 ≤ n →
     n ^ 9 < 2 ^ 53 * q * Nat.dist (q * j) (a * n) ^ 11) ∧
-  (∀ u : ℕ, u ∣ n → Odd u → 128 * u ^ 4 < n) ∧
+  (∀ u : ℕ, u ∣ n → Odd u → 6272 * u ^ 4 < 27 * n) ∧
   (∀ u p k : ℕ, u ∣ n → Odd u → p.Prime → p ^ k ∣ n - 1 →
     27 * u ^ 2 * (p ^ k) ^ 6 < 4 * n ^ 4) ∧
   (∀ p k : ℕ, p.Prime → p ^ k ∣ (n - 2) / 2 → (p ^ k) ^ 2 < 2 * n) ∧
@@ -90,13 +97,15 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
   exact ⟨h54, h20, h₂, Erdos699I3.i3_edge hj hn h,
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
     Erdos699I3.i3_not_third_curve hj hn h,
-    (Erdos699I3.i3_strong_bounds hj hn h).1,
+    (Erdos699I3.i3_twist_bounds hj hn h).1,
     Erdos699I3.i3_strong_profile hj hn h,
     fun _ _ => Erdos699I3.i3_scaled_mordell hj hn h,
     Erdos699I3.i3_third_slope hj hn h,
     fun _ _ => Erdos699I3.i3_slope_four_fifths hj hn h,
+    fun _ _ => Erdos699I3.i3_slope_nine_elevenths hj hn h,
+    fun _ _ => Erdos699I3.i3_digit_nine_elevenths hj hn h,
     fun _ _ => Erdos699I3.i3_even_slope hj hn h,
-    (Erdos699I3.i3_strong_bounds hj hn h).2,
+    (Erdos699I3.i3_twist_bounds hj hn h).2,
     fun _ _ _ => Erdos699I3.i3_first_power hj hn h,
     fun _ _ hp hd => (Erdos699I3.i3_second_power hj hn h (one_dvd n) odd_one hp hd).1,
     fun _ _ _ => Erdos699I3.i3_square_labels hj hn h,
@@ -104,10 +113,13 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     (fun _ a hq => Erdos699I3.i3_all_slopes hj hn h hq a),
     fun _ _ => Erdos699I3.i3_rational_bound hj hn h⟩
 
-/-- The original conclusion for i = 11, 12, 13 and every i ≥ 15. -/
-theorem covered_columns {n i j : ℕ} (hi : (11 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i) (hij : i < j)
+/-- The original conclusion for 10 ≤ i ≤ 13 and every i ≥ 15. -/
+theorem covered_columns {n i j : ℕ} (hi : (10 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i) (hij : i < j)
     (hj : j ≤ n / 2) :
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_cases hten : i = 10
+  · subst i
+    exact ten_column hij hj
   by_cases hslot : i = 12 ∨ i = 15
   · exact slot_columns hslot hij hj
   by_cases hasym : i ≤ 25
@@ -127,7 +139,7 @@ theorem covered_columns {n i j : ℕ} (hi : (11 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 10 ∨ i = 14) →
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 9 ∨ i = 14) →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
         (i = 14 → 16384 ≤ n) →
@@ -145,7 +157,7 @@ theorem reduction :
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
   · exact of_le_two hi hij hj hi2
-  by_cases hhigh : (11 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
+  by_cases hhigh : (10 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
   · exact covered_columns hhigh hij hj
   by_cases hj' : j ≤ 12 * i
   · exact E699H1.twelve_mul n i j hi hij hj hj'
