@@ -62,3 +62,9 @@ jobs:
         run: python3 -I -B scripts/verify_slot.py
       - name: Cross-check the weighted bounds and all intervals for column ten
         run: python3 -I -B scripts/verify_ten.py Erdos699
+      - name: Cross-check the seven edge estimates
+        run: python3 -I -B scripts/verify_edge.py Erdos699
+      - name: Cross-check the initial ranges of columns nine and fourteen
+        run: python3 -I -B scripts/verify_nine.py Erdos699
+      - name: Cross-check the necessary row congruences for columns four and five
+        run: python3 -I -B scripts/verify_row.py Erdos699

@@ -19,6 +19,9 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
+| $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
+| $n\ge2^{1024}$ 时，$i=4,5,6,7,8,9,14$ 分别有对反例中 $j$ 的幂次下界，其中 $i=14$ 要求 $n^8<j^9$ | [EdgePowers](Erdos699/EdgePowers.lean) 和 [七个界](research/EdgeMethod.md) |
 | $i=10$ 的全部合法三元组 | [TenColumn](Erdos699/TenColumn.lean)、[TenRamp](Erdos699/TenRamp.lean)、[TenHigh](Erdos699/TenHigh.lean) 和 [证明过程](research/TenMethod.md) |
 | $i=12,15$ 的全部合法三元组，另有 $i=14, n<16384$ | [SlotColumns](Erdos699/SlotColumns.lean)、[SlotEarly](Erdos699/SlotEarly.lean) 和 [SlotHigh](Erdos699/SlotHigh.lean) |
 | $i=11,13$ 和 $16\le i\le25$ 的全部合法三元组，另有 $11\le i\le25, n<8192$ | [AsymColumns](Erdos699/AsymColumns.lean)、[AsymEarly](Erdos699/AsymEarly.lean) 和 [AsymTail](Erdos699/AsymTail.lean) |
@@ -30,6 +33,9 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
+| $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean) 和 [CubicHessianDescent](Erdos699/CubicHessianDescent.lean) |
+| $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge11$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicMiddleSeven](Erdos699/CubicMiddleSeven.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
+| $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
 | $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
 | $i=3$ 的反例中，若 $1\le q$、$2a\le q$ 且 $n\ge2^{212}q^{60}$，则 $n^4<2^{64}q\lvert qj-an\rvert^5$。若 $n\ge2^{307}$，则 $n^9<2^{67}\lvert3j-n\rvert^{11}$ | [CubicSlope](Erdos699/CubicSlope.lean) 和 [CubicThreeSlope](Erdos699/CubicThreeSlope.lean) |
@@ -277,6 +283,10 @@ python3 -I -B scripts/verify_pade.py
 python3 -I -B scripts/verify_sharp.py
 python3 -I -B scripts/verify_asym.py
 python3 -I -B scripts/verify_slot.py
+python3 -I -B scripts/verify_ten.py Erdos699
+python3 -I -B scripts/verify_edge.py Erdos699
+python3 -I -B scripts/verify_nine.py Erdos699
+python3 -I -B scripts/verify_row.py Erdos699
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
