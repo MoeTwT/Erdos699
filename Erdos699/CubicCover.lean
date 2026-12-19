@@ -286,12 +286,14 @@ theorem unique {G H N X Y C q r : ℕ} (hg : 3 ≤ G) (hh : 3 ≤ H)
 
 end Cover
 
-/-- A bad cubic pair gives an integer solution to this constrained Mordell
-equation. Here the odd part of N divides 3. -/
-theorem i3_cover_profile {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+/-- The cover data together with its original coordinates. These keep
+the congruence information needed for the associated binary cubic. -/
+theorem i3_cover_coordinates {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
-    ∃ N X C q : ℕ, n = n.gcd j * N ∧ N ∣ 3 * 2 ^ n.factorization 2 ∧
-      2 ∣ N ∧ Odd X ∧ Cover.Data (n.gcd j) N X C q := by
+    ∃ G N J K X C q : ℕ, G = n.gcd j ∧ n = G * N ∧ j = G * J ∧ N = J + K ∧ J < K ∧
+      N ∣ 3 * 2 ^ n.factorization 2 ∧ 2 ∣ N ∧ Odd X ∧
+      3 * (J * K) = (n - 1) * X ∧ G ^ 2 * X < n ∧
+      X * (K - J) = (n - 2) / 2 * q ∧ Cover.Data G N X C q := by
   obtain ⟨h4, hlt, h1, h2⟩ := i3_constraints hj hjn hg
   have hn0 : 12 ≤ n := by omega
   let G := n.gcd j
@@ -323,8 +325,18 @@ theorem i3_cover_profile {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     exact Nat.pos_of_mul_pos_left (by rw [← hq]; exact Nat.mul_pos hX (Nat.sub_pos_of_lt hjk)
       : 0 < M * q)
   have heq := Cover.equation hn hM rfl hjk hx hp hC hq hM0
-  exact ⟨J + K, X, C, q, hn, hs, he, ho,
+  exact ⟨G, J + K, J, K, X, C, q, hG, hn, hj', rfl, hjk, hs, he, ho, hx, by omega, hq,
     Cover.data_of_aux hn hM rfl hn0 hp hC hq hC0 hCG hXC hq0 heq⟩
+
+/-- A bad cubic pair gives an integer solution to this constrained Mordell
+equation. Here the odd part of N divides 3. -/
+theorem i3_cover_profile {n j : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
+    ∃ N X C q : ℕ, n = n.gcd j * N ∧ N ∣ 3 * 2 ^ n.factorization 2 ∧
+      2 ∣ N ∧ Odd X ∧ Cover.Data (n.gcd j) N X C q := by
+  obtain ⟨G, N, J, K, X, C, q, rfl, hn, -, -, -, hs, he, ho, -, -, -, hdata⟩ :=
+    i3_cover_coordinates hj hjn hg
+  exact ⟨N, X, C, q, hn, hs, he, ho, hdata⟩
 
 /-- A bad cubic pair gives an integer solution to this constrained Mordell
 equation. Here the odd part of N divides 3. -/

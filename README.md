@@ -10,7 +10,7 @@
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,\ldots,26,32\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le25$、$i\ne23$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,6 +19,7 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=23,26,32$ 的全部合法三元组 | [SharpColumns](Erdos699/SharpColumns.lean)、[中段](Erdos699/SharpIntervals.lean) 和[无穷段](Erdos699/SharpTail.lean) |
 | $i=27,30,33$ 的全部合法三元组 | [PadeColumns](Erdos699/PadeColumns.lean)、[中段](Erdos699/PadeIntervals.lean) 和[无穷段](Erdos699/PadeTail.lean) |
 | $i=28,31,34$ 的全部合法三元组，以及 $21\le i\le34, n<8192$ | [Critical](Erdos699/Critical.lean)、[PowerSieve](Erdos699/PowerSieve.lean)、[ClippedGain](Erdos699/ClippedGain.lean) 和 [ShortColumns](Erdos699/ShortColumns.lean) |
 | $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
@@ -124,6 +125,10 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 
 对每个素数，只保留在这组奇数中最大的对应素数幂。其余各项中的同一素数幂都整除它们到最大项的下标距离，合在一起可用 $(\lfloor i/2\rfloor-1)!$ 控制。由此得到 [Middle.gap](Erdos699/Middle.lean) 的一般乘积不等式。对于 $w\le3$，只须核验 $3\le i\le34$ 的常数，再使用 $n>24i$ 时的幂次比较。其他情形已有独立证明。
 
+### 第 23、26、32 列
+
+对下节的素数幂乘积 $L$，这三列需要更强的估计 $(1600 L)^3\le n^{3s-2}$。在 $8192\le n<2^{32768}$ 时使用 23 个区间的整数证书。在更大的行上，[公共因子引理](Erdos699/PadeDivisor.lean) 证明，次数为 $4r$ 或 $4r+1$ 的帕德多项式的每个系数乘以 $(4r+1)\binom{3r}{r}$ 后都能被 $\binom{6r}{2r}$ 整除。将其用于相邻两项的[分离估计](Erdos699/SharpBound.lean)，再合并七个有重叠的素数对给出的限制。与此前各列合并，[covered_columns](Erdos699/Reduction.lean) 覆盖 $i=23$ 和全部 $i\ge26$。
+
 ### 第 27、30、33 列
 
 设 $s$ 是小于 $i$ 的素数个数。对每个这样的 $p$，取能整除 $n-33,\ldots,n$ 某一项的最大 $p$ 幂，将它们的乘积记为 $L$。在 $n\ge8192$ 时，[加权阶乘比较](Erdos699/PadeColumns.lean) 只需 $(4096L)^3\le n^{3s-1}$。
@@ -143,6 +148,18 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 在 $60\le n<18000$，每个小区间提供一个素数 $p>34$，使 $n<4p$ 且 $n\bmod p<29$。若 $j$ 列没有在模 $p$ 下进位，只可能有 $p\le j\le p+28$。需要时再提供一个素数 $q$，覆盖这个区间的所有列。Lean 内核检查 807 个区间及其衔接。
 
 在 $n\ge18000$，沿用 Open Math Agents 的阶乘估计，取 $K=19,m=29$。在 28 个端点之间用素数幂乘积的单调性比较两侧。最后一段的指数差为 $271-9\cdot29=10>0$，所以一次比较可覆盖剩余的全部自然数。
+
+### 三阶不可约性与任意分母的距离界
+
+沿用四阶差商一节的 $g,R,X,q$，并记 $J=j/g$。[CubicForm](Erdos699/CubicForm.lean) 证明，对任意整数 $a,w$，只要 $w\ne0$，就有
+
+$$
+ 0\ne P(wJ-aR,w)\equiv0\pmod{R^2},\qquad P(y,w)=3y^3-3Xyw^2+qw^3.
+$$
+
+整除性来自 $3J^2-X=R(3J-gX)$ 和 $P(J,1)$ 的整除性。非零性使用 $Y^3-9XY+9q$ 在有理数域上的不可约性。若有有理根，它必为三的整数倍 $3y$。配方得到 $R\mid6(J-y)(2J+y)$，两个因子中恰有一个为奇数。利用 $R$ 的素因子限制和 $(gy)^2\le2n$，与分母 6 或 12 的有理逼近界矛盾。问题背景参见 [Plasma 的三次不可约性笔记](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_irreducibility)。
+
+对任意正整数 $w$ 和非负整数 $a$，记 $r=\lvert wj-an\rvert$。由上式得到 $gn^2<3r\max(r^2,nw^2)+3nw^3$。特别地，$r\le w$ 蕴含 $gn<6w^3$。这个结论不要求 $w$ 小于预先选定的上界。
 
 ### 三阶相邻两数的限制
 
@@ -203,6 +220,9 @@ lake exe cache get
 scripts/verify.sh
 scripts/replay.sh
 python3 -I -B scripts/verify_oma_band.py
+python3 -I -B scripts/verify_power_sieve.py
+python3 -I -B scripts/verify_pade.py
+python3 -I -B scripts/verify_sharp.py
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```

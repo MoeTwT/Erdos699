@@ -8,7 +8,8 @@ public import Erdos699.CubicDifference
 public import Erdos699.SquareCofactor
 public import Erdos699.SquareNeighbors
 public import Erdos699.Critical
-public import Erdos699.PadeColumns
+public import Erdos699.SharpColumns
+public import Erdos699.CubicForm
 public import Erdos699.Column29
 public import Erdos699.Middle
 public import Erdos699.Rational
@@ -39,6 +40,9 @@ def CubicRestrictions (n j : ℕ) : Prop :=
     ∀ r : ℕ, r ≤ δ → ¬ H ∣ j - r) ∧
   (∀ X D Q : ℕ, n = X ^ 2 → D * Q = X - 1 ∨ D * Q = X + 1 →
     Q ∣ j ∨ Q ∣ n - j → X < 2 ^ 19 * D ^ 12) ∧
+  (∀ q a : ℕ, 1 ≤ q →
+    let r := Nat.dist (q * j) (a * n)
+    n.gcd j * n ^ 2 < 3 * r * max (r ^ 2) (n * q ^ 2) + 3 * n * q ^ 3) ∧
   (∀ q a : ℕ, 1 ≤ q → 2 * a ≤ q → 2 ^ 18 * q ^ 6 ≤ n →
     n ^ 2 < 8 * Nat.dist (q * j) (a * n) ^ 3)
 
@@ -61,30 +65,13 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     fun _ _ hp hd => (Erdos699I3.i3_second_power hj hn h (one_dvd n) odd_one hp hd).1,
     fun _ _ _ => Erdos699I3.i3_square_labels hj hn h,
     fun _ _ _ => Erdos699I3.i3_square_group hj hn h,
+    (fun _ a hq => Erdos699I3.i3_all_slopes hj hn h hq a),
     fun _ _ => Erdos699I3.i3_rational_bound hj hn h⟩
 
-/-- The unrestricted question is equivalent to these remaining cases.
-All auxiliary constraints in the reverse direction are proved above. -/
-theorem reduction :
-    Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 26 ∨ i = 32) →
-        12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
-        (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
-        (21 ≤ i → 8192 ≤ n) → (29 ≤ i → 18000 ≤ n) →
-        (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
-          n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
-        n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
-        (n - i) ^ (i / 2) ≤ Middle.diagonal i * n ^ (Middle.small i).card *
-          Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
-        (i = 3 → CubicRestrictions n j) →
-        (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
-        ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
-  constructor
-  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _
-    exact h n i j (by omega) (by omega) (by omega)
-  intro h n i j hi hij hj
-  by_cases hi2 : i ≤ 2
-  · exact of_le_two hi hij hj hi2
+/-- The original conclusion for all i ≥ 26, and for the full column i = 23. -/
+theorem covered_columns {n i j : ℕ} (hi : i = 23 ∨ 26 ≤ i) (hij : i < j)
+    (hj : j ≤ n / 2) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   by_cases hil : 35 ≤ i
   · exact E699Whole.unbounded_columns n i j hil hij hj
   by_cases hcrit : i = 28 ∨ i = 31 ∨ i = 34
@@ -94,6 +81,32 @@ theorem reduction :
   by_cases h29 : i = 29
   · subst i
     exact column_29 hij hj
+  exact sharp_columns (by omega) hij hj
+
+/-- The unrestricted question is equivalent to these remaining cases.
+All auxiliary constraints in the reverse direction are proved above. -/
+theorem reduction :
+    Statement ↔
+      ∀ n i j : ℕ, 3 ≤ i → i ≤ 25 → i ≠ 23 →
+        12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
+        (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
+        (21 ≤ i → 8192 ≤ n) →
+        (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
+          n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
+        n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
+        (n - i) ^ (i / 2) ≤ Middle.diagonal i * n ^ (Middle.small i).card *
+          Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
+        (i = 3 → CubicRestrictions n j) →
+        (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
+        ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  constructor
+  · intro h n i j hi _ _ hj' hj _ _ _ _ _ _ _ _
+    exact h n i j (by omega) (by omega) (by omega)
+  intro h n i j hi hij hj
+  by_cases hi2 : i ≤ 2
+  · exact of_le_two hi hij hj hi2
+  by_cases hhigh : i = 23 ∨ 26 ≤ i
+  · exact covered_columns hhigh hij hj
   by_cases hj' : j ≤ 12 * i
   · exact E699H1.twelve_mul n i j hi hij hj hj'
   by_cases hm : n / 2 ≤ j + 1
@@ -101,15 +114,13 @@ theorem reduction :
   by_cases ht : n ≤ 3 * j + 2 ∧ 3 * j ≤ n + i + 1
   · exact near_third hi hij hj ht.1 ht.2
   by_contra hbad
-  refine hbad (h n i j (by omega) (by omega)
-    (by omega) (by omega) ?_ (by omega) ?_ ?_
+  refine hbad (h n i j (by omega) (by omega) (by omega)
+    (by omega) (by omega) ?_ (by omega) ?_
     (fun _ _ => Rational.bound (by omega) hij hj hbad)
     (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
   · intro hip
     exact le_of_not_gt fun hn => hbad (PowerSieve.early hip (by omega) hij hj hn)
-  · intro hip
-    exact le_of_not_gt fun hn => hbad (Col29.early hip (by omega) hij hj hn)
   · rintro rfl
     exact cubic_constraints hij hj hbad
   · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad

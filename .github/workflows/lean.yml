@@ -52,3 +52,7 @@ jobs:
         run: python3 -I -B research/check_index_eight.py
       - name: Cross-check the periodic sieve and the three critical columns
         run: python3 -I -B scripts/verify_power_sieve.py
+      - name: Cross-check the three Padé pairs and all intermediate bands
+        run: python3 -I -B scripts/verify_pade.py
+      - name: Check the common factor and the seven asymmetric prime pairs
+        run: python3 -I -B scripts/verify_sharp.py
