@@ -10,7 +10,7 @@
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -21,6 +21,8 @@
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
 | $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
 | $j\le12i$ 的全部合法三元组 | [OmaBand](Erdos699/OmaBand.lean) |
+| $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
+| 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
 | $i=3$ 的反例要求 $(n-2)/2$ 至少有三个不同的素因子，余数 $0,1,2$ 各有一个对应的素因子 | [CubicGroups](Erdos699/CubicGroups.lean) |
@@ -65,6 +67,30 @@ $$
 取 $4a\le h\le4a+3$，令 $A=2^a$。小于 $2A$ 的正奇数至多有 $A$ 个。若 $u\ge2A$，则 $F<A$，上面的间距保证每个 $F$ 至多对应一行。对 $a<k$ 求和，再加上 $2^{5k}$ 以内被 $2^{4k}$ 整除的行，得到至多 $9\cdot 2^k-8$ 行。
 
 四阶及以上的计数见下文的行距估计。两部分相加得出，当 $k\ge1025$ 时，$E(2^{5k})+8\le10\cdot 2^k$。在相邻两个端点之间取上端点，即得开头对任意 $N$ 的结论。
+
+### 任意有理斜率与三分之一附近的完整区间
+
+取 $0\le a\le q$，$q\ge2$，$\gcd(a,q)=1$。若 $|qj-an|\le D$，则 [rational_strip](Erdos699/Rational.lean) 在
+
+$$
+ n\ge34+34!\,(D+34q)^{22}
+$$
+
+时证明原命题，覆盖所有 $i$。这个界允许 $a,q,D$ 随行号变化，只要给定行满足不等式。
+
+具体地，设 $s$ 是小于 $i$ 的素数个数，$k=\max(2s,s+2)$。对 $i\ge3$ 有 $k\le i$。取任一素因子 $r\mid q$。可在 $0\le t<k$ 中选出一项，满足 $r\nmid n-t$，且所有底数小于 $i$ 的素数幂因子都不超过 $i$。理由是每个小素数只能用大于 $i$ 的幂排除一个位置。若 $r<i$，每两个相邻位置中至少一个不被 $r$ 整除，其余只有 $s-1$ 个小素数可排除位置。若 $r\ge i$，则 $r$ 本身至多排除一个位置。
+
+在反例条件下，$n-t$ 中底数不小于 $i$ 且大于 $i$ 的素数幂 $Q$ 满足 $j\bmod Q=b\le t$。于是 $Q$ 整除 $q(j-b)-a(n-t)$。因为 $q\nmid n-t$，每个这样的差都非零。遍历 $0\le b\le t$，把较小的幂计入 $i!$，可得
+
+$$
+ n-i<i!\,(|qj-an|+qi)^k.
+$$
+
+已排除 $i\ge35$，所以 $s\le11$，得到统一的 22 次幂界。
+
+对于 $n-2\le3j\le n+i+1$，[near_third](Erdos699/Third.lean) 直接排除了**所有行**。此时同时保留 $0\le t<i$ 中所有满足 $3\nmid n-t$ 的位置。上面的非零差在 $q=3,a=1$ 时绝对值至多 $2i$，所以底数至少为 $i$ 的素数幂都只能是 $[i,2i]$ 中的单个素数。底数小于 $i$ 的每种素数只保留一个最高幂，其余贡献由位置间距离的乘积控制。
+
+Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距离乘积的整除关系。其余比较通过 $n\ge35i$ 时的幂次单调性完成。若 $j\le12i$ 则直接使用已有定理。因此这些常数的有限检查不限制 $n$。
 
 ### 靠近中央的两列
 
@@ -114,12 +140,13 @@ $$
 ```sh
 lake exe cache get
 scripts/verify.sh
+scripts/replay.sh
 python3 -I -B scripts/verify_oma_band.py
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
 
-最后一条会在原定理缺失时返回非零。审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
+最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 会为每个有证明的源码模块单独启动 `leanchecker`，避开 Lean 4.36 在一次重放多个模块时出现的进程崩溃。根模块只包含导入。审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
 
 ## 来源和范围
 
