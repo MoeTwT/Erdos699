@@ -1,6 +1,6 @@
 module
 
-public import Erdos699.CubicCount
+public import Erdos699.CubicFew
 public import Erdos699.Small
 public import Erdos699.Spacing
 public import Erdos699.Target
@@ -87,6 +87,51 @@ theorem exceptional_count {N : ℕ} (hN : 2 ^ 5125 ≤ N) (S : Finset ℕ)
   refine (Nat.pow_le_pow_left (show S.card ≤ 20 * 2 ^ k by omega) 5).trans ?_
   rw [mul_pow, ← pow_mul]
   exact Nat.mul_le_mul_left _ hl
+
+/-- Combining the fourth divided difference with the uniform estimate
+for indices above three. -/
+theorem dyadic_count_improved {k : ℕ} (hk : 147 ≤ k) (S : Finset ℕ)
+    (hs : ∀ n ∈ S, n ≤ 2 ^ (36 * k) ∧ ¬ Row n) :
+    S.card + 1170 ≤ 1172 * 2 ^ (7 * k) := by
+  classical
+  have hc := Counting.cubic_count_improved k (S.filter CubicBad) (by
+    intro n hn
+    obtain ⟨h, h'⟩ := mem_filter.mp hn
+    exact ⟨(hs n h).1, h'⟩)
+  have hh := higher_count (7 * k) (S.filter fun n => ¬ CubicBad n) (by
+    intro n hn
+    obtain ⟨h, h'⟩ := mem_filter.mp hn
+    have := Nat.lt_two_pow_self (n := 7*k)
+    exact ⟨(hs n h).1.trans (Nat.pow_le_pow_right (by decide) (by omega)),
+      split_row (hs n h).2 h'⟩)
+  have heq := card_filter_add_card_filter_not (s := S) CubicBad
+  have := absorb (by omega : 1025 ≤ 7*k)
+  omega
+
+/-- An explicit all-index row count with exponent 7/36 < 1/5.
+The older fifth-root bound has a smaller leading constant. -/
+theorem exceptional_count_improved {N : ℕ} (hN : 2 ^ 5256 ≤ N) (S : Finset ℕ)
+    (hs : ∀ n ∈ S, n ≤ N ∧ ¬ Row n) : S.card ^ 36 ≤ 150016 ^ 36 * N ^ 7 := by
+  let k := Nat.log 2 N / 36
+  have hk : 146 ≤ k := by
+    have := Nat.le_log_of_pow_le (by decide : 1 < 2) hN
+    unfold k
+    omega
+  have hu : N ≤ 2 ^ (36 * (k + 1)) := by
+    refine (Nat.lt_pow_succ_log_self (by decide : 1 < 2) N).le.trans ?_
+    apply Nat.pow_le_pow_right (by decide)
+    unfold k
+    omega
+  have hd := dyadic_count_improved (show 147 ≤ k + 1 by omega) S fun n hn =>
+    ⟨(hs n hn).1.trans hu, (hs n hn).2⟩
+  have hp : 0 < N := lt_of_lt_of_le (by positivity) hN
+  have hl : 2 ^ (k * 36) ≤ N :=
+    (Nat.pow_le_pow_right (by decide) (Nat.div_mul_le_self (Nat.log 2 N) 36)).trans
+      (Nat.pow_log_le_self 2 hp.ne')
+  rw [Nat.mul_succ, pow_add] at hd
+  refine (Nat.pow_le_pow_left (show S.card ≤ 150016 * 2 ^ (7*k) by omega) 36).trans ?_
+  rw [mul_pow, ← pow_mul, show 7 * k * 36 = k * 36 * 7 by ring, pow_mul]
+  exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hl 7)
 
 /-- In the usual epsilon definition of density, it suffices to test 1/d
 for positive integer d. This form works for d = 0 as well. -/

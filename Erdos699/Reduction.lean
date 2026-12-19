@@ -2,9 +2,13 @@ module
 
 public import Erdos699.CubicRational
 public import Erdos699.CubicGroups
-public import Erdos699.CubicNeighbors
+public import Erdos699.CubicLarge
+public import Erdos699.CubicCover
+public import Erdos699.CubicDifference
+public import Erdos699.SquareCofactor
 public import Erdos699.SquareNeighbors
 public import Erdos699.Critical
+public import Erdos699.PadeColumns
 public import Erdos699.Column29
 public import Erdos699.Middle
 public import Erdos699.Rational
@@ -25,7 +29,7 @@ namespace Erdos699
 
 /-- These necessary conditions impose no upper cutoff on the row. -/
 def CubicRestrictions (n j : ℕ) : Prop :=
-  2 ^ 18 ∣ n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
+  2 ^ 40 ∣ n ∧ 10 ^ 15 < n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
   3 ≤ ((n - 2) / 2).primeFactors.card ∧
   (∀ u : ℕ, u ∣ n → Odd u → 127 * u ^ 4 < 27 * n) ∧
   (∀ u p k : ℕ, u ∣ n → Odd u → p.Prime → p ^ k ∣ n - 1 →
@@ -33,6 +37,8 @@ def CubicRestrictions (n j : ℕ) : Prop :=
   (∀ p k : ℕ, p.Prime → p ^ k ∣ (n - 2) / 2 → (p ^ k) ^ 2 < 2 * n) ∧
   (∀ X H δ : ℕ, δ = 1 ∨ δ = 2 → n = δ * X ^ 2 → H = X - 1 ∨ H = X + 1 →
     ∀ r : ℕ, r ≤ δ → ¬ H ∣ j - r) ∧
+  (∀ X D Q : ℕ, n = X ^ 2 → D * Q = X - 1 ∨ D * Q = X + 1 →
+    Q ∣ j ∨ Q ∣ n - j → X < 2 ^ 19 * D ^ 12) ∧
   (∀ q a : ℕ, 1 ≤ q → 2 * a ≤ q → 2 ^ 18 * q ^ 6 ≤ n →
     n ^ 2 < 8 * Nat.dist (q * j) (a * n) ^ 3)
 
@@ -47,19 +53,21 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     exact hbad ⟨p, hp, by omega, hd⟩
   have hn : 2 * j ≤ n := by omega
   obtain ⟨-, h₂, _⟩ := Erdos699I3.i3_constraints hj hn h
-  exact ⟨Erdos699I3.i3_two_power hj hn h, h₂, Erdos699I3.i3_edge hj hn h,
+  obtain ⟨h40, h15⟩ := Erdos699I3.i3_large_row hj hn h
+  exact ⟨h40, h15, h₂, Erdos699I3.i3_edge hj hn h,
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
     fun _ => Erdos699I3.i3_odd_ratio hj hn h,
     fun _ _ _ => Erdos699I3.i3_first_power hj hn h,
     fun _ _ hp hd => (Erdos699I3.i3_second_power hj hn h (one_dvd n) odd_one hp hd).1,
     fun _ _ _ => Erdos699I3.i3_square_labels hj hn h,
+    fun _ _ _ => Erdos699I3.i3_square_group hj hn h,
     fun _ _ => Erdos699I3.i3_rational_bound hj hn h⟩
 
 /-- The unrestricted question is equivalent to these remaining cases.
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → i ≤ 33 → i ≠ 28 → i ≠ 29 → i ≠ 31 →
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 26 ∨ i = 32) →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
         (21 ≤ i → 8192 ≤ n) → (29 ≤ i → 18000 ≤ n) →
@@ -72,7 +80,7 @@ theorem reduction :
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   constructor
-  · intro h n i j hi _ _ _ _ hj' hj _ _ _ _ _ _ _ _ _
+  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _
     exact h n i j (by omega) (by omega) (by omega)
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
@@ -81,6 +89,8 @@ theorem reduction :
   · exact E699Whole.unbounded_columns n i j hil hij hj
   by_cases hcrit : i = 28 ∨ i = 31 ∨ i = 34
   · exact critical_columns hcrit hij hj
+  by_cases hpade : i = 27 ∨ i = 30 ∨ i = 33
+  · exact pade_columns hpade hij hj
   by_cases h29 : i = 29
   · subst i
     exact column_29 hij hj
@@ -91,7 +101,7 @@ theorem reduction :
   by_cases ht : n ≤ 3 * j + 2 ∧ 3 * j ≤ n + i + 1
   · exact near_third hi hij hj ht.1 ht.2
   by_contra hbad
-  refine hbad (h n i j (by omega) (by omega) (by omega) h29 (by omega)
+  refine hbad (h n i j (by omega) (by omega)
     (by omega) (by omega) ?_ (by omega) ?_ ?_
     (fun _ _ => Rational.bound (by omega) hij hj hbad)
     (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_)

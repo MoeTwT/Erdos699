@@ -6,11 +6,11 @@
 
 [上游原文](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean) 的主命题完整保存在 [Target.lean](Erdos699/Target.lean) 的 `Erdos699.Statement` 中。它是一个命题定义，没有被当作假设使用。上游另列的严格加强版允许有限个例外，要求 $p>i$。
 
-**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。这个结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
+**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。两个结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le33$、$i\notin\{28,29,31\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,\ldots,26,32\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -19,12 +19,14 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=27,30,33$ 的全部合法三元组 | [PadeColumns](Erdos699/PadeColumns.lean)、[中段](Erdos699/PadeIntervals.lean) 和[无穷段](Erdos699/PadeTail.lean) |
 | $i=28,31,34$ 的全部合法三元组，以及 $21\le i\le34, n<8192$ | [Critical](Erdos699/Critical.lean)、[PowerSieve](Erdos699/PowerSieve.lean)、[ClippedGain](Erdos699/ClippedGain.lean) 和 [ShortColumns](Erdos699/ShortColumns.lean) |
 | $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
 | $j\le12i$ 的全部合法三元组 | [OmaBand](Erdos699/OmaBand.lean) |
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
+| $i=3$ 时，前 $2^{36k}$ 行中至多 $1171\cdot2^{7k}-1170$ 行可能有反例 | [CubicCover](Erdos699/CubicCover.lean)、[CubicInterpolation](Erdos699/CubicInterpolation.lean)、[CubicDifference](Erdos699/CubicDifference.lean) 和 [CubicFew](Erdos699/CubicFew.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
 | $i=3$，$n=X^2$ 或 $2X^2$，且 $X-1,X+1$ 中至少一个是素数幂时成立 | [SquareNeighbors](Erdos699/SquareNeighbors.lean) 和[证明过程](research/SquareNeighbors.md) |
 | $i=3$ 的反例中，奇因子 $u\mid n$、素数幂 $P\mid n-1$、素数幂 $Q\mid(n-2)/2$ 满足 $27u^2P^6<4n^4$ 且 $Q^2<2n$ | [CubicNeighbors](Erdos699/CubicNeighbors.lean) |
@@ -34,7 +36,7 @@
 | 存在统一的 $I$，当 $i\ge I$ 时，对任意合法 $n,j$ 均有公共素因子 $p>i$ | [LargeIndex](Erdos699/LargeIndex.lean) 和 [Linear](Erdos699/Linear.lean) |
 | 若 $i\ge122$，令 $k=\lfloor i/2\rfloor$，严格结论的反例必有 $n\le n^{k-2\pi(i)}\le k^k$。此范围内只有有限多个可能的反例行 | [IndexBound](Erdos699/IndexBound.lean) |
 | 当 $i=3$ 时，原命题的反例必有 $4\mid n$、$2j<n$、$(n-1)^2(n-2)^2<81j^5$ 和 $(n-1)^3(n-2)^2<1331(n-2j)^6$ | [CubicEdge](Erdos699/CubicEdge.lean) 和 [CubicCenter](Erdos699/CubicCenter.lean) |
-| $i=3$ 的反例必须满足 $2^{18}\mid n$。每个奇因子 $u\mid n$ 还满足 $127u^4<27n$ | [CubicOdd](Erdos699/CubicOdd.lean) 和 [CubicValuation](Erdos699/CubicValuation.lean) |
+| $i=3$ 的反例必须满足 $2^{40}\mid n$ 且 $n>10^{15}$。每个奇因子 $u\mid n$ 还满足 $127u^4<27n$ | [CubicOdd](Erdos699/CubicOdd.lean)、[CubicValuation](Erdos699/CubicValuation.lean) 和 [CubicLarge](Erdos699/CubicLarge.lean) |
 | 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
 | 严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
 | $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
@@ -71,6 +73,27 @@ $$
 
 四阶及以上的计数见下文的行距估计。两部分相加得出，当 $k\ge1025$ 时，$E(2^{5k})+8\le10\cdot 2^k$。在相邻两个端点之间取上端点，即得开头对任意 $N$ 的结论。
 
+### 四阶差商给出的更小指数
+
+本节记 $g=\gcd(n,j)$ 与 $R=n/g$。对每个三阶反例，$R$ 为二次幂或二次幂的三倍。[整数约化](Erdos699/CubicCover.lean) 给出正整数 $X,C,q$，满足
+
+$$
+ 4X^3=CR^2+3q^2,\qquad qg<3X,\qquad Cg^3<4R,
+ \qquad 3q^2g^2+4CRg=12X^2+4C .
+$$
+
+当 $g\ge3$ 时，固定 $R,C$ 就能唯一确定行。先由立方差得 $X$ 落在长度小于 1 的区间内，再由第一个等式确定 $q$，最后一个等式的左侧随 $g$ 严格递增。
+
+固定 $R\le4A^{29}$。若 $g<16A^7$，直接按 $g$ 计数。否则 $64C<A^8$，并且整数 $X$ 与 $f(C)=(CR^2/4)^{1/3}$ 相差不超过 $7/A^{14}$。按 $\lfloor\sqrt{64A^6 C}\rfloor$ 分组，组号小于 $A^7$。假设同组存在五个不同的 $C$。对 $f$ 与插值多项式之差连续使用四次罗尔定理，可得四阶差商的绝对值介于两个严格界之间。下界保证把函数值换成相应整数 $X$ 后差商仍非零。上界保证把这个差商乘以五个节点间的十个差值之后，绝对值小于 1。但这个乘积已经消去全部分母，应为非零整数，矛盾。因此每组至多贡献四行。
+
+把 $R$ 中二次幂的指数每 29 层分成一段，得到 $E_3(2^{36k})+1170\le1171\cdot2^{7k}$。与四阶及以上的行距估计合并，得到
+
+$$
+ k\ge147\ \Longrightarrow\ E(2^{36k})+1170\le1172\cdot2^{7k}.
+$$
+
+任取 $N\ge2^{5256}$，取 $k=\lfloor\log_2 N/36\rfloor+1$，得到 $E(N)^{36}\le150016^{36}N^7$。[zpx320 的手稿第三节](https://github.com/zpx320/erdos-699/blob/fcc5e1a9ce9307a59f6701a2963b192e9bd5255b/paper/main.tex#L50-L86) 讨论了八点行列式与 $15/79+\varepsilon$ 的计数指数。这里的 Lean 证明只用五点，并给出显式常数。
+
 ### 任意有理斜率与三分之一附近的完整区间
 
 取 $0\le a\le q$，$q\ge2$，$\gcd(a,q)=1$。若 $|qj-an|\le D$，则 [rational_strip](Erdos699/Rational.lean) 在
@@ -101,6 +124,12 @@ Lean 内核核对 $3\le i\le34$ 和 $n\bmod3$ 共 96 组常数，包括每个距
 
 对每个素数，只保留在这组奇数中最大的对应素数幂。其余各项中的同一素数幂都整除它们到最大项的下标距离，合在一起可用 $(\lfloor i/2\rfloor-1)!$ 控制。由此得到 [Middle.gap](Erdos699/Middle.lean) 的一般乘积不等式。对于 $w\le3$，只须核验 $3\le i\le34$ 的常数，再使用 $n>24i$ 时的幂次比较。其他情形已有独立证明。
 
+### 第 27、30、33 列
+
+设 $s$ 是小于 $i$ 的素数个数。对每个这样的 $p$，取能整除 $n-33,\ldots,n$ 某一项的最大 $p$ 幂，将它们的乘积记为 $L$。在 $n\ge8192$ 时，[加权阶乘比较](Erdos699/PadeColumns.lean) 只需 $(4096L)^3\le n^{3s-1}$。
+
+对 $8192\le n<2^{8192}$，模逆元给出相邻两个倍数的商的余数。检查从 $-33$ 到 $33$ 的全部差值即可控制整段区间。对 $n\ge2^{8192}$，取相邻数对 $(17,16),(243,242),(50,49)$，分别控制素数对 $(17,2),(3,11),(5,7)$。用[整数帕德恒等式](Erdos699/Pade.lean) 和[分离界](Erdos699/PadeBound.lean) 证明每对至少有一个最大幂受到限制。三对没有重复底数，所以可以把三个界相乘。这一步没有行号上限。
+
 ### 第 28、31、34 列
 
 对 $n\ge8192$，设 $p\in\{2,3,5,7,11,13\}$。若第一列在模 $p^a$ 下发生进位且 $p^a>n/7$，则 $n$ 前面至多 33 个位置内（包括 $n$ 自身）有一个数 $up^b$，其中 $1\le u\le 6$ 且 $p\nmid u$。两个不同底数若都发生这种情况，就会给出两个至少为 8159、相差不超过 33 的数。
@@ -129,11 +158,19 @@ $$
 
 ### 三阶的无穷范围与有限检查
 
-把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。奇数部分估计给出 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。更高赋值仍需处理。
+把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。奇数部分估计给出 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。
+
+再取 $18\le h<40$。对每个允许的奇数 $u$，[CubicSieve](Erdos699/CubicSieve.lean) 首先尝试用上面的 $P$ 或 $Q$ 排除整行。其余行从 $u\mid3j$ 出发，逐个加入 $n-1$ 的素数幂 $q$。由于 $n-1\mid3j(j-1)$ 且 $j$ 与 $j-1$ 互素，$3j$ 模 $q$ 只能是 0 或 3。每步都验证逆元并覆盖两种余数。最终模数 $m$ 满足 $4m>3n$，故对余数 $x$ 只需检查 $3j=x$ 或 $3j=x+m$。两种候选都须满足 $u(n-1)(n-2)\mid j(j-1)(j-2)$。
+
+这一段有 11776 条行证书。再用 909 条证书覆盖 $40\le h<50, n\le10^{15}$ 的候选行。所有素性都通过阶乘最大公因数或递归 Lucas 证书证明。区间起止、每个奇数的覆盖、所有分支及终点不等式均由 Lean 检查。可在安装 GNU Coreutils 的环境用 `python3 -I -B scripts/generate_cubic_rows.py` 重建并比对输入。运行 Lean 无需调用生成程序。
+
+因此 [i3_certified](Erdos699/CubicLarge.lean) 给出两个结论。$2^{40}\nmid n$ 时，无论 $n$ 多大，三阶成立。$n\le10^{15}$ 时，无论二进赋值多高，三阶也成立。
 
 令 $M=(n-2)/2$。若 $M$ 的某个外侧余数类别缺失，则取 $x=j$ 或 $x=n-j$，可得 $3x(x-1)=2aM(2M+1)$，其中 $a\in\{1,2\}$。将 $M=AB$ 按整除 $x$ 或 $x-1$ 拆分。正整数 $D=(3x+2aM)/A^2$ 和 $E=(3(x-1)-2aM)/B^2$ 满足 $DE=8$。另一方面，二次互反律的补充律给出 $A^2\equiv B^2\equiv1\pmod{16}$。于是 $D-E\equiv3-4a\pmod{16}$，与 8 的所有因数分解矛盾。中间余数类别由模 8 的计算单独处理。
 
 当 $n=\delta X^2$ 且 $\delta\in\{1,2\}$ 时，[CubicRational](Erdos699/CubicRational.lean) 还证明三阶反例要求每个整除 $X-1$ 的素数幂 $Q$ 都满足 $Q^8<2^{16}n^3$。结合 $2^{18}\mid n$ 及更精确的余因子估计，可排除全部 $n=(p^k+1)^2$、$n=2(p^k+1)^2$，其中 $p$ 为素数。
+
+若 $n=X^2$，写 $X-1=DQ$ 或 $X+1=DQ$。只要 $Q\mid j$ 或 $Q\mid n-j$，就有 $X<2^{19}D^{12}$。这里 $Q$ 可以是多个素数幂的乘积，$D$ 与 $Q$ 也可以有公因子。详见 [SquareCofactor](Erdos699/SquareCofactor.lean) 和[消元过程](research/SquareCofactor.md)。
 
 ### 加权乘积与行距
 
@@ -152,6 +189,7 @@ $$
 
 ## 尚未完整形式化的研究笔记
 
+* [三阶的六次覆盖](research/CubicCover.md) 给出一种可能的公因子估计。中间的谱高度不等式尚未核实，全体行的计数不依赖它。
 * [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
 * [三阶与固定曲线](research/CubicCurve.md) 讨论插值和代数斜率，涉及外部丢番图逼近定理。
 * [八阶的谱高度论证](research/IndexEight.md) 尝试将 OpenAI 的谱高度预印本与[整数验证器](research/check_index_eight.py) 衔接。有限计算已经复跑，尚未在 Lean 中证明谱高度输入和整个区间覆盖。这部分不用于推导仓库内的 Lean 定理。
