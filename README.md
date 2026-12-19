@@ -6,12 +6,20 @@
 
 [上游原文](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean) 的主命题完整保存在 [Target.lean](Erdos699/Target.lean) 的 `Erdos699.Statement` 中。它是一个命题定义，没有被当作假设使用。上游另列的严格加强版允许有限个例外，要求 $p>i$。
 
+## 剩余范围
+
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $3\le i\le34$、$i\ne29$、$12i<j\le n/2$、$n\le j^2$ 且满足额外算术条件的三元组。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+
 ## 已经通过 Lean 的结果
 
 以下记 $G=\gcd(\binom ni,\binom nj)$。反例指满足下标条件却没有大于等于 $i$ 的公共素因子的三元组。
 
 | 结果 | 代码 |
 |---|---|
+| $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=29$ 的全部合法三元组，以及 $29\le i\le34, n<18000$ | [Column29](Erdos699/Column29.lean) |
+| $j\le12i$ 的全部合法三元组 | [OmaBand](Erdos699/OmaBand.lean) |
+| $i=3$ 的反例要求 $(n-2)/2$ 至少有三个不同的素因子，余数 $0,1,2$ 各有一个对应的素因子 | [CubicGroups](Erdos699/CubicGroups.lean) |
 | $i=1,2$ 或 $j^2<n$ 时原命题成立 | [Small](Erdos699/Small.lean) 和 [LeeBasic](Erdos699/LeeBasic.lean) |
 | 若没有公共素因子 $p>i$，则每个 $2k\le i$ 都满足 $\binom nk\le n^{2\pi(i)}$ | [Split](Erdos699/Split.lean) |
 | 存在统一的 $I$，当 $i\ge I$ 时，对任意合法 $n,j$ 均有公共素因子 $p>i$ | [LargeIndex](Erdos699/LargeIndex.lean) 和 [Linear](Erdos699/Linear.lean) |
@@ -19,16 +27,26 @@
 | 当 $i=3$ 时，原命题的反例必有 $4\mid n$、$2j<n$、$(n-1)^2(n-2)^2<81j^5$ 和 $(n-1)^3(n-2)^2<1331(n-2j)^6$ | [CubicEdge](Erdos699/CubicEdge.lean) 和 [CubicCenter](Erdos699/CubicCenter.lean) |
 | $i=3$ 的反例必须满足 $2^{18}\mid n$。每个奇因子 $u\mid n$ 还满足 $127u^4<27n$ | [CubicOdd](Erdos699/CubicOdd.lean) 和 [CubicValuation](Erdos699/CubicValuation.lean) |
 | 若 $i=3$ 存在反例，则对 $1\le q,\ 0\le 2a\le q,\ 2^{18}q^6\le n$，必有 $n^2<8\lvert qj-an\rvert^3$ | [CubicRational](Erdos699/CubicRational.lean) |
-| 在 $i=29$ 或 $i\ge35$ 的范围内，至多有有限多个反例。严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
+| 严格版在 $i\ge44$ 的范围内至多有有限多个例外 | [Triangle](Erdos699/Triangle.lean)、[CountThird](Erdos699/CountThird.lean) 和 [Finite](Erdos699/Finite.lean) |
 | $i\ge4,\ n\ge 2^{30}$ 时 $G>n$，至少有两个不同的公共素因子。$i\ge4,\ n\ge i^{128}$ 时 $n^9\le G^8$ | [Quartic](Erdos699/Quartic.lean) 和 [Growth](Erdos699/Growth.lean) |
 | 对任意 $k\ge1$，区间 $[2^{1024k},2^{1088k}]$ 中存在 $4\le i<35$ 反例的行数至多为 $(35\cdot1089)^{35}$。充分大的 $k$ 时同一界覆盖全部 $i\ge4$ | [Spacing](Erdos699/Spacing.lean) |
 | $i=8,\ n\ge256$ 时 $n^{19}<2^{72}(8G)^8$。$8G$ 中每个素数对应的最高幂都整除 $n,n-1,\ldots,n-7$ 中的一项 | [Eighth](Erdos699/Eighth.lean) |
 
 [Reduction](Erdos699/Reduction.lean) 证明了原命题与剩余情形的**双向等价**。它没有证明剩余情形。两个公共素因子可能都小于所需门槛。反例行数的上界也不能排除全部例外。
 
+### 整个第 29 列
+
+在 $60\le n<18000$，每个小区间提供一个素数 $p>34$，使 $n<4p$ 且 $n\bmod p<29$。若 $j$ 列没有在模 $p$ 下进位，只可能有 $p\le j\le p+28$。需要时再提供一个素数 $q$，覆盖这个区间的所有列。Lean 内核检查 807 个区间及其衔接。
+
+在 $n\ge18000$，沿用 Open Math Agents 的阶乘估计，取 $K=19,m=29$。在 28 个端点之间用素数幂乘积的单调性比较两侧。最后一段的指数差为 $271-9\cdot29=10>0$，所以一次比较可覆盖剩余的全部自然数。
+
 ### 三阶的无穷范围与有限检查
 
 把 $n$ 写成 $2^h u$，其中 $u$ 为奇数。奇数部分估计给出 $127u^3<27\cdot 2^h$。若 $h<18$，则 $u<64$。再利用 $n-1\mid3j(j-1)$，可知 $\gcd(n-1,3j)$ 与 $\gcd(n-1,j-1)$ 中至少一个不小于 $\sqrt{n-1}$。枚举这个因子的余因子就能覆盖全部候选列。Lean 内核检查每个候选的必要整除条件，得出反例只能在 $h\ge18$ 时出现。更高赋值仍需处理。
+
+令 $M=(n-2)/2$。若 $M$ 的某个外侧余数类别缺失，则取 $x=j$ 或 $x=n-j$，可得 $3x(x-1)=2aM(2M+1)$，其中 $a\in\{1,2\}$。将 $M=AB$ 按整除 $x$ 或 $x-1$ 拆分。正整数 $D=(3x+2aM)/A^2$ 和 $E=(3(x-1)-2aM)/B^2$ 满足 $DE=8$。另一方面，二次互反律的补充律给出 $A^2\equiv B^2\equiv1\pmod{16}$。于是 $D-E\equiv3-4a\pmod{16}$，与 8 的所有因数分解矛盾。中间余数类别由模 8 的计算单独处理。
+
+当 $n=\delta X^2$ 且 $\delta\in\{1,2\}$ 时，[CubicRational](Erdos699/CubicRational.lean) 还证明三阶反例要求每个整除 $X-1$ 的素数幂 $Q$ 都满足 $Q^8<2^{30}n^3$。
 
 ### 加权乘积与行距
 
@@ -58,6 +76,8 @@
 ```sh
 lake exe cache get
 scripts/verify.sh
+python3 -I -B scripts/verify_oma_band.py
+python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
 
@@ -65,6 +85,8 @@ scripts/verify.sh --require-solution
 
 ## 来源和范围
 
+* [Open Math Agents 的 R3](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.lean)、[全体大指标证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.H2.R2.lean) 与[四倍范围证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/proofs/Erdos699.erdos_699.R3.H1.lean) 提供了素数区间、进位估计和相邻区间核验方法。这里移植了无条件证明，重做了十二倍范围和第 29 列的证书。各文件保留作者署名，见 [Apache 2.0](LICENSES/Apache-2.0.txt) 和 [上游 NOTICE](LICENSES/OpenMathAgents-NOTICE.txt)。
+* [Plasma AI 三阶余数分类](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups) 给出了三个类别均非空的结论。这里对两个外侧类别使用上面的乘积恒等式。
 * [van Doorn 和 Rocca 的加权乘积及四阶二次曲线](https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699/proposition_4_3) 是多项式构造的来源。这里直接对约去最大公约数后的整个商证明整除性。
 * [Foundation-0 三阶分析](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/frontier/README.md) 给出了奇数部分估计的思路。
 

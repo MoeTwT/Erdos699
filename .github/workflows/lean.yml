@@ -46,5 +46,7 @@ jobs:
           build: "false"
       - name: Verify theorems and report the status of the original conjecture
         run: scripts/verify.sh
+      - name: Cross-check the interval certificates for j at most 12i
+        run: python3 -I -B scripts/verify_oma_band.py
       - name: Replay the separate finite calculation for column eight
         run: python3 -I -B research/check_index_eight.py

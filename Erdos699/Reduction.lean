@@ -1,7 +1,9 @@
 module
 
 public import Erdos699.CubicRational
-public import Erdos699.CubicValuation
+public import Erdos699.CubicGroups
+public import Erdos699.Column29
+public import Erdos699.OmaBand
 public import Erdos699.Growth
 public import Erdos699.Finite
 public import Erdos699.Small
@@ -16,9 +18,10 @@ reduction. No proof of the residual cases is assumed in the environment.
 @[expose] public section
 namespace Erdos699
 
-/-- The three quantitative restrictions have no upper bound on the row. -/
+/-- These necessary conditions impose no upper cutoff on the row. -/
 def CubicRestrictions (n j : ℕ) : Prop :=
   2 ^ 18 ∣ n ∧ 2 * j < n ∧ n ^ 4 < 192 * j ^ 5 ∧ n ^ 5 < 2500 * (n - 2 * j) ^ 6 ∧
+  3 ≤ ((n - 2) / 2).primeFactors.card ∧
   (∀ u : ℕ, u ∣ n → Odd u → 127 * u ^ 4 < 27 * n) ∧
   (∀ q a : ℕ, 1 ≤ q → 2 * a ≤ q → 2 ^ 18 * q ^ 6 ≤ n →
     n ^ 2 < 8 * Nat.dist (q * j) (a * n) ^ 3)
@@ -35,35 +38,41 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
   have hn : 2 * j ≤ n := by omega
   obtain ⟨-, h₂, _⟩ := Erdos699I3.i3_constraints hj hn h
   exact ⟨Erdos699I3.i3_two_power hj hn h, h₂, Erdos699I3.i3_edge hj hn h,
-    Erdos699I3.i3_center hj hn h, fun _ => Erdos699I3.i3_odd_ratio hj hn h,
+    Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
+    fun _ => Erdos699I3.i3_odd_ratio hj hn h,
     fun _ _ => Erdos699I3.i3_rational_bound hj hn h⟩
 
-/-- All sufficiently large rows can be restricted to i < 35, i ≠ 29. For each i
-below that cutoff, n and j may still range over infinitely many integers. -/
+/-- The unrestricted question is equivalent to these remaining cases.
+All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
-    ∃ N : ℕ, Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → i < j → j ≤ n / 2 → n ≤ j ^ 2 →
-        ((35 ≤ i ∨ i = 29) → n ≤ N) →
+    Statement ↔
+      ∀ n i j : ℕ, 3 ≤ i → i < 35 → i ≠ 29 → 12 * i < j → j ≤ n / 2 → n ≤ j ^ 2 →
+        (29 ≤ i → 18000 ≤ n) →
         n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
         (i = 3 → CubicRestrictions n j) →
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
-  obtain ⟨N, hN⟩ := eventual_rows_from_35
-  refine ⟨N, ?_, ?_⟩
-  · intro h n i j hi hij hj _ _ _ _ _
-    exact h n i j (by omega) hij hj
-  · intro h n i j hi hij hj
-    by_cases hi2 : i ≤ 2
-    · exact of_le_two hi hij hj hi2
-    by_contra hbad
-    refine hbad (h n i j (by omega) hij hj ?_ ?_ (split_bound hij hj (by omega) hbad) ?_ ?_)
-    · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
-    · intro hi'
-      by_contra! hn
-      obtain ⟨p, hp, hpi, hd⟩ := hN n i j hn hi' hij hj
-      exact hbad ⟨p, hp, hpi, hd⟩
-    · rintro rfl
-      exact cubic_constraints hij hj hbad
-    · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad
+  constructor
+  · intro h n i j hi _ _ hj' hj _ _ _ _ _
+    exact h n i j (by omega) (by omega) hj
+  intro h n i j hi hij hj
+  by_cases hi2 : i ≤ 2
+  · exact of_le_two hi hij hj hi2
+  by_cases hil : 35 ≤ i
+  · exact E699Whole.unbounded_columns n i j hil hij hj
+  by_cases h29 : i = 29
+  · subst i
+    exact column_29 hij hj
+  by_cases hj' : j ≤ 12 * i
+  · exact E699H1.twelve_mul n i j hi hij hj hj'
+  by_contra hbad
+  refine hbad (h n i j (by omega) (by omega) h29 (by omega) hj ?_ ?_
+    (split_bound hij hj (by omega) hbad) ?_ ?_)
+  · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
+  · intro hip
+    exact le_of_not_gt fun hn => hbad (Col29.early hip (by omega) hij hj hn)
+  · rintro rfl
+    exact cubic_constraints hij hj hbad
+  · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad
 
 end Erdos699

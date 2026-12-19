@@ -12,7 +12,9 @@ the product of the three `Pᵣ` is divisible by `n-2`. The key point is to exclu
 zero factors before bounding that product.
 
 This gives the first inequality of (1) in `research/CubicFarey.md` and its
-higher-digit consequence. All estimates here are integer inequalities.
+higher-digit consequence. For a square or twice a square, a further application
+of the digit inequalities bounds prime powers dividing the predecessor of its
+root. All estimates here are integer inequalities.
 -/
 
 @[expose] public section
@@ -298,5 +300,303 @@ theorem i3_active_power_bound {n j p k : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
     omega
   exact (i3_rational_bound hj hjn hg hq ha hn).trans_le
     (Nat.mul_le_mul_left 8 (Nat.pow_le_pow_left hdist 3))
+
+
+/-! ## Prime powers dividing the predecessor of a square root -/
+
+private lemma square_small_multiple {m z : ℤ} (hd : m ∣ z) (hl : |z| < m) : z = 0 := by
+  by_contra h
+  exact hl.not_ge (Int.le_of_dvd (abs_pos.mpr h) ((dvd_abs _ _).mpr hd))
+
+private lemma square_linear_zero {n X D L H : ℤ} (hD : 1 ≤ D)
+    (hX : 2 ^ 15 * D ^ 4 ≤ X) (hn : X ^ 2 ≤ n)
+    (hL : |L| ≤ 300 * D ^ 4) (hH : |H| ≤ 300 * D ^ 4)
+    (hd : n - 1 ∣ 3 * (L * X + H)) : L = 0 ∧ H = 0 := by
+  have hd4 : 1 ≤ D ^ 4 := one_le_pow₀ hD
+  have hx : 1 ≤ X := by omega
+  have hx0 : 0 < X := by omega
+  have hu : |3 * (L * X + H)| < n - 1 := by
+    rw [abs_mul, abs_of_pos (by norm_num : (0 : ℤ) < 3)]
+    have hs := abs_add_le (L * X) H
+    rw [abs_mul, abs_of_pos hx0] at hs
+    linarith only [hs, hn, hH, hd4, mul_le_mul_of_nonneg_right hL hx0.le,
+      mul_le_mul_of_nonneg_right hX hx0.le, mul_le_mul_of_nonneg_left hx (show 0 ≤ D ^ 4 by positivity)]
+  have hz := square_small_multiple hd hu
+  have hzH : H = 0 := square_small_multiple (show X ∣ H from ⟨-L, by linarith⟩) (by omega)
+  rw [hzH, add_zero] at hz
+  exact ⟨(mul_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left (by norm_num))).resolve_right hx0.ne', hzH⟩
+
+private lemma square_linear_dvd {n j δ X D a b C : ℤ}
+    (hn : n = δ * X ^ 2)
+    (he : δ * D ^ 2 * j = a * (n - 1) + δ * b * X + C)
+    (h1 : n - 1 ∣ 3 * (j * (j - 1))) :
+    n - 1 ∣ 3 * (δ * b * (C + (C - δ * D ^ 2)) * X +
+      (δ * b ^ 2 + C * (C - δ * D ^ 2))) := by
+  have ha : δ * b * X + C ≡ δ * D ^ 2 * j [ZMOD n - 1] := by
+    apply Int.modEq_iff_dvd.mpr
+    exact ⟨a, by rw [he]; ring⟩
+  have hb := ha.mul (ha.sub_right (δ * D ^ 2))
+  have hc : δ * b * (C + (C - δ * D ^ 2)) * X +
+      (δ * b ^ 2 + C * (C - δ * D ^ 2)) ≡
+      (δ * b * X + C) * (δ * b * X + C - δ * D ^ 2) [ZMOD n - 1] := by
+    apply Int.modEq_iff_dvd.mpr
+    exact ⟨δ * b ^ 2, by rw [hn]; ring⟩
+  apply Int.modEq_zero_iff_dvd.mp
+  apply ((hc.trans hb).mul_left 3).trans
+  apply Int.modEq_zero_iff_dvd.mpr
+  convert h1.mul_left ((δ * D ^ 2) ^ 2) using 1
+  ring
+
+private lemma square_height {δ b C D : ℤ} (hδ : δ = 1 ∨ δ = 2)
+    (hb : |b| ≤ 4 * D ^ 2) (hc : |C| ≤ 12 * D ^ 2)
+    (hc' : |C - δ * D ^ 2| ≤ 12 * D ^ 2) :
+    |δ * b * (C + (C - δ * D ^ 2))| ≤ 300 * D ^ 4 ∧
+    |δ * b ^ 2 + C * (C - δ * D ^ 2)| ≤ 300 * D ^ 4 := by
+  have hd : |δ| ≤ 2 := by rcases hδ with rfl | rfl <;> norm_num
+  constructor
+  · rw [abs_mul, abs_mul]
+    have hs := (abs_add_le C (C - δ * D ^ 2)).trans (add_le_add hc hc')
+    apply (mul_le_mul (mul_le_mul hd hb (by positivity) (by positivity)) hs
+      (by positivity) (by positivity)).trans
+    linarith only [show 0 ≤ D ^ 4 by positivity]
+  · apply (abs_add_le _ _).trans
+    rw [abs_mul, abs_pow, abs_mul]
+    apply (add_le_add (mul_le_mul hd (pow_le_pow_left₀ (by positivity) hb 2)
+      (by positivity) (by positivity)) (mul_le_mul hc hc' (by positivity) (by positivity))).trans
+    linarith only [show 0 ≤ D ^ 4 by positivity]
+
+private lemma square_slope_zero {n j X D δ a t r : ℤ} (hδ : δ = 1 ∨ δ = 2)
+    (hD : 1 ≤ D) (ho : Odd D) (hX : 2 ^ 15 * D ^ 4 ≤ X)
+    (hn : n = δ * X ^ 2) (ha : 0 ≤ a) (ha' : 2 * a ≤ δ * D ^ 2)
+    (ht : 0 ≤ t) (ht' : t ≤ 2 * δ * D) (hr : 0 ≤ r) (hr' : r ≤ δ)
+    (he : D ^ 2 * j = a * X ^ 2 + (t * D - 2 * a) * X + (a - t * D + r * D ^ 2))
+    (h1 : n - 1 ∣ 3 * (j * (j - 1))) : t * D = 2 * a := by
+  let b := t * D - 2 * a
+  let C := a + δ * (a - t * D + r * D ^ 2)
+  have hnx : X ^ 2 ≤ n := by rw [hn]; rcases hδ with rfl | rfl <;> nlinarith
+  have hd : δ * D ^ 2 * j = a * (n - 1) + δ * b * X + C := by
+    unfold b C
+    rw [hn]
+    linear_combination δ * he
+  have htD := mul_le_mul_of_nonneg_right ht' (by omega : 0 ≤ D)
+  have hrD := mul_le_mul_of_nonneg_right hr' (sq_nonneg D)
+  have ht0 := mul_nonneg ht (show 0 ≤ D by omega)
+  have hr0 := mul_nonneg hr (sq_nonneg D)
+  have hh : |b| ≤ 4 * D ^ 2 ∧ |C| ≤ 12 * D ^ 2 ∧ |C - δ * D ^ 2| ≤ 12 * D ^ 2 := by
+    unfold b C
+    simp only [abs_le]
+    rcases hδ with rfl | rfl <;> constructor <;> constructor <;>
+      first | constructor <;> linarith only [htD, hrD, ht0, hr0, ha, ha', sq_nonneg D]
+            | linarith only [htD, hrD, ht0, hr0, ha, ha', sq_nonneg D]
+  obtain ⟨hl, hu⟩ := square_height hδ hh.1 hh.2.1 hh.2.2
+  obtain ⟨hL, hH⟩ := square_linear_zero hD hX hnx hl hu (square_linear_dvd hn hd h1)
+  have hδ0 : δ ≠ 0 := by omega
+  rcases mul_eq_zero.mp hL with hb | hc
+  · exact sub_eq_zero.mp ((mul_eq_zero.mp hb).resolve_left hδ0)
+  have hs : 4 * b ^ 2 = δ * D ^ 4 := by
+    apply mul_left_cancel₀ hδ0
+    linear_combination 4 * hH + (δ * D ^ 2 - 2 * C) * hc
+  have ho' : Odd (D ^ 4) := ho.pow
+  rw [Int.odd_iff] at ho'
+  rcases hδ with rfl | rfl <;> omega
+
+private lemma square_slope_contradiction {n j X D δ a t r : ℤ} (hδ : δ = 1 ∨ δ = 2)
+    (hD : 1 ≤ D) (ho : Odd D) (hX : 2 ^ 15 * D ^ 4 ≤ X)
+    (hn : n = δ * X ^ 2) (ha : 0 ≤ a) (ha' : 2 * a ≤ δ * D ^ 2)
+    (ht : 0 ≤ t) (ht' : t ≤ 2 * δ * D) (hr : 0 ≤ r) (hr' : r ≤ δ)
+    (he : D ^ 2 * j = a * X ^ 2 + (t * D - 2 * a) * X + (a - t * D + r * D ^ 2))
+    (hj : 3 < j) (hjn : 2 * j < n) (h4 : 4 ∣ n)
+    (h1 : n - 1 ∣ 3 * (j * (j - 1))) (h2 : n - 2 ∣ j * (j - 1) * (j - 2)) :
+    False := by
+  have hb := square_slope_zero hδ hD ho hX hn ha ha' ht ht' hr hr' he h1
+  have hD0 : 0 < D := by omega
+  have hδ0 : 1 ≤ δ := by omega
+  have hq0 : 1 ≤ 2 * δ * D := by
+    apply one_le_mul_of_one_le_of_one_le (by omega) hD
+  have htD : t ≤ δ * D := by
+    apply le_of_mul_le_mul_right _ hD0
+    rw [hb, mul_assoc, ← pow_two]
+    exact ha'
+  have hnt : 2 ^ 18 * (2 * δ * D) ^ 6 ≤ n := by
+    have hnx : X ^ 2 ≤ n := by rw [hn]; rcases hδ with rfl | rfl <;> nlinarith
+    have hu := pow_le_pow_left₀ (by positivity) hX 2
+    have hd := pow_le_pow_right₀ hD (by decide : 6 ≤ 8)
+    have hq := pow_le_pow_left₀ (by omega : 0 ≤ 2 * δ * D)
+      (show 2 * δ * D ≤ 4 * D by rcases hδ with rfl | rfl <;> linarith) 6
+    linarith only [hnx, hu, hd, hq]
+  have hm := slope_estimate hj hjn hq0 ht (by linarith only [htD]) h4 hnt h1 h2
+  have hid : 2 * δ * D * j - t * n = δ * (2 * r * D - t) := by
+    apply mul_left_cancel₀ hD0.ne'
+    rw [hn]
+    linear_combination 2 * δ * he + δ * (2 * X - 1 - X ^ 2) * hb
+  rw [hid] at hm
+  have hs : |δ * (2 * r * D - t)| ≤ 8 * D := by
+    apply abs_le.mpr
+    have h0 := mul_nonneg hr hD0.le
+    have h' := mul_le_mul_of_nonneg_right hr' hD0.le
+    rcases hδ with rfl | rfl <;> constructor <;> linarith only [h0, h', ht, ht', hD]
+  have hnx : X ≤ n := by
+    have hx : 1 ≤ X := by have hd4 := one_le_pow₀ hD (n := 4); omega
+    rw [hn]
+    rcases hδ with rfl | rfl <;> nlinarith
+  linarith only [hm, pow_le_pow_left₀ (by positivity) hs 3, hnx, hX,
+    pow_le_pow_right₀ hD (by decide : 3 ≤ 4), show 0 ≤ D ^ 3 by positivity, mul_nonneg (show 0 ≤ n by omega)
+      (show 0 ≤ n - 1 by omega)]
+
+private lemma square_digits {n j X D δ p k : ℕ}
+    (hδ : δ = 1 ∨ δ = 2) (hD : 1 ≤ D) (hq : 8 * D < p ^ k)
+    (hx : X = D * p ^ k + 1) (hn : n = δ * X ^ 2) (hjn : 2 * j ≤ n)
+    (hp : p.Prime) (hnd : ¬p ∣ n.choose j) :
+    ∃ a t r : ℕ, 2 * a ≤ δ * D ^ 2 ∧ t ≤ 2 * δ * D ∧ r ≤ δ ∧
+      j = a * (p ^ k) ^ 2 + t * p ^ k + r := by
+  let Q := p ^ k
+  let a := j / Q ^ 2
+  let s := j % Q ^ 2
+  let t := s / Q
+  let r := s % Q
+  have hQ : 0 < Q := pow_pos hp.pos _
+  have hQ' : 8 * D < Q := hq
+  have hh : n = δ * D ^ 2 * Q ^ 2 + (2 * δ * D * Q + δ) := by
+    rw [hn, hx]; unfold Q; ring
+  have hR : 2 * δ * D * Q + δ < Q ^ 2 := by
+    have hu := Nat.mul_le_mul_right Q (show 8 * D + 1 ≤ Q by omega)
+    rcases hδ with rfl | rfl <;> nlinarith
+  have hqj : j ≤ n := by omega
+  have hnQ : n / Q ^ 2 = δ * D ^ 2 := by
+    apply Nat.div_eq_of_lt_le
+    · omega
+    · rw [add_mul, one_mul]
+      omega
+  have ha : 2 * a ≤ δ * D ^ 2 := by
+    rw [← hnQ]
+    apply (Nat.le_div_iff_mul_le (by positivity : 0 < Q ^ 2)).mpr
+    rw [mul_assoc]
+    exact (Nat.mul_le_mul_left 2 (Nat.div_mul_le_self j (Q ^ 2))).trans hjn
+  have hs : s ≤ 2 * δ * D * Q + δ := by
+    have hm : p ^ (k * 2) = Q ^ 2 := pow_mul _ _ _
+    have hd : p ^ (k * 2) ∣ n - (2 * δ * D * Q + δ) := by
+      rw [hm, hh, Nat.add_sub_cancel]
+      exact Nat.dvd_mul_left _ _
+    have h := digit_lemma hp (by omega) (by rw [hm]; exact hR) hd hqj hnd
+    rw [hm] at h
+    exact h
+  have ht : t ≤ 2 * δ * D := by
+    apply (Nat.div_le_iff_le_mul hQ).mpr
+    omega
+  have hr : r ≤ δ := by
+    have hd : p ^ k ∣ n - δ := by
+      change Q ∣ n - δ
+      rw [hh, ← add_assoc, Nat.add_sub_cancel, pow_two]
+      exact Nat.dvd_add (dvd_mul_of_dvd_right (Nat.dvd_mul_left _ _) _) (Nat.dvd_mul_left _ _)
+    have h := digit_lemma hp (by omega) (by omega) hd hqj hnd
+    unfold r s
+    rw [Nat.mod_mod_of_dvd _ (dvd_pow_self Q (by decide : (2 : ℕ) ≠ 0))]
+    exact h
+  refine ⟨a, t, r, ha, ht, hr, ?_⟩
+  have hj1 : a * Q ^ 2 + s = j := Nat.div_add_mod' j (Q ^ 2)
+  have hj2 : t * Q + r = s := Nat.div_add_mod' s Q
+  change j = a * Q ^ 2 + t * Q + r
+  rw [add_assoc, hj2, hj1]
+
+private lemma square_active {n j X D δ p k : ℕ} (hδ : δ = 1 ∨ δ = 2)
+    (hD : 1 ≤ D) (hq : 8 * D < p ^ k) (hx : X = D * p ^ k + 1)
+    (hn : n = δ * X ^ 2) (h4 : 4 ∣ n) (hp : p.Prime)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
+    ¬ p ∣ n.choose j := by
+  have hk : 0 < k := by by_contra! hk; rw [show k = 0 by omega, pow_zero] at hq; omega
+  have hQ : p ^ k ∣ n - δ := by
+    rw [hn, hx, show δ * (D * p ^ k + 1) ^ 2 =
+      δ * (D * p ^ k + 2) * D * p ^ k + δ by ring, Nat.add_sub_cancel]
+    exact Nat.dvd_mul_left _ _
+  have hd := Nat.dvd_of_pow_dvd hk hQ
+  have he : p ≠ 2 := by
+    intro h
+    subst p
+    have hv : 2 ∣ X ^ 2 := by rw [hn] at h4; rcases hδ with rfl | rfl <;> omega
+    have hv' := Nat.prime_two.dvd_of_dvd_pow hv
+    have hw : 2 ∣ D * 2 ^ k := (dvd_pow_self 2 hk.ne').mul_left _
+    omega
+  have hdx : δ ≤ n := by
+    have h : 1 ≤ X := by omega
+    rw [hn]
+    simpa using Nat.mul_le_mul_left δ (Nat.one_le_pow 2 X h)
+  have hv : 5 ≤ p ∨ p = 3 ∧ 9 ∣ n - δ := by
+    rcases hp.eq_two_or_odd with h | h
+    · contradiction
+    have := hp.two_le
+    by_cases hc : p = 3
+    · have hk2 : 2 ≤ k := by
+        by_contra! hl
+        rw [show k = 1 by omega, pow_one, hc] at hq
+        omega
+      refine Or.inr ⟨hc, ?_⟩
+      rw [hc] at hQ
+      exact (show 3 ^ 2 ∣ 3 ^ k from (Nat.pow_dvd_pow_iff_le_right (by decide)).mpr hk2).trans hQ
+    · omega
+  have hact := prime_dvd_choose_three hp (by omega) hdx hd hv
+  exact fun h => he (hg p hp (Nat.dvd_gcd hact h))
+
+/-- If the row is a square or twice a square, the predecessor of its root has
+no prime-power divisor with cofactor at most `(X / 2^15)^(1/4)`. -/
+theorem i3_square_cofactor {n j X D δ p k : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
+    (hδ : δ = 1 ∨ δ = 2) (hn : n = δ * X ^ 2) (hp : p.Prime)
+    (hx : X = D * p ^ k + 1) : X < 2 ^ 15 * D ^ 4 := by
+  obtain ⟨h4, hjn', h1, h2⟩ := i3_constraints hj hjn hg
+  have ht2 : n - 2 ∣ j * (j - 1) * (j - 2) := (Nat.dvd_mul_left _ (n - 1)).trans h2
+  have hD : 1 ≤ D := by
+    by_contra! h
+    rw [show D = 0 by omega, zero_mul, zero_add] at hx
+    rw [hx, one_pow, mul_one] at hn
+    omega
+  by_contra! hX
+  have hq : 8 * D < p ^ k := by
+    by_contra! hh
+    have h := Nat.mul_le_mul_left D hh
+    have h' := Nat.pow_le_pow_right hD (by decide : 2 ≤ 4)
+    have h'' : 1 ≤ D ^ 2 := Nat.one_le_pow _ _ hD
+    linarith only [hx, h, h', h'', hX]
+  have hnd := square_active hδ hD hq hx hn h4 hp hg
+  obtain ⟨a, t, r, ha, ht, hr, he⟩ := square_digits hδ hD hq hx hn hjn hp hnd
+  have hp2 : 2 ∣ X ^ 2 := by rw [hn] at h4; rcases hδ with rfl | rfl <;> omega
+  have hxe := Nat.prime_two.dvd_of_dvd_pow hp2
+  have ho : Odd (D : ℤ) := by
+    have h : ¬2 ∣ D := fun h => by have := h.mul_right (p ^ k); omega
+    rw [Int.odd_iff]
+    omega
+  have he' : (D : ℤ) ^ 2 * j = (a : ℤ) * X ^ 2 + (t * (D : ℤ) - 2 * a) * X +
+      (a - t * (D : ℤ) + r * (D : ℤ) ^ 2) := by
+    rw [hx, he]
+    push_cast
+    ring
+  zify [show 2 ≤ n by omega, show 1 ≤ n by omega, show 2 ≤ j by omega,
+    show 1 ≤ j by omega] at hD hX hn ha ht hr hj hjn' h4 h1 ht2
+  exact square_slope_contradiction (by omega) hD ho hX hn (by positivity) ha
+    (by positivity) ht (by positivity) hr he' hj hjn' h4 h1 ht2
+
+/-- For both square and twice-square rows, every prime power dividing `X - 1`
+is strictly smaller than `2^(15/4) * n^(3/8)`. -/
+theorem i3_square_power {n j X δ p k : ℕ} (hj : 3 < j) (hjn : 2 * j ≤ n)
+    (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2)
+    (hδ : δ = 1 ∨ δ = 2) (hn : n = δ * X ^ 2) (hp : p.Prime)
+    (hQ : p ^ k ∣ X - 1) : (p ^ k) ^ 8 < 2 ^ 30 * n ^ 3 := by
+  obtain ⟨D, hD⟩ := hQ
+  have hX : 1 ≤ X := by
+    by_contra! h
+    rw [show X = 0 by omega, zero_pow (by decide), mul_zero] at hn
+    omega
+  have hx : X = D * p ^ k + 1 := by rw [mul_comm]; omega
+  have hu := i3_square_cofactor hj hjn hg hδ hn hp hx
+  have hm : (p ^ k) ^ 4 < 2 ^ 15 * X ^ 3 := by
+    apply lt_of_mul_lt_mul_left _ (show 0 ≤ D ^ 4 by omega)
+    calc
+      _ = (D * p ^ k) ^ 4 := by ring
+      _ ≤ X ^ 4 := Nat.pow_le_pow_left (by omega) _
+      _ < _ := by
+        have ht := Nat.mul_lt_mul_of_pos_right hu (show 0 < X ^ 3 by positivity)
+        linarith only [ht]
+  have hn' : X ^ 2 ≤ n := by rw [hn]; rcases hδ with rfl | rfl <;> omega
+  have hl := Nat.pow_lt_pow_left hm (by decide : (2 : ℕ) ≠ 0)
+  linarith only [hl, Nat.pow_le_pow_left hn' 3]
 
 end Erdos699I3

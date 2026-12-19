@@ -1,6 +1,6 @@
 # Erdős 第 699 题在第三阶的有理数逼近限制
 
-**证明状态**　第一条有理斜率界已通过 Lean。其余手算推导的范围见下方的形式化说明。
+**证明状态**　第一条有理斜率界、高位进位推论和第 7 节的平方行界已通过 Lean。其余推导的范围见下方的形式化说明。
 
 设 $4\le j\le n/2$，并称 $(n,j)$ 为坏对，如果
 $\binom n3$ 和 $\binom nj$ 没有共同的奇素因子。
@@ -76,7 +76,9 @@ $$
   `i3_center` 证明 $n^5<2500(n-2j)^6$，直接蕴含 (2)。
   [CubicEdge.lean](../Erdos699/CubicEdge.lean) 中的
   `i3_edge` 证明 $n^4<192j^5$，处理了 (1) 第二条的零斜率。
-- (1)、(3) 第二条的一般情形、(4) 和第 3 至 5 节的多项式论证仍为纸笔证明。
+- [CubicRational.lean](../Erdos699/CubicRational.lean) 中的
+  `i3_square_cofactor`、`i3_square_power` 证明了第 7 节的 (13)。
+- (1)、(3) 第二条的一般情形、第 6 节对 (4) 的推导和第 3 至 5 节的多项式论证仍为纸笔证明。
   已形式化的中心界采用独立证明。
 
 [Plasma AI 的分组证明第 8 节](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups)
@@ -536,3 +538,59 @@ $$
 
 这些推论只能在存在满足大小或余数条件的活跃素数幂时排除相应的行。
 仍需处理所有活跃素数幂都避开上述区间的情形。
+
+## 7. 平方行中素数幂的加强界
+
+设 $n=\delta X^2$，其中 $\delta\in\{1,2\}$。若 $X=DQ+1$，其中 $Q=p^b$
+是素数幂，则每个坏对都满足
+
+$$
+ X<2^{15}D^4,\qquad Q^8<2^{30}n^3.                         \tag{13}
+$$
+
+第二个不等式将 (4) 平方行中的指数降为 $3/8$。
+[Foundation-0 的两倍平方行研究](https://github.com/Foundation-0/math0/blob/c39907d7ce752152622434be0f06df784a316293/studies/erdos-open-progress/erdos_699/cubic/README.md)
+也研究了 $X\pm1$ 的同余分组。那里的界适用于共享余数的素数幂乘积。
+这里限制为 $X-1$ 的单个素数幂，因而可同时使用模 $Q$ 和模 $Q^2$ 的高位条件。
+
+反设 $X\ge2^{15}D^4$。由 $4\mid n$ 知 $X$ 偶、$D$ 奇，且 $Q>8D$。
+这也排除了 $Q=1,3$，故 $p$ 是活跃素数。在
+
+$$
+ n=\delta D^2Q^2+2\delta DQ+\delta,\qquad j=aQ^2+tQ+r
+$$
+
+中按 $Q$ 进制展开 $j$。因 $2\delta DQ+\delta<Q^2$，由 (5) 和 $2j\le n$ 得
+
+$$
+ 0\le r\le\delta,\qquad 0\le t\le2\delta D,\qquad
+ 0\le 2a\le\delta D^2.
+$$
+
+记 $B=tD-2a$、$C=a+\delta(a-tD+rD^2)$。代入 $DQ=X-1$ 得
+
+$$
+ \delta D^2 j=a(n-1)+\delta B X+C.
+$$
+
+因此由 $n-1\mid3j(j-1)$ 及 $\delta X^2\equiv1\pmod{n-1}$ 得
+
+$$
+ n-1\mid 3(LX+H),\qquad
+ L=\delta B(2C-\delta D^2),\qquad H=\delta B^2+C(C-\delta D^2).
+$$
+
+上面的数码界给出 $|B|\le4D^2$、$|C|,|C-\delta D^2|\le12D^2$，
+故 $|L|,|H|\le300D^4$。由 $X\ge2^{15}D^4$ 得
+$3|LX+H|<X^2-1\le n-1$，所以 $LX+H=0$。又 $|H|<X$，可知 $L=H=0$。
+若 $B\ne0$，则 $2C=\delta D^2$，由 $H=0$ 推出 $4B^2=\delta D^4$，
+与 $D$ 为奇数矛盾。故 $tD=2a$。
+
+取 $q=2\delta D$。有 $2t\le q$、$2^{18}q^6\le X^2\le n$，且
+
+$$
+ |qj-tn|=|\delta(2rD-t)|\le8D.
+$$
+
+这与 (1) 第一条给出的 $n^2<8|qj-tn|^3$ 矛盾，故 $X<2^{15}D^4$。
+最后将 $(DQ)^4<X^4<2^{15}D^4X^3$ 约去 $D^4$ 并平方，即得 (13) 的第二条。
