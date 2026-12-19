@@ -10,6 +10,8 @@ public import Erdos699.SquareNeighbors
 public import Erdos699.Critical
 public import Erdos699.SharpColumns
 public import Erdos699.CubicForm
+public import Erdos699.CubicSquarePair
+public import Erdos699.CubicCoverConvergent
 public import Erdos699.CubicExclusion
 public import Erdos699.CubicOddSharp
 public import Erdos699.CubicThreeCurve
@@ -17,9 +19,11 @@ public import Erdos699.CubicThreeSlope
 public import Erdos699.CubicSlope
 public import Erdos699.CubicFifths
 public import Erdos699.TenColumn
+public import Erdos699.SixPositionCaps
 public import Erdos699.CubicLabelGCD
-public import Erdos699.CubicHessianCore
-public import Erdos699.CubicHessianMinimum
+public import Erdos699.CubicHessianOnePrime
+public import Erdos699.CubicHessianOddClass
+public import Erdos699.CubicHessianResidue
 public import Erdos699.CubicSlopeGCD
 public import Erdos699.CubicSlopeConics
 public import Erdos699.RowPowers

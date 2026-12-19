@@ -6,7 +6,7 @@
 
 [上游原文](https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/699.lean) 的主命题完整保存在 [Target.lean](Erdos699/Target.lean) 的 `Erdos699.Statement` 中。它是一个命题定义，没有被当作假设使用。上游另列的严格加强版允许有限个例外，要求 $p>i$。
 
-**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。当 $N\ge2^{5301}$ 时，最新的上界为 $15855616N^{11/57}$。以上结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
+**已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。当 $N\ge2^{5301}$ 时，上界为 $15855616N^{11/57}$。当 $N\ge 2^{5304}$ 时，六点行列式给出 $1472064N^{5/26}$。以上结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
 
 **所有平方自由行都满足原命题。** 更一般地，任何反例均要求某个素数 $p<i$ 满足 $p\le13$ 和 $p^2\mid n$，而且若选出的 $p>7$，还必须有 $p^{46}\mid n$。见 [统一结论](Erdos699/Reduction.lean) 和 [各列的证明](research/SixMethod.md)。
 
@@ -40,6 +40,9 @@
 | $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean)、[CubicHessianDescent](Erdos699/CubicHessianDescent.lean)、[奇素数幂下降](Erdos699/CubicHessianPrimes.lean) 和 [证明过程](research/CubicHessian.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
 | 令 $D=\gcd(n,j^2-1)$，三阶反例必须有 $4DB^2<3n$。若 $3\nmid n-1$ 则 $4DB^2<n$。若 $2Bj(n-j)=(n-1)(n-2)$ 则每个素数幂 $P\mid B$ 都满足 $P^5<n+4B^4$ | [CubicLabelGCD](Erdos699/CubicLabelGCD.lean) 和 [CubicLabelFifth](Erdos699/CubicLabelFifth.lean) |
+| 在三阶反例中，令 $g=\gcd(n,j)$。存在正整数 $H,X,C,t,D$ 满足 $n=2gH$、$X^3=CH^2+3t^2$、$D^2=CX+9t^2$、$XD=3t^2g+CH$ 及 $X^2<DH$ | [联立平方条件](Erdos699/CubicSquarePair.lean) 与[附加不等式下的余数界](Erdos699/CubicCoverConvergent.lean)，另附[连分数推论草稿](research/CubicCoverConvergent.md) |
+| 三阶反例中若归一化判别式 $e<568$，则 $4\mid\gcd(n,j)$，且 $e=229$ 或 $469$。若 $n/\gcd(n,j)=2^a$，两者分别要求 $a\equiv0,1\pmod3$ | [小判别式剩余类](Erdos699/CubicHessianResidue.lean)、[推导](research/CubicHessianSupport.md) 与[剩余障碍](research/CubicHessianResidue.md) |
+| 若 $e=2^h p^s w^6$，其中 $p>3$ 为素数，$w$ 与 6 互素，则 $p\ge29$ 且 $6\nmid s$。若 $s$ 为奇数，还有 $p\ge71$。对特定平方类还可限制平方因子的素因数 | [单素数条件](Erdos699/CubicHessianOnePrime.lean)、[平方类的素因数](Erdos699/CubicHessianSupport.lean)、[素数平方类](Erdos699/CubicHessianOddClass.lean) 和[推导](research/CubicHessianClasses.md) |
 | 三阶判别式可消去与 6 互素的六次幂及满足惰性条件的平方。若 $e=z^2$ 则 $z$ 有因子 $r=u^2+27v^2\ge31$，其中 $u,v>0$ | [CubicHessianMinimum](Erdos699/CubicHessianMinimum.lean)、[CubicHessianCore](Erdos699/CubicHessianCore.lean) 和 [证明过程](research/CubicHessianFurther.md) |
 | $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
@@ -135,6 +138,36 @@ $$
 $$
 
 新指数小于 $7/36$，但常数更大，故保留此前的两个估计。任一估计都允许存在反例。
+
+### 六个点的三个差商给出的 $5/26$ 指数
+
+固定 $R\le4A^{21}$。直接计数 $g<1024A^5$ 的行。其余行满足 $2^{20}C<A^6$，按 $\lfloor\sqrt{2^{20}A^4 C}\rfloor$ 分组。每组仍然从 21 个点中每隔四个选一个，记选出的六个横坐标为 $c_0<\cdots<c_5$，并记 $c=c_0,d=c_5$。令
+
+$$
+ M_k=\sum_{i=0}^5\frac{X_i c_i^k}{\prod_{j\ne i}(c_i-c_j)},\qquad
+ D=M_0M_2-M_1^2,\qquad V=\prod_{i<j}(c_j-c_i).
+$$
+
+展开 $D$ 时，对角项消失，异点项的分子含有两个分母共有的差因子。因此 [$VD$ 是整数](Erdos699/CubicSixMinor.lean)。定义 $f(t)=(tR^2/4)^{1/3}$，$Y=f(c)$。把 $X_i$ 换成 $f(c_i)$ 得到理想差商 $I_k$。[差商中值定理](Erdos699/CubicMoments.lean) 给出各自的 $t_k\in[c,d]$，满足
+
+$$
+ 729t_k^{5-k} I_k=a_k f(t_k),\qquad (a_0,a_1,a_2)=(22,-8,7).
+$$
+
+[分组宽度和四阶差商](Erdos699/CubicMinorBounds.lean) 保证 $100d\le101c$、$2^{64}c^{14}<A^{30}S^{15}R^2$、$(d-c)^{45}R^4<c^{22}$，其中 $S$ 为最小间距。由此[控制三个误差](Erdos699/CubicMinorDifference.lean)，得到
+
+$$
+ 18Y\le729c^5M_0\le25Y,\quad |729c^4M_1|\le10Y,\quad
+ 6Y\le729c^3M_2\le9Y.
+$$
+
+由于 $18\cdot6>10^2$，可得 $0<c^8D<Y^2$。再用 $V\le(d-c)^{15}$ 和 $4Y^3=cR^2$ 即得 $0<VD<1$，矛盾。故每组至多 20 行。由[各层求和](Erdos699/CubicMinorCount.lean)和[全部下标的合并估计](Erdos699/Density.lean)得到
+
+$$
+ N\ge2^{5304}\quad\Longrightarrow\quad E(N)^{26}\le1472064^{26}N^5.
+$$
+
+该结论只给出例外行的数量上界。[另一份公开手稿](https://github.com/techno-optimist/erdos-frontier-atlas/blob/362293db4abfcb2fae1de5ec56234acab7062928/experiments/codex-699-surfaces-20261214/README.md) 讨论了更小的候选行指数，以上 Lean 证明不依赖该手稿。
 
 ### 任意有理斜率与三分之一附近的完整区间
 
@@ -290,6 +323,10 @@ $$
 所以 $WA$ 中由 $p>i$ 组成的部分整除 $X$。其余每个素数对 $W,A$ 分别贡献至多 $n$，消去 $W$ 即得估计。取 $k=\lfloor i/2\rfloor$，结合切比雪夫素数计数上界可得随 $i$ 增大的反例必须有 $n/i$ 有界。弱素数定理保证此时充分大的 $n$ 在 $(n-i,n]$ 内有素数，产生矛盾。
 
 ## 尚未完整形式化的研究笔记
+
+* [第四列起的统一有限范围](research/FiniteRows.md) 汇总已有 Lean 定理、纸笔推导和独立整数程序。计算只涉及 $i\ge4$ 且 $n<2^{16\,000\,000}$ 的范围，未转成完整的 Lean 证明。
+* [第六列](research/SixSpectral.md)、[位置限制](research/SixPositions.md) 与[第七列](research/SevenSpectral.md) 分开列出有限计算和依赖外部预印本的部分。[五组素数幂比较](Erdos699/SixPositionCaps.lean) 已由 Lean 核验。
+* [三阶的另一种计数尝试](research/CubicCountNineFiftieths.md) 是待复核的纸笔草稿。上面的 $5/26$ 定理没有引用该草稿。
 
 * [第四列的多项式重数](research/QuarticObstruction.md) 给出三个位置的指数限制，配有独立的整数与有理数运算检查。
 * [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。两列的无穷段仍在 Lean 的待证范围内。

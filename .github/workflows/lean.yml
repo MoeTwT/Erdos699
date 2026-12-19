@@ -106,3 +106,6 @@ jobs:
         run: |
           python3 -I -B research/verify_quartic.py
           python3 -I -B research/verify_nine_spectral.py
+      - name: Check the separate index-six multiplicities and rational constants
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('research/verify_six_positions.py') != ''
+        run: python3 -I -B research/verify_six_positions.py
