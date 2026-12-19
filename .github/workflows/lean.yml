@@ -68,3 +68,7 @@ jobs:
         run: python3 -I -B scripts/verify_nine.py Erdos699
       - name: Cross-check the necessary row congruences for columns four and five
         run: python3 -I -B scripts/verify_row.py Erdos699
+      - name: Cross-check the necessary row congruences for columns six through eight
+        run: |
+          python3 -I -B scripts/verify_six.py Erdos699
+          python3 -I -B scripts/verify_eight.py Erdos699

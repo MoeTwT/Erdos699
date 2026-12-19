@@ -84,7 +84,7 @@ theorem usable {x i e f : ℕ} (hi : i = 4 ∨ i = 5)
     rw [hk5, hi']
     exact (show 5 ∣ extra 5 by decide).mul_right _ |>.mul_right _
 
-private theorem support {n i j t a q B : ℕ} (hij : i < j) (hj : j ≤ n/2)
+theorem support {n i j t a q B : ℕ} (hij : i < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j))
     (ht : t < i) (hs : allowed (n-t) i B) (hB : 0 < B) :
     n-t ∣ B * ∏ s ∈ range (t+1), Nat.dist (q*(j-s)) (a*(n-t)) := by

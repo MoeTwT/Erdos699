@@ -8,6 +8,8 @@
 
 **已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。两个结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
 
+**所有平方自由行都满足原命题。** 更一般地，任何反例均要求某个素数 $p<i$ 满足 $p\le13$ 和 $p^2\mid n$，而且若选出的 $p>7$，还必须有 $p^{46}\mid n$。见 [统一结论](Erdos699/Reduction.lean) 和 [各列的证明](research/SixMethod.md)。
+
 ## 剩余范围
 
 [等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
@@ -19,8 +21,10 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
+| $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
 | $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
+| $i=6$ 的反例必须有 $8,27,25$ 中至少一个整除 $n$。$i=7$ 时对应 $4,9,25$，$i=8$ 时对应 $4,9,25,49$ | [RowSixPowers](Erdos699/RowSixPowers.lean)、[RowEightPowers](Erdos699/RowEightPowers.lean) 和 [证明过程](research/SixMethod.md) |
 | $n\ge2^{1024}$ 时，$i=4,5,6,7,8,9,14$ 分别有对反例中 $j$ 的幂次下界，其中 $i=14$ 要求 $n^8<j^9$ | [EdgePowers](Erdos699/EdgePowers.lean) 和 [七个界](research/EdgeMethod.md) |
 | $i=10$ 的全部合法三元组 | [TenColumn](Erdos699/TenColumn.lean)、[TenRamp](Erdos699/TenRamp.lean)、[TenHigh](Erdos699/TenHigh.lean) 和 [证明过程](research/TenMethod.md) |
 | $i=12,15$ 的全部合法三元组，另有 $i=14, n<16384$ | [SlotColumns](Erdos699/SlotColumns.lean)、[SlotEarly](Erdos699/SlotEarly.lean) 和 [SlotHigh](Erdos699/SlotHigh.lean) |
@@ -33,8 +37,8 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
-| $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean) 和 [CubicHessianDescent](Erdos699/CubicHessianDescent.lean) |
-| $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge11$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicMiddleSeven](Erdos699/CubicMiddleSeven.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
+| $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean)、[CubicHessianDescent](Erdos699/CubicHessianDescent.lean)、[奇素数幂下降](Erdos699/CubicHessianPrimes.lean) 和 [证明过程](research/CubicHessian.md) |
+| $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge23$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelCover](Erdos699/CubicLabelCover.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
 | $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $1232g^4<27n$。每个奇因子 $u\mid n$ 还满足 $6272u^4<27n$ | [CubicThreeQ](Erdos699/CubicThreeQ.lean)、[CubicStrong](Erdos699/CubicStrong.lean)、[CubicTwist](Erdos699/CubicTwist.lean)、[CubicStrongBound](Erdos699/CubicStrongBound.lean) 和 [证明过程](research/CubicLattice.md) |
 | $i=3$ 的反例给出一条整系数椭圆曲线，判别式含有高次二幂，且 $0<2^{19}c_6^2<c_4^3$ | [CubicConductor](Erdos699/CubicConductor.lean)。[另附的导子与曲线表分析](research/CubicConductor.md) 使用外部结果，未计入 Lean 结论 |
@@ -287,6 +291,8 @@ python3 -I -B scripts/verify_ten.py Erdos699
 python3 -I -B scripts/verify_edge.py Erdos699
 python3 -I -B scripts/verify_nine.py Erdos699
 python3 -I -B scripts/verify_row.py Erdos699
+python3 -I -B scripts/verify_six.py Erdos699
+python3 -I -B scripts/verify_eight.py Erdos699
 python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
