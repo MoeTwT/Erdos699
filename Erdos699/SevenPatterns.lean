@@ -1,17 +1,17 @@
 module
 
 public import Erdos699.SevenFour
-public import Erdos699.SevenJetPositions
+public import Erdos699.SevenConsecutive
 public import Erdos699.SevenInitial
 
 /-!
-# The six remaining residue triples in column seven
+# The five remaining residue triples in column seven
 
 The maximal powers of 2, 3 and 5 exceed the cube root of the row.
 Consequently the offsets are determined already by reduction modulo
 8, 9 and 25. The six interpolation exclusions remove every ordering
 of {0,1,3}. The three largest prime powers divide the first three
-consecutive factors in some order.
+consecutive factors. The order (0,1,2) is also excluded.
 -/
 
 @[expose] public section
@@ -21,9 +21,9 @@ open Peaks Peaks.Slots Finset
 set_option exponentiation.threshold 1000000
 
 def tags : Finset (ℕ × ℕ × ℕ) :=
-  {(0,1,2), (0,2,1), (1,0,2), (1,2,0), (2,0,1), (2,1,0)}
+  {(0,2,1), (1,0,2), (1,2,0), (2,0,1), (2,1,0)}
 
-theorem tags_card : tags.card = 6 := by decide +kernel
+theorem tags_card : tags.card = 5 := by decide +kernel
 
 theorem tag_shape {a b c : ℕ} (h : (a,b,c) ∈ tags) :
     ({a,b,c} : Finset ℕ) = {0,1,2} := by
@@ -32,15 +32,16 @@ theorem tag_shape {a b c : ℕ} (h : (a,b,c) ∈ tags) :
 
 private theorem tag_of_distinct {a b c : ℕ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hs : a+b+c ≤ 4) (ho : (a,b,c) ≠ (3,1,0) ∧ (a,b,c) ≠ (3,0,1) ∧
-      (a,b,c) ≠ (1,3,0) ∧ (a,b,c) ≠ (1,0,3) ∧ (a,b,c) ≠ (0,3,1) ∧ (a,b,c) ≠ (0,1,3)) :
+      (a,b,c) ≠ (1,3,0) ∧ (a,b,c) ≠ (1,0,3) ∧ (a,b,c) ≠ (0,3,1) ∧ (a,b,c) ≠ (0,1,3))
+    (hne : (a,b,c) ≠ (0,1,2)) :
     (a,b,c) ∈ tags := by
   have check : ∀ x y z : Fin 5, x.val ≠ y.val → x.val ≠ z.val → y.val ≠ z.val →
       x.val+y.val+z.val ≤ 4 →
       ((x.val,y.val,z.val) ≠ (3,1,0) ∧ (x.val,y.val,z.val) ≠ (3,0,1) ∧
        (x.val,y.val,z.val) ≠ (1,3,0) ∧ (x.val,y.val,z.val) ≠ (1,0,3) ∧
        (x.val,y.val,z.val) ≠ (0,3,1) ∧ (x.val,y.val,z.val) ≠ (0,1,3)) →
-      (x.val,y.val,z.val) ∈ tags := by decide +kernel
-  exact check ⟨a,by omega⟩ ⟨b,by omega⟩ ⟨c,by omega⟩ hab hac hbc hs ho
+      (x.val,y.val,z.val) ≠ (0,1,2) → (x.val,y.val,z.val) ∈ tags := by decide +kernel
+  exact check ⟨a,by omega⟩ ⟨b,by omega⟩ ⟨c,by omega⟩ hab hac hbc hs ho hne
 
 theorem lock_offset {n j p d t B X : ℕ} (hn : 7 < n) (hp : p.Prime)
     (ht : t < 7) (hq : 7 ≤ p^d) (hs : (p^d)^B ≤ X)
@@ -75,7 +76,8 @@ theorem pattern {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
   have e5 : n % 25 = pos 5 := lock_offset (j := j) (B := 3) (d := 2) hn' (by decide : Nat.Prime 5)
     (ht 5) (by decide) (le_trans (by decide +kernel) hn) h5 (hd 5)
   have ho := ordered_exclusions hn hij hj hbad ht hd
+  have hne := exclude012 hn hij hj hbad ht hd e2 e3 e5
   rw [e2,e3,e5]
-  exact ⟨tag_of_distinct h23 h25 h35 hsum ho,hd 2,hd 3,hd 5⟩
+  exact ⟨tag_of_distinct h23 h25 h35 hsum ho hne,hd 2,hd 3,hd 5⟩
 
 end Erdos699.Seven

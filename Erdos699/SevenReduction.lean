@@ -39,6 +39,11 @@ theorem outside {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 ∉ cla
   by_contra hb
   exact h (residue ⟨j,hij,hj,hb⟩)
 
+/-- The ordered offsets (0,1,2) correspond to this entire residue class. -/
+theorem residue352 {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 = 352) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
+  outside hij hj (by rw [h]; decide +kernel)
+
 theorem outside_high {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
     (h : (n % 2^100000,n % 3^100000,n % 5^100000) ∉ tags) :
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by

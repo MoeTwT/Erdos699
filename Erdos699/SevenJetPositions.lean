@@ -22,7 +22,7 @@ open Peaks Peaks.Slots Finset
 
 set_option exponentiation.threshold 1000000
 
-private theorem three_terms (n : ℕ) (pos m : ℕ → ℕ) :
+theorem three_terms (n : ℕ) (pos m : ℕ → ℕ) :
     (∑ p ∈ indices 7, m (pos p) * Ten.level n 7 p) =
       m (pos 2) * Ten.level n 7 2 + m (pos 3) * Ten.level n 7 3 +
       m (pos 5) * Ten.level n 7 5 := by

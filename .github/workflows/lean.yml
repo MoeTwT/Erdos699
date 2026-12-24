@@ -101,7 +101,13 @@ jobs:
           python3 -I -B scripts/verify_seven_jets.py Erdos699
           python3 -I -B scripts/verify_seven_skew.py Erdos699
           python3 -I -B scripts/verify_seven_ap.py Erdos699
-      - name: Check arithmetic in the separate note on the six remaining permutations
+      - name: Check the square bounds, interpolation and upper bound for offsets (0,1,2)
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_012.py') != ''
+        run: |
+          python3 -I -B scripts/verify_seven_squares.py Erdos699
+          python3 -I -B scripts/verify_seven_012.py Erdos699
+          python3 -I -B scripts/verify_seven_caps012.py Erdos699
+      - name: Check the earlier estimates for all six permutations
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_ap_barrier.py') != ''
         run: python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
       - name: Cross-check the seven edge estimates
