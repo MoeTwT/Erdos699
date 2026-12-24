@@ -37,11 +37,13 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
-| $i=3$ 的反例中，每个奇因子 $u\mid n$ 都满足 $9088u^4<27n$。归一化二元三次式的判别式 $e\ge229$，其奇部至少为 71 | [CubicHessian](Erdos699/CubicHessian.lean)、[CubicHessianDescent](Erdos699/CubicHessianDescent.lean)、[奇素数幂下降](Erdos699/CubicHessianPrimes.lean) 和 [证明过程](research/CubicHessian.md) |
+| $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $13392g^4<27n$，每个奇因子 $u\mid n$ 都满足 $16256u^4<27n$。若 $2^t\mid j$，则 $80(2^t)^6u^3<81n$ | [判别式界](Erdos699/CubicHessianLow.lean)、[二进赋值](Erdos699/CubicOrderBoundary.lean) 和[证明过程](research/CubicShifted.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
+| 三阶反例的移位商 $V/Y$ 不可能是有理数的立方。$D=\gcd(n,j^2-1)$ 满足 $80D^3<243n$，若 $3\nmid n-1$ 则 $16D^3<3n$ | [非立方证明](Erdos699/CubicShiftedCube.lean) 和[公因数界](Erdos699/CubicShiftedBound.lean) |
 | 令 $D=\gcd(n,j^2-1)$，三阶反例必须有 $4DB^2<3n$。若 $3\nmid n-1$ 则 $4DB^2<n$。若 $2Bj(n-j)=(n-1)(n-2)$ 则每个素数幂 $P\mid B$ 都满足 $P^5<n+4B^4$ | [CubicLabelGCD](Erdos699/CubicLabelGCD.lean) 和 [CubicLabelFifth](Erdos699/CubicLabelFifth.lean) |
-| 在三阶反例中，令 $g=\gcd(n,j)$。存在正整数 $H,X,C,t,D$ 满足 $n=2gH$、$X^3=CH^2+3t^2$、$D^2=CX+9t^2$、$XD=3t^2g+CH$ 及 $X^2<DH$ | [联立平方条件](Erdos699/CubicSquarePair.lean) 与[附加不等式下的余数界](Erdos699/CubicCoverConvergent.lean)，另附[连分数推论草稿](research/CubicCoverConvergent.md) |
-| 三阶反例中若归一化判别式 $e<568$，则 $4\mid\gcd(n,j)$，且 $e=229$ 或 $469$。若 $n/\gcd(n,j)=2^a$，两者分别要求 $a\equiv0,1\pmod3$ | [小判别式剩余类](Erdos699/CubicHessianResidue.lean)、[推导](research/CubicHessianSupport.md) 与[剩余障碍](research/CubicHessianResidue.md) |
+| 三阶反例中 $R=9j^4\bmod(2n)$ 满足 $0<8R<9n$，且 $R$ 等于一个显式多项式模 $(n/2)^2$ 的余数 | [余数恒等式](Erdos699/CubicFourthRemainder.lean) 和[模平方条件](Erdos699/CubicRowResidue.lean) |
+| 在三阶反例中，令 $g=\gcd(n,j)$。存在正整数 $H,X,C,t,D$ 满足 $n=2gH$、$X^3=CH^2+3t^2$、$D^2=CX+9t^2$、$XD=3t^2g+CH$ 及 $X^2<DH$ | [联立平方条件](Erdos699/CubicSquarePair.lean) 和[连分数收敛分数](Erdos699/CubicSharpResidue.lean) |
+| 三阶反例的归一化判别式 $e\ge837$，在 $1016$ 以下只剩 $837,961$。对一切 $k\ge0$ 排除 $568\cdot4^k$，判别式的奇部只能等于 $79$ 或至少为 $127$ | [单位分解与全指数筛选](research/CubicUnits.md)、[奇部分类](Erdos699/CubicDyadicClasses.lean) 和[综合结论](Erdos699/CubicHessianLow.lean) |
 | 若 $e=2^h p^s w^6$，其中 $p>3$ 为素数，$w$ 与 6 互素，则 $p\ge29$ 且 $6\nmid s$。若 $s$ 为奇数，还有 $p\ge71$。对特定平方类还可限制平方因子的素因数 | [单素数条件](Erdos699/CubicHessianOnePrime.lean)、[平方类的素因数](Erdos699/CubicHessianSupport.lean)、[素数平方类](Erdos699/CubicHessianOddClass.lean) 和[推导](research/CubicHessianClasses.md) |
 | 三阶判别式可消去与 6 互素的六次幂及满足惰性条件的平方。若 $e=z^2$ 则 $z$ 有因子 $r=u^2+27v^2\ge31$，其中 $u,v>0$ | [CubicHessianMinimum](Erdos699/CubicHessianMinimum.lean)、[CubicHessianCore](Erdos699/CubicHessianCore.lean) 和 [证明过程](research/CubicHessianFurther.md) |
 | $i=3$ 的反例中，对每个 $D\mid n$ 和自然数 $z$，有 $D^3\le27648(\lvert j-zD\rvert+2)^6n$ | [CubicSlopeConics](Erdos699/CubicSlopeConics.lean) 和 [CubicSlopeGCD](Erdos699/CubicSlopeGCD.lean) |
@@ -366,6 +368,8 @@ scripts/verify.sh --require-solution
 最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 会为每个有证明的源码模块单独启动 `leanchecker`，避开 Lean 4.36 在一次重放多个模块时出现的进程崩溃。根模块只包含导入。审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
 
 ## 来源和范围
+
+[七个仓库的交叉核查](research/RepositoryReview.md)列出所读版本、借鉴的思路和各项结果的适用范围。
 
 * [Open Math Agents 的 R3](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.lean)、[全体大指标证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.H2.R2.lean) 与[四倍范围证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/proofs/Erdos699.erdos_699.R3.H1.lean) 提供了素数区间、进位估计和相邻区间核验方法。这里移植了无条件证明，重做了十二倍范围和第 29 列的证书。各文件保留作者署名，见 [Apache 2.0](LICENSES/Apache-2.0.txt) 和 [上游 NOTICE](LICENSES/OpenMathAgents-NOTICE.txt)。
 * [Plasma AI 三阶余数分类](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups) 给出了三个类别均非空的结论。这里对两个外侧类别使用上面的乘积恒等式。

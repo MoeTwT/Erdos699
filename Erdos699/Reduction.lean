@@ -21,6 +21,12 @@ public import Erdos699.CubicFifths
 public import Erdos699.TenColumn
 public import Erdos699.SixPositionCaps
 public import Erdos699.CubicLabelGCD
+public import Erdos699.CubicShiftedBound
+public import Erdos699.CubicOrderBoundary
+public import Erdos699.CubicRowResidue
+public import Erdos699.CubicHessianLow
+public import Erdos699.CubicFourthRemainder
+public import Erdos699.CubicDyadicSquare
 public import Erdos699.CubicHessianOnePrime
 public import Erdos699.CubicHessianOddClass
 public import Erdos699.CubicHessianResidue
@@ -64,6 +70,23 @@ def CubicRestrictions (n j : ℕ) : Prop :=
   (let B := ((n-2)/2).gcd (j-1)
    let D := n.gcd (j^2-1)
    4*D*B^2 < 3*n ∧ (¬3 ∣ n-1 → 4*D*B^2 < n)) ∧
+  (let D := n.gcd (j^2-1)
+   80*D^3 < 243*n ∧ (¬3 ∣ n-1 → 16*D^3 < 3*n)) ∧
+  (let B := ((n-2)/2).gcd (j-1)
+   ∃ L K Y V, Erdos699I3.Shifted.Data n j B L K Y V ∧
+     ∀ a b : ℕ, 0 < a → 0 < b → V*b^3 ≠ Y*a^3) ∧
+  (∀ t u : ℕ, 2^t ∣ j → u ∣ n → Odd u → 80*(2^t)^6*u^3 < 81*n) ∧
+  (∀ s : ℕ, 2^s ∣ (j-1)*(n-j-1) → 2*2^s < 9*((n-2)/2).gcd (j-1) ∧
+    16*(2^s)^3 < 243*n) ∧
+  (let m := n/2
+   let R := 9*j^4 % (2*n)
+   (9*j^4+9*m*j^2*(j-1)*(5*j+1)) % (m^2) = R ∧
+     0 < R ∧ 8*R < 9*n ∧ (n.gcd j)^3 ∣ R ∧ 18*(j*(n-j))^2 < n*(n-1)^2*R) ∧
+  (let R := (9*j^4) % (2*n)
+   let G := n.gcd j
+   8*R < 9*n ∧ 9*(j*(n-j)) < 2*n*R ∧ n*R < 9*(j*(n-j)) ∧ G^3 ∣ R ∧
+     (2 ≤ G → (18*j^4) % (n*G^2) = 2*R) ∧
+     (n-1)^2*R*(n-2)+18*(j*(n-j))^2 = 9*n*(n-1)*(j*(n-j))) ∧
   (let M := (n-2)/2
    let B := M.gcd (j-1)
    let G := n.gcd j
@@ -76,11 +99,12 @@ def CubicRestrictions (n j : ℕ) : Prop :=
     2*B*(j*(n-j))=(n-1)*(n-2) → B^7 < n) ∧
   (∃ (a d e : ℕ) (f : Erdos699I3.Hessian.Binary),
     (d=1 ∨ d=3) ∧ n=n.gcd j*d*2^a ∧ 36 ≤ a ∧ f.disc=e ∧ f.Nonzero ∧ Odd f.c ∧
-    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ 229 ≤ e ∧ (Odd (n.gcd j) → 568 ≤ e) ∧
-    16*e*(n.gcd j*d)^4 < 27*n ∧
-    ∀ u : ℕ, u ∣ n → Odd u → 9088*u^4 < 27*n) ∧
+    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ Erdos699I3.Hessian.OddParts e ∧
+    837 ≤ e ∧
+    (e < 1016 → Erdos699I3.Hessian.Low e) ∧ (Odd (n.gcd j) → 1016 ≤ e) ∧
+    16*e*(n.gcd j*d)^4 < 27*n ∧ 13392*(n.gcd j)^4 < 27*n ∧
+    ∀ u : ℕ, u ∣ n → Odd u → 16256*u^4 < 27*n) ∧
   Erdos699I3.thirdCurve n j ≠ 0 ∧
-  1232 * (n.gcd j)^4 < 27 * n ∧
   (∃ N X C q : ℕ, n = n.gcd j*N ∧ N ∣ 3*2^n.factorization 2 ∧
     Odd X ∧ Erdos699I3.Cover.Data (n.gcd j) N X C q ∧ 3 ∣ q ∧
     16*C*(n.gcd j)^4 < 27*n ∧ 77 ≤ C ∧ (Odd (n.gcd j) → 392 ≤ C) ∧
@@ -132,12 +156,17 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     Erdos699I3.i3_center hj hn h, Erdos699I3.i3_three_primes hj hn h,
     Erdos699I3.i3_middle_forty_one hj hn h,
     Erdos699I3.i3_middle_gcd hj hn h,
+    Erdos699I3.i3_shifted_bound hj hn h,
+    Erdos699I3.i3_shifted_profile hj hn h,
+    fun _ u ht hu ho => ((Erdos699I3.i3_column_boundary hj hn h ht).2.2.2 u hu ho).1,
+    fun _ hs => ⟨(Erdos699I3.i3_shift_order hj hn h hs).1, (Erdos699I3.i3_shift_order hj hn h hs).2.1⟩,
+    Erdos699I3.i3_row_residue hj hn h,
+    Erdos699I3.i3_fourth_remainder hj hn h,
     Erdos699I3.i3_middle_scale hj hn h,
     fun _ _ _ => Erdos699I3.i3_middle_fifth hj hn h,
     fun _ _ _ => Erdos699I3.i3_middle_seventh hj hn h,
-    Erdos699I3.i3_hessian_profile hj hn h,
+    Erdos699I3.i3_hessian_low hj hn h,
     Erdos699I3.i3_not_third_curve hj hn h,
-    (Erdos699I3.i3_twist_bounds hj hn h).1,
     Erdos699I3.i3_strong_profile hj hn h,
     fun _ _ => Erdos699I3.i3_scaled_mordell hj hn h,
     Erdos699I3.i3_third_slope hj hn h,
