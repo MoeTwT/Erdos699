@@ -42,10 +42,10 @@ private theorem common_power {n j a d : ℕ} (hn : 0 < n) (hj : 0 < j)
   exact row_choose hn hj
 
 private theorem common_size {n H a : ℕ} (hr : n=H*2^a)
-    (hl : 16256*H^4 < 27*n) : 16256*n^3 < 27*(2^a)^4 := by
+    (hl : 24144*H^4 < 27*n) : 24144*n^3 < 27*(2^a)^4 := by
   apply Nat.lt_of_mul_lt_mul_left (a:=n)
   calc
-    n*(16256*n^3) = 16256*H^4*(2^a)^4 := by rw [hr]; ring
+    n*(24144*n^3) = 24144*H^4*(2^a)^4 := by rw [hr]; ring
     _ < 27*n*(2^a)^4 := Nat.mul_lt_mul_of_pos_right hl (by positivity)
     _ = _ := by ring
 
@@ -78,10 +78,10 @@ The last bound is simultaneous over all powers of two dividing j. -/
 theorem i3_common_power {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
     (hg : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd (n.choose 3) (n.choose j) → p = 2) :
     ∃ a : ℕ, 53 ≤ a ∧ 2^a ∣ n ∧ 2^a ∣ Nat.gcd (n.choose 3) (n.choose j) ∧
-      16256*n^3 < 27*(2^a)^4 ∧
+      24144*n^3 < 27*(2^a)^4 ∧
       ∀ t : ℕ, 2^t ∣ j → 80*(2^t)^3*n^2 < 81*(2^a)^3 ∧
         t+45 ≤ a ∧ 2^(t+53) ∣ n ∧ 2^(2*t+45) ∣ n := by
-  obtain ⟨a,d,e,f,hd,hr,-,-,-,-,-,-,-,-,-,-,-,-,hl,-⟩ := i3_hessian_floor hj hjn hg
+  obtain ⟨a,d,e,f,hd,hr,-,-,-,-,-,-,-,-,-,-,-,-,-,-,hl,-⟩ := i3_hessian_floor hj hjn hg
   have hn := (i3_frontier hj hjn hg).2
   have hb := common_size hr hl
   obtain ⟨hpow,hdiv⟩ := common_power (by omega) (by omega) hr
@@ -108,7 +108,7 @@ theorem i3_common_power {n j : ℕ} (hj : 3 < j) (hjn : 2*j ≤ n)
 
 /-- A direct test for the original prime threshold, without auxiliary variables. -/
 theorem i3_gcd_test {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n/2)
-    (h : 27*(Nat.gcd (n.choose 3) (n.choose j))^4 ≤ 16256*n^3 ∨
+    (h : 27*(Nat.gcd (n.choose 3) (n.choose j))^4 ≤ 24144*n^3 ∨
       ¬ 2^53 ∣ Nat.gcd (n.choose 3) (n.choose j) ∨
       ∃ t : ℕ, 2^t ∣ j ∧ (¬2^(t+53) ∣ n ∨ ¬2^(2*t+45) ∣ n ∨
         ¬2^(t+45) ∣ Nat.gcd (n.choose 3) (n.choose j))) :

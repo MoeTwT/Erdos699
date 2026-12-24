@@ -57,12 +57,12 @@ private theorem shift_valid (f : Binary) (hf : f.Valid) (t : ℤ) :
 
 private theorem remove_one (f : Binary) {w e : ℤ} (hw : w ≠ 0)
     (hd : f.disc = e*w^2) (hf : f.Valid) (ha : w^2 ∣ f.a) (hb : w ∣ f.b) :
-    ∃ g : Binary, g.Valid ∧ g.disc = e := by
+    ∃ g : Binary, g.Valid ∧ g.disc = e ∧ g.d = w*f.d := by
   obtain ⟨hc,h8,hn⟩ := hf
   obtain ⟨a,ha⟩ := ha
   obtain ⟨b,hb⟩ := hb
   let g : Binary := ⟨a,b,f.c,w*f.d⟩
-  refine ⟨g,⟨hc,h8.mul_left _,?_⟩,?_⟩
+  refine ⟨g,⟨hc,h8.mul_left _,?_⟩,?_,rfl⟩
   · intro u v h hv
     apply hn u (w*v) (h.imp_right (mul_ne_zero hw))
     simp only [eval,g,ha,hb] at hv ⊢
@@ -122,8 +122,9 @@ private theorem triple (f : Binary) (hf : f.Valid) {p e : ℤ} (hp : Prime p)
     apply hd'.dvd_of_dvd_mul_right
     rw [show 9*r.a*r.d=r.b*r.c-r.B by unfold B; ring]
     exact dvd_sub (hb.mul_right _) hrB
-  exact r.remove_one hp.ne_zero hrdsc (f.shift_valid hf t)
+  obtain ⟨g,hg,hgd,-⟩ := r.remove_one hp.ne_zero hrdsc (f.shift_valid hf t)
     (r.lift_triple hp h3 hd' hrdsc he ha hb hrc) hb
+  exact ⟨g,hg,hgd⟩
 
 
 private theorem lift_wild (f : Binary) {e : ℤ} (hd : IsCoprime 3 f.d)
@@ -162,7 +163,7 @@ private theorem lift_wild (f : Binary) {e : ℤ} (hd : IsCoprime 3 f.d)
 
 private theorem wild (f : Binary) (hf : f.Valid) {e : ℕ} (hd : ¬ (3:ℤ) ∣ f.d)
     (hdsc : f.disc = (e:ℤ)*3^2) (he : 81 ∣ e) (hC : 3 ∣ f.C) :
-    ∃ g : Binary, g.Valid ∧ g.disc = e := by
+    ∃ g : Binary, g.Valid ∧ g.disc = e ∧ g.d = 3*f.d := by
   have hdu : IsCoprime 3 f.d := coprime_of_prime Nat.prime_three hd
   have hc : 3 ∣ f.c := by
     apply Int.prime_three.dvd_of_dvd_pow (n := 2)
@@ -202,8 +203,9 @@ private theorem wild (f : Binary) (hf : f.Valid) {e : ℕ} (hd : ¬ (3:ℤ) ∣ 
     exact dvd_add hc (dvd_mul_right _ _)
   have hrdsc : r.disc=(e:ℤ)*3^2 := by simp [r,change_disc,hdsc]
   have hd' : IsCoprime 3 r.d := by rwa [hrd]
-  exact r.remove_one (by decide : (3:ℤ) ≠ 0) hrdsc (f.shift_valid hf t)
+  obtain ⟨g,hg,hgd,hgt⟩ := r.remove_one (by decide : (3:ℤ) ≠ 0) hrdsc (f.shift_valid hf t)
     (r.lift_wild hd' hrdsc (by exact_mod_cast he) hra hrb hrc) hrb
+  exact ⟨g,hg,hgd,by rwa [hrd] at hgt⟩
 
 private theorem unit_case (f : Binary) (hf : f.Valid) {p e : ℕ} (hp : p.Prime)
     (hl : 2 < p) (hd : ¬ (p:ℤ) ∣ f.d ∨ ¬ (p:ℤ) ∣ f.C)
@@ -213,7 +215,8 @@ private theorem unit_case (f : Binary) (hf : f.Valid) {p e : ℕ} (hp : p.Prime)
   · have hnd := hd.resolve_right (not_not.mpr hC)
     by_cases hp3 : p=3
     · subst p
-      exact f.wild hf hnd hdsc (he3 rfl) hC
+      obtain ⟨g,hg,hgd,-⟩ := f.wild hf hnd hdsc (he3 rfl) hC
+      exact ⟨g,hg,hgd⟩
     exact f.triple hf (Nat.prime_iff_prime_int.mp hp) (coprime_three hp (by omega))
       (coprime_of_prime hp hnd) hdsc (by exact_mod_cast he) hC
   obtain ⟨g,hg,hc,h8,hn,_⟩ := f.descend hp.pos hdsc hm

@@ -40,12 +40,12 @@ Shaik 证明了 $16(n-1)^3\le27B^4$，对所有 $3<j\le n/2$ 都成立。
 下面的[新推论](../Erdos699/CubicCommonPower.lean)只对假设的三阶反例使用判别式界。
 它不以外部搜索、外部定理或素数表为前提。
 
-[归一化](../Erdos699/CubicHessianFloor.lean)给出 $n=Gd\,2^a$ 和 $16256(Gd)^4<27n$。
+[归一化](../Erdos699/CubicHessianFloor.lean)给出 $n=Gd\,2^a$ 和 $24144(Gd)^4<27n$。
 由 $n\mid j\binom nj$，约去 $G$ 后有 $n/G\mid\binom nj$。
 又 $n\mid 3\binom n3$，所以同一个 $2^a$ 同时整除 $n$ 和 $B$，并且
 
 $$
-16256n^3<27(2^a)^4\le27B^4.
+24144n^3<27(2^a)^4\le27B^4.
 $$
 
 用已证的 $n>10^{20}$ 得 $a\ge53$。再写 $G=2^s v$，$v$ 为奇数。

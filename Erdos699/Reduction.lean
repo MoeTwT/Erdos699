@@ -25,6 +25,14 @@ public import Erdos699.CubicShiftedBound
 public import Erdos699.CubicOrderBoundary
 public import Erdos699.CubicRowResidue
 public import Erdos699.CubicHessianFloor
+public import Erdos699.CubicMarkedFamilies
+public import Erdos699.CubicSixthRoot
+public import Erdos699.CubicSixthResidue
+public import Erdos699.CubicSixthContent
+public import Erdos699.CubicShiftedResidue
+public import Erdos699.CubicDiscriminantGCD
+public import Erdos699.CubicSquareMiddle
+public import Erdos699.CubicMiddleGCD
 public import Erdos699.CubicCommonPower
 public import Erdos699.CubicFourthRemainder
 public import Erdos699.CubicDyadicSquare
@@ -100,14 +108,16 @@ def CubicRestrictions (n j : ℕ) : Prop :=
     2*B*(j*(n-j))=(n-1)*(n-2) → B^7 < n) ∧
   (∃ (a d e : ℕ) (f : Erdos699I3.Hessian.Binary),
     (d=1 ∨ d=3) ∧ n=n.gcd j*d*2^a ∧ 36 ≤ a ∧ f.disc=e ∧ f.Nonzero ∧ Odd f.c ∧
-    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ 1016 ≤ e ∧
+    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ 1509 ≤ e ∧
     Erdos699I3.Hessian.DyadicLower e ∧ Erdos699I3.Hessian.OddFloor e ∧
     Erdos699I3.Hessian.ByParity (n.gcd j) e ∧
     (∀ k r : ℕ, e ≠ 229*4^k*5^r) ∧
-    16*e*(n.gcd j*d)^4 < 27*n ∧ 16256*(n.gcd j*d)^4 < 27*n ∧ 16256*(n.gcd j)^4 < 27*n ∧
-    ∀ u : ℕ, u ∣ n → Odd u → 16256*u^4 < 27*n) ∧
+    (∃ p : ℕ, p.Prime ∧ 3 < p ∧ p ∣ e) ∧
+    Erdos699I3.Hessian.AvoidsFamilies e ∧
+    16*e*(n.gcd j*d)^4 < 27*n ∧ 24144*(n.gcd j*d)^4 < 27*n ∧ 24144*(n.gcd j)^4 < 27*n ∧
+    ∀ u : ℕ, u ∣ n → Odd u → 24144*u^4 < 27*n) ∧
   (∃ a : ℕ, 53 ≤ a ∧ 2^a ∣ n ∧ 2^a ∣ Nat.gcd (n.choose 3) (n.choose j) ∧
-    16256*n^3 < 27*(2^a)^4 ∧
+    24144*n^3 < 27*(2^a)^4 ∧
     ∀ t : ℕ, 2^t ∣ j → 80*(2^t)^3*n^2 < 81*(2^a)^3 ∧
       t+45 ≤ a ∧ 2^(t+53) ∣ n ∧ 2^(2*t+45) ∣ n) ∧
   Erdos699I3.thirdCurve n j ≠ 0 ∧

@@ -13,7 +13,7 @@ $$
  s\ge5,\quad s\equiv1,5\pmod6.
 $$
 
-因而必有 $e=1944w^2$。这只是必要条件。见 [CubicHessianSmooth.lean](../Erdos699/CubicHessianSmooth.lean) 的 `i3_hessian_smooth`。
+因而必有 $e=1944w^2$。进一步保留末项系数后，[两个指数方程的证明](CubicMarked.md)已经排除了这里的全部情形。见 [CubicHessianSmooth.lean](../Erdos699/CubicHessianSmooth.lean) 的 `i3_hessian_smooth`。
 
 首先，若 $3\nmid Z$，由平方因子下降可以把 $3$ 的指数降至零或一，与判别式奇部至少 $71$ 矛盾。故 $3\mid Z$。
 
