@@ -37,6 +37,7 @@
 | $n-2\le3j\le n+i+1$，包括 $j=\lfloor n/3\rfloor$ | [Third](Erdos699/Third.lean) |
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
+| 三阶反例中，$n$ 与两个二项式有共同因子 $2^a$，且 $a\ge53$，$16256n^3<27(2^a)^4$。若 $2^t\mid j$，则 $a\ge t+45$，$2^{t+53}\mid n$ 且 $2^{2t+45}\mid n$ | [直接的公共素因子判据](Erdos699/CubicCommonPower.lean) 和[推导与对照](research/RepositoryReview.md) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $16256g^4<27n$，每个奇因子 $u\mid n$ 都满足 $16256u^4<27n$。若 $2^t\mid j$，则 $80(2^t)^6u^3<81n$ | [判别式界](Erdos699/CubicHessianFloor.lean)、[二进赋值](Erdos699/CubicOrderBoundary.lean) 和[证明过程](research/CubicShifted.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
 | 三阶反例的移位商 $V/Y$ 不可能是有理数的立方。$D=\gcd(n,j^2-1)$ 满足 $80D^3<243n$，若 $3\nmid n-1$ 则 $16D^3<3n$ | [非立方证明](Erdos699/CubicShiftedCube.lean) 和[公因数界](Erdos699/CubicShiftedBound.lean) |
@@ -370,7 +371,7 @@ scripts/verify.sh --require-solution
 
 ## 来源和范围
 
-[七个仓库的交叉核查](research/RepositoryReview.md)列出所读版本、借鉴的思路和各项结果的适用范围。
+[十四个仓库的交叉核查](research/RepositoryReview.md)列出所读版本、借鉴的思路和各项结果的适用范围。
 
 * [Open Math Agents 的 R3](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.lean)、[全体大指标证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/reductions/Erdos699.erdos_699.R3.H2.R2.lean) 与[四倍范围证明](https://github.com/lefttosolve2/open-math-agents/blob/b94a8971a5434f521fdcedac635795a4a26832a1/proofs/Erdos699.erdos_699.R3.H1.lean) 提供了素数区间、进位估计和相邻区间核验方法。这里移植了无条件证明，重做了十二倍范围和第 29 列的证书。各文件保留作者署名，见 [Apache 2.0](LICENSES/Apache-2.0.txt) 和 [上游 NOTICE](LICENSES/OpenMathAgents-NOTICE.txt)。
 * [Plasma AI 三阶余数分类](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups) 给出了三个类别均非空的结论。这里对两个外侧类别使用上面的乘积恒等式。

@@ -17,3 +17,46 @@
 及[公开成果汇总](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims)。
 在本次查到的资料中，未发现对原命题的完整证明或反例。
 外部手稿、计算验证和本仓库在 Lean 中无条件证明的范围可能不同。
+
+## 扩展搜索
+
+同日用带连字符的 `erdos-699` 及题号描述又找到七项。下面区分原题所需的公共素因子、
+两项二项式的最大公因数，以及搜索程序报告的有限结论。
+
+| 仓库 | 交叉核查 |
+|---|---|
+| [arshad3e/erdos-699-index-3](https://github.com/arshad3e/erdos-699-index-3/blob/4aeea26a23bcfc5eeb54d11247fbb6c90242ed29/lean/Erdos699/Shape.lean) | Shaik 的 `gcd_bound` 对一般三阶下标成立，`shape` 限制反例行。作者[另行报告](https://github.com/arshad3e/erdos-699-index-3/blob/4aeea26a23bcfc5eeb54d11247fbb6c90242ed29/results/i3_lean_rows_3p3e24_SUMMARY.txt)搜索至 $3.3\cdot10^{24}$。我们核对了 18 段日志中的行数合计 13,370,396，未重跑搜索。受其行条件启发，下面直接推导同时整除三数的二次幂。 |
+| [rolottr/erdos-699-binomial-gcd](https://github.com/rolottr/erdos-699-binomial-gcd/tree/705854a60331a4473ab7fcef8b96ec779df2c1bb) | 核对了三阶中心区、参数三次曲线和 $4\nmid n$ 的证明范围。本项目已有[中心区定理](../Erdos699/CubicCenter.lean)和[整条三次曲线的排除](../Erdos699/CubicThreeCurve.lean)。其原题等价归约仍保留未覆盖部分。 |
+| [AIignment/erdos-699-general-proof](https://github.com/AIignment/erdos-699-general-proof/tree/4db1ec085508ba933614565c95965d64cb52ba30) | 尽管任务页标记完成，[组装稿正文](https://agi.alignment.id/api/v1/s/sub_a47e59e30e2c0c73)列出五项待证条件。[三阶稿](https://agi.alignment.id/api/v1/s/sub_d0dab42a78b0776e)仍保留多个分圆因子同时分拆的情形。[项目数据](https://agi.alignment.id/api/v1/p/erdos-699-general-proof)把这些提交列为自行验收。 |
+| [zpx320/erdos-699](https://github.com/zpx320/erdos-699/tree/fcc5e1a9ce9307a59f6701a2963b192e9bd5255b) | 有效有限性给出行号上界。旧稿的 Lean 定理把外部估计作为输入，尚未从头证明这些输入或排空界内所有可能的行。 |
+| [kingsgold/erdos-699-binomial-gcd](https://github.com/kingsgold/erdos-699-binomial-gcd/tree/b214274b9791bb09f49ad828542a715705c718f3) | 与截图中的同作者仓库不同。列出了多种计算证书和小下标限制，包括三阶反例要求 $2^{47}\mid n$。本项目已有[无行号上限的 $2^{54}\mid n$](../Erdos699/CubicFrontier.lean)。 |
+| [Beltran12138/erdos-699-i3](https://github.com/Beltran12138/erdos-699-i3/tree/f82375a5b747c17e5104e812624372191faf8904) | 三阶行号中的二次幂至少为常数乘 $n^{2/3}$，并报告了有限检验。文中的整除性猜想仍须证明。 |
+| [dcanter64/erdos-699](https://github.com/dcanter64/erdos-699/tree/625f4558d357047e710ab49bafdcff37cd821153) | 固定下标对的筛选、计算证书与部分未排除区域。各项有不同的依赖与上限。 |
+
+## 同时整除三个数的二次幂
+
+记 $B=\gcd(\binom n3,\binom nj)$，$G=\gcd(n,j)$。
+Shaik 证明了 $16(n-1)^3\le27B^4$，对所有 $3<j\le n/2$ 都成立。
+下面的[新推论](../Erdos699/CubicCommonPower.lean)只对假设的三阶反例使用判别式界。
+它不以外部搜索、外部定理或素数表为前提。
+
+[归一化](../Erdos699/CubicHessianFloor.lean)给出 $n=Gd\,2^a$ 和 $16256(Gd)^4<27n$。
+由 $n\mid j\binom nj$，约去 $G$ 后有 $n/G\mid\binom nj$。
+又 $n\mid 3\binom n3$，所以同一个 $2^a$ 同时整除 $n$ 和 $B$，并且
+
+$$
+16256n^3<27(2^a)^4\le27B^4.
+$$
+
+用已证的 $n>10^{20}$ 得 $a\ge53$。再写 $G=2^s v$，$v$ 为奇数。
+由于 $j/G$ 为奇数，任意 $2^t\mid j$ 都有 $t\le s$。
+将 $2^s\mid j$ 和奇因子 $vd\mid n$ 代入[移位商界](../Erdos699/CubicOrderBoundary.lean)，得
+$80(2^s)^6(vd)^3<81n$。两边乘以 $(2^a)^3$ 并约去 $n$ 后得到
+
+$$
+80(2^t)^3n^2\le80(2^s)^3n^2<81(2^a)^3.
+$$
+
+由 $80\cdot10^{40}>81\cdot2^{132}$ 可知 $a\ge t+45$。
+最后 $2^t\mid G$，故 $2^{t+53}\mid n$ 且 $2^{2t+45}\mid n$，同时 $2^{t+45}\mid B$。
+定理 `i3_gcd_test` 的结论直接给出门槛为 $3$ 的公共素因子，只需上述任一必要条件不成立。
