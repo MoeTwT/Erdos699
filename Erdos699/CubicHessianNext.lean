@@ -16,7 +16,7 @@ have been checked.
 namespace Erdos699I3.Hessian
 
 private def nextTest (e : ℕ) : Bool :=
-  decide (e%8=0 ∨ e%8=1 ∨ e%8=5) &&
+  decide (e%4=0 ∨ e%4=1) &&
   (List.range 32).any fun k => [1,2].any fun a =>
     let r := 4*k^3-27*e*a^2
     let p := r.sqrt
@@ -24,7 +24,7 @@ private def nextTest (e : ℕ) : Bool :=
       2^3+p ≠ 3*k*2 ∧ 3^3+p ≠ 3*k*3 ∧ 7^3 ≠ 3*k*7+p)
 
 private theorem Witness.next {e : ℕ} (w : Witness e) (hl : 568 ≤ e) (hu : e < 1016)
-    (hm : e%8=0 ∨ e%8=1 ∨ e%8=5) : nextTest e = true := by
+    (hm : e%4=0 ∨ e%4=1) : nextTest e = true := by
   obtain ⟨k,a,p,_,ha,hp,hke,heq,h3,h8,hr⟩ := w
   have hkl : k < 32 := by
     by_contra! ht
@@ -50,14 +50,24 @@ private theorem Witness.next {e : ℕ} (w : Witness e) (hl : 568 ≤ e) (hu : e 
 set_option maxHeartbeats 10000000 in
 set_option maxRecDepth 32000 in
 private theorem nextList : ((List.range 448).map (568+·)).filter nextTest =
-    [568,592,621,733,784,813,837,961,973] := by decide +kernel
+    [568,592,621,733,756,784,788,813,837,892,900,916,940,961,973] := by decide +kernel
+
+theorem Witness.four_range {e : ℕ} (w : Witness e) (hl : 568 ≤ e) (hm : e%8=4) :
+    756 ≤ e ∧ (e%16=12 → 892 ≤ e) := by
+  by_cases hu : e < 1016
+  · have hh : e ∈ ((List.range 448).map (568+·)).filter nextTest := List.mem_filter.mpr
+      ⟨List.mem_map.mpr ⟨e-568,List.mem_range.mpr (by omega),by omega⟩,w.next hl hu (by omega)⟩
+    rw [nextList] at hh
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hh
+    omega
+  omega
 
 theorem Binary.next_list (f : Binary) {a e : ℕ} (hv : f.Valid)
     (ht : f.d=-(2^a:ℤ)) (hd : f.disc=e) (w : Witness e) (hl : 568 ≤ e) (hu : e < 1016)
     (hm : e%8=0 ∨ e%8=1 ∨ e%8=5) (h8 : f.C%8=1) :
     e=568 ∨ e=621 ∨ e=733 ∨ e=813 ∨ e=837 ∨ e=961 ∨ e=973 := by
   have hh : e ∈ ((List.range 448).map (568+·)).filter nextTest := List.mem_filter.mpr
-    ⟨List.mem_map.mpr ⟨e-568,List.mem_range.mpr (by omega),by omega⟩,w.next hl hu hm⟩
+    ⟨List.mem_map.mpr ⟨e-568,List.mem_range.mpr (by omega),by omega⟩,w.next hl hu (by omega)⟩
   rw [nextList] at hh
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hh
   have h592 : e ≠ 592 := by

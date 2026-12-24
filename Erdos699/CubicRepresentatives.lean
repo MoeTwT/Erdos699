@@ -36,18 +36,22 @@ private theorem depressed_H (f : Binary) (x y : ℤ) :
   ring
 
 private def shortlist (e : ℕ) : List ℕ :=
-  (List.range 28).filter fun k =>
+  (List.range 29).filter fun k =>
     decide (k^2 ≤ e ∧ 4*k^3 = (4*k^3-27*e).sqrt^2+27*e)
 
-private theorem limits {g : Binary} {e : ℕ} (he : 0 < e) (he' : e < 784) (hne : e ≠ 729)
+private theorem limits {g : Binary} {e : ℕ} (he : 0 < e) (he' : e < 784 ∨ e=837) (hne : e ≠ 729)
     (hd : g.disc = e) (hn : g.Nonzero) (hp : 0 < g.A) (hs : g.A^2 ≤ (e:ℤ)) :
     g.a^2=1 ∧ g.A.toNat ∈ shortlist e := by
   have hz : g.a ≠ 0 := by simpa [eval] using hn 1 0 (Or.inl one_ne_zero)
-  have ha : g.A < 28 := by
+  have ha : g.A < 29 := by
     by_contra! h
     have := pow_le_pow_left₀ (by norm_num) h 2
     omega
   have hstrict : g.A^3 < 27*(e:ℤ) := by
+    by_cases h28 : g.A = 28
+    · rw [h28] at hs ⊢
+      norm_num at hs ⊢
+      omega
     by_cases h : g.A = 27
     · rw [h] at hs ⊢
       norm_num at hs ⊢
@@ -147,7 +151,7 @@ private theorem transport {f g : Binary} (r : Binary) (hf : f.Valid)
   rcases hs with rfl|rfl <;> ring
 
 private theorem unique_form {f : Binary} (hf : f.Valid) (r : Binary) {e : ℕ}
-    (he : 0 < e) (he' : e < 784) (hne : e ≠ 729)
+    (he : 0 < e) (he' : e < 784 ∨ e=837) (hne : e ≠ 729)
     (hd : f.disc=e) (hr : r.a=1) (hrd : r.disc=e) (hra : 0 < r.A)
     (hl : shortlist e = [r.A.toNat]) :
     ∃ u v : ℤ, (Odd u ∨ Odd v) ∧ r.eval u v=f.d ∧ H r u v=f.C := by
@@ -174,6 +178,13 @@ theorem rep229 {f : Binary} (hf : f.Valid) (he : f.disc=229) :
       12*u^2+9*u*v+16*v^2=f.C := by
   simpa [H,A,B,C,sub_eq_add_neg] using
     unique_form (e:=229) hf ⟨1,0,-4,-1⟩ (by decide) (by decide) (by decide) he
+      rfl (by decide) (by decide) (by decide +kernel)
+
+theorem rep316 {f : Binary} (hf : f.Valid) (he : f.disc=316) :
+    ∃ u v : ℤ, (Odd u ∨ Odd v) ∧ (Binary.mk 1 1 (-4) (-2)).eval u v=f.d ∧
+      13*u^2+14*u*v+22*v^2=f.C := by
+  simpa [H,A,B,C] using
+    unique_form (e:=316) hf ⟨1,1,-4,-2⟩ (by decide) (by decide) (by decide) he
       rfl (by decide) (by decide) (by decide +kernel)
 
 theorem rep469 {f : Binary} (hf : f.Valid) (he : f.disc=469) :
@@ -209,6 +220,13 @@ theorem rep733 {f : Binary} (hf : f.Valid) (he : f.disc=733) :
       22*u^2+65*u*v+73*v^2=f.C := by
   simpa [H,A,B,C,sub_eq_add_neg] using
     unique_form (e:=733) hf ⟨1,1,-7,-8⟩ (by decide) (by decide) (by decide) he
+      rfl (by decide) (by decide) (by decide +kernel)
+
+theorem rep837 {f : Binary} (hf : f.Valid) (he : f.disc=837) :
+    ∃ u v : ℤ, (Odd u ∨ Odd v) ∧ (Binary.mk 1 0 (-6) 1).eval u v=f.d ∧
+      18*u^2-9*u*v+36*v^2=f.C := by
+  simpa [H,A,B,C,sub_eq_add_neg] using
+    unique_form (e:=837) hf ⟨1,0,-6,1⟩ (by decide) (by decide) (by decide) he
       rfl (by decide) (by decide) (by decide +kernel)
 
 end Erdos699I3.Hessian.Binary

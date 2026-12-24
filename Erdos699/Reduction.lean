@@ -24,7 +24,7 @@ public import Erdos699.CubicLabelGCD
 public import Erdos699.CubicShiftedBound
 public import Erdos699.CubicOrderBoundary
 public import Erdos699.CubicRowResidue
-public import Erdos699.CubicHessianLow
+public import Erdos699.CubicHessianFloor
 public import Erdos699.CubicFourthRemainder
 public import Erdos699.CubicDyadicSquare
 public import Erdos699.CubicHessianOnePrime
@@ -99,10 +99,11 @@ def CubicRestrictions (n j : ℕ) : Prop :=
     2*B*(j*(n-j))=(n-1)*(n-2) → B^7 < n) ∧
   (∃ (a d e : ℕ) (f : Erdos699I3.Hessian.Binary),
     (d=1 ∨ d=3) ∧ n=n.gcd j*d*2^a ∧ 36 ≤ a ∧ f.disc=e ∧ f.Nonzero ∧ Odd f.c ∧
-    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ Erdos699I3.Hessian.OddParts e ∧
-    837 ≤ e ∧
-    (e < 1016 → Erdos699I3.Hessian.Low e) ∧ (Odd (n.gcd j) → 1016 ≤ e) ∧
-    16*e*(n.gcd j*d)^4 < 27*n ∧ 13392*(n.gcd j)^4 < 27*n ∧
+    f.d = -(2^a:ℤ) ∧ Erdos699I3.Hessian.Witness e ∧ 1016 ≤ e ∧
+    Erdos699I3.Hessian.DyadicLower e ∧ Erdos699I3.Hessian.OddFloor e ∧
+    Erdos699I3.Hessian.ByParity (n.gcd j) e ∧
+    (∀ k r : ℕ, e ≠ 229*4^k*5^r) ∧
+    16*e*(n.gcd j*d)^4 < 27*n ∧ 16256*(n.gcd j*d)^4 < 27*n ∧ 16256*(n.gcd j)^4 < 27*n ∧
     ∀ u : ℕ, u ∣ n → Odd u → 16256*u^4 < 27*n) ∧
   Erdos699I3.thirdCurve n j ≠ 0 ∧
   (∃ N X C q : ℕ, n = n.gcd j*N ∧ N ∣ 3*2^n.factorization 2 ∧
@@ -165,7 +166,7 @@ theorem cubic_constraints {n j : ℕ} (hj : 3 < j) (hjn : j ≤ n / 2)
     Erdos699I3.i3_middle_scale hj hn h,
     fun _ _ _ => Erdos699I3.i3_middle_fifth hj hn h,
     fun _ _ _ => Erdos699I3.i3_middle_seventh hj hn h,
-    Erdos699I3.i3_hessian_low hj hn h,
+    Erdos699I3.i3_hessian_floor hj hn h,
     Erdos699I3.i3_not_third_curve hj hn h,
     Erdos699I3.i3_strong_profile hj hn h,
     fun _ _ => Erdos699I3.i3_scaled_mordell hj hn h,
