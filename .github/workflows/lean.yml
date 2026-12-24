@@ -87,6 +87,12 @@ jobs:
         run: python3 -I -B scripts/verify_slot.py
       - name: Cross-check the weighted bounds and all intervals for column ten
         run: python3 -I -B scripts/verify_ten.py Erdos699
+      - name: Check the seventh column intervals and weighted polynomials
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven.py') != ''
+        run: |
+          python3 -I -B scripts/verify_seven.py Erdos699
+          python3 -I -B scripts/verify_seven_weights.py Erdos699
+          python3 -I -B scripts/verify_seven_barrier.py
       - name: Cross-check the seven edge estimates
         run: python3 -I -B scripts/verify_edge.py Erdos699
       - name: Cross-check the initial ranges of columns nine and fourteen

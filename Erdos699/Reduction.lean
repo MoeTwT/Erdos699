@@ -44,6 +44,7 @@ public import Erdos699.CubicSlopeConics
 public import Erdos699.RowPowers
 public import Erdos699.RowHigh
 public import Erdos699.RowSixPowers
+public import Erdos699.SevenReduction
 public import Erdos699.RowEightPowers
 public import Erdos699.NineColumns
 public import Erdos699.EdgePowers
@@ -289,7 +290,7 @@ theorem reduction :
         (i = 4 → 32 ∣ n ∨ 81 ∣ n) →
         (i = 5 → 16 ∣ n ∨ 27 ∣ n) →
         (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
-        (i = 7 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n) →
+        (i = 7 → Seven.Restrictions n j) →
         (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
         (i = 9 → ∃ p : ℕ, p.Prime ∧ p < 9 ∧ p^133 ∣ n) →
         (i = 14 → ∃ p : ℕ, p.Prime ∧ p < 14 ∧ p^46 ∣ n) →
@@ -326,7 +327,7 @@ theorem reduction :
   · rintro rfl
     exact Row.six hij hj hbad
   · rintro rfl
-    exact Row.seven hij hj hbad
+    exact Seven.restrictions hij hj hbad
   · rintro rfl
     exact Row.eight hij hj hbad
   · rintro rfl

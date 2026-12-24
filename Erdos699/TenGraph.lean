@@ -63,4 +63,29 @@ theorem caps {n : ℕ} (hn : 2^524288 ≤ n) :
     safe (level n 10 2) (level n 10 3) (level n 10 5) (level n 10 7) :=
   tail hn checked
 
+/-- Edges used for subsets of the ten-column prime set. Their proofs only
+need the common bound on the length of the numerator interval. -/
+theorem selected {n i : ℕ} (hi : i ≤ 34) (hn : 2^524288 ≤ n) :
+    (level n i 3 ≤ 1829 ∨ level n i 2 ≤ 1731) ∧
+    (level n i 3 ≤ 1710 ∨ level n i 2 ≤ 2286) ∧
+    (level n i 2 ≤ 1789 ∨ level n i 5 ≤ 1780) ∧
+    (level n i 2 ≤ 2011 ∨ level n i 5 ≤ 1725) ∧
+    (level n i 2 ≤ 2189 ∨ level n i 5 ≤ 1534) ∧
+    (level n i 5 ≤ 2074 ∨ level n i 3 ≤ 1508) ∧
+    (level n i 5 ≤ 1873 ∨ level n i 3 ≤ 1678) ∧
+    (level n i 5 ≤ 1418 ∨ level n i 3 ≤ 2011) := by
+  have hv := checked
+  simp only [valid, Bool.and_eq_true, List.all_eq_true] at hv
+  have get (e : Edge) (he : e ∈ rows.map edge) : holds (level n i) e := by
+    obtain ⟨r,hr,rfl⟩ := List.mem_map.mp he
+    exact edge_sound hi hn r (hv.1 r hr)
+  exact ⟨get (3, 1829, 2, 1731) (by decide +kernel),
+    get (3, 1710, 2, 2286) (by decide +kernel),
+    get (2, 1789, 5, 1780) (by decide +kernel),
+    get (2, 2011, 5, 1725) (by decide +kernel),
+    get (2, 2189, 5, 1534) (by decide +kernel),
+    get (5, 2074, 3, 1508) (by decide +kernel),
+    get (5, 1873, 3, 1678) (by decide +kernel),
+    get (5, 1418, 3, 2011) (by decide +kernel)⟩
+
 end Erdos699.Peaks.Ten

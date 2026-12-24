@@ -1,0 +1,102 @@
+module
+
+public import Erdos699.SevenSpacing
+
+/-!
+# Lifting the twelve residue triples
+
+The three offsets remain fixed as the moduli grow. The bound on the
+number of residue classes uses injectivity of the Chinese remainder
+map. No enumeration of the large modulus is needed.
+-/
+
+@[expose] public section
+namespace Erdos699.Seven
+open Finset Peaks Peaks.Slots
+
+set_option exponentiation.threshold 1000000
+
+/-- A convenient small modulus for testing a row. -/
+def classes : Finset ℕ :=
+  {153,352,425,776,928,1026,1251,1377,1425,1450,1675,1776}
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 10000 in
+private theorem table : ∀ t : Fin 1800, tag t.val ∈ tags ↔ t.val ∈ classes := by
+  decide +kernel
+
+theorem residue {n : ℕ} (h : Bad n) : n % 1800 ∈ classes := by
+  have he : tag (n%1800) = tag n := by
+    simp only [tag, Prod.mk.injEq]
+    omega
+  exact (table ⟨n%1800, Nat.mod_lt _ (by decide)⟩).mp (he.symm ▸ tag_mem h :
+    tag (n%1800) ∈ tags)
+
+theorem lift_tag {k n : ℕ} (h : Bad n) (hk : 3 ≤ k) (hu : 5^(3*k) ≤ n) :
+    (n % 2^k, n % 3^k, n % 5^k) = tag n := by
+  have ht := tag_mem h
+  have hb : n%8 < 7 ∧ n%9 < 7 ∧ n%25 < 7 := by
+    have hl : ∀ t ∈ tags, t.1 < 7 ∧ t.2.1 < 7 ∧ t.2.2 < 7 := by decide +kernel
+    exact hl _ ht
+  obtain ⟨j,hij,hj,hbad⟩ := h
+  have hn := floor_of_bad ⟨j,hij,hj,hbad⟩
+  obtain ⟨_,d2,d3,d5⟩ := pattern hij hj hbad
+  obtain ⟨h2,h3,h5⟩ := factors hn hij hj hbad
+  have hs (p : ℕ) (hp : p ≤ 5) : (p^k)^3 ≤ n := by
+    rw [← pow_mul, Nat.mul_comm k]
+    exact (Nat.pow_le_pow_left hp _).trans hu
+  have hw (p : ℕ) (hp : 2 ≤ p) : 7 ≤ p^k :=
+    le_trans (by decide : 7 ≤ 2^3) ((Nat.pow_le_pow_right (by decide) hk).trans
+      (Nat.pow_le_pow_left hp _))
+  simp only [tag, Prod.mk.injEq]
+  exact ⟨lock_offset (j:=j) (by omega) Nat.prime_two hb.1 (hw 2 le_rfl) (hs 2 (by decide)) h2 d2,
+    lock_offset (j:=j) (by omega) Nat.prime_three hb.2.1 (hw 3 (by decide)) (hs 3 (by decide)) h3 d3,
+    lock_offset (j:=j) (by omega) (by decide : Nat.Prime 5) hb.2.2 (hw 5 (by decide))
+      (hs 5 le_rfl) h5 d5⟩
+
+theorem high_tag {n : ℕ} (h : Bad n) :
+    (n % 2^75000, n % 3^75000, n % 5^75000) ∈ tags := by
+  rw [lift_tag h (by decide) (le_trans (by decide +kernel) (floor_of_bad h))]
+  exact tag_mem h
+
+private theorem same_class {n m k : ℕ}
+    (he : (n % 2^k, n % 3^k, n % 5^k) = (m % 2^k, m % 3^k, m % 5^k)) :
+    n % 30^k = m % 30^k := by
+  simp only [Prod.mk.injEq] at he
+  have h (p : ℕ) (hd : n % p^k = m % p^k) : n ≡ m [MOD p^k] := hd
+  have h23 := (Nat.modEq_and_modEq_iff_modEq_mul
+    ((by decide : Nat.Coprime 2 3).pow k k)).mp ⟨h 2 he.1,h 3 he.2.1⟩
+  rw [← mul_pow] at h23
+  have hall := (Nat.modEq_and_modEq_iff_modEq_mul
+    ((by decide : Nat.Coprime (2*3) 5).pow k k)).mp ⟨h23,h 5 he.2.2⟩
+  rw [← mul_pow] at hall
+  exact hall
+
+/-- For each admissible k, at most twelve different residues occur modulo 30^k. -/
+theorem class_count {k : ℕ} (hk : 3 ≤ k) (S : Finset ℕ)
+    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ 5^(3*k) ≤ n ∧ n % 30^k = r) : S.card ≤ 12 := by
+  classical
+  have hw : ∀ r : ℕ, ∃ n : ℕ, r ∈ S → Bad n ∧ 5^(3*k) ≤ n ∧ n % 30^k = r := by
+    intro r
+    by_cases hr : r ∈ S
+    · obtain ⟨n,hn⟩ := hS r hr
+      exact ⟨n,fun _ => hn⟩
+    exact ⟨0,fun h => (hr h).elim⟩
+  choose f hf using hw
+  rw [← tags_card]
+  apply card_le_card_of_injOn (fun r => tag (f r))
+  · exact fun r hr => tag_mem (hf r hr).1
+  · intro a ha b hb he
+    obtain ⟨h1,h2,h3⟩ := hf a ha
+    obtain ⟨h4,h5,h6⟩ := hf b hb
+    exact h3.symm.trans ((same_class ((lift_tag h1 hk h2).trans
+      (he.trans (lift_tag h4 hk h5).symm))).trans h6)
+
+theorem high_class_count (S : Finset ℕ)
+    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ n % 30^75000 = r) : S.card ≤ 12 := by
+  apply class_count (k:=75000) (by decide)
+  intro r hr
+  obtain ⟨n,hb,he⟩ := hS r hr
+  exact ⟨n,hb,le_trans (by decide +kernel) (floor_of_bad hb),he⟩
+
+end Erdos699.Seven

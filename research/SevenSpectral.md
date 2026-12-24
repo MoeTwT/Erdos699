@@ -1,6 +1,6 @@
 # 第 7 列的三个二次因子与谱高度验证
 
-**证明状态**　[Plasma 已公布第 7 列的计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete)。本笔记给出另一条较短的路线，依赖 OpenAI 的谱高度预印本，尚未由 Lean 或独立同行核实。有限部分用独立的整数程序完整执行。本文不改变 Lean 中尚待解决的列。
+**证明状态**　[Plasma 已公布第 7 列的计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete)。本笔记给出另一条较短的路线，依赖 OpenAI 的谱高度预印本。第 1 节关于三个二次因子的比较现已有[独立 Lean 证明](../Erdos699/SevenConics.lean)，另见[不使用谱高度的第七列归约](SevenMethod.md)。谱高度部分仍未由 Lean 或独立同行核实。有限部分用独立的整数程序完整执行。本文不改变 Lean 中尚待解决的列。
 
 **结论**　在接受下述谱高度定理的前提下，若 $7<j\le n/2$，则存在素数 $p\ge7$ 同时整除 $\binom n7$ 与 $\binom nj$。这里允许 $p=7$。
 
