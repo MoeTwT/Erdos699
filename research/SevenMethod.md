@@ -1,17 +1,17 @@
-# 第七列只剩两组位置
+# 第七列只剩三个连续位置的六种排列
 
 对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{524288}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
-\{t_2,t_3,t_5\}=\{0,1,2\}\ \text{或}\ \{0,1,3\}.
+\{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-两组各有六种排列，仍待排除。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+这里的六种排列仍待排除。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
 
 ## 行号的限制
 
-* 在模 $1800$ 下，只可能有 $153,352,425,776,928,1026,1251,1377,1425,1450,1675,1776$ 这十二个余数。
-* 对任意 $k\ge3$ 且 $5^{3k}\le n$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=75000$ 对所有候选行都成立。因此模 $30^{75000}$ 的余数至多有十二个。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
-* 若两行 $n<m$ 都在第七列有反例，且 $n\equiv m\pmod{1800}$，则 $n^{17}<(m-n)^{12}$。对任意自然数 $N$，$[N,N^2]$ 中至多有 **24 个**可能的反例行号。对任意自然数 $t$，在 $n<2^{524288\cdot 2^t}$ 内至多有 $24t$ 个。这里按行号计数，同一行的多个 $j$ 只计一次。见 [SevenGap](../Erdos699/SevenGap.lean) 和 [SevenSpacing](../Erdos699/SevenSpacing.lean)。
+* 在模 $1800$ 下，只可能有 $352,425,776,1026,1377,1450$ 这六个余数。
+* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有六个。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
+* 若两行 $n<m$ 都在第七列有反例，且 $n\equiv m\pmod{1800}$，则 $n^2<m-n$。对任意自然数 $N$，$[N,N^2]$ 中至多有 **6 个**可能的反例行号。对任意自然数 $t$，在 $n<2^{524288\cdot 2^t}$ 内至多有 $6t$ 个。这里按行号计数，同一行的多个 $j$ 只计一次。见 [SevenGap](../Erdos699/SevenGap.lean) 和 [SevenSpacing](../Erdos699/SevenSpacing.lean)。
 
 ## 有限段
 
@@ -29,7 +29,14 @@ $$
 $$
 第二个不等式使用 $n^7\le5475\binom n7$。这两个不等式本身不需要反例假设。
 
-下文设 $n\ge 2^{524288}$ 且第七列有反例。此时 $G=\prod_{p=2,3,5}p^{v_p(G)}$，每个 $p^{v_p(G)}$ 都整除 $P_p$。令 $a_p=\lceil\log_n(P_p^{2400})\rceil$。复用[第十列的 Padé 估计](TenMethod.md)，对任意两个不同的小素数有 $a_p+a_q\le4189$。若第三个素数在 $G$ 中的幂不超过 $n^{1/3}$，则 $G^{2400}\le n^{4989}$，与上式矛盾。因此三个幂各自都大于 $n^{1/3}$。又因 $P_2P_3P_5\ge G>n^2$，任意两幂的乘积大于 $n$，它们不能同时整除同一项。见 [SevenFactors](../Erdos699/SevenFactors.lean)。
+下文设 $n\ge 2^{524288}$ 且第七列有反例。此时 $G=\prod_{p=2,3,5}p^{v_p(G)}$，每个 $p^{v_p(G)}$ 都整除 $P_p$。令 $a_p=\lceil\log_n(P_p^{2400})\rceil$。在[第十列的 Padé 估计](TenMethod.md)基础上，[新的两两比较](../Erdos699/SevenPairSums.lean)给出 $a_p+a_q\le3922$。将上式提升至 2400 次幂，使用 $2^{105\cdot2400}\le n$，得到
+$$
+n^{55199}<G^{26400},\qquad
+n^{12057}<(p^{v_p(G)})^{26400}\le P_p^{26400}.
+$$
+这里 $12057=55199-11\cdot3922$，所以 $a_p\ge1097$。任意两个幂的乘积大于 $n$，它们不能整除同一项。见 [SevenFactors](../Erdos699/SevenFactors.lean)。
+
+上述比较与下文的插值证明一共使用 52 个普通估计和 13 个有额外公因子估计的 Padé 构造。[阶乘比引理](../Erdos699/SevenFloorRatio.lean)利用 Legendre 公式和周期性，将对任意素数幂的取整比较归结到一个周期的跳跃点。独立程序复算了 5636 个区间。[增长引理](../Erdos699/SevenRatioGrowth.lean)再将阶乘比下界用于全部足够大的逼近次数。
 
 ### 排除位置之和大于四的情形
 
@@ -47,13 +54,47 @@ $$
 | $0,1,4$ | 350 | $116,104,108,87,58,58,46$ | 544776 | 544364 |
 | $0,2,3$ | 64 | $24,27,16,12,10,10,8$ | 103176 | 102536 |
 
-[多项式定义与整除性](../Erdos699/SevenWeighted.lean) 对 28 个点逐个检验。第二行有一个可能变号的因子 $n^2+9n-10xy-10$。当 $t_5$ 为 2 或 3 时用模 5 排除零值，否则 $t_2$ 为 2 或 3，可用模 8 排除零值。[通用比较](../Erdos699/SevenWeightBound.lean) 把常数代价吸收到 24 个指数单位中。[加权上界](../Erdos699/SevenWeightCaps.lean) 包含每一行的六种排列。[SevenFour](../Erdos699/SevenFour.lean) 由此得到 $t_2+t_3+t_5\le4$。[SevenPatterns](../Erdos699/SevenPatterns.lean) 将之化成开头的两个集合。
+[多项式定义与整除性](../Erdos699/SevenWeighted.lean) 对 28 个点逐个检验。第二行有一个可能变号的因子 $n^2+9n-10xy-10$。当 $t_5$ 为 2 或 3 时用模 5 排除零值，否则 $t_2$ 为 2 或 3，可用模 8 排除零值。[通用比较](../Erdos699/SevenWeightBound.lean) 把常数代价吸收到 24 个指数单位中。[加权上界](../Erdos699/SevenWeightCaps.lean) 包含每一行的六种排列。[SevenFour](../Erdos699/SevenFour.lean) 由此得到 $t_2+t_3+t_5\le4$。此时只剩 $\{0,1,2\}$ 与 $\{0,1,3\}$。
+
+### 排除所有非连续排列
+
+在 28 个点上，先计入坐标直线 $x=s,y=s$、对角线 $x=y$ 和二次曲线 $x^2+y^2-3(x+y)+2=0$ 提供的重数。对尚欠 $r$ 阶的点，逐项检验余因子的 Taylor 展开中所有总次数小于 $r$ 的系数都为零。[整除引理](../Erdos699/SevenTaylor.lean)把这一有限恒等式提升为任意模数的幂整除性。余因子使用非负变量和正的常数项。若要使用对角线，先用[中间两列的定理](../Erdos699/Middle.lean)排除 $2j=n$。
+
+下表的 $D$ 是整个乘积的次数，$W=\sum_p m_{t_p}a_p$。最后一列给出 Lean 证明的统一上界。每一行的上界都严格小于必要下界。
+
+| $(t_2,t_3,t_5)$ | $D$ | $(m_0,\ldots,m_6)$ | $W$ 必须至少为 | $W$ 至多为 |
+|---|---:|---|---:|---:|
+| $(3,1,0),(3,0,1),(1,3,0)$ | 58 | $25,17,19,10,11,9,7$ | 95976 | 95975 |
+| $(1,0,3)$ | 58 | $22,15,19,11,11,9,8$ | 88776 | 88775 |
+| $(0,3,1)$ | 79 | $27,22,26,14,15,13,11$ | 117576 | 117575 |
+| $(0,1,3)$ | 102 | $32,27,34,18,20,17,14$ | 143976 | 143975 |
+
+前两个乘积在 $(x-8,y-8)$ 下的余因子次数分别为 [15](../Erdos699/SevenJet130.lean)、[20](../Erdos699/SevenJet103.lean)。后两个改用 $(x-8,y-x)$，次数分别为 [30](../Erdos699/SevenJet031.lean)、[42](../Erdos699/SevenJet013.lean)。四个表共核对 $136+231+494+944=1805$ 个系数。将系数和的上界放宽到 $2^{512}$ 后，仍有 $2^{5200\cdot2400}\le n^{24}$，所以原先的 24 个指数单位足够。[六个矛盾](../Erdos699/SevenJetPositions.lean)与[位置分类](../Erdos699/SevenPatterns.lean)合起来得到开头的结论。
+
+### 连续三个位置的联合限制
+
+记 $(a,b,c)=(a_2,a_3,a_5)$。中间的幂整除 $n-1$，两端的幂相乘整除 $n(n-2)$。利用 $(n-1)^2=n(n-2)+1$ 和[整数形式的 Padé 估计](../Erdos699/SevenAP.lean)，按中项的素数分别使用 $16=15+1$、$81=80+1$、$25=24+1$。每行至少一项成立，同一中项对应的各行同时成立。
+
+| 中项素数 | 联合限制 |
+|---:|---|
+| 2 | $a\le1629$ 或 $b\le1290$ 或 $c\le1891$ |
+| 3 | $a\le1741$ 或 $b\le1583$ 或 $c\le1159$ |
+| 3 | $a\le1743$ 或 $b\le1574$ 或 $c\le1153$ |
+| 3 | $a\le1804$ 或 $b\le1430$ |
+| 5 | $a\le1996$ 或 $c\le1545$ |
+| 5 | $a\le1715$ 或 $c\le1972$ |
+
+前两条以 3 为中项的比较，在每个逼近块中分别少取 19 个和 22 个因子 2。[通用比较](../Erdos699/TenBound.lean)允许从两个幂中取任意已证实的约数。最后三条各有一个分支与 $a,b,c\ge1097$ 矛盾，表中已去掉。见[六组参数](../Erdos699/SevenAPConstants.lean)和[合并结论](../Erdos699/SevenJoint.lean)。
 
 ### 行距
 
-对两行取三个素数幂逐项的较小值。相同的余数三元组保证这三个较小值都整除行号之差，互素性保证它们的乘积也整除该差。至少有两个较小值来自同一行 $r$。由 $r^{25}<(P_2P_3P_5)^{12}$ 及各幂不超过 $r$，这两个值的乘积的 12 次方大于 $r^{13}$。余下那个值的 12 次方大于 $n^4$，其中 $n$ 是两行中较小的行号。相乘即得 $n^{17}<(m-n)^{12}$。
+设 $n<m$，$d=m-n$，两行有相同的位置三元组。三个素数幂逐项取较小值，三者互素，乘积整除 $d$。若都来自 $n$，乘积大于 $n^2$。若其中两个来自 $m$，这两个的乘积已大于 $m$，不可能整除 $d$。
 
-因为 $17^2>2\cdot12^2$，在 $[N,N^2]$ 上按 $n^{12}\le N^{17}$ 分为两段，每段每种余数三元组至多出现一次。两段合计至多 24 行。
+剩下的情况是两个来自 $n$，一个来自 $m$。在 $n$ 行去掉的幂至多为 $n$，保留的两幂乘积的 26400 次方大于 $n^{55199-26400}=n^{28799}$。因此
+$$
+d^{26400}>n^{28799}m^{12057}\ge n^{28799}d^{12057}.
+$$
+若 $d\le n^2$，则 $d^{14343}\le n^{28686}$，矛盾。所以 $d>n^2$。每种排列在 $[N,N^2]$ 中至多对应一个反例行号。
 
 ## 复核与限度
 
@@ -62,7 +103,13 @@ $$
 ```sh
 python3 -I -B scripts/verify_seven.py Erdos699
 python3 -I -B scripts/verify_seven_weights.py Erdos699
+python3 -I -B scripts/verify_seven_ratio.py Erdos699
+python3 -I -B scripts/verify_seven_jet_caps58.py Erdos699
+python3 -I -B scripts/verify_seven_jets.py Erdos699
+python3 -I -B scripts/verify_seven_skew.py Erdos699
+python3 -I -B scripts/verify_seven_ap.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
+python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
 ```
 
-[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么在目前十个两两估计下，仅提高多项式次数仍会遇到困难。该说明中的 Bézout 论证未在 Lean 中形式化。
+[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 则覆盖这里列出的六条联合限制和新增的成对估计。两个说明中的 Bézout 论证均未在 Lean 中形式化。

@@ -14,7 +14,7 @@
 
 [等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
-**第七列只剩两组位置。** 若有反例，则 $n\ge 2^{524288}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 必为 $(0,1,2)$ 或 $(0,1,3)$ 的排列。对每个自然数 $N$，在 $[N,N^2]$ 中至多有 24 个行号可能在第七列出现反例。见[第七列的证明与剩余问题](research/SevenMethod.md)。
+**第七列只剩三个连续位置的六种排列。** 若有反例，则 $n\ge 2^{524288}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 必为 $(0,1,2)$ 的排列。对每个自然数 $N$，在 $[N,N^2]$ 中至多有 6 个行号可能在第七列出现反例。见[第七列的证明与剩余问题](research/SevenMethod.md)。
 
 ## 已经通过 Lean 的结果
 
@@ -24,8 +24,9 @@
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
 | $i=7$ 且 $n<2^{524288}$ 的全部合法三元组 | [SevenInitial](Erdos699/SevenInitial.lean) 和[区间检查](scripts/verify_seven.py) |
-| $i=7$ 的反例必须满足 $n^{23}<2^{105}G^{11}$，且 $G$ 的 $2,3,5$ 三个素数幂部分均大于 $n^{1/3}$ | [SevenConics](Erdos699/SevenConics.lean) 和 [SevenFactors](Erdos699/SevenFactors.lean) |
-| $i=7$ 在模 $30^{75000}$ 下至多有十二个候选余数。两个相同模 $1800$ 余数的反例行 $n<m$ 必有 $n^{17}<(m-n)^{12}$ | [SevenResidues](Erdos699/SevenResidues.lean)、[SevenSpacing](Erdos699/SevenSpacing.lean) 和[等价归约](Erdos699/SevenReduction.lean) |
+| $i=7$ 的反例必须满足 $n^{23}<2^{105}G^{11}$，且 $G$ 的 $2,3,5$ 三个素数幂部分均大于 $n^{12057/26400}$ | [SevenConics](Erdos699/SevenConics.lean) 和 [SevenFactors](Erdos699/SevenFactors.lean) |
+| $i=7$ 的三个位置必须是 $0,1,2$ 的排列。按中项素数有六条联合限制 | [插值排除](Erdos699/SevenJetPositions.lean) 和[联合估计](Erdos699/SevenJoint.lean) |
+| $i=7$ 在模 $30^{100000}$ 下至多有六个候选余数。两个相同模 $1800$ 余数的反例行 $n<m$ 必有 $n^2<m-n$ | [SevenResidues](Erdos699/SevenResidues.lean)、[SevenSpacing](Erdos699/SevenSpacing.lean) 和[等价归约](Erdos699/SevenReduction.lean) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
 | $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
@@ -337,7 +338,7 @@ $$
 
 * [第四列起的统一有限范围](research/FiniteRows.md) 汇总已有 Lean 定理、纸笔推导和独立整数程序。计算只涉及 $i\ge4$ 且 $n<2^{16\,000\,000}$ 的范围，未转成完整的 Lean 证明。
 * [第六列](research/SixSpectral.md)、[位置限制](research/SixPositions.md) 与[第七列](research/SevenSpectral.md) 分开列出有限计算和依赖外部预印本的部分。[五组素数幂比较](Erdos699/SixPositionCaps.lean) 已由 Lean 核验。
-* [第七列的多项式方法限制](research/SevenBarrier.md) 给出两组整数证书，说明仅靠所列十个两两估计与格点重数仍有缺口。曲线交数论证尚未形式化。
+* [第七列的多项式方法限制](research/SevenBarrier.md) 给出两组整数证书，说明仅靠所列十个两两估计与格点重数仍有缺口。[连续三个位置的障碍](research/SevenAPBarrier.md) 进一步检查六个排列和新加入的联合限制。两份笔记的曲线交数论证尚未形式化。
 * [三阶的另一种计数尝试](research/CubicCountNineFiftieths.md) 是待复核的纸笔草稿。上面的 $5/26$ 定理没有引用该草稿。
 
 * [第四列的多项式重数](research/QuarticObstruction.md) 给出三个位置的指数限制，配有独立的整数与有理数运算检查。

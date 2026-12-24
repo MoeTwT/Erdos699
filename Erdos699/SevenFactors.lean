@@ -1,6 +1,6 @@
 module
 
-public import Erdos699.SevenCaps
+public import Erdos699.SevenPairSums
 public import Erdos699.SevenConics
 
 /-!
@@ -18,8 +18,8 @@ open Finset Peaks Peaks.Slots
 set_option exponentiation.threshold 1000000
 
 private theorem product_le {n p q a b : ℕ} (hn : 1 < n) (ha : a ≤ top n 7 p)
-    (hb : b ≤ top n 7 q) (hs : Ten.level n 7 p + Ten.level n 7 q ≤ 4189) :
-    (a*b)^2400 ≤ n^4189 := by
+    (hb : b ≤ top n 7 q) (hs : Ten.level n 7 p + Ten.level n 7 q ≤ 3922) :
+    (a*b)^2400 ≤ n^3922 := by
   calc
     _ ≤ (top n 7 p * top n 7 q)^2400 := Nat.pow_le_pow_left (Nat.mul_le_mul ha hb) _
     _ ≤ n ^ Ten.level n 7 p * n ^ Ten.level n 7 q := by
@@ -27,47 +27,26 @@ private theorem product_le {n p q a b : ℕ} (hn : 1 < n) (ha : a ≤ top n 7 p)
       exact Nat.mul_le_mul (Nat.le_pow_clog hn _) (Nat.le_pow_clog hn _)
     _ ≤ _ := by rw [← pow_add]; exact Nat.pow_le_pow_right (by omega) hs
 
-private theorem caps {n : ℕ} (hn : 2^524288 ≤ n) :
-    Ten.level n 7 2 + Ten.level n 7 3 ≤ 4189 ∧
-    Ten.level n 7 2 + Ten.level n 7 5 ≤ 4189 ∧
-    Ten.level n 7 3 + Ten.level n 7 5 ≤ 4189 := by
-  have hm := Ten.level_max (i:=7) (by decide) (le_trans (by decide +kernel) hn)
-  have h2 := hm 2
-  have h3 := hm 3
-  have h5 := hm 5
-  refine ⟨?_,?_,?_⟩
-  · have := cap0 hn
-    have := cap1 hn
-    omega
-  · have := cap2 hn
-    omega
-  · have := cap20 hn
-    have := cap21 hn
-    omega
+/-- The large lower bound on n absorbs the factor 2^105. -/
+theorem scaled_growth {n g : ℕ} (hn : 2^524288 ≤ n)
+    (hg : n^23 < 2^105 * g^11) : n^55199 < g^26400 := by
+  have h := Nat.pow_lt_pow_left hg (by decide : 2400 ≠ 0)
+  rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul] at h
+  have hf : 2^(105*2400) ≤ n := le_trans (by decide +kernel) hn
+  have hc : n * n^55199 < n * g^26400 := by
+    rw [← pow_succ']
+    exact h.trans_le (Nat.mul_le_mul_right _ hf)
+  exact Nat.lt_of_mul_lt_mul_left hc
 
-private theorem third {n g a b : ℕ} (hn : 2^524288 ≤ n)
-    (hg : n^23 < 2^105 * g^11) (he : g = a*b) (hb : b^2400 ≤ n^4189) :
-    n < a^3 := by
-  have hn0 : 1 < n := lt_of_lt_of_le (by decide +kernel) hn
+private theorem primary {n g a b : ℕ} (hn : 2^524288 ≤ n)
+    (hg : n^23 < 2^105 * g^11) (he : g = a*b) (hb : b^2400 ≤ n^3922) :
+    n^12057 < a^26400 := by
   by_contra! ha
-  have hA : a^2400 ≤ n^800 := by
-    rw [show 2400 = 3*800 by decide, pow_mul]
-    exact Nat.pow_le_pow_left ha _
-  have hG : g^2400 ≤ n^4989 := by
-    rw [he, mul_pow, show 4989 = 800+4189 by decide, pow_add]
-    exact Nat.mul_le_mul hA hb
-  have hx : n^(23*2400) < n^(1+4989*11) := by
-    calc
-      _ = (n^23)^2400 := pow_mul _ _ _
-      _ < (2^105*g^11)^2400 := Nat.pow_lt_pow_left hg (by decide)
-      _ = 2^(105*2400) * (g^2400)^11 := by
-        rw [mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm 11, pow_mul g]
-      _ ≤ n * (n^4989)^11 := Nat.mul_le_mul
-        ((Nat.pow_le_pow_right (by decide : 0 < 2) (by decide : 105*2400 ≤ 524288)).trans hn)
-        (Nat.pow_le_pow_left hG _)
-      _ = _ := by rw [pow_add, pow_one, pow_mul]
-  exact (not_lt_of_ge (Nat.pow_le_pow_right (by omega : 0 < n)
-    (by decide : 1+4989*11 ≤ 23*2400))) hx
+  have hh := scaled_growth hn hg
+  have hb' := Nat.pow_le_pow_left hb 11
+  rw [← pow_mul, ← pow_mul] at hb'
+  rw [he, mul_pow] at hh
+  exact (not_le_of_gt hh) ((Nat.mul_le_mul ha hb').trans_eq (pow_add n 12057 (3922*11)).symm)
 
 private theorem split {g : ℕ} (hg : 0 < g)
     (hs : ∀ p : ℕ, p.Prime → p ∣ g → p < 7) :
@@ -94,11 +73,13 @@ theorem part_le {n j p : ℕ} (hn : 7 < n) (hp : p.Prime) :
   exact Nat.pow_le_pow_right hp.pos ((Nat.factorization_le_factorization_of_dvd_right
     (Nat.gcd_dvd_left _ _) hg.ne' hc.ne').trans (short_valuation hn hp))
 
-/-- Each of the three primary components of the gcd exceeds the cube root of n. -/
-theorem factors {n j : ℕ} (hn : 2^524288 ≤ n) (hij : 7 < j) (hj : j ≤ n/2)
+/-- A lower bound for each primary component, uniform in the three primes. -/
+theorem strong_factors {n j : ℕ} (hn : 2^524288 ≤ n) (hij : 7 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j)) :
     let g := Nat.gcd (n.choose 7) (n.choose j)
-    n < (2^g.factorization 2)^3 ∧ n < (3^g.factorization 3)^3 ∧ n < (5^g.factorization 5)^3 := by
+    n^12057 < (2^g.factorization 2)^26400 ∧
+    n^12057 < (3^g.factorization 3)^26400 ∧
+    n^12057 < (5^g.factorization 5)^26400 := by
   let g := Nat.gcd (n.choose 7) (n.choose j)
   have hg : 0 < g := Nat.gcd_pos_of_pos_left _ (Nat.choose_pos (by omega : 7 ≤ n))
   have he := split hg (fun p hp hd => lt_of_not_ge (fun h => hbad ⟨p,hp,h,hd⟩))
@@ -107,12 +88,25 @@ theorem factors {n j : ℕ} (hn : 2^524288 ≤ n) (hij : 7 < j) (hj : j ≤ n/2)
   have h2 := part_le (n:=n) (j:=j) (by omega) Nat.prime_two
   have h3 := part_le (n:=n) (j:=j) (by omega) Nat.prime_three
   have h5 := part_le (n:=n) (j:=j) (by omega) (by decide : Nat.Prime 5)
-  obtain ⟨h23,h25,h35⟩ := caps hn
-  refine ⟨third hn hG ?_ (product_le hn1 h3 h5 h35),
-    third hn hG ?_ (product_le hn1 h2 h5 h25), third hn hG ?_ (product_le hn1 h2 h3 h23)⟩
+  obtain ⟨h23,h25,h35⟩ := pair_sums hn
+  refine ⟨primary hn hG ?_ (product_le hn1 h3 h5 h35),
+    primary hn hG ?_ (product_le hn1 h2 h5 h25), primary hn hG ?_ (product_le hn1 h2 h3 h23)⟩
   · exact he.trans (mul_assoc _ _ _)
   · exact he.trans (by unfold g; ac_rfl)
   · exact he.trans (mul_comm _ _)
+
+/-- Each of the three primary components of the gcd exceeds the cube root of n. -/
+theorem factors {n j : ℕ} (hn : 2^524288 ≤ n) (hij : 7 < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j)) :
+    let g := Nat.gcd (n.choose 7) (n.choose j)
+    n < (2^g.factorization 2)^3 ∧ n < (3^g.factorization 3)^3 ∧ n < (5^g.factorization 5)^3 := by
+  have weaken (a : ℕ) (h : n^12057 < a^26400) : n < a^3 := by
+    by_contra! hle
+    have hu := Nat.pow_le_pow_left hle 8800
+    rw [← pow_mul] at hu
+    exact (not_le_of_gt h) (hu.trans (Nat.pow_le_pow_right (by omega) (by decide)))
+  obtain ⟨h2,h3,h5⟩ := strong_factors hn hij hj hbad
+  exact ⟨weaken _ h2,weaken _ h3,weaken _ h5⟩
 
 private theorem separate {n p q a b : ℕ} (hn : 7 < n) (hp : p.Prime) (hq : q.Prime)
     (hne : p ≠ q) (ha : a < 7) (hd : top n 7 p ∣ n-a) (he : top n 7 q ∣ n-b)

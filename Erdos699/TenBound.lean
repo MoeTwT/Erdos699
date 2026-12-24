@@ -12,10 +12,10 @@ open Asym
 
 private theorem lower {A B D P Q X Y x y z M : ℕ}
     (hcom : Slot.common x y z M A B D)
-    (ha : A = B+D) (hb : 0 < B) (hd : 0 < D) (hpa : P ∣ A) (hqb : Q ∣ B)
-    (hpx : P^(x+z+1) ∣ X) (hqy : Q^(x+y+1) ∣ Y) (hy : 0 < Y)
+    (ha : A = B+D) (hb : 0 < B) (hd : 0 < D) (hpa : P ∣ A^(x+z+1)) (hqb : Q ∣ B^(x+y+1))
+    (hpx : P ∣ X) (hqy : Q ∣ Y) (hy : 0 < Y)
     (hsgn : 0 ≤ (-1 : ℤ)^y * ((Y : ℤ) - X) ∧ (-1 : ℤ)^y * ((Y : ℤ) - X) ≤ 33) :
-    (P : ℤ)^(x+z+1) * (Q : ℤ)^(x+y+1) * M ≤
+    (P : ℤ) * (Q : ℤ) * M ≤
       ((D : ℤ)^(y+z+1) * R (x+1) (y+1) (z+1) B A) * Y +
       33 * ((B : ℤ)^(x+y+1) * R (z+1) (x+1) (y+1) A D) := by
   let F := R (y+1) (x+1) (z+1) B (-(D : ℤ))
@@ -49,31 +49,33 @@ private theorem lower {A B D P Q X Y x y z M : ℕ}
   obtain ⟨c,d,hc,hcd,hF,hG⟩ := hcom
   have hc' : 0 < (c : ℤ) := by exact_mod_cast hc
   have hdv : (c : ℤ)*M ≤ d := by exact_mod_cast hcd
-  have hdiv : ((P : ℤ)^(x+z+1) * (Q : ℤ)^(x+y+1)) * d ∣ (c : ℤ) * W := by
+  have hdiv : ((P : ℤ) * (Q : ℤ)) * d ∣ (c : ℤ) * W := by
     rw [hw, mul_left_comm, mul_sub]
     apply dvd_mul_of_dvd_right
     apply dvd_sub
     · rw [show (c : ℤ) * (A^(x+z+1) * F * Y) = (A^(x+z+1) * (Y : ℤ)) * (c * F) by ring]
-      exact mul_dvd_mul (mul_dvd_mul (pow_dvd_pow_of_dvd (by exact_mod_cast hpa) _)
+      exact mul_dvd_mul (mul_dvd_mul (by exact_mod_cast hpa)
         (by exact_mod_cast hqy)) hF
     · rw [show (c : ℤ) * (G * X) = (X * (B : ℤ)^(x+y+1)) *
           (c * R (z+1) (x+1) (y+1) A D) by unfold G; ring]
       exact mul_dvd_mul (mul_dvd_mul (by exact_mod_cast hpx)
-        (pow_dvd_pow_of_dvd (by exact_mod_cast hqb) _)) hG
-  have hl : (P : ℤ)^(x+z+1) * (Q : ℤ)^(x+y+1) * M ≤ W := by
+        (by exact_mod_cast hqb)) hG
+  have hl : (P : ℤ) * (Q : ℤ) * M ≤ W := by
     apply le_of_mul_le_mul_left _ hc'
     calc
-      _ = ((P : ℤ)^(x+z+1) * (Q : ℤ)^(x+y+1)) * (c*M) := by ring
-      _ ≤ ((P : ℤ)^(x+z+1) * (Q : ℤ)^(x+y+1)) * d := by gcongr
+      _ = ((P : ℤ) * (Q : ℤ)) * (c*M) := by ring
+      _ ≤ ((P : ℤ) * (Q : ℤ)) * d := by gcongr
       _ ≤ _ := Int.le_of_dvd (mul_pos hc' hwp) hdiv
   apply hl.trans
   unfold W E G
   rw [mul_comm (33 : ℤ)]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hΔ.2 hg.le)
 
-def seed (A B D P Q x y z M N E G H t L : ℕ) : Prop :=
-  let S := P^(x+z)*Q^(x+y)*L
-  boost x y z L t ∧ A = B+D ∧ 0 < B ∧ 0 < D ∧ P ∣ A ∧ Q ∣ B ∧
+/-- Retain arbitrary divisors of each block. This also allows a composite
+base to use different numbers of copies of its prime factors. -/
+def blockSeed (A B D P Q U V x y z M N E G H t L : ℕ) : Prop :=
+  let S := U*V*L
+  A = B+D ∧ 0 < B ∧ 0 < D ∧ P ∣ A ∧ Q ∣ B ∧
   A < M ∧ A < N ∧ 0 < E ∧ 1 < H ∧
   D^(y+z)*M^(x+y+z) ≤ ((M-A)^y*(M-B)^z)*E ∧
   B^(x+y)*N^(z+x+y) ≤ ((N-D)^x*(N-A)^y)*G ∧
@@ -81,11 +83,25 @@ def seed (A B D P Q x y z M N E G H t L : ℕ) : Prop :=
   2*(D^2*M^3) ≤ (P*Q)*H ∧
   2*(33*(B^2*N^3))*G^t ≤ (P*Q)*S^t
 
-instance (A B D P Q x y z M N E G H t L : ℕ) :
-    Decidable (seed A B D P Q x y z M N E G H t L) := by
-  unfold seed
+instance (A B D P Q U V x y z M N E G H t L : ℕ) :
+    Decidable (blockSeed A B D P Q U V x y z M N E G H t L) := by
+  unfold blockSeed
   dsimp only
   infer_instance
+
+def numericSeed (A B D P Q x y z M N E G H t L : ℕ) : Prop :=
+  blockSeed A B D P Q (P^(x+z)) (Q^(x+y)) x y z M N E G H t L
+
+instance (A B D P Q x y z M N E G H t L : ℕ) :
+    Decidable (numericSeed A B D P Q x y z M N E G H t L) := by
+  unfold numericSeed
+  infer_instance
+
+def seed (A B D P Q x y z M N E G H t L : ℕ) : Prop :=
+  boost x y z L t ∧ numericSeed A B D P Q x y z M N E G H t L
+
+instance (A B D P Q x y z M N E G H t L : ℕ) :
+    Decidable (seed A B D P Q x y z M N E G H t L) := by unfold seed; infer_instance
 
 private theorem cost {C F H E G S W r t Y : ℕ} (hw : 0 < W) (he : 0 < E)
     (hC : 2*C ≤ W*H) (hF : 2*F*G^t ≤ W*S^t) (hE : E*H ≤ S) (hG : G ≤ S)
@@ -105,11 +121,16 @@ private theorem cost {C F H E G S W r t Y : ℕ} (hw : 0 < W) (he : 0 < E)
     exact Nat.mul_le_mul hF (Nat.pow_le_pow_left hG _)
   omega
 
-theorem not_both {A B D P Q x y z M N E G H t L n X Y : ℕ} (h : seed A B D P Q x y z M N E G H t L)
+/-- The same separation applies to any proved divisor of both forms. -/
+theorem not_both_blocks {A B D P Q U V x y z M N E G H t L n X Y : ℕ}
+    (h : blockSeed A B D P Q U V x y z M N E G H t L)
+    (hU : U ∣ P^(x+z)) (hV : V ∣ Q^(x+y))
+    (hcom : ∀ k s : ℕ, t ≤ k → s ≤ 1 →
+      Slot.common (x*k) (y*k+s) (z*k) (L^k) (A : ℤ) B D)
     (hn : H^t ≤ n) (hy : 0 < Y) (hyn : Y ≤ n) (hxy : X ≤ Y + 33) (hyx : Y ≤ X + 33)
-    (hpx : P^((x+z)*(Nat.log H n+2)+1) ∣ X)
-    (hqy : Q^((x+y)*(Nat.log H n+2)+2) ∣ Y) : False := by
-  obtain ⟨hboost,ha,hb,hd,hpa,hqb,hM,hN,he0,hh,hR,hT,hE,hG,hc,hf⟩ := h
+    (hpx : P * U^(Nat.log H n+2) ∣ X)
+    (hqy : Q * V^(Nat.log H n+2) ∣ Y) : False := by
+  obtain ⟨ha,hb,hd,hpa,hqb,hM,hN,he0,hh,hR,hT,hE,hG,hc,hf⟩ := h
   let r := Nat.log H n+2
   have hrt : t ≤ r := (Nat.le_log_of_pow_le hh hn).trans (by unfold r; omega)
   have hn' : Y*H < H^r := by
@@ -134,12 +155,14 @@ theorem not_both {A B D P Q x y z M N E G H t L n X Y : ℕ} (h : seed A B D P Q
   obtain ⟨s,hs,hsgn⟩ := hs
   have hp := Nat.pos_of_dvd_of_pos hpa (by omega : 0 < A)
   have hq := Nat.pos_of_dvd_of_pos hqb hb
-  have hq' : x*r+(y*r+s)+1 ≤ (x+y)*(Nat.log H n+2)+2 := by
-    change x*r+(y*r+s)+1 ≤ (x+y)*r+2
-    rw [add_mul]; omega
-  have hp' : P^(x*r+z*r+1) ∣ X := by rw [← add_mul]; exact hpx
-  have hcommon := common hboost hrt hs (A : ℤ) B D
-  have he := lower hcommon ha hb hd hpa hqb hp' ((pow_dvd_pow Q hq').trans hqy) hy hsgn
+  have hpa' : P*U^r ∣ A^(x*r+z*r+1) := by
+    rw [← add_mul, pow_succ' A, pow_mul A]
+    exact mul_dvd_mul hpa (pow_dvd_pow_of_dvd (hU.trans (pow_dvd_pow_of_dvd hpa _)) _)
+  have hqb' : Q*V^r ∣ B^(x*r+(y*r+s)+1) := by
+    apply dvd_trans _ (pow_dvd_pow B (show (x+y)*r+1 ≤ x*r+(y*r+s)+1 by rw [add_mul]; omega))
+    rw [pow_succ' B, pow_mul B]
+    exact mul_dvd_mul hqb (pow_dvd_pow_of_dvd (hV.trans (pow_dvd_pow_of_dvd hqb _)) _)
+  have he := lower (hcom r s hrt hs) ha hb hd hpa' hqb' hpx hqy hy hsgn
   have hb' : 0 < (B : ℤ) := by omega
   have hd' : 0 < (D : ℤ) := by omega
   have ha' : 0 < (A : ℤ) := by omega
@@ -159,20 +182,37 @@ theorem not_both {A B D P Q x y z M N E G H t L n X Y : ℕ} (h : seed A B D P Q
     hb' (by omega) hG'
   simp only [Nat.add_zero, show y*r+z*r+s = y*r+s+z*r by omega] at hmain
   simp only [Nat.add_zero, show x*r+y*r+s = x*r+(y*r+s) by omega] at herr
-  have hsize : P^(x*r+z*r+1)*Q^(x*r+(y*r+s)+1)*L^r ≤
+  have hsize : (P*U^r)*(Q*V^r)*L^r ≤
       (D^2*M^3)*E^r*Y + (33*(B^2*N^3))*G^r := by
     have hu := he.trans (add_le_add (mul_le_mul_of_nonneg_right hmain (by positivity))
       (mul_le_mul_of_nonneg_left herr (by decide : (0 : ℤ) ≤ 33)))
     rw [← mul_assoc (33 : ℤ)] at hu
     exact_mod_cast hu
-  have hl : (P*Q)*(P^(x+z)*Q^(x+y)*L)^r ≤ P^(x*r+z*r+1)*Q^(x*r+(y*r+s)+1)*L^r := by
-    rw [mul_pow _ L, ← mul_assoc]
-    apply Nat.mul_le_mul_right
-    calc
-      _ = P^(x*r+z*r+1)*Q^(x*r+y*r+1) := by
-        rw [mul_pow, ← pow_mul, ← pow_mul, add_mul, add_mul, pow_succ P, pow_succ Q]; ring
-      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right hq (by omega))
-  exact (not_lt_of_ge (hl.trans hsize))
+  have hl : (P*Q)*(U*V*L)^r = (P*U^r)*(Q*V^r)*L^r := by
+    rw [mul_pow, mul_pow]
+    ac_rfl
+  exact (not_lt_of_ge (hl.trans_le hsize))
     (cost (Nat.mul_pos hp hq) he0 hc hf hE hG hrt hn')
+
+theorem not_both_of_common {A B D P Q x y z M N E G H t L n X Y : ℕ}
+    (h : numericSeed A B D P Q x y z M N E G H t L)
+    (hcom : ∀ k s : ℕ, t ≤ k → s ≤ 1 →
+      Slot.common (x*k) (y*k+s) (z*k) (L^k) (A : ℤ) B D)
+    (hn : H^t ≤ n) (hy : 0 < Y) (hyn : Y ≤ n) (hxy : X ≤ Y + 33) (hyx : Y ≤ X + 33)
+    (hpx : P^((x+z)*(Nat.log H n+2)+1) ∣ X)
+    (hqy : Q^((x+y)*(Nat.log H n+2)+2) ∣ Y) : False := by
+  refine not_both_blocks (U := P^(x+z)) (V := Q^(x+y)) h (dvd_refl _) (dvd_refl _)
+    hcom hn hy hyn hxy hyx ?_ ?_
+  · rw [← pow_mul, ← pow_succ']
+    exact hpx
+  · rw [← pow_mul, ← pow_succ']
+    exact (pow_dvd_pow Q (by omega : (x+y)*(Nat.log H n+2)+1 ≤ (x+y)*(Nat.log H n+2)+2)).trans hqy
+
+theorem not_both {A B D P Q x y z M N E G H t L n X Y : ℕ} (h : seed A B D P Q x y z M N E G H t L)
+    (hn : H^t ≤ n) (hy : 0 < Y) (hyn : Y ≤ n) (hxy : X ≤ Y + 33) (hyx : Y ≤ X + 33)
+    (hpx : P^((x+z)*(Nat.log H n+2)+1) ∣ X)
+    (hqy : Q^((x+y)*(Nat.log H n+2)+2) ∣ Y) : False := by
+  exact not_both_of_common h.2 (fun _ _ hr hs => common h.1 hr hs _ _ _)
+    hn hy hyn hxy hyx hpx hqy
 
 end Erdos699.Pade.Ten

@@ -85,9 +85,9 @@ private theorem weighted_toll {n M : ℕ} {m pos : ℕ → ℕ} (hM : M ≤ 600)
   · decide +kernel
 
 set_option exponentiation.threshold 20000000 in
-theorem weight_bound {n F D M : ℕ} {m pos : ℕ → ℕ}
+theorem weight_bound_wide {n F D M B : ℕ} {m pos : ℕ → ℕ}
     (hn : 2^524288 ≤ n) (hm : ∑ s ∈ range 7, m s = M) (hM : M ≤ 600)
-    (hF : 0 < F) (hb : F ≤ 2^64 * n^D)
+    (hF : 0 < F) (hb : F ≤ 2^B * n^D) (hB : B ≤ 512)
     (hv : ∀ p t : ℕ, p.Prime → 7 ≤ p → t < 7 → top n 7 p ∣ n-t →
       m t * depth n 7 p ≤ F.factorization p + (7^128 : ℕ).factorization p)
     (ht : ∀ p, pos p < 7) (hd : ∀ p, top n 7 p ∣ n-pos p) :
@@ -102,13 +102,14 @@ theorem weight_bound {n F D M : ℕ} {m pos : ℕ → ℕ}
     intro s hs
     rw [← mul_pow]
     exact Nat.pow_le_pow_left (by have := mem_range.mp hs; omega) _
-  have hl : n^M ≤ 2^5000 * n^D * U := by
+  have hl : n^M ≤ 2^5200 * n^D * U := by
     calc
       _ ≤ 2^M * (F * weightedToll n M pos m) :=
         h1.trans (Nat.mul_le_mul_left _ (weighted_size hn14 hm hF hv ht hd))
-      _ ≤ 2^600 * ((2^64 * n^D) * (2^4000 * U)) :=
-        Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hM) (Nat.mul_le_mul hb (weighted_toll hM))
-      _ = (2^600 * 2^64 * 2^4000) * n^D * U := by ac_rfl
+      _ ≤ 2^600 * ((2^512 * n^D) * (2^4000 * U)) :=
+        Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) hM) (Nat.mul_le_mul
+          (hb.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) hB))) (weighted_toll hM))
+      _ = (2^600 * 2^512 * 2^4000) * n^D * U := by ac_rfl
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide +kernel))
   have hu : U^2400 ≤ n^S := by
     unfold S U
@@ -117,8 +118,8 @@ theorem weight_bound {n F D M : ℕ} {m pos : ℕ → ℕ}
     intro p _
     rw [← pow_mul, Nat.mul_comm (m (pos p)), pow_mul, Nat.mul_comm (m (pos p)), pow_mul]
     exact Nat.pow_le_pow_left (Nat.le_pow_clog hn1 _) _
-  have hc : (2^5000)^2400 ≤ n^24 :=
-    (show (2^5000)^2400 ≤ (2^524288)^24 by
+  have hc : (2^5200)^2400 ≤ n^24 :=
+    (show (2^5200)^2400 ≤ (2^524288)^24 by
       rw [← pow_mul, ← pow_mul]
       exact Nat.pow_le_pow_right (by decide) (by decide)).trans (Nat.pow_le_pow_left hn _)
   apply (Nat.pow_le_pow_iff_right hn1).mp
@@ -126,5 +127,15 @@ theorem weight_bound {n F D M : ℕ} {m pos : ℕ → ℕ}
   apply (Nat.pow_le_pow_left hl 2400).trans
   rw [mul_pow, mul_pow]
   exact Nat.mul_le_mul (Nat.mul_le_mul_right _ hc) hu
+
+theorem weight_bound {n F D M : ℕ} {m pos : ℕ → ℕ}
+    (hn : 2^524288 ≤ n) (hm : ∑ s ∈ range 7, m s = M) (hM : M ≤ 600)
+    (hF : 0 < F) (hb : F ≤ 2^64 * n^D)
+    (hv : ∀ p t : ℕ, p.Prime → 7 ≤ p → t < 7 → top n 7 p ∣ n-t →
+      m t * depth n 7 p ≤ F.factorization p + (7^128 : ℕ).factorization p)
+    (ht : ∀ p, pos p < 7) (hd : ∀ p, top n 7 p ∣ n-pos p) :
+    M*2400 ≤ 24 + D*2400 + ∑ p ∈ indices 7, m (pos p) * Ten.level n 7 p := by
+  exact weight_bound_wide hn hm hM hF
+    hb (by decide) hv ht hd
 
 end Erdos699.Seven

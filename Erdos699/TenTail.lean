@@ -68,17 +68,23 @@ structure Row where
 
 def edge (r : Row) : Edge := (r.p, r.a+r.b, r.q, r.c+r.d)
 
-def ok (r : Row) : Bool :=
-  decide (Pade.Ten.seed r.A r.B r.D r.P r.Q r.x r.y r.z r.M r.N r.E r.G r.H r.t r.gain ∧
+def numericOK (r : Row) : Bool :=
+  decide (Pade.Ten.numericSeed r.A r.B r.D r.P r.Q r.x r.y r.z r.M r.N r.E r.G r.H r.t r.gain ∧
     r.H^r.t ≤ 2^524288 ∧ 0 < r.p ∧ 0 < r.q ∧ r.p^r.u = r.P ∧ r.q^r.v = r.Q ∧
     r.P^(2400*(r.x+r.z)) ≤ r.H^r.a ∧
     r.P^(2400*(2*(r.x+r.z)+1)) ≤ (2^524288)^r.b ∧
     r.Q^(2400*(r.x+r.y)) ≤ r.H^r.c ∧
     r.Q^(2400*(2*(r.x+r.y)+2)) ≤ (2^524288)^r.d)
 
-theorem edge_sound {n i : ℕ} (hi : i ≤ 34) (hn : 2^524288 ≤ n) (r : Row) (h : ok r = true) :
+def ok (r : Row) : Bool :=
+  decide (Pade.Ten.boost r.x r.y r.z r.gain r.t) && numericOK r
+
+theorem edge_sound_of_common {n i : ℕ} (hi : i ≤ 34) (hn : 2^524288 ≤ n)
+    (r : Row) (h : numericOK r = true)
+    (hcom : ∀ k s : ℕ, r.t ≤ k → s ≤ 1 →
+      Pade.Slot.common (r.x*k) (r.y*k+s) (r.z*k) (r.gain^k) (r.A : ℤ) r.B r.D) :
     holds (level n i) (edge r) := by
-  simp only [ok, decide_eq_true_eq] at h
+  simp only [numericOK, decide_eq_true_eq] at h
   obtain ⟨hseed,hH,hp,hq,hP,hQ,hpa,hpb,hqc,hqd⟩ := h
   have hn' : 34 ≤ n := le_trans (by decide +kernel) hn
   change level n i r.p ≤ r.a+r.b ∨ level n i r.q ≤ r.c+r.d
@@ -97,9 +103,13 @@ theorem edge_sound {n i : ℕ} (hi : i ≤ 34) (hn : 2^524288 ≤ n) (r : Row) (
     exact forced hq (by rw [pow_mul, hQ]; exact Nat.le_mul_of_pos_right _ hq) hqy
   obtain ⟨j,hj,h1⟩ := witness n r.p
   obtain ⟨s,hs,h2⟩ := witness n r.q
-  exact Pade.Ten.not_both hseed (hH.trans hn) (by omega : 0 < n-s) (Nat.sub_le n s)
+  exact Pade.Ten.not_both_of_common hseed hcom (hH.trans hn) (by omega : 0 < n-s) (Nat.sub_le n s)
     (by omega : n-j ≤ n-s+33) (by omega) (hd1.trans h1) (hd2.trans h2)
 
+theorem edge_sound {n i : ℕ} (hi : i ≤ 34) (hn : 2^524288 ≤ n) (r : Row) (h : ok r = true) :
+    holds (level n i) (edge r) := by
+  simp only [ok, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact edge_sound_of_common hi hn r h.2 (fun _ _ hr hs => Pade.Ten.common h.1 hr hs _ _ _)
 
 def valid (L : List Row) (c : Tree) : Bool :=
   L.all ok && Ten.walk (L.map edge) 64 (fun _ => 2400) c

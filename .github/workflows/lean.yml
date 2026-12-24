@@ -43,7 +43,7 @@ jobs:
         sha: ${{ fromJSON(needs.revisions.outputs.shas) }}
     name: Build proofs and audit axioms · ${{ matrix.sha }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       LEAN_NUM_THREADS: 2
     steps:
@@ -93,6 +93,17 @@ jobs:
           python3 -I -B scripts/verify_seven.py Erdos699
           python3 -I -B scripts/verify_seven_weights.py Erdos699
           python3 -I -B scripts/verify_seven_barrier.py
+      - name: Check the factorial ratios, weighted bounds and Taylor coefficients for column seven
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_ratio.py') != ''
+        run: |
+          python3 -I -B scripts/verify_seven_ratio.py Erdos699
+          python3 -I -B scripts/verify_seven_jet_caps58.py Erdos699
+          python3 -I -B scripts/verify_seven_jets.py Erdos699
+          python3 -I -B scripts/verify_seven_skew.py Erdos699
+          python3 -I -B scripts/verify_seven_ap.py Erdos699
+      - name: Check arithmetic in the separate note on the six remaining permutations
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_ap_barrier.py') != ''
+        run: python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
       - name: Cross-check the seven edge estimates
         run: python3 -I -B scripts/verify_edge.py Erdos699
       - name: Cross-check the initial ranges of columns nine and fourteen

@@ -6,10 +6,11 @@ public import Erdos699.SevenInitial
 /-!
 # Spacing at a fixed triple of positions
 
-For each of the three primes take the smaller of its two powers in
-two rows. Two of these minima are attained in the same row. That pair
-alone contributes more than n^(13/12), and the third power contributes
-more than n^(1/3), where n denotes the smaller row.
+Consider two rows n < m with identical offsets. Take the smaller
+power of each prime across the two rows. Their product divides d = m−n.
+If all three come from n, this product exceeds n². Two powers from m
+already exceed m. In the mixed case with just one power from m,
+the lower bounds yield d^26400 > n^28799 m^26400057, so d > n².
 -/
 
 @[expose] public section
@@ -28,86 +29,75 @@ theorem floor_of_bad {n : ℕ} (h : Bad n) : 2^524288 ≤ n := by
   exact le_of_not_gt (fun hu => hb (seven_initial hij hj hu))
 
 private theorem two_large {n a b c : ℕ} (hc : c ≤ n)
-    (h : n^25 < (a*b*c)^12) : n^13 < (a*b)^12 := by
+    (h : n^55199 < (a*b*c)^26400) : n^28799 < (a*b)^26400 := by
   by_contra! hle
   rw [mul_pow] at h
   exact (not_le_of_gt h) ((Nat.mul_le_mul hle (Nat.pow_le_pow_left hc _)).trans_eq
-    (pow_add n 13 12).symm)
+    (pow_add n 28799 26400).symm)
 
 private structure Bounds (n a b c : ℕ) : Prop where
-  a3 : n < a^3
-  b3 : n < b^3
-  c3 : n < c^3
-  ab : n^13 < (a*b)^12
-  ac : n^13 < (a*c)^12
-  bc : n^13 < (b*c)^12
+  singleA : n^12057 < a^26400
+  singleB : n^12057 < b^26400
+  singleC : n^12057 < c^26400
+  abc : n^55199 < (a*b*c)^26400
+  ab : n^28799 < (a*b)^26400
+  ac : n^28799 < (a*c)^26400
+  bc : n^28799 < (b*c)^26400
 
-private theorem bounds {n m : ℕ} (hm : Bad m) (hle : n ≤ m) :
-    Bounds n (top m 7 2) (top m 7 3) (top m 7 5) := by
+private theorem bounds {m : ℕ} (hm : Bad m) :
+    Bounds m (top m 7 2) (top m 7 3) (top m 7 5) := by
   have hl := floor_of_bad hm
   obtain ⟨j,hij,hj,hb⟩ := hm
-  obtain ⟨h2,h3,h5⟩ := factors hl hij hj hb
-  have hf : 2^1260 ≤ m := le_trans (by decide +kernel) hl
+  obtain ⟨h2,h3,h5⟩ := strong_factors hl hij hj hb
   have ht (p : ℕ) : top m 7 p ≤ m := by
     obtain ⟨t,hk,hd⟩ := locate (by decide : 1 ≤ 7) m p
     exact (Nat.le_of_dvd (by omega : 0 < m-t) hd).trans (Nat.sub_le _ _)
-  have hM : m^25 < (mass m 7)^12 := by
-    have hh := Nat.pow_lt_pow_left (mass_growth (by omega) hij hj hb) (by decide : 12 ≠ 0)
-    rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul] at hh
-    have h : m * (m^25)^11 < m * ((mass m 7)^12)^11 := by
-      rw [← pow_mul, ← pow_mul, ← pow_succ']
-      exact hh.trans_le (Nat.mul_le_mul_right _ hf)
-    exact (Nat.pow_lt_pow_iff_left (by decide : 11 ≠ 0)).mp
-      (Nat.lt_of_mul_lt_mul_left h)
-  have hu : m^25 < (top m 7 2 * top m 7 3 * top m 7 5)^12 := by
+  have hM := scaled_growth hl (mass_growth (by omega) hij hj hb)
+  have hu : m^55199 < (top m 7 2 * top m 7 3 * top m 7 5)^26400 := by
     rw [mass, show indices 7 = {2,3,5} by decide +kernel] at hM
     simpa [mul_assoc] using hM
-  have hw := Nat.pow_le_pow_left hle 13
   have hx (p : ℕ) (hp : p.Prime) :=
-    Nat.pow_le_pow_left (part_le (n:=m) (j:=j) (by omega) hp) 3
-  exact ⟨hle.trans_lt (h2.trans_le (hx 2 Nat.prime_two)),
-    hle.trans_lt (h3.trans_le (hx 3 Nat.prime_three)),
-    hle.trans_lt (h5.trans_le (hx 5 (by decide))),
-    hw.trans_lt (two_large (ht 5) hu),
-    hw.trans_lt (two_large (ht 3) (by simpa [mul_right_comm] using hu)),
-    hw.trans_lt (two_large (ht 2) (by rw [mul_comm _ (top m 7 2), ← mul_assoc]; exact hu))⟩
+    Nat.pow_le_pow_left (part_le (n:=m) (j:=j) (by omega) hp) 26400
+  exact ⟨h2.trans_le (hx 2 Nat.prime_two),
+    h3.trans_le (hx 3 Nat.prime_three), h5.trans_le (hx 5 (by decide)), hu,
+    two_large (ht 5) hu, two_large (ht 3) (by simpa [mul_right_comm] using hu),
+    two_large (ht 2) (by rw [mul_comm _ (top m 7 2), ← mul_assoc]; exact hu)⟩
 
-private theorem combine {n a b c : ℕ} (hab : n^13 < (a*b)^12) (hc : n < c^3) :
-    n^17 < (a*b*c)^12 := by
-  have hc' := Nat.pow_lt_pow_left hc (by decide : 4 ≠ 0)
-  rw [← pow_mul] at hc'
-  rw [show 17 = 13+4 by decide, pow_add, mul_pow]
-  exact Nat.mul_lt_mul_of_lt_of_lt hab hc'
-
-private theorem lower {n a b c x y z : ℕ} (h : Bounds n a b c) (k : Bounds n x y z) :
-    n^17 < (min a x * min b y * min c z)^12 := by
-  have ha : n < (min a x)^3 := by
-    rcases min_choice a x with he | he
-    · rw [he]; exact h.a3
-    · rw [he]; exact k.a3
-  have hb : n < (min b y)^3 := by
-    rcases min_choice b y with he | he
-    · rw [he]; exact h.b3
-    · rw [he]; exact k.b3
-  have hc : n < (min c z)^3 := by
-    rcases min_choice c z with he | he
-    · rw [he]; exact h.c3
-    · rw [he]; exact k.c3
-  rcases min_choice a x with h1 | h1 <;> rcases min_choice b y with h2 | h2
-  · rw [h1,h2]
-    exact combine h.ab hc
-  · rcases min_choice c z with h3 | h3
-    · rw [h1,h3,mul_right_comm]
-      exact combine h.ac hb
-    · rw [h2,h3,mul_assoc,mul_comm]
-      exact combine k.bc ha
-  · rcases min_choice c z with h3 | h3
-    · rw [h2,h3,mul_assoc,mul_comm]
-      exact combine h.bc ha
-    · rw [h1,h3,mul_right_comm]
-      exact combine k.ac hb
-  · rw [h1,h2]
-    exact combine k.ab hc
+private theorem lower {n m d a b c x y z : ℕ} (hn : 0 < n) (hm : 0 < m)
+    (hd : d ≤ m) (hdn : d ≤ n^2) (h : Bounds n a b c) (k : Bounds m x y z) :
+    d^26400 < (min a x * min b y * min c z)^26400 := by
+  have mixed {u v : ℕ} (hu : n^28799 < u^26400) (hv : m^12057 < v^26400) :
+      d^26400 < (u*v)^26400 := by
+    have hw : d^14343 ≤ n^28799 := by
+      apply (Nat.pow_le_pow_left hdn _).trans
+      rw [← pow_mul]
+      exact Nat.pow_le_pow_right hn (by decide)
+    rw [show 26400 = 14343+12057 by decide, pow_add d, mul_pow]
+    exact Nat.mul_lt_mul_of_lt_of_lt (hw.trans_lt hu) ((Nat.pow_le_pow_left hd _).trans_lt hv)
+  have large {u v : ℕ} (hu : m^28799 < u^26400) (hv : n^12057 < v^26400) :
+      d^26400 < (u*v)^26400 := by
+    rw [mul_pow]
+    have h₁ := (Nat.pow_le_pow_left hd 26400).trans
+      (Nat.pow_le_pow_right hm (by decide : 26400 ≤ 28799))
+    exact (h₁.trans_lt hu).trans_le
+      (Nat.le_mul_of_pos_right _ ((Nat.zero_le _).trans_lt hv))
+  rcases min_choice a x with h1 | h1 <;> rcases min_choice b y with h2 | h2 <;>
+    rcases min_choice c z with h3 | h3 <;> rw [h1,h2,h3]
+  · apply (Nat.pow_le_pow_left hdn _).trans_lt
+    rw [← pow_mul]
+    exact (Nat.pow_le_pow_right hn (by decide : 2*26400 ≤ 55199)).trans_lt h.abc
+  · exact mixed h.ab k.singleC
+  · rw [mul_right_comm]
+    exact mixed h.ac k.singleB
+  · rw [mul_assoc, mul_comm]
+    exact large k.bc h.singleA
+  · rw [mul_assoc, mul_comm]
+    exact mixed h.bc k.singleA
+  · rw [mul_right_comm]
+    exact large k.ac h.singleB
+  · exact large k.ab h.singleC
+  · exact ((Nat.pow_le_pow_left hd 26400).trans
+      (Nat.pow_le_pow_right hm (by decide : 26400 ≤ 55199))).trans_lt k.abc
 
 private theorem common_power {p n m t : ℕ} (hp : p.Prime) (ht : t ≤ n) (hnm : n < m)
     (hd : top n 7 p ∣ n-t) (he : top m 7 p ∣ m-t) :
@@ -133,7 +123,7 @@ def AtSlots (n a b c : ℕ) : Prop :=
 theorem gap_of_slots {n m a b c : ℕ} (hn : Bad n) (hm : Bad m) (hnm : n < m)
     (ha : a ≤ n) (hb : b ≤ n) (hc : c ≤ n)
     (hs : AtSlots n a b c) (ht : AtSlots m a b c) :
-    n^17 < (m-n)^12 := by
+    n^2 < m-n := by
   have hd2 := common_power Nat.prime_two ha hnm hs.1 ht.1
   have hd3 := common_power Nat.prime_three hb hnm hs.2.1 ht.2.1
   have hd5 := common_power (by decide : Nat.Prime 5) hc hnm hs.2.2 ht.2.2
@@ -141,7 +131,9 @@ theorem gap_of_slots {n m a b c : ℕ} (hn : Bad n) (hm : Bad m) (hnm : n < m)
   have h25 := coprime (n:=n) (m:=m) Nat.prime_two (by decide : Nat.Prime 5) (by decide)
   have h35 := coprime (n:=n) (m:=m) Nat.prime_three (by decide : Nat.Prime 5) (by decide)
   have hd := (h25.mul_left h35).mul_dvd_of_dvd_of_dvd (h23.mul_dvd_of_dvd_of_dvd hd2 hd3) hd5
-  exact (lower (bounds hn le_rfl) (bounds hm hnm.le)).trans_le
-    (Nat.pow_le_pow_left (Nat.le_of_dvd (Nat.sub_pos_of_lt hnm) hd) _)
+  by_contra! hle
+  have hn0 : 0 < n := (pow_pos (by decide : 0 < 2) _).trans_le (floor_of_bad hn)
+  have hl := lower hn0 (hn0.trans hnm) (Nat.sub_le m n) hle (bounds hn) (bounds hm)
+  exact (not_le_of_gt hl) (Nat.pow_le_pow_left (Nat.le_of_dvd (Nat.sub_pos_of_lt hnm) hd) _)
 
 end Erdos699.Seven
