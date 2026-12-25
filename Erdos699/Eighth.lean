@@ -19,7 +19,7 @@ theorem multiplied_position {g n i p : ℕ} (hi : 0 < i) (hin : i ≤ n)
     n % p ^ (i * g).factorization p < i ∧ p ^ (i * g).factorization p ≤ n := by
   have hr : p ^ i.factorization p ∣ i :=
     (hp.pow_dvd_iff_le_factorization hi.ne').mpr le_rfl
-  rw [Nat.factorization_mul hi.ne' hg, Finsupp.add_apply]
+  rw [Nat.factorization_mul hi.ne' hg, add_apply]
   have ht := (Nat.factorization_le_iff_dvd hg (Nat.choose_ne_zero hin)).mpr hd p
   by_cases hz : (n.choose i).factorization p = 0
   · rw [show g.factorization p = 0 by omega, add_zero]

@@ -49,7 +49,7 @@ private lemma transfer {p n j k : ℕ} (hj : j ≤ n) (hk : k ≤ j)
   have h := (Nat.factorization_le_iff_dvd (Nat.choose_ne_zero (hk.trans hj))
     (mul_ne_zero (Nat.choose_ne_zero hj) (Nat.choose_ne_zero hk))).2 hd p
   rwa [Nat.factorization_mul (Nat.choose_ne_zero hj) (Nat.choose_ne_zero hk),
-    Finsupp.add_apply, Nat.factorization_eq_zero_of_not_dvd hnd, zero_add] at h
+    add_apply, Nat.factorization_eq_zero_of_not_dvd hnd, zero_add] at h
 
 private lemma split_dvd {n i j k : ℕ} (hij : i ≤ j) (hj : j ≤ n - i) (hk : k ≤ i) :
     n.choose i ∣ n.choose j * (j.choose k * (n - j).choose (i - k)) := by
@@ -74,7 +74,7 @@ private lemma valuation_split {p n i j k : ℕ} (hp : p.Prime) (hip : i < p)
   have hi0 := Nat.choose_ne_zero hin
   have hk0 := Nat.choose_ne_zero hkn
   have hX := mul_ne_zero (Nat.choose_ne_zero hkj) (Nat.choose_ne_zero hln)
-  rw [Nat.factorization_mul hi0 hk0, Finsupp.add_apply]
+  rw [Nat.factorization_mul hi0 hk0, add_apply]
   by_cases hpk : p ∣ n.choose k
   · have hpi : p ∣ n.choose i := by
       have hd : p ∣ n.choose i * i.choose k := by
@@ -92,7 +92,7 @@ private lemma valuation_split {p n i j k : ℕ} (hp : p.Prime) (hip : i < p)
         exact dvd_mul_right _ _
       have hb := Nat.choose_ne_zero (show i - k ≤ n - k by omega)
       have hh := (Nat.factorization_le_iff_dvd hi0 (mul_ne_zero hk0 hb)).2 hd p
-      rwa [Nat.factorization_mul hk0 hb, Finsupp.add_apply,
+      rwa [Nat.factorization_mul hk0 hb, add_apply,
         Nat.factorization_eq_zero_of_not_dvd (blocks_disjoint hp hip hin hki hpk),
         add_zero] at hh
     have hkl : (n.choose k).factorization p ≤ (n.choose (i - k)).factorization p := by
@@ -104,10 +104,10 @@ private lemma valuation_split {p n i j k : ℕ} (hp : p.Prime) (hip : i < p)
       have hh := (Nat.factorization_le_iff_dvd hk0 (mul_ne_zero hlu hku)).2 hd p
       have hu := hp.coprime_iff_not_dvd.mp
         (hp.coprime_choose_of_lt (show i - k < p by omega) hk)
-      rwa [Nat.factorization_mul hlu hku, Finsupp.add_apply,
+      rwa [Nat.factorization_mul hlu hku, add_apply,
         Nat.factorization_eq_zero_of_not_dvd hu, add_zero] at hh
     rw [Nat.factorization_mul (Nat.choose_ne_zero hkj) (Nat.choose_ne_zero hln),
-      Finsupp.add_apply]
+      add_apply]
     exact Nat.add_le_add (hv.trans hx) (hkl.trans hy)
   · rw [Nat.factorization_eq_zero_of_not_dvd hpk, add_zero]
     by_cases hpi : p ∣ n.choose i
@@ -115,7 +115,7 @@ private lemma valuation_split {p n i j k : ℕ} (hp : p.Prime) (hip : i < p)
       have hd := split_dvd (n := n) hij.le (by omega) hki
       have hh := (Nat.factorization_le_iff_dvd hi0
         (mul_ne_zero (Nat.choose_ne_zero hjn) hX)).2 hd p
-      rwa [Nat.factorization_mul (Nat.choose_ne_zero hjn) hX, Finsupp.add_apply,
+      rwa [Nat.factorization_mul (Nat.choose_ne_zero hjn) hX, add_apply,
         Nat.factorization_eq_zero_of_not_dvd hnj, zero_add] at hh
     · rw [Nat.factorization_eq_zero_of_not_dvd hpi]
       exact Nat.zero_le _
@@ -183,7 +183,7 @@ theorem split_bound_strict {n i j k : ℕ} (hij : i < j) (hj : j ≤ n / 2) (hk 
       (j.choose k * (n - j).choose (i - k)) := by
     refine strip_small (mul_ne_zero hw ha) hx (by positivity) ?_ ?_
     · intro p _ _
-      rw [Nat.factorization_mul hw ha, Finsupp.add_apply, pow_add, pow_two]
+      rw [Nat.factorization_mul hw ha, add_apply, pow_add, pow_two]
       exact Nat.mul_le_mul (Nat.pow_factorization_choose_le hn)
         (Nat.pow_factorization_choose_le hn)
     · intro p hp hip

@@ -23,7 +23,7 @@ private theorem weighted_cost {n p t M : ℕ} {m : ℕ → ℕ} (hp : p.Prime) (
   unfold weightedBlock
   rw [Nat.factorization_prod_apply (fun s hs =>
     pow_ne_zero _ (by have := mem_range.mp hs; omega : n-s ≠ 0))]
-  simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+  simp only [Nat.factorization_pow, smul_apply, smul_eq_mul]
   calc
     _ ≤ ∑ s ∈ range 7, ((if s = t then m t * depth n 7 p else 0) +
         m s * Nat.log p 6) := by
@@ -57,7 +57,7 @@ private theorem weighted_size {n F M : ℕ} {m pos : ℕ → ℕ}
   intro p hp
   rw [Nat.factorization_mul hF.ne' hd'.ne', weightedToll,
     Nat.factorization_mul (by decide : (7:ℕ)^128 ≠ 0) hpr.ne']
-  simp only [Finsupp.add_apply, E699Whole.prime_product_factorization (indices 7)
+  simp only [add_apply, E699Whole.prime_product_factorization (indices 7)
     (fun _ h => (mem_filter.mp h).2)]
   have hu := weighted_cost hp (by omega) (ht p) (hd p) hm
   by_cases h : p ∈ indices 7

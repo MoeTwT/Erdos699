@@ -70,7 +70,7 @@ theorem coefficient_dvd {U V k z i j : ℕ}
     Nat.lt_succ_of_le (Nat.log_mono_right h)
   rw [Nat.factorization_mul (mul_ne_zero ha hb) (mul_ne_zero hi hj),
     Nat.factorization_mul ha hb, Nat.factorization_mul hi hj]
-  simp only [Finsupp.coe_add, Pi.add_apply]
+  simp only [FunLike.coe_add, Pi.add_apply]
   rw [Nat.factorization_choose hp (by omega : U ≤ U+V) (hlog (by omega)),
     Nat.factorization_choose hp (by omega : U ≤ 2*U) (hlog (by omega)),
     Nat.factorization_choose hp (by omega : 1 ≤ V+1) (hlog (by omega)),

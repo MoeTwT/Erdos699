@@ -329,7 +329,7 @@ lemma prime_product_factorization (P : Finset Nat)
       apply Finset.sum_congr rfl
       intro p hp
       rw [(primes p hp).factorization_pow]
-      simp [Finsupp.single_apply]
+      simp [Finsupp.single_apply, eq_comm]
     _ = if q ∈ P then exponent q else 0 := by simp
 lemma block_bound_k {K A N : ℕ} {x : ℕ → ℕ} (hA : 2*A = K*(K+1))
     (h : ∀ k ≤ K, x k ≤ N) :
@@ -382,7 +382,7 @@ lemma factorial_gain {n i j K m A : ℕ} (hij : i < j) (hj : 2*j ≤ n)
       Nat.factorization_mul (by positivity : X*Y*Z ≠ 0) (by positivity : L ^ m ≠ 0),
       Nat.factorization_mul (by positivity : X*Y ≠ 0) hZ.ne',
       Nat.factorization_mul hX.ne' hY.ne', Nat.factorization_pow, Nat.factorization_pow]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     have h := gain_count hp hij hj hK hm f g hf hf' (hg p hp) hbad
     unfold B L
     rw [prime_product_factorization _ hP, prime_product_factorization _ hP]

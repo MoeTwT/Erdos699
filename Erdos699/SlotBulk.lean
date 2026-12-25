@@ -52,7 +52,7 @@ private theorem bulk {n i j K m A b : ℕ} (hij : i < j) (hj : j ≤ n/2)
       Nat.factorization_mul (by positivity : X*Y*Z ≠ 0) (by positivity : (mass n i)^m ≠ 0),
       Nat.factorization_mul (by positivity : X*Y ≠ 0) hZ.ne',
       Nat.factorization_mul hX.ne' hY.ne', Nat.factorization_pow, Nat.factorization_pow]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     rw [mass_factor hp]
     by_cases hpi : p < i
     · rw [ite_eq_left hpi]
@@ -60,7 +60,7 @@ private theorem bulk {n i j K m A b : ℕ} (hij : i < j) (hj : j ≤ n/2)
       have h2 : b.factorization p ≤ (Z*K.factorial).factorization p :=
         Nat.factorization_le_factorization_of_dvd_right hz hB.ne' (by positivity)
       rw [Nat.factorization_mul hZ.ne' (Nat.factorial_ne_zero _)] at h2
-      simp only [Finsupp.add_apply] at h2
+      simp only [add_apply] at h2
       omega
     · have h1 : b.factorization p ≤ (mass n i).factorization p :=
         Nat.factorization_le_factorization_of_dvd_right hb hB.ne' hM.ne'

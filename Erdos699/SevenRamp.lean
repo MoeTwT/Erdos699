@@ -24,7 +24,7 @@ private theorem eval {n : ℕ} (hn : 7 ≤ n) (k p : ℕ) :
   unfold block
   rw [Nat.factorization_prod_apply (fun s hs =>
     pow_ne_zero _ (by have := mem_range.mp hs; omega : n-s ≠ 0))]
-  simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+  simp only [Nat.factorization_pow, smul_apply, smul_eq_mul]
 
 private theorem residue {q n t : ℕ} (ht : t ≤ n) (hq : t < q) (h : q ∣ n-t) :
     n % q = t := by
@@ -137,7 +137,7 @@ private theorem sizes {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) {pos : ℕ → 
   rw [Nat.factorization_mul (by positivity : block j 4 * block (n-j) 4 ≠ 0) hd'.ne',
     Nat.factorization_mul hb.ne' hc.ne']
   rw [toll, Nat.factorization_mul (by decide : (7:ℕ)^8 ≠ 0) hpr.ne']
-  simp only [Finsupp.add_apply, E699Whole.prime_product_factorization (indices 7)
+  simp only [add_apply, E699Whole.prime_product_factorization (indices 7)
     (fun _ h => (mem_filter.mp h).2)]
   by_cases h : p ∈ indices 7
   · rw [ite_eq_left h]

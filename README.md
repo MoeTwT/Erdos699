@@ -352,7 +352,7 @@ $$
 
 ## 复核
 
-使用 Lean 4.36.0 和锁定版本的 Mathlib。安装 elan 后运行以下命令。
+使用 Lean 4.37.1 和 Mathlib 4.37.1。依赖版本由 `lean-toolchain`、`lakefile.toml` 和 `lake-manifest.json` 共同锁定。安装 elan 后运行以下命令。
 
 ```sh
 lake exe cache get
@@ -383,7 +383,9 @@ python3 -I -B research/check_index_eight.py
 scripts/verify.sh --require-solution
 ```
 
-最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 会为每个有证明的源码模块单独启动 `leanchecker`，避开 Lean 4.36 在一次重放多个模块时出现的进程崩溃。根模块只包含导入。审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
+最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 保留逐模块、独立进程复检方式。根模块只包含导入。Lean 4.37.1 已包含 [Lean 4.36 的模块路径缓存修复](https://github.com/leanprover/lean4/pull/16320)，构建完成后也可用 `lake env leanchecker --verbose Erdos699` 在同一进程中复检。
+
+审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
 
 ## 来源和范围
 

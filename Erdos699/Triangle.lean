@@ -176,7 +176,7 @@ theorem triangle_divisibility {n i j k : ℕ} (hij : i < j) (hj : j ≤ n / 2) (
   apply (Nat.factorization_prime_le_iff_dvd (pow_ne_zero _ hd.ne') ht).mp
   intro p hp
   apply (hp.pow_dvd_iff_le_factorization ht).mp
-  rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, mul_comm, pow_mul,
+  rw [Nat.factorization_pow, smul_apply, smul_eq_mul, mul_comm, pow_mul,
     Nat.factorization_div hg, Nat.factorization_gcd hi0 hj0, Finsupp.tsub_apply,
     Finsupp.inf_apply]
   exact triangle_power hp hij hj (by omega)

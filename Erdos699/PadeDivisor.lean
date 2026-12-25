@@ -69,7 +69,7 @@ theorem coefficient_dvd {r k i j : ℕ} (hk : k = 4*r ∨ k = 4*r+1) (hij : i+j 
     Nat.lt_succ_of_le (Nat.log_mono_right h)
   rw [Nat.factorization_mul (mul_ne_zero ha hb) (mul_ne_zero hi hj),
     Nat.factorization_mul ha hb, Nat.factorization_mul hi hj]
-  simp only [Finsupp.coe_add, Pi.add_apply]
+  simp only [FunLike.coe_add, Pi.add_apply]
   rw [Nat.factorization_choose hp (by omega : 2*r ≤ 6*r) (hlog (by omega)),
     Nat.factorization_choose hp (by omega : r ≤ 3*r) (hlog (by omega)),
     Nat.factorization_choose hp (by omega : 1 ≤ 4*r+1) (hlog (by omega)),

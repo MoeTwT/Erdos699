@@ -153,7 +153,7 @@ private theorem eval_fact {p b r : ℕ} (hp : p.Prime) (A : List ℕ)
     change ((a*r).factorial * fact A r).factorization p =
       ∑ d ∈ Ico 1 b, (a*r/(p^d) + floors A r (p^d))
     rw [Nat.factorization_mul (Nat.factorial_ne_zero _) (fact_pos _ _).ne',
-      Finsupp.add_apply, Nat.factorization_factorial hp h1, ih h2, sum_add_distrib]
+      add_apply, Nat.factorization_factorial hp h1, ih h2, sum_add_distrib]
 
 theorem coefficient_dvd {x y z r i j s m : ℕ} {A B : List ℕ}
     (ht : test x y z A B = true) (hs : s ≤ 1)
@@ -175,7 +175,7 @@ theorem coefficient_dvd {x y z r i j s m : ℕ} {A B : List ℕ}
     Nat.lt_succ_of_le (Nat.log_mono_right h)
   rw [Nat.factorization_mul (mul_ne_zero ha hb) (mul_ne_zero hi hj),
     Nat.factorization_mul ha hb, Nat.factorization_mul hi hj]
-  simp only [Finsupp.coe_add, Pi.add_apply]
+  simp only [FunLike.coe_add, Pi.add_apply]
   rw [eval_fact hp A (hlog (by omega)), eval_fact hp B (hlog (by omega)),
     Nat.factorization_choose hp (by omega : 1 ≤ y*r+1) (hlog (by omega)),
     Nat.factorization_choose hp (by omega : i ≤ i+x*r) (hlog (by omega)),

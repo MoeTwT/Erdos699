@@ -99,7 +99,7 @@ lemma clipped_factorial_gain {n i j K m A : ℕ} (hij : i < j) (hj : 2*j ≤ n)
       Nat.factorization_mul (by positivity : X*Y*Z ≠ 0) (by positivity : L ^ m ≠ 0),
       Nat.factorization_mul (by positivity : X*Y ≠ 0) hZ.ne',
       Nat.factorization_mul hX.ne' hY.ne', Nat.factorization_pow, Nat.factorization_pow]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [add_apply, smul_apply, smul_eq_mul]
     have h := clipped_gain_count hp hij hj hK hm (T p) (ht p) (hstop p hp) f g hf hf' (hg p hp) hbad
     unfold B L
     rw [prime_product_factorization _ hP, prime_product_factorization _ hP]
