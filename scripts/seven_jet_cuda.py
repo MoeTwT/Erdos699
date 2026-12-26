@@ -91,7 +91,7 @@ def sparse(terms, d, m, axis, diag, conic, skew):
 def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
     t0 = time.monotonic()
     n = d + 1
-    if not (0 <= d <= 320 and 1 <= len(polys) <= 2 and len(axis) == len(m) in (7, 14)):
+    if not (0 <= d <= 320 and 1 <= len(polys) <= 2 and len(axis) == len(m) in (7, 9, 14)):
         raise ValueError("Unsupported input shape")
     # The first variable is always x - 8. In the skew coordinates the
     # second variable ranges from -(column - 1) through column - 1.

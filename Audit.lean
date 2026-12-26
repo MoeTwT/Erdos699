@@ -15,6 +15,21 @@ example : ∀ n j : ℕ, 7 < j → j ≤ n / 2 →
 
 #print axioms Erdos699.Seven.column_seven
 
+-- The ninth column is still open above the cutoff. Check both parts separately.
+set_option exponentiation.threshold 1000000000 in
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 → n < 2^100000000 →
+    ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j) :=
+  @Erdos699.nine_initial
+
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j)) →
+    Erdos699.NineRestrictions n :=
+  @Erdos699.nine_restrictions
+
+#print axioms Erdos699.nine_initial
+#print axioms Erdos699.nine_restrictions
+#print axioms Erdos699.nine_prime_powers
+
 example : ∀ n j : ℕ, 14 < j → j ≤ n / 2 →
     ∃ p : ℕ, p.Prime ∧ 14 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 14) (Nat.choose n j) :=
   @Erdos699.column_fourteen
@@ -49,6 +64,7 @@ run_cmd do
   if checked == 0 then throwError "No project theorems were audited"
   logInfo m!"Audited {checked} theorem declarations in {modules} modules."
   logInfo "ERDOS699_I7=proved"
+  logInfo "ERDOS699_I9=partial"
   logInfo "ERDOS699_I14=proved"
   logInfo "ERDOS699_GE10=proved"
   if let some decl := env.find? `Erdos699.erdos_699 then

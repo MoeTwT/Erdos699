@@ -14,6 +14,8 @@
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
+**第九列已证明到 $n<2^{100000000}$。** 对更大的行，[必要条件](Erdos699/NineRestrictions.lean)要求 $n,n-1,n-2$ 各自包含不同小素数的高次幂。四个小素数的最高幂在九个位置上共有 $9^4$ 种排列，现仅需考虑其中 180 种。[第九列的推导](research/NineMethod.md)列出三个定量下界。这一列仍未完整证明。
+
 ## 剩余范围
 
 [等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8,9\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
@@ -28,7 +30,7 @@
 | $i=7$ 的全部合法三元组 | [总定理](Erdos699/SevenClosure.lean)、[最后一个排列](Erdos699/SevenOrder021.lean)和[分步说明](research/SevenMethod.md) |
 | $i=14$ 的全部合法三元组 | [总定理](Erdos699/FourteenClosure.lean)、[插值证书](Erdos699/FourteenPlasma.lean)、[无穷段覆盖](Erdos699/FourteenCover.lean)和[分步说明](research/FourteenMethod.md) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
-| $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
+| $i=9$ 且 $n<2^{100000000}$ 的全部合法三元组 | [NineInitial](Erdos699/NineInitial.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
 | $i=6$ 的反例必须有 $8,27,25$ 中至少一个整除 $n$。$i=7$ 时对应 $4,9,25$，$i=8$ 时对应 $4,9,25,49$ | [RowSixPowers](Erdos699/RowSixPowers.lean)、[RowEightPowers](Erdos699/RowEightPowers.lean) 和 [证明过程](research/SixMethod.md) |
 | $n\ge2^{1024}$ 时，$i=4,5,6,7,8,9,14$ 分别有对反例中 $j$ 的幂次下界，其中 $i=14$ 要求 $n^8<j^9$ | [EdgePowers](Erdos699/EdgePowers.lean) 和 [七个界](research/EdgeMethod.md) |
