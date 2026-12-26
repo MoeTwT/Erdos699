@@ -34,7 +34,7 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 → n < 2^475000000 →
 set_option exponentiation.threshold 1000000000 in
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
     (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) →
-    ∃ q ∈ Erdos699.Peaks.Nine.Portfolio.remaining2,
+    ∃ q ∈ Erdos699.Peaks.Nine.Portfolio.remaining1,
       2^300000000 ∣ n ∧ 3^180000000 ∣ n-q.b ∧
       5^100000000 ∣ n-q.c ∧ 7^100000000 ∣ n-q.d :=
   @Erdos699.nine_large_divisors
@@ -44,6 +44,15 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
 #print axioms Erdos699.nine_large_height
 #print axioms Erdos699.nine_large_divisors_at
 #print axioms Erdos699.nine_large_divisors
+
+set_option exponentiation.threshold 1000000000 in
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) →
+    2^300000000 ∣ n ∧ 5^100000000 ∣ n-1 ∧ 7^100000000 ∣ n-2 ∧ 3^180000000 ∣ n-3 :=
+  @Erdos699.nine_forced_divisors
+
+#print axioms Erdos699.nine_forced_divisors
+#print axioms Erdos699.nine_location_exact
 #print axioms Erdos699.nine_two_seven
 #print axioms Erdos699.nine_extended
 #print axioms Erdos699.nine_restrictions
@@ -54,26 +63,56 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
 #print axioms Erdos699.nine_location_unique
 #print axioms Erdos699.nine_residues
 #print axioms Erdos699.nine_of_residue
+#print axioms Erdos699.transfer_initial_choose
+#print axioms Erdos699.transfer_shift_both
+#print axioms Erdos699.cubic_first_row
+#print axioms Erdos699.cubic_second_row
+#print axioms Erdos699.cubic_odd_factor_row
+#print axioms Erdos699.quartic_prime_power_rows
+#print axioms Erdos699.quartic_third_band
+#print axioms Erdos699.quartic_third_distance
+#print axioms Erdos699.nine_transfer_at
+#print axioms Erdos699.nine_third_distance
 #print axioms Erdos699.Peaks.Nine.Three.cut0_holds
 #print axioms Erdos699.Peaks.Nine.Three.cut1_holds
-#print axioms Erdos699.Peaks.Nine.Portfolio.mem_remaining2
+#print axioms Erdos699.Peaks.Nine.Portfolio.mem_remaining1
 #print axioms Erdos699.Peaks.Nine.P164.bound
+#print axioms Erdos699.Peaks.Nine.P186.bound
 
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
     (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j)) →
     Erdos699.NineLocations n :=
   @Erdos699.nine_locations
 
-example : Erdos699.Peaks.Nine.Portfolio.remaining2.length = 2 :=
-  Erdos699.Peaks.Nine.Portfolio.remaining2_length
+example : Erdos699.Peaks.Nine.Portfolio.remaining1.length = 1 :=
+  Erdos699.Peaks.Nine.Portfolio.remaining1_length
 
-example : Erdos699.Peaks.Nine.Portfolio.remaining2.Nodup :=
-  Erdos699.Peaks.Nine.Portfolio.remaining2_nodup
+example : Erdos699.Peaks.Nine.Portfolio.remaining1.Nodup :=
+  Erdos699.Peaks.Nine.Portfolio.remaining1_nodup
 
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
-    n % 25200 ∉ [8976,22528] →
+    n % 25200 ≠ 8976 →
     ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j) :=
   @Erdos699.nine_of_residue
+
+-- Check the last placement independently of the transfer proofs.
+example : ∀ n j : ℕ, 9 < j → j ≤ n/2 →
+    (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) →
+    (n-5 ∣ j.choose 6 ∧ (n-5)*(n-7) ∣ j.choose 8) ∧
+    (n-5 ∣ (n-j).choose 6 ∧ (n-5)*(n-7) ∣ (n-j).choose 8) :=
+  @Erdos699.nine_transfer_at
+
+-- Compare with the two row thresholds in Martini, RowFamilies (v0.5.0).
+example {n j c p e : ℕ} (hc : 1 ≤ c) (hp : p.Prime) (hn : n = 2*c*p^e+2)
+    (hx : 48*c^2 ≤ p^e) (hj : 4 ≤ j) (hj2 : j ≤ n/2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  Erdos699.cubic_second_row hp hn (by nlinarith) hj hj2
+
+example {n j c p e : ℕ} (hc : 1 ≤ c) (hp : p.Prime) (hn : n = c*p^e+1)
+    (hx : 24*c^2-6*c+1 ≤ p^e) (hj : 4 ≤ j) (hj2 : j ≤ n/2) :
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) := by
+  have hh : 6*c ≤ 23*c^2 := by nlinarith
+  exact Erdos699.cubic_first_row hp hn (by omega) hj hj2
 
 example : ∀ n j : ℕ, 14 < j → j ≤ n / 2 →
     ∃ p : ℕ, p.Prime ∧ 14 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 14) (Nat.choose n j) :=

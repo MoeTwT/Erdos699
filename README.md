@@ -14,7 +14,7 @@
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
-**第九列仍未完整证明。** 已覆盖所有 $n<2^{475000000}$，也已证明任意反例都必须满足 [$n\bmod 25200\in\{8976,22528\}$](Erdos699/NineResidues.lean)。在前九项中，2、3、5、7 的最高幂恰好占据 $n,n-1,n-2,n-3$，每项一个。四个位置的 $4!=24$ 个排列中，只剩[列出的 2 种](Erdos699/NineCase0231.lean)。两种都要求 $2^{300000000}\mid n$ 和 $7^{100000000}\mid n-2$。另两项 $n-1,n-3$ 分别被 $3^{180000000}$ 和 $5^{100000000}$ 整除，顺序待定。详见[位置约束](Erdos699/NineLocations.lean)和[推导过程](research/NineMethod.md)。
+**第九列仍未完整证明。** 已覆盖所有 $n<2^{475000000}$，以及所有 [$n\not\equiv8976\pmod{25200}$](Erdos699/NineResidues.lean) 的情形。若存在反例，2、3、5、7 的最高幂在前九项中的位置只能是 [0312](Erdos699/NineCase0132.lean)。[Lean 已证明](Erdos699/NineLocations.lean) $2^{300000000}\mid n$、$5^{100000000}\mid n-1$、$7^{100000000}\mid n-2$、$3^{180000000}\mid n-3$ 必须同时成立。详见[推导过程](research/NineMethod.md)。
 
 ## 剩余范围
 
@@ -46,6 +46,9 @@
 | 任意既约分数 $0\le a/q\le1$，$q\ge2$，若 $\lvert qj-an\rvert\le D$，则在 $n\ge34+34!(D+34q)^{22}$ 时成立 | [Rational](Erdos699/Rational.lean) |
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
 | 三阶反例中，$n$ 与两个二项式有共同因子 $2^a$，且 $a\ge53$，$24144n^3<27(2^a)^4$。若 $2^t\mid j$，则 $a\ge t+45$，$2^{t+53}\mid n$ 且 $2^{2t+45}\mid n$ | [直接的公共素因子判据](Erdos699/CubicCommonPower.lean) 和[推导与对照](research/RepositoryReview.md) |
+| $i=3$，$P$ 为素数幂。若 $n=cP+1$ 且 $P\ge c^2$，或 $n=2cP+2$ 且 $P>4c$，则整行成立。另有奇因子判据 | [RowComparison](Erdos699/RowComparison.lean)，与 Martini 的 [RowFamilies](https://github.com/rolottr/erdos-699-binomial-gcd/blob/v0.5.0/RowFamilies.lean) 对比见 [Audit](Audit.lean) |
+| $i=4$，$P$ 是底数至少为 5 的正指数素数幂，$0\le t<4$。若 $n=2P+t$ 或 $3P+t$，则整行成立。任意反例都满足 $n-3\le(\lvert3j-n\rvert+6)^4$ | [整行证明](Erdos699/QuarticRows.lean)和[距离估计](Erdos699/ThirdTransfer.lean) |
+| $i=9$ 的反例必须满足 $n-4\le4(\lvert3j-n\rvert+8)^5$。对 $J=j,n-j$ 都有 $n-5\mid\binom J6$ 和 $(n-5)(n-7)\mid\binom J8$ | [NineTransfers](Erdos699/NineTransfers.lean) 和[推导](research/NineMethod.md) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $24144g^4<27n$，每个奇因子 $u\mid n$ 都满足 $24144u^4<27n$。若 $2^t\mid j$，则 $80(2^t)^6u^3<81n$ | [判别式界](Erdos699/CubicHessianFloor.lean)、[二进赋值](Erdos699/CubicOrderBoundary.lean) 和[证明过程](research/CubicShifted.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |
 | 三阶反例的移位商 $V/Y$ 不可能是有理数的立方。$D=\gcd(n,j^2-1)$ 满足 $80D^3<243n$，若 $3\nmid n-1$ 则 $16D^3<3n$ | [非立方证明](Erdos699/CubicShiftedCube.lean) 和[公因数界](Erdos699/CubicShiftedBound.lean) |

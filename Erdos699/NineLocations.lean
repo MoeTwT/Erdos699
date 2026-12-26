@@ -1,12 +1,12 @@
 module
 
-public import Erdos699.NineCase0231
+public import Erdos699.NineCase0132
 
 /-!
-# The remaining locations in column nine
+# The only remaining placement in column nine
 
-The reduction works for every choice of maximizing positions. Their
-fixed sum then forces a unique position for each small prime.
+The reduction works for every choice of maximizing positions. The last
+placement fixes all four positions, including the order of 3 and 5.
 -/
 
 @[expose] public section
@@ -15,38 +15,43 @@ open Peaks Peaks.Nine Peaks.Slots
 
 def NineLocations (n : ℕ) : Prop :=
   ∀ pos : ℕ → ℕ, (∀ p, pos p < 9) → (∀ p, top n 9 p ∣ n-pos p) →
-    Quad.pack pos ∈ Portfolio.remaining2
+    Quad.pack pos ∈ Portfolio.remaining1
 
 theorem nine_locations {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) :
     NineLocations n := by
   intro pos ht hd
-  exact Portfolio.mem_remaining2 hij hj ht hd hbad (nine_restrictions hij hj hbad)
+  exact Portfolio.mem_remaining1 hij hj ht hd hbad (nine_restrictions hij hj hbad)
 
-private theorem remaining2_perm {q : Quad} (hq : q ∈ Portfolio.remaining2) :
+theorem nine_location_exact {n : ℕ} (h : NineLocations n) {pos : ℕ → ℕ}
+    (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
+    Quad.pack pos = ⟨0,3,1,2⟩ :=
+  List.mem_singleton.mp (h pos ht hd)
+
+private theorem remaining1_perm {q : Quad} (hq : q ∈ Portfolio.remaining1) :
     q.a < 4 ∧ q.b < 4 ∧ q.c < 4 ∧ q.d < 4 ∧ [q.a,q.b,q.c,q.d].Nodup ∧
       (∀ k ∈ [0,1,2,3], k ∈ [q.a,q.b,q.c,q.d]) :=
   Portfolio.remaining15_perm
-    ((show ∀ p ∈ Portfolio.remaining2, p ∈ Portfolio.remaining15 from by decide +kernel) _ hq)
+    ((show ∀ p ∈ Portfolio.remaining1, p ∈ Portfolio.remaining15 from by decide +kernel) _ hq)
 
 /-- Every peak occurs in the first four slots, with no two in the same slot. -/
 theorem nine_location_bounds {n : ℕ} (h : NineLocations n) {pos : ℕ → ℕ}
     (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
     pos 2 < 4 ∧ pos 3 < 4 ∧ pos 5 < 4 ∧ pos 7 < 4 ∧
       [pos 2, pos 3, pos 5, pos 7].Nodup := by
-  obtain ⟨ha,hb,hc,hd',hnd,_⟩ := remaining2_perm (h pos ht hd)
+  obtain ⟨ha,hb,hc,hd',hnd,_⟩ := remaining1_perm (h pos ht hd)
   exact ⟨ha,hb,hc,hd',hnd⟩
 
 /-- In particular the slot at n−3 is forced, in addition to the first three. -/
 theorem nine_location_cover {n : ℕ} (h : NineLocations n) {pos : ℕ → ℕ}
     (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
     ∀ k ∈ [0,1,2,3], k ∈ [pos 2, pos 3, pos 5, pos 7] :=
-  (remaining2_perm (h pos ht hd)).2.2.2.2.2
+  (remaining1_perm (h pos ht hd)).2.2.2.2.2
 
 theorem nine_location_sum {n : ℕ} (h : NineLocations n) {pos : ℕ → ℕ}
     (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
     pos 2 + pos 3 + pos 5 + pos 7 = 6 := by
-  have hu : ∀ q ∈ Portfolio.remaining2, q.sum = 6 := by decide +kernel
+  have hu : ∀ q ∈ Portfolio.remaining1, q.sum = 6 := by decide +kernel
   exact hu _ (h pos ht hd)
 
 /-- Changing just one maximizing slot preserves the sum, so the slot cannot change. -/
@@ -76,20 +81,27 @@ set_option exponentiation.threshold 1000000000 in
 /-- The same permutation controls all four divisibilities. -/
 theorem nine_large_divisors {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) :
-    ∃ q ∈ Portfolio.remaining2, 2^300000000 ∣ n ∧ 3^180000000 ∣ n-q.b ∧
+    ∃ q ∈ Portfolio.remaining1, 2^300000000 ∣ n ∧ 3^180000000 ∣ n-q.b ∧
       5^100000000 ∣ n-q.c ∧ 7^100000000 ∣ n-q.d := by
   choose pos ht hd using fun p => locate (by decide : 1 ≤ 9) n p
   exact ⟨Quad.pack pos, nine_locations hij hj hbad pos ht hd,
     nine_large_divisors_at hij hj hbad ht hd⟩
 
 set_option exponentiation.threshold 1000000000 in
+/-- The powers of 2, 5, 7 and 3 occur in this order from n through n−3. -/
+theorem nine_forced_divisors {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) :
+    2^300000000 ∣ n ∧ 5^100000000 ∣ n-1 ∧ 7^100000000 ∣ n-2 ∧ 3^180000000 ∣ n-3 := by
+  obtain ⟨q,hq,h2,h3,h5,h7⟩ := nine_large_divisors hij hj hbad
+  have hq' : q = ⟨0,3,1,2⟩ := List.mem_singleton.mp hq
+  subst q
+  exact ⟨h2,h5,h7,h3⟩
+
+set_option exponentiation.threshold 1000000000 in
 theorem nine_two_seven {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) :
     2^300000000 ∣ n ∧ 7^100000000 ∣ n - 2 := by
-  obtain ⟨q,hq,h2,_,_,h7⟩ := nine_large_divisors hij hj hbad
-  have hs : q.d = 2 :=
-    (show ∀ p ∈ Portfolio.remaining2, p.d = 2 from by decide +kernel) _ hq
-  rw [hs] at h7
+  obtain ⟨h2,_,h7,_⟩ := nine_forced_divisors hij hj hbad
   exact ⟨h2,h7⟩
 
 end Erdos699
