@@ -1,16 +1,16 @@
-# 第七列只剩三个连续位置的四种排列
+# 第七列只剩三个连续位置的三种排列
 
 对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{332200004}>10^{100000001}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-其中 $(0,1,2)$ 和 $(2,1,0)$ 已被排除，剩下 $(0,2,1),(1,0,2),(1,2,0),(2,0,1)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+其中 $(0,1,2),(2,1,0),(2,0,1)$ 已被排除，剩下 $(0,2,1),(1,0,2),(1,2,0)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
 
 ## 行号的限制
 
-* 在模 $1800$ 下，只可能有 $425,776,1026,1377$ 这四个余数。
-* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有四个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
+* 在模 $1800$ 下，只可能有 $425,776,1377$ 这三个余数。
+* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有三个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
 * $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，三个底数恰为 $2,3,5$。三个模数的指数可以独立选择，只需各自至少为 3，且相应模数不超过 $\sqrt n$。见 [lift_sqrt](../Erdos699/SevenResidues.lean)。
 * 任意两行反例 $n<m$ 必须满足 $n^5<(m-n)^4$。同奇偶时还满足 $n^{21}<(m-n)^{10}$。在 $[N,N^{5/4}]$ 内至多有一行，在 $[N,N^{21/10}]$ 内至多有两行。在 $n<2^{524288\cdot 2^t}$ 内至多有 $2t$ 行。同一行的多个 $j$ 只计一次。
 
@@ -165,7 +165,7 @@ $$
 
 ### 三个素数幂都超过平方根
 
-用在 $(0,1,2)$ 和 $(2,1,0)$ 上的两个乘积，其格点消失条件与三个小素数的位置无关。改变位置只会重排左边的系数。因此可以把这两个乘积和[第三个乘积](../Erdos699/SevenJet102.lean)同时用于剩余四种排列。令 $a=a_2,b=a_3,c=a_5$，若 $(w_0,w_1,w_2;L)$ 取下列任一行，则
+用在 $(0,1,2)$ 和 $(2,1,0)$ 上的两个乘积，其格点消失条件与三个小素数的位置无关。改变位置只会重排左边的系数。因此可以把这两个乘积和[第三个乘积](../Erdos699/SevenJet102.lean)同时用于这个阶段的四种排列。令 $a=a_2,b=a_3,c=a_5$，若 $(w_0,w_1,w_2;L)$ 取下列任一行，则
 $$
  w_{t_2}a+w_{t_3}b+w_{t_5}c\ge L.
 $$
@@ -183,6 +183,30 @@ $$
  a\ge1534,\quad b\ge1250,\quad c\ge1206,\quad a+b+c\ge5101,\quad a+c\ge2935.
 $$
 由上取整的定义，$P_p^{2400}>n^{a_p-1}$。三个幂均严格大于 $\sqrt n$。因此只要 $n,n-1,n-2$ 中有一个数不含这么大的 2、3 或 5 的幂，[原来的素数结论](../Erdos699/SevenReduction.lean)就对这一行的全部合法 $j$ 成立。这些界约束的是 $P_p$，不能直接把它们代入 $G$ 的素数幂部分。
+
+### 排除排列 $(2,0,1)$
+
+这一排列对应 $n\equiv1026\pmod{1800}$。它把 5 放在 $n-1$，把 2 和 3 分别放在 $n-2$ 与 $n$。[证明入口](../Erdos699/SevenOrder201.lean) 用有限段得到的 $n\ge 2^{332200004}$，随后对全部更大的行号作统一估计。
+
+令 $d=10^6$，$a,b,c$ 分别为 $\lceil\log_n(P_p^d)\rceil$，其中 $p=2,3,5$。把已经验证的 260 次多项式按这个排列代入[加权下界](../Erdos699/SevenForestWeight.lean)，得到
+$$
+59a+95b+78c\ge168999975.
+$$
+另一方面，令 $(A,B,C)=(a-1,b-1,c-1)$。按 [Plasma AI 的联合余因子思路](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete)，对两项之差和 $(n-1)^2-n(n-2)=1$ 使用 [Padé 比较](../Erdos699/SevenJointPade.lean)，保留三个素数各自可用的幂次。得到 [25 条截断和上界](../Erdos699/SevenJoint201Rows.lean)。例如第一条为
+$$
+\min(B,703212)+\min(C,722469)<1424787.
+$$
+[消元证书](../Erdos699/SevenForest201.lean) 把各项最小值展开成分支，共 308 个分支节点和 1441 个叶节点。每个叶节点都用非负整数线性组合导出矛盾。[通用检查器](../Erdos699/SevenForest.lean) 证明了分支覆盖性和叶节点的推理规则。
+
+其中 24 条估计需要非平凡的公因子下界，按比例与置换合并成 20 组。这里用加权阶乘比直接证明下界。具体地，固定一个方向 $(x,y,z)$，令 $N=(x+y+z)r$。每个素数幂 $q=p^e$ 若满足
+$$
+\lfloor N/q\rfloor-\lfloor xr/q\rfloor-\lfloor yr/q\rfloor-\lfloor zr/q\rfloor=2,
+$$
+就给乘积贡献一个 $p$。记所得乘积为 $U$。[进位引理](../Erdos699/SevenPrimeMass.lean) 证明 $U$ 整除两个 Padé 形式各自乘以 $yr+1$ 后的值，同时处理第二个次数增加一的情形。
+
+为下界估计 $\log U$，用有理频率的取整函数线性组合从下方估计上述事件的指示函数。正负两组的加权斜率相等。最后一个截点之前，[跳点引理](../Erdos699/SevenFloorSweep.lean) 将所有可能的 $N/q$ 归约到有限组有理数。[分块核验](../Erdos699/SevenFloorPackedSound.lean) 逐段证明这些比较，并证明各段拼接覆盖所需区间。截点之后用取整误差的统一上界，代价由 $\operatorname{lcm}(1,\ldots,m)\le4^m$ [控制](../Erdos699/SevenMassLCM.lean)。
+
+按 $\log p$ 求和后，取整函数给出阶乘的对数。相等的斜率消去主项中的 $N\log N$，余项由[阶乘估计](../Erdos699/SevenLogFactorial.lean)和[有理对数界](../Erdos699/SevenEntropy.lean)控制。[统一下界](../Erdos699/SevenAnalytic.lean) 对每个 $r\ge t$ 证明 $(yr+1)L^r\le U$。例如[方向 $(1,2,2)$](../Erdos699/SevenGcd1_2_2.lean) 取 $(x,y,z)=(18,36,36)$、$t=1450456$、$L=16270975$。因此这里的有限核验对行号和 Padé 指数都没有设置上限。
 
 ### 不同排列之间的行距
 
@@ -233,4 +257,4 @@ python3 -I -B scripts/verify_seven_barrier.py
 python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
 ```
 
-[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个满足旧限制的抽象层数向量。新的[两两估计](../Erdos699/SevenTightRefined.lean)已排除这个向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。
+[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对当时剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个满足旧限制的抽象层数向量。新的[两两估计](../Erdos699/SevenTightRefined.lean)已排除这个向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。

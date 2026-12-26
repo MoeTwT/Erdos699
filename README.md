@@ -14,7 +14,7 @@
 
 [等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
-**第七列只剩三个连续位置的四种排列。** 若有反例，则 $n\ge 2^{332200004}>10^{100000001}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 必为 $(0,1,2)$ 的排列，其中 $n\bmod9$ 只能是 $0$ 或 $2$。对每个自然数 $N$，在 $[N,N^{5/4}]$ 中至多有一行反例，在 $[N,N^2]$ 中至多有两行。见[第七列的证明与剩余问题](research/SevenMethod.md)。
+**第七列只剩三个连续位置的三种排列。** 若有反例，则 $n\ge 2^{332200004}>10^{100000001}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 只能是 $(0,2,1),(1,0,2),(1,2,0)$，对应 $n\bmod1800$ 分别为 $776,1377,425$。对每个自然数 $N$，在 $[N,N^{5/4}]$ 中至多有一行反例，在 $[N,N^2]$ 中至多有两行。见[第七列的证明与剩余问题](research/SevenMethod.md)。
 
 ## 已经通过 Lean 的结果
 
@@ -28,9 +28,10 @@
 | $i=7$ 的三个位置必须是 $0,1,2$ 的排列。按中项素数有六条联合限制 | [插值排除](Erdos699/SevenJetPositions.lean) 和[联合估计](Erdos699/SevenJoint.lean) |
 | $i=7$ 且 $n\equiv352\pmod{1800}$ 的全部合法三元组。若有反例，同一整数将同时满足 $W\ge405568$ 和 $W\le405550$ | [加权比较](Erdos699/SevenConsecutive.lean)、[上界](Erdos699/SevenJetCaps012.lean) 和[插值乘积](Erdos699/SevenJet012.lean) |
 | $i=7$ 且 $n\equiv1450\pmod{1800}$ 的全部合法三元组。四点比较和插值分别要求同一个整数至多为 160730、至少为 160776 | [反向排列](Erdos699/SevenReverse.lean)、[四点上界](Erdos699/SevenFourSharpRows.lean) 和[插值下界](Erdos699/SevenJet210.lean) |
+| $i=7$ 且 $n\equiv1026\pmod{1800}$，进而覆盖全部 $n\bmod8\ge2$ | [公因子下界](Erdos699/SevenAnalytic.lean)、[25 条联合估计](Erdos699/SevenJoint201Rows.lean)、[排除排列](Erdos699/SevenOrder201.lean)和[模八推论](Erdos699/SevenReduction.lean) |
 | $i=7$ 且 $n\bmod9\notin\{0,2\}$，包括全部 $n\equiv1\pmod3$ | [模九推论](Erdos699/SevenReduction.lean) |
 | $i=7$ 的反例要求 $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，底数恰为 $2,3,5$ | [插值乘积](Erdos699/SevenJet102.lean)、[层数下界](Erdos699/SevenLimits.lean) 和[按因子排除](Erdos699/SevenReduction.lean) |
-| $i=7$ 在模 $30^{100000}$ 下至多有四个候选余数。任意两行反例 $n<m$ 有 $n^5<(m-n)^4$，同奇偶时有 $n^{21}<(m-n)^{10}$ | [SevenResidues](Erdos699/SevenResidues.lean)、[行距](Erdos699/SevenSeparation.lean)、[计数](Erdos699/SevenSpacing.lean) 和[等价归约](Erdos699/SevenReduction.lean) |
+| $i=7$ 在模 $30^{100000}$ 下至多有三个候选余数。任意两行反例 $n<m$ 有 $n^5<(m-n)^4$，同奇偶时有 $n^{21}<(m-n)^{10}$ | [SevenResidues](Erdos699/SevenResidues.lean)、[行距](Erdos699/SevenSeparation.lean)、[计数](Erdos699/SevenSpacing.lean) 和[等价归约](Erdos699/SevenReduction.lean) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
 | $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
