@@ -1,6 +1,6 @@
 module
 
-public import Erdos699.EightPlacements
+public import Erdos699.EightFiltered
 public import Erdos699.EightAPBridge
 public import Erdos699.EightPair37First
 public import Erdos699.EightAP
@@ -33,6 +33,7 @@ structure EightRestrictions (n j : ℕ) : Prop where
   order : Nine.Quad.pack (eightPosition n) ∈ Eight.orders
   refined_order : Nine.Quad.pack (eightPosition n) ∈ Eight.refined
   placement : Nine.Quad.pack (eightPosition n) ∈ Eight.placements
+  remaining_order : Nine.Quad.pack (eightPosition n) ∈ Eight.remaining
   same_depth : ∀ p ∈ indices 8, depth n 9 p = depth n 8 p
   joint_three_seven :
     let v := Nine.levels n
@@ -73,7 +74,8 @@ theorem eight_restrictions {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     fun h => outer_factor h hj hbad, zero_occupied hij hj hbad ht hd,
     one_occupied hij hj hbad ht hd, three_previous hij hj hbad ht hd,
     orders_cover hij hj hbad ht hd, refined_cover hij hj hbad ht hd,
-    placements_cover hij hj hbad ht hd, fun p hp => ninth_eq hij hj hbad hp (ht p) (hd p),
+    placements_cover hij hj hbad ht hd, remaining_cover hij hj hbad ht hd,
+    fun p hp => ninth_eq hij hj hbad hp (ht p) (hd p),
     ⟨Pair37.cut8813_min (large hij hj hbad) (by omega),
       Pair37.cut9914_min (large hij hj hbad) (by omega)⟩,
     ap_limits hij hj hbad ht hd,
