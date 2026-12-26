@@ -44,7 +44,7 @@ public import Erdos699.CubicSlopeConics
 public import Erdos699.RowPowers
 public import Erdos699.RowHigh
 public import Erdos699.RowSixPowers
-public import Erdos699.SevenReduction
+public import Erdos699.SevenClosure
 public import Erdos699.RowEightPowers
 public import Erdos699.NineColumns
 public import Erdos699.EdgePowers
@@ -274,12 +274,12 @@ theorem squarefree_rows {n i j : ℕ} (hn : Squarefree n) (hi : 1 ≤ i)
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 9 ∨ i = 14) →
+      ∀ n i j : ℕ, 3 ≤ i → ((i ≤ 9 ∧ i ≠ 7) ∨ i = 14) →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
         (i = 9 ∨ i = 14 → 2^8192 ≤ n) →
         (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
-          (i = 6 → n^5 < j^8) ∧ (i = 7 → n^4 < j^5) ∧ (i = 8 → n^2 < j^3) ∧
+          (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3) ∧
           (i = 9 → n^4 < j^5) ∧ (i = 14 → n^8 < j^9)) →
         (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
           n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
@@ -290,20 +290,22 @@ theorem reduction :
         (i = 4 → 32 ∣ n ∨ 81 ∣ n) →
         (i = 5 → 16 ∣ n ∨ 27 ∣ n) →
         (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
-        (i = 7 → Seven.Restrictions n j) →
         (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
         (i = 9 → ∃ p : ℕ, p.Prime ∧ p < 9 ∧ p^133 ∣ n) →
         (i = 14 → ∃ p : ℕ, p.Prime ∧ p < 14 ∧ p^46 ∣ n) →
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   constructor
-  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     exact h n i j (by omega) (by omega) (by omega)
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
   · exact of_le_two hi hij hj hi2
   by_cases hhigh : (10 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
   · exact covered_columns hhigh hij hj
+  by_cases hseven : i = 7
+  · subst i
+    exact Seven.column_seven hij hj
   by_cases hj' : j ≤ 12 * i
   · exact E699H1.twelve_mul n i j hi hij hj hj'
   by_cases hm : n / 2 ≤ j + 1
@@ -313,9 +315,11 @@ theorem reduction :
   by_contra hbad
   refine hbad (h n i j (by omega) (by omega)
     (by omega) (by omega) ?_ (by omega) ?_
-    (fun hn => edge_powers hij hj hn hbad)
+    (fun hn =>
+      let e := edge_powers hij hj hn hbad
+      ⟨e.1, e.2.1, e.2.2.1, e.2.2.2.2⟩)
     (fun _ _ => Rational.bound (by omega) hij hj hbad)
-    (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+    (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
   · exact fun hip => le_of_not_gt fun hn => hbad (nine_fourteen_initial hip hij hj hn)
   · rintro rfl
@@ -326,8 +330,6 @@ theorem reduction :
     exact Row.five hij hj hbad
   · rintro rfl
     exact Row.six hij hj hbad
-  · rintro rfl
-    exact Seven.restrictions hij hj hbad
   · rintro rfl
     exact Row.eight hij hj hbad
   · rintro rfl

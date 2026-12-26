@@ -8,6 +8,13 @@ example : Erdos699.Statement =
     (∀ n i j : ℕ, 1 ≤ i → i < j → j ≤ n / 2 →
       ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)) := rfl
 
+-- Check the unrestricted seventh column independently of the general reduction.
+example : ∀ n j : ℕ, 7 < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 7) (Nat.choose n j) :=
+  @Erdos699.Seven.column_seven
+
+#print axioms Erdos699.Seven.column_seven
+
 run_cmd do
   let env ← getEnv
   for file in ← System.FilePath.readDir "Erdos699" do
@@ -30,6 +37,7 @@ run_cmd do
       checked := checked + 1
   if checked == 0 then throwError "No project theorems were audited"
   logInfo m!"Audited {checked} theorem declarations in {modules} modules."
+  logInfo "ERDOS699_I7=proved"
   if let some decl := env.find? `Erdos699.erdos_699 then
     unless decl.isTheorem do throwError "Expected a theorem for the main result"
     let exactType ← liftTermElabM do

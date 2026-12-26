@@ -1,13 +1,17 @@
-# 第七列只剩排列 $(0,2,1)$
+# Erdős 第 699 题的第七列
+
+[Lean 定理 `Erdos699.Seven.column_seven`](../Erdos699/SevenClosure.lean) 证明，对所有 $7<j\le n/2$，都有素数 $p\ge7$ 同时整除 $\binom n7$ 和 $\binom nj$。证明沿用 [Plasma AI 公开的第七列证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 中的素数幂位置、插值和联合 Padé 估计思路。下文给出本仓库采用的整数证书和各步的 Lean 入口。
+
+## 反证假设与位置分类
 
 对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{900000000}>10^{270900000}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-其中 $(0,1,2),(2,1,0),(2,0,1),(1,2,0),(1,0,2)$ 已被排除，剩下 $(0,2,1)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+六个排列均可排除。先排除 $(0,1,2),(2,1,0),(2,0,1),(1,2,0),(1,0,2)$，得到[唯一剩余排列](../Erdos699/SevenReduction.lean) $(0,2,1)$。最后再用[两条插值下界和 48 条联合估计](../Erdos699/SevenOrder021.lean)排除它。[全题的等价归约](../Erdos699/Reduction.lean) 由此去掉了 $i=7$。
 
-## 行号的限制
+## 只剩最后一个排列时的行号限制
 
 * 余数只能是 $n\bmod1800=776$。
 * 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有一个。它同时满足 $2^{100000}\mid n$、$3^{100000}\mid n-2$、$5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
@@ -234,9 +238,7 @@ $$
 
 [消元证书](../Erdos699/SevenForest102.lean)含 211 个分支节点和 942 个叶节点。两个下界与 25 条估计不相容，故[排除整个排列](../Erdos699/SevenOrder102.lean)。此前奇数行只能满足此排列，因此第七列的所有奇数行均成立。
 
-### 剩余排列的行号下界
-
-#### 两个同余区段给出的行号下界
+### 最后一个排列的行号下界
 
 排列 $(0,2,1)$ 给出 $2^{d_2}\mid n$，$3^{d_3}\mid n-2$，$5^{d_5}\mid n-1$。由[已有峰值下界](../Erdos699/SevenLimits.lean)可先推出 $n$ 为偶数，继而得到
 $$
@@ -253,9 +255,31 @@ $$
 
 每一行都求出一个自然数 $q$。内核检查 $q<3^g5^f$、$2^b\le q2^e$，并检查 $q2^e$ 除以 $3^g$ 余 2、除以 $5^f$ 余 1。于是 $q2^e$ 是 $n$ 模 $2^e3^g5^f$ 的最小非负代表元，从而 $2^b\le q2^e\le n$。[代表元引理](../Erdos699/SevenCRTBridge.lean)给出这一推理，[两段合并](../Erdos699/SevenCRT021.lean)只使用先前的全局下界和峰值估计。
 
-[拼接定理](../Erdos699/SevenReduction.lean)将行号下界用于全部剩余行。再由 $10^{301}<2^{1000}$ 得到十进制范围 $n\le 10^{270900000}$ 内的结论。下界以上的 $(0,2,1)$ 仍待排除。
+[拼接定理](../Erdos699/SevenReduction.lean)将行号下界用于全部剩余行。再由 $10^{301}<2^{1000}$ 得到十进制范围 $n\le 10^{270900000}$ 内的结论。现在对下界以上的全部行号统一处理。
 
-### 不同排列之间的行距
+### 排除最后的排列 $(0,2,1)$
+
+此时 $P_2\mid n$、$P_3\mid n-2$、$P_5\mid n-1$。仍用 $d=10^6$，令 $a,b,c$ 依次表示 $P_2,P_3,P_5$ 对应的向上取整层数。将 [236 次乘积](../Erdos699/SevenJet102.lean)与[960 次乘积](../Erdos699/SevenJet021F.lean)用于这一排列，得到
+$$
+75a+64b+72c\ge151999994,\qquad
+344a+242b+288c\ge638999968.
+$$
+
+第二个乘积的七行重数为 $(344,288,242,239,192,160,134)$，总和为 1599。两组坐标直线的重数均为 $(144,109,73,31)$，总次数为 714。剩下的 246 次多项式写在 $X=j-8,Y=n-2j$ 上。它有 30,628 个正整数系数，系数和不超过 $2^{5471}$。两个变量都非负，常数项严格为正，所以多项式在整个取值范围内严格为正。
+
+对于 $s,t\ge0$ 且 $s+t\le6$ 的每一个格点，令 $r=m_{s+t}-u_s-u_t$，其中 $u_s$ 为对应的直线重数，超出列表时取零。28 个格点中有 26 个满足 $r>0$。在这些点上将余因子平移到 $(s-8,t-s)$，证明总次数小于 $r$ 的 30,637 个 Taylor 系数均为零。[分块求值](../Erdos699/SevenJetChunks.lean)用整数记录中间值，Lean 内核验证每个相邻块的等式。[整除性和大小比较](../Erdos699/SevenJointExclude021.lean)对所有 $n\ge2^{900000000}$ 给出上式，第二个右端为 $10^6(1599-960)-32$。
+
+[48 条联合估计](../Erdos699/SevenJoint021Rows.lean)包含 26 条两两估计和 22 条等差数列估计。后者利用 $(n-1)^2-n(n-2)=1$。其中 38 条需要非平凡公因子下界，复用一组原有方向，另证 37 组。新的取整比较包含 80,017 个有理频率，分为 675 个精细区间和 498 个粗区间。[压缩计算的正确性](../Erdos699/SevenFloorFast6.lean)和取整函数的分段性质把这些检查提升为全范围不等式。
+
+为控制尾项，令 $\psi(v)=\log\operatorname{lcm}(1,\ldots,v)$。在 $v\le8192$ 上直接检验，此后用周期为 210 的阶乘比得到
+$$
+\psi(v)\le\psi(\lfloor v/6\rfloor)+\frac{39}{25}\frac56 v\log2.
+$$
+[强归纳](../Erdos699/SevenSharp39.lean)给出对所有 $v$ 成立的 $\psi(v)\le(39/25)v\log2$。
+
+[消元树](../Erdos699/SevenForest021.lean)以 $(a-1,b-1,c-1)$ 为变量，将各项最小值展开。全树有 714 个分支节点、3,911 个叶节点。每个叶节点都由非负整数线性组合得到矛盾。于是[最后的排列不可能出现](../Erdos699/SevenOrder021.lean)。将它与前五个排列的排除结果合并，[第七列定理](../Erdos699/SevenClosure.lean)即得。
+
+### 附录　早期阶段的行距估计
 
 设 $n<m$ 为两行反例，$X,Y,Z$ 分别为两行在 2、3、5 处较小的素数幂。它们两两互素。记 $x,y,z$ 为 $n$ 行的三个幂，$x',y',z'$ 为 $m$ 行的三个幂。
 
@@ -275,7 +299,7 @@ $$
 
 上述各式都形如 $n^u m^v<(4m)^{2400}$。设 $D=\max(n,m-n)$，由 $m\le2D$ 和 $n\ge 2^{524288}$ 可吸收常数，得到 $n^{u-1}<D^{2400-v}$。因此只要 $q\le p$ 且 $p(2400-v)\le q(u-1)$，就有 $n^p<(m-n)^q$。[行距证明](../Erdos699/SevenSeparation.lean)对任意两行取 $(p,q)=(5,4)$，同奇偶时取 $(21,10)$。[计数证明](../Erdos699/SevenSpacing.lean)随后按奇偶性分组，每组在 $[N,N^2]$ 内至多一行。
 
-## 复核与限度
+## 独立复核
 
 可分别运行以下独立复算。Lean 证明不依赖脚本的输出。
 
@@ -300,10 +324,11 @@ python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
 python3 -I -B scripts/verify_seven_floor120.py Erdos699
 python3 -I -B scripts/verify_seven_120A.py Erdos699
 python3 -I -B scripts/verify_seven_102pair.py Erdos699
+python3 -I -B scripts/verify_seven_021F.py Erdos699
 python3 -I -B scripts/verify_seven_middle_five.py Erdos699
 python3 -I -B scripts/verify_seven_limits.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
 python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
 ```
 
-[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对当时剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个满足旧限制的抽象层数向量。新的[两两估计](../Erdos699/SevenTightRefined.lean)已排除这个向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。
+[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明逐项验证所用整数证书，未使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对当时剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个满足旧限制的抽象层数向量。新的[两两估计](../Erdos699/SevenTightRefined.lean)已排除这个向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。

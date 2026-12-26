@@ -12,6 +12,10 @@ lake build
 audit=$(mktemp)
 trap 'rm -f "$audit"' EXIT
 lake env lean -DwarningAsError=true Audit.lean | tee "$audit"
+if ! grep -q '^ERDOS699_I7=proved$' "$audit"; then
+  echo 'Missing audit for the seventh column' >&2
+  exit 1
+fi
 if grep -q '^ERDOS699_STATUS=proved$' "$audit"; then
   result='Erdős #699 — original statement proved and audited'
 elif grep -q '^ERDOS699_STATUS=open$' "$audit"; then
@@ -27,4 +31,5 @@ fi
 echo "$result"
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
   echo "## $result" >> "$GITHUB_STEP_SUMMARY"
+  echo 'Column 7 proved for all valid n, j. Its type and transitive axioms passed the audit.' >> "$GITHUB_STEP_SUMMARY"
 fi

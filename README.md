@@ -10,11 +10,11 @@
 
 **所有平方自由行都满足原命题。** 更一般地，任何反例均要求某个素数 $p<i$ 满足 $p\le13$ 和 $p^2\mid n$，而且若选出的 $p>7$，还必须有 $p^{46}\mid n$。见 [统一结论](Erdos699/Reduction.lean) 和 [各列的证明](research/SixMethod.md)。
 
+**第七列已证明。** 对任意 $7<j\le n/2$，存在素数 $p\ge7$ 同时整除 $\binom n7$ 和 $\binom nj$。定理 [`Erdos699.Seven.column_seven`](Erdos699/SevenClosure.lean) 没有行号上限。详见[第七列的证明](research/SevenMethod.md)。
+
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
-
-**第七列只剩排列 $(0,2,1)$。** 若有反例，则 $n\ge2^{900000000}>10^{270900000}$，且 $n\bmod1800=776$。更强地，$2^{100000}\mid n$、$3^{100000}\mid n-2$、$5^{100000}\mid n-1$ 必须同时成立。每个区间 $[N,N^{21/10}]$ 内至多有一行反例。见[第七列的证明与剩余问题](research/SevenMethod.md)。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -23,17 +23,7 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
-| $i=7$ 且 $n<2^{900000000}$ 的全部合法三元组 | [最后两段](Erdos699/SevenCRT021.lean)、[最终下界](Erdos699/SevenReduction.lean)、 [初始段](Erdos699/SevenInitial.lean)、[53 个新区间](Erdos699/SevenLargeBands.lean) 与[拼接证明](Erdos699/SevenLargeCRT.lean) |
-| $i=7$ 的反例必须满足 $n^{23}<2^{105}G^{11}$，且 $G$ 的 $2,3,5$ 三个素数幂部分均大于 $n^{12057/26400}$ | [SevenConics](Erdos699/SevenConics.lean) 和 [SevenFactors](Erdos699/SevenFactors.lean) |
-| $i=7$ 的三个位置必须是 $0,1,2$ 的排列。按中项素数有六条联合限制 | [插值排除](Erdos699/SevenJetPositions.lean) 和[联合估计](Erdos699/SevenJoint.lean) |
-| $i=7$ 且 $n\equiv352\pmod{1800}$ 的全部合法三元组。若有反例，同一整数将同时满足 $W\ge405568$ 和 $W\le405550$ | [加权比较](Erdos699/SevenConsecutive.lean)、[上界](Erdos699/SevenJetCaps012.lean) 和[插值乘积](Erdos699/SevenJet012.lean) |
-| $i=7$ 且 $n\equiv1450\pmod{1800}$ 的全部合法三元组。四点比较和插值分别要求同一个整数至多为 160730、至少为 160776 | [反向排列](Erdos699/SevenReverse.lean)、[四点上界](Erdos699/SevenFourSharpRows.lean) 和[插值下界](Erdos699/SevenJet210.lean) |
-| $i=7$ 且 $n\equiv1026\pmod{1800}$，进而覆盖全部 $n\bmod8\ge2$ | [公因子下界](Erdos699/SevenAnalytic.lean)、[25 条联合估计](Erdos699/SevenJoint201Rows.lean)、[排除排列](Erdos699/SevenOrder201.lean)和[模八推论](Erdos699/SevenReduction.lean) |
-| $i=7$ 且 $n\equiv425\pmod{1800}$，进而覆盖全部 $n\bmod25\notin\{1,2\}$ | [302 次插值](Erdos699/SevenJet120A.lean)、[31 条联合估计](Erdos699/SevenJoint120Rows.lean)和[排除排列](Erdos699/SevenOrder120.lean) |
-| $i=7$ 且 $n\equiv1377\pmod{1800}$，进而覆盖全部奇数行 | [481 次插值](Erdos699/SevenJet102B.lean)、[25 条联合估计](Erdos699/SevenJoint102Rows.lean)和[排除排列](Erdos699/SevenOrder102.lean) |
-| $i=7$ 且 $n\bmod9\notin\{0,2\}$，包括全部 $n\equiv1\pmod3$ | [模九推论](Erdos699/SevenReduction.lean) |
-| $i=7$ 的反例要求 $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，底数恰为 $2,3,5$ | [插值乘积](Erdos699/SevenJet102.lean)、[层数下界](Erdos699/SevenLimits.lean) 和[按因子排除](Erdos699/SevenReduction.lean) |
-| $i=7$ 在模 $30^{100000}$ 下至多有一个候选余数。任意两行反例 $n<m$ 有 $n^{21}<(m-n)^{10}$ | [SevenResidues](Erdos699/SevenResidues.lean)、[行距](Erdos699/SevenSeparation.lean)、[计数](Erdos699/SevenSpacing.lean) 和[等价归约](Erdos699/SevenReduction.lean) |
+| $i=7$ 的全部合法三元组 | [总定理](Erdos699/SevenClosure.lean)、[最后一个排列](Erdos699/SevenOrder021.lean)和[分步说明](research/SevenMethod.md) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
 | $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
@@ -388,6 +378,7 @@ python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
 python3 -I -B scripts/verify_seven_floor120.py Erdos699
 python3 -I -B scripts/verify_seven_120A.py Erdos699
 python3 -I -B scripts/verify_seven_102pair.py Erdos699
+python3 -I -B scripts/verify_seven_021F.py Erdos699
 python3 -I -B scripts/verify_seven_middle_five.py Erdos699
 python3 -I -B scripts/verify_seven_limits.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
@@ -406,7 +397,7 @@ scripts/verify.sh --require-solution
 
 最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 保留逐模块、独立进程复检方式。根模块只包含导入。Lean 4.37.1 已包含 [Lean 4.36 的模块路径缓存修复](https://github.com/leanprover/lean4/pull/16320)，构建完成后也可用 `lake env leanchecker --verbose Erdos699` 在同一进程中复检。
 
-审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。
+审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。每次审计还会独立核对第七列的完整类型，并将第七列和原命题的状态分开报告。
 
 ### 可选的 GPU 复算
 
@@ -421,6 +412,7 @@ python3 -I -B scripts/verify_seven_gpu.py
 ```bash
 python3 -m pip install --target .lake/nvrtc nvidia-cuda-nvrtc-cu12
 python3 -I -B scripts/verify_seven_102pair.py --gpu Erdos699
+python3 -I -B scripts/verify_seven_021F.py --gpu Erdos699
 ```
 
 GPU 每批使用 256 个模数，所有批次的模数两两互素。检查每个泰勒系数前，先验证模数乘积大于系数绝对值的上界。组合系数的正负由多字整数运算单独检查。没有 NVIDIA 设备的 CI 运行器使用 Python 整数直接展开。指定 `--gpu` 时，驱动或库不可用会报错。
