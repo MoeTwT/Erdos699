@@ -13,7 +13,7 @@ typedef long long S;
 kernel pascal(U *tab, U *power, const U *mod) {
     U p = mod[lane];
     U x = blockIdx.x;
-    if (x == 15) {
+    if (x == SHIFTS) {
         for (int i=0; i<N; ++i) {
             tab[idx(i*M)] = 1;
             for (int j=1; j<M; ++j) {
@@ -23,7 +23,7 @@ kernel pascal(U *tab, U *power, const U *mod) {
             }
         }
     } else {
-        U base = x<8 ? p+x-8 : x-8;
+        U base = x<OFFSET ? p+x-OFFSET : x-OFFSET;
         U z = 1;
         for (int j=0; j<N; ++j) {
             power[idx(x*N+j)] = z;

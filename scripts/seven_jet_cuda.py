@@ -13,7 +13,7 @@ ref = c.byref
 u32 = c.c_uint
 
 
-def compile_cuda(deg, width, order):
+def compile_cuda(deg, width, order, offset, shifts):
     local = HERE.parent / ".lake/nvrtc/nvidia/cuda_nvrtc/lib/libnvrtc.so.12"
     nv = c.CDLL(
         os.environ.get("NVRTC_LIB", str(local) if local.is_file() else "libnvrtc.so.12")
@@ -40,6 +40,8 @@ def compile_cuda(deg, width, order):
             f"-DN={deg + 1}",
             f"-DL={width}",
             f"-DM={order}",
+            f"-DOFFSET={offset}",
+            f"-DSHIFTS={shifts}",
         ]
         call(
             "CompileProgram",
@@ -89,12 +91,17 @@ def sparse(terms, d, m, axis, diag, conic, skew):
 def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
     t0 = time.monotonic()
     n = d + 1
-    if not (0 <= d <= 320 and 1 <= len(polys) <= 2 and len(axis) == len(m) == 7):
+    if not (0 <= d <= 320 and 1 <= len(polys) <= 2 and len(axis) == len(m) in (7, 14)):
         raise ValueError("Unsupported input shape")
+    # The first variable is always x - 8. In the skew coordinates the
+    # second variable ranges from -(column - 1) through column - 1.
+    column = len(m)
+    offset = max(8, column - 1)
+    shifts = offset + column
     count = len(polys)
     indices = []
-    for s in range(7):
-        for t in range(7 - s):
+    for s in range(column):
+        for t in range(column - s):
             fixed = (
                 axis[s]
                 + axis[t]
@@ -107,7 +114,7 @@ def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
     if k > n:
         raise ValueError("Jet order exceeds degree")
     height = max(sum(abs(x) for x in A.values()) for A in polys)
-    mods = moduli(height * 9**d)
+    mods = moduli(height * (offset + 1) ** d)
     width = (height.bit_length() + 32) // 32
     terms = [(which, i, j, w) for which, T in enumerate((u, v)) for i, j, w in T]
     if not (
@@ -127,7 +134,7 @@ def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
             coeff[a : a + width * 4] = z.to_bytes(width * 4, "little", signed=True)
     data = (c.c_char * len(coeff)).from_buffer(coeff)
     termbytes = b"".join(struct.pack("<4i", *t) for t in terms)
-    ptx = compile_cuda(d, width, k)
+    ptx = compile_cuda(d, width, k, offset, shifts)
     lib = c.CDLL("libcuda.so.1")
 
     def call(name, *args):
@@ -167,8 +174,8 @@ def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
         mod = alloc(256 * 4)
         inp = alloc(len(data), data)
         pas = alloc(n * k * 1024)
-        powers = alloc(15 * n * 1024)
-        mat = alloc(15 * n * k * 1024)
+        powers = alloc(shifts * n * 1024)
+        mat = alloc(shifts * n * k * 1024)
         tmp = alloc(count * n * k * 1024)
         out = alloc(count * n * n * 1024)
         size = n + extra
@@ -187,8 +194,8 @@ def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
         # across batches while the large work arrays are reused.
         for batch in mods:
             call("MemcpyHtoD_v2", mod, batch, len(batch))
-            run("pascal", 16, pas, powers, mod)
-            run("makeShift", 15 * n * k, mat, pas, powers, mod)
+            run("pascal", shifts + 1, pas, powers, mod)
+            run("makeShift", shifts * n * k, mat, pas, powers, mod)
             run("residues", count * n * n, out, inp, mod)
             for s, t, r in indices:
                 run(
@@ -198,10 +205,19 @@ def check(polys, d, m, axis, u, v, extra, diag=0, conic=0, skew=True):
                     out,
                     mat,
                     mod,
-                    u32(t - s + 8 if skew else t),
+                    u32(offset + (t - s if skew else t - 8)),
                     u32(r),
                 )
-                run("checkX", count * r * r, z, tmp, mat, mod, u32(s), u32(r))
+                run(
+                    "checkX",
+                    count * r * r,
+                    z,
+                    tmp,
+                    mat,
+                    mod,
+                    u32(offset + s - 8),
+                    u32(r),
+                )
         bad = u32()
         call("MemcpyDtoH_v2", ref(bad), z, 4)
         if bad.value:

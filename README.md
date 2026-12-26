@@ -12,9 +12,11 @@
 
 **第七列已证明。** 对任意 $7<j\le n/2$，存在素数 $p\ge7$ 同时整除 $\binom n7$ 和 $\binom nj$。定理 [`Erdos699.Seven.column_seven`](Erdos699/SevenClosure.lean) 没有行号上限。详见[第七列的证明](research/SevenMethod.md)。
 
+**第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
+
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8,9\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -24,6 +26,7 @@
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
 | $i=7$ 的全部合法三元组 | [总定理](Erdos699/SevenClosure.lean)、[最后一个排列](Erdos699/SevenOrder021.lean)和[分步说明](research/SevenMethod.md) |
+| $i=14$ 的全部合法三元组 | [总定理](Erdos699/FourteenClosure.lean)、[插值证书](Erdos699/FourteenPlasma.lean)、[无穷段覆盖](Erdos699/FourteenCover.lean)和[分步说明](research/FourteenMethod.md) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
 | $i=9,14$ 且 $n<2^{8192}$ 的全部合法三元组 | [NineColumns](Erdos699/NineColumns.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
@@ -341,7 +344,7 @@ $$
 * [三阶的另一种计数尝试](research/CubicCountNineFiftieths.md) 是待复核的纸笔草稿。上面的 $5/26$ 定理没有引用该草稿。
 
 * [第四列的多项式重数](research/QuarticObstruction.md) 给出三个位置的指数限制，配有独立的整数与有理数运算检查。
-* [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。两列的无穷段仍在 Lean 的待证范围内。
+* [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。第九列的无穷段仍待证明。第十四列已有[独立的 Lean 证明](research/FourteenMethod.md)。
 
 * [三阶的六次覆盖](research/CubicCover.md) 给出一种可能的公因子估计。中间的谱高度不等式尚未核实，全体行的计数不依赖它。
 * [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
@@ -397,14 +400,15 @@ scripts/verify.sh --require-solution
 
 最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 保留逐模块、独立进程复检方式。根模块只包含导入。Lean 4.37.1 已包含 [Lean 4.36 的模块路径缓存修复](https://github.com/leanprover/lean4/pull/16320)，构建完成后也可用 `lake env leanchecker --verbose Erdos699` 在同一进程中复检。
 
-审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。每次审计还会独立核对第七列的完整类型，并将第七列和原命题的状态分开报告。
+审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。每次审计还会独立核对第七列、第十四列和所有 $i\ge10$ 的定理类型，并分别报告这些结果与原命题的状态。
 
 ### 可选的 GPU 复算
 
-Linux 上有 NVIDIA 驱动和支持 `sm_80` 的 GPU 时，可以用下列命令直接复算第七列的分段取整不等式。脚本从 Lean 源文件提取权重和区间，先检查整数位宽，再在 GPU 上计算各个跳点、区间端点和最大差值。可在命令后指定一个或多个表文件。
+Linux 上有 NVIDIA 驱动和支持 `sm_80` 的 GPU 时，可以用下列命令直接复算第七列和第十四列的分段取整不等式。脚本从 Lean 源文件提取权重和区间，先检查整数位宽，再在 GPU 上计算各个跳点、区间端点和最大差值。可在命令后指定一个或多个表文件。
 
 ```bash
 python3 -I -B scripts/verify_seven_gpu.py
+python3 -I -B scripts/verify_seven_gpu.py Erdos699/FourteenGcd*.lean
 ```
 
 有 NVIDIA 设备时，下面的插值复核也会自动使用 GPU。它需要 CUDA 12 的 NVRTC 库。可使用系统库、通过 `NVRTC_LIB` 指定库的完整路径，或仅在项目内安装依赖。
@@ -413,9 +417,10 @@ python3 -I -B scripts/verify_seven_gpu.py
 python3 -m pip install --target .lake/nvrtc nvidia-cuda-nvrtc-cu12
 python3 -I -B scripts/verify_seven_102pair.py --gpu Erdos699
 python3 -I -B scripts/verify_seven_021F.py --gpu Erdos699
+python3 -I -B scripts/verify_fourteen_gpu.py Erdos699
 ```
 
-GPU 每批使用 256 个模数，所有批次的模数两两互素。检查每个泰勒系数前，先验证模数乘积大于系数绝对值的上界。组合系数的正负由多字整数运算单独检查。没有 NVIDIA 设备的 CI 运行器使用 Python 整数直接展开。指定 `--gpu` 时，驱动或库不可用会报错。
+GPU 每批使用 256 个模数，所有批次的模数两两互素。检查每个泰勒系数前，先验证模数乘积大于系数绝对值的上界。组合系数的正负由多字整数运算单独检查。没有 NVIDIA 设备的 CI 运行器用 Python 整数直接展开第七列的插值式。第十四列在 CI 中由 Lean 完整检查，另附的 `verify_fourteen_gpu.py` 仅供 GPU 复核。指定 `--gpu` 时，驱动或库不可用会报错。
 
 这些步骤用于搜索和独立复核。Lean 证明和 GitHub Actions 的公理审计均不依赖 CUDA，也不读取 GPU 的计算结果。
 

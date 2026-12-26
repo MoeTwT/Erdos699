@@ -45,6 +45,7 @@ public import Erdos699.RowPowers
 public import Erdos699.RowHigh
 public import Erdos699.RowSixPowers
 public import Erdos699.SevenClosure
+public import Erdos699.FourteenClosure
 public import Erdos699.RowEightPowers
 public import Erdos699.NineColumns
 public import Erdos699.EdgePowers
@@ -222,6 +223,14 @@ theorem covered_columns {n i j : ℕ} (hi : (10 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
     exact column_29 hij hj
   exact sharp_columns (by omega) hij hj
 
+/-- Every column from ten onwards, with no upper bound on the row. -/
+theorem columns_ge_ten {n i j : ℕ} (hi : 10 ≤ i) (hij : i < j) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_cases h : i = 14
+  · subst i
+    exact column_fourteen hij hj
+  exact covered_columns (by omega) hij hj
+
 /-- Each failure needs a repeated prime strictly below the required threshold,
 and one can always choose such a prime at most 13. -/
 theorem small_square_of_failure {n i j : ℕ} (hi : 1 ≤ i) (hij : i < j) (hj : j ≤ n/2)
@@ -230,18 +239,14 @@ theorem small_square_of_failure {n i j : ℕ} (hi : 1 ≤ i) (hij : i < j) (hj :
   have hlow : 3 ≤ i := by
     by_contra! h
     exact hbad (of_le_two hi hij hj (by omega))
-  have hcols : i ≤ 9 ∨ i = 14 := by
+  have hcols : i ≤ 9 := by
     by_contra! h
-    exact hbad (covered_columns (by omega) hij hj)
+    exact hbad (columns_ge_ten h hij hj)
   by_cases h9 : i = 9
   · subst i
     obtain ⟨p,hp,hl,hd⟩ := Row.nine hij hj hbad
     exact ⟨p,hp,hl,by omega,(pow_dvd_pow p (by decide : 2 ≤ 133)).trans hd,
       fun _ => (pow_dvd_pow p (by decide : 46 ≤ 133)).trans hd⟩
-  by_cases h14 : i = 14
-  · subst i
-    obtain ⟨p,hp,hl,hd⟩ := Row.fourteen hij hj hbad
-    exact ⟨p,hp,hl,by omega,(pow_dvd_pow p (by decide : 2 ≤ 46)).trans hd,fun _ => hd⟩
   suffices 4 ∣ n ∨ (3 < i ∧ 9 ∣ n) ∨ (5 < i ∧ 25 ∣ n) ∨ (7 < i ∧ 49 ∣ n) by
     rcases this with h|⟨hl,h⟩|⟨hl,h⟩|⟨hl,h⟩
     · exact ⟨2,by decide,hlow,by decide,h,by omega⟩
@@ -274,13 +279,13 @@ theorem squarefree_rows {n i j : ℕ} (hn : Squarefree n) (hi : 1 ≤ i)
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
-      ∀ n i j : ℕ, 3 ≤ i → ((i ≤ 9 ∧ i ≠ 7) ∨ i = 14) →
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 9 ∧ i ≠ 7) →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
-        (i = 9 ∨ i = 14 → 2^8192 ≤ n) →
+        (i = 9 → 2^8192 ≤ n) →
         (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
           (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3) ∧
-          (i = 9 → n^4 < j^5) ∧ (i = 14 → n^8 < j^9)) →
+          (i = 9 → n^4 < j^5)) →
         (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
           n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
         n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
@@ -292,17 +297,16 @@ theorem reduction :
         (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
         (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
         (i = 9 → ∃ p : ℕ, p.Prime ∧ p < 9 ∧ p^133 ∣ n) →
-        (i = 14 → ∃ p : ℕ, p.Prime ∧ p < 14 ∧ p^46 ∣ n) →
         (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
         ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   constructor
-  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  · intro h n i j hi _ hj' hj _ _ _ _ _ _ _ _ _ _ _ _ _ _
     exact h n i j (by omega) (by omega) (by omega)
   intro h n i j hi hij hj
   by_cases hi2 : i ≤ 2
   · exact of_le_two hi hij hj hi2
-  by_cases hhigh : (10 ≤ i ∧ i ≤ 13) ∨ 15 ≤ i
-  · exact covered_columns hhigh hij hj
+  by_cases hhigh : 10 ≤ i
+  · exact columns_ge_ten hhigh hij hj
   by_cases hseven : i = 7
   · subst i
     exact Seven.column_seven hij hj
@@ -317,11 +321,11 @@ theorem reduction :
     (by omega) (by omega) ?_ (by omega) ?_
     (fun hn =>
       let e := edge_powers hij hj hn hbad
-      ⟨e.1, e.2.1, e.2.2.1, e.2.2.2.2⟩)
+      ⟨e.1, e.2.1, e.2.2.1, e.2.2.2.2.1, e.2.2.2.2.2.1⟩)
     (fun _ _ => Rational.bound (by omega) hij hj hbad)
-    (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+    (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
-  · exact fun hip => le_of_not_gt fun hn => hbad (nine_fourteen_initial hip hij hj hn)
+  · exact fun hip => le_of_not_gt fun hn => hbad (nine_fourteen_initial (Or.inl hip) hij hj hn)
   · rintro rfl
     exact cubic_constraints hij hj hbad
   · rintro rfl
@@ -334,8 +338,6 @@ theorem reduction :
     exact Row.eight hij hj hbad
   · rintro rfl
     exact Row.nine hij hj hbad
-  · rintro rfl
-    exact Row.fourteen hij hj hbad
   · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad
 
 end Erdos699

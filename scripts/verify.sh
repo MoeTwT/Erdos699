@@ -16,6 +16,10 @@ if ! grep -q '^ERDOS699_I7=proved$' "$audit"; then
   echo 'Missing audit for the seventh column' >&2
   exit 1
 fi
+if ! grep -q '^ERDOS699_I14=proved$' "$audit" || ! grep -q '^ERDOS699_GE10=proved$' "$audit"; then
+  echo 'Missing audit for column 14 or for all columns from 10 onwards' >&2
+  exit 1
+fi
 if grep -q '^ERDOS699_STATUS=proved$' "$audit"; then
   result='Erdős #699 — original statement proved and audited'
 elif grep -q '^ERDOS699_STATUS=open$' "$audit"; then
@@ -32,4 +36,5 @@ echo "$result"
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
   echo "## $result" >> "$GITHUB_STEP_SUMMARY"
   echo 'Column 7 proved for all valid n, j. Its type and transitive axioms passed the audit.' >> "$GITHUB_STEP_SUMMARY"
+  echo 'Column 14 and all columns from 10 onwards passed the type and axiom checks.' >> "$GITHUB_STEP_SUMMARY"
 fi

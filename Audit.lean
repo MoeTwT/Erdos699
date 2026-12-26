@@ -15,6 +15,17 @@ example : ∀ n j : ℕ, 7 < j → j ≤ n / 2 →
 
 #print axioms Erdos699.Seven.column_seven
 
+example : ∀ n j : ℕ, 14 < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ 14 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 14) (Nat.choose n j) :=
+  @Erdos699.column_fourteen
+
+example : ∀ n i j : ℕ, 10 ≤ i → i < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.columns_ge_ten
+
+#print axioms Erdos699.column_fourteen
+#print axioms Erdos699.columns_ge_ten
+
 run_cmd do
   let env ← getEnv
   for file in ← System.FilePath.readDir "Erdos699" do
@@ -38,6 +49,8 @@ run_cmd do
   if checked == 0 then throwError "No project theorems were audited"
   logInfo m!"Audited {checked} theorem declarations in {modules} modules."
   logInfo "ERDOS699_I7=proved"
+  logInfo "ERDOS699_I14=proved"
+  logInfo "ERDOS699_GE10=proved"
   if let some decl := env.find? `Erdos699.erdos_699 then
     unless decl.isTheorem do throwError "Expected a theorem for the main result"
     let exactType ← liftTermElabM do

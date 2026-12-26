@@ -42,8 +42,8 @@ theorem middle {n i : ℕ} (hi : i = 9 ∨ i = 14) (ha : 32768 ≤ n) (hb : n < 
 set_option exponentiation.threshold 1000000 in
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2500000 in
-theorem middle_columns {n i j : ℕ} (hi : i = 9 ∨ i = 14) (hn : 32768 ≤ n)
-    (hu : n < 2^8192)
+theorem of_total_bound {n i j : ℕ} (hi : i = 9 ∨ i = 14) (hn : 32768 ≤ n)
+    (hu : (1 * total n i)^3 ≤ n ^ (3*(indices i).card - cost i))
     (hij : i < j) (hj : j ≤ n / 2) :
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
   let K := 2*i/3
@@ -68,8 +68,7 @@ theorem middle_columns {n i j : ℕ} (hi : i = 9 ∨ i = 14) (hn : 32768 ≤ n)
       intro p hp
       exact Nat.pow_log_le_self p (pow_ne_zero _ (mem_filter.mp hp).2.ne_zero)
     have hb : (1 * L)^3 ≤ n^(3*P.card-cost i) :=
-      (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hle) _).trans
-        (middle hi hn hu)
+      (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hle) _).trans hu
     apply (Nat.pow_lt_pow_iff_left (by decide : (3 : ℕ) ≠ 0)).mp
     calc
       _ = ((1 * L)^3)^m := by unfold U; rw [← mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm m]
@@ -98,6 +97,13 @@ theorem middle_columns {n i j : ℕ} (hi : i = 9 ∨ i = 14) (hn : 32768 ≤ n)
     (fun _ hp _ hd hc => carry_peak (by omega) (by omega : i ≤ 14) hp hd hc) f g hf
     (by intro q _ h; unfold f; rw [ite_eq_right h]; exact min_le_right _ _) hg hbad
   exact small_size (by omega : 8192 ≤ n) (by omega : 1 ≤ i) (by omega) hD hU hL hg'
+
+set_option exponentiation.threshold 1000000 in
+theorem middle_columns {n i j : ℕ} (hi : i = 9 ∨ i = 14) (hn : 32768 ≤ n)
+    (hu : n < 2^8192)
+    (hij : i < j) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  of_total_bound hi hn (middle hi hn hu) hij hj
 
 end Erdos699.Peaks.NineCRT
 
