@@ -66,6 +66,7 @@
 | $i=3$ 的反例中，若 $1\le q$、$2a\le q$ 且 $n\ge2^{212}q^{60}$，则 $n^4<2^{64}q\lvert qj-an\rvert^5$。若 $n\ge2^{307}$，则 $n^9<2^{67}\lvert3j-n\rvert^{11}$ | [CubicSlope](Erdos699/CubicSlope.lean) 和 [CubicThreeSlope](Erdos699/CubicThreeSlope.lean) |
 | $i=3$ 的反例中，对任意 $q\ge1, 2a\le q$，当 $n\ge 2^{212}q^{60}$ 时有 $n^9<2^{67}q\lvert qj-an\rvert^{11}$ | [CubicFifths](Erdos699/CubicFifths.lean)、[CubicSlopeNine](Erdos699/CubicSlopeNine.lean) 和 [证明过程](research/CubicSlopeNine.md) |
 | $i=3$ 的反例中，若 $q$ 偶、$a$ 奇、$2a\le q$ 且 $n\ge2^{151}q^{60}$，则 $n^9<2^{53}q\lvert qj-an\rvert^{11}$ | [CubicEvenSlope](Erdos699/CubicEvenSlope.lean) 和 [证明过程](research/CubicEvenSlope.md) |
+| $i=3$ 的任何反例均满足 $n^{14}<2^{290}j^{17}$。若 $n\ge2^{2048}$，还满足 $n^{14}<2^{66}j^{17}$ | [左端界](Erdos699/CubicEdgeFourteen.lean) 和[两张插值表](research/CubicEdgeFourteen.md) |
 | $i=3$ 时，同一行的两个反例列 $j<k$ 必须满足 $n^8<(k-j)^{15}$。因此长度不超过 $n^{8/15}$ 的区间内至多有一个反例列 | [间距证明](Erdos699/CubicColumnGap.lean) 和[推导](research/CubicColumnGap.md) |
 | $i=3$ 时，前 $2^{36k}$ 行中至多 $1171\cdot2^{7k}-1170$ 行可能有反例 | [CubicCover](Erdos699/CubicCover.lean)、[CubicInterpolation](Erdos699/CubicInterpolation.lean)、[CubicDifference](Erdos699/CubicDifference.lean) 和 [CubicFew](Erdos699/CubicFew.lean) |
 | $i=3$ 时，前 $2^{5k}$ 行中至多 $9\cdot2^k-8$ 行可能有反例 | [CubicCount](Erdos699/CubicCount.lean) |
@@ -391,6 +392,7 @@ python3 -I -B scripts/verify_row.py Erdos699
 python3 -I -B scripts/verify_six.py Erdos699
 python3 -I -B scripts/verify_eight.py Erdos699
 python3 -I -B scripts/verify_labels.py Erdos699
+python3 -I -B scripts/verify_cubic_edge.py Erdos699
 python3 -I -B research/verify_quartic.py
 python3 -I -B research/verify_nine_spectral.py
 python3 -I -B research/check_index_eight.py

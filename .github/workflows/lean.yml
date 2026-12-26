@@ -140,6 +140,9 @@ jobs:
       - name: Cross-check the full periods for the cubic middle groups
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_labels.py') != ''
         run: python3 -I -B scripts/verify_labels.py Erdos699
+      - name: Verify the two cubic edge polynomials and their incompatible residues
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_cubic_edge.py') != ''
+        run: python3 -I -B scripts/verify_cubic_edge.py Erdos699
       - name: Check arithmetic only in the separate research notes
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('research/verify_quartic.py') != ''
         run: |
