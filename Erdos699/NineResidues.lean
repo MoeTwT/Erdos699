@@ -3,11 +3,12 @@ module
 public import Erdos699.NineLocations
 
 /-!
-# Six residue classes for any counterexample in column nine
+# Three residue classes for any counterexample in column nine
 
 The peak of 5 occurs at a slot s ≤ 3. If it were just 5, slot s + 5
 would be a second maximizer. Thus we may use modulus 25 together with
-8, 9 and 7. The Chinese remainder calculation is an identity for all n.
+16, 9 and 7. The peak of 2 must be at slot 0, ruling out a tie at slot 8.
+The Chinese remainder calculation is an identity for all n.
 -/
 
 @[expose] public section
@@ -37,39 +38,53 @@ private theorem five_square {n : ℕ} (h : NineLocations n)
     omega
   exact pow_dvd_pow 5 he
 
+private theorem two_fourth {n : ℕ} (h : NineLocations n)
+    {pos : ℕ → ℕ} (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
+    16 ∣ top n 9 2 := by
+  have hz : pos 2 = 0 :=
+    (show ∀ q ∈ Portfolio.remaining3, q.a = 0 from by decide +kernel) _ (h pos ht hd)
+  have he : 4 ≤ depth n 9 2 := by
+    by_contra! hlt
+    have hd8 : top n 9 2 ∣ 8 := pow_dvd_pow 2 (show depth n 9 2 ≤ 3 by omega)
+    have hd0 := hd 2
+    rw [hz, Nat.sub_zero] at hd0
+    have hnext : top n 9 2 ∣ n-8 := Nat.dvd_sub hd0 hd8
+    have hu := nine_location_unique h ht hd (p:=2) (s:=8) (by decide) (by decide) hnext
+    omega
+  exact pow_dvd_pow 2 he
+
 private def combineSlots (q : Quad) : ℕ :=
-  (11025 * q.a + 2800 * q.b + 9576 * q.c + 1800 * q.d) % 12600
+  (11025 * q.a + 2800 * q.b + 22176 * q.c + 14400 * q.d) % 25200
 
 private theorem combine_moduli (n : ℕ) :
-    combineSlots ⟨n % 8, n % 9, n % 25, n % 7⟩ = n % 12600 := by
-  have he : 11025 * (n % 8) + 2800 * (n % 9) + 9576 * (n % 25) + 1800 * (n % 7) +
-      12600 * (7 * (n / 8) + 2 * (n / 9) + 19 * (n / 25) + n / 7) =
-      n + 12600 * (2 * n) := by omega
-  have hm := congrArg (fun t : ℕ => t % 12600) he
+    combineSlots ⟨n % 16, n % 9, n % 25, n % 7⟩ = n % 25200 := by
+  have he : 11025 * (n % 16) + 2800 * (n % 9) + 22176 * (n % 25) + 14400 * (n % 7) +
+      25200 * (7 * (n / 16) + n / 9 + 22 * (n / 25) + 4 * (n / 7)) =
+      n + 25200 * (2 * n) := by omega
+  have hm := congrArg (fun t : ℕ => t % 25200) he
   simpa only [combineSlots, Nat.add_mul_mod_self_left] using hm
 
 /-- The list bounds the residue of n alone, without a choice of peak positions. -/
 theorem nine_residues {n : ℕ} (hn : 9 ≤ n) (h : NineLocations n) :
-    n % 12600 ∈ [2178,3627,4627,8976,9928,10928] := by
+    n % 25200 ∈ [8976,10928,22528] := by
   choose pos ht hd using fun p => locate (by decide : 1 ≤ 9) n p
   obtain ⟨ha,hb,hc,hd',_⟩ := nine_location_bounds h ht hd
-  have h2 : 8 ∣ n - pos 2 :=
-    (small_power_dvd_top hn (by decide : Nat.Prime 2) (k:=3) (by decide)).trans (hd 2)
+  have h2 : 16 ∣ n - pos 2 := (two_fourth h ht hd).trans (hd 2)
   have h3 : 9 ∣ n - pos 3 :=
     (small_power_dvd_top hn (by decide : Nat.Prime 3) (k:=2) (by decide)).trans (hd 3)
   have h5 := (five_square h ht hd).trans (hd 5)
   have h7 : 7 ∣ n - pos 7 :=
     (small_power_dvd_top hn (by decide : Nat.Prime 7) (k:=1) (by decide)).trans (hd 7)
-  have hp : ⟨n % 8, n % 9, n % 25, n % 7⟩ = Quad.pack pos := by
+  have hp : ⟨n % 16, n % 9, n % 25, n % 7⟩ = Quad.pack pos := by
     unfold Quad.pack
     congr 1 <;> omega
-  have hw : ∀ q ∈ Portfolio.remaining6,
-      combineSlots q ∈ [2178,3627,4627,8976,9928,10928] := by decide +kernel
+  have hw : ∀ q ∈ Portfolio.remaining3,
+      combineSlots q ∈ [8976,10928,22528] := by decide +kernel
   rw [← combine_moduli n, hp]
   exact hw _ (h pos ht hd)
 
 theorem nine_of_residue {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
-    (hr : n % 12600 ∉ [2178,3627,4627,8976,9928,10928]) :
+    (hr : n % 25200 ∉ [8976,10928,22528]) :
     ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j) := by
   by_contra hbad
   exact hr (nine_residues (by omega) (nine_locations hij hj hbad))
