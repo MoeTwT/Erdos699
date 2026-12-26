@@ -1,6 +1,8 @@
 module
 
-public import Erdos699.EightRefined
+public import Erdos699.EightPlacements
+public import Erdos699.EightAPBridge
+public import Erdos699.EightPair37First
 public import Erdos699.EightAP
 public import Erdos699.EightAPRows8
 public import Erdos699.EightAPRows49
@@ -30,6 +32,20 @@ structure EightRestrictions (n j : ℕ) : Prop where
   at_least_three : 3 ≤ (previous (eightPosition n)).card
   order : Nine.Quad.pack (eightPosition n) ∈ Eight.orders
   refined_order : Nine.Quad.pack (eightPosition n) ∈ Eight.refined
+  placement : Nine.Quad.pack (eightPosition n) ∈ Eight.placements
+  same_depth : ∀ p ∈ indices 8, depth n 9 p = depth n 8 p
+  joint_three_seven :
+    let v := Nine.levels n
+    min v.b 898713 + min v.d 835716 < 1733656 ∧
+      min v.b 924835 + min v.d 837255 < 1747966
+  progressions :
+    let v := Nine.levels n
+    (eightPosition n 5 + eightPosition n 2 = 2 * eightPosition n 3 →
+      eightPosition n 5 ≠ eightPosition n 2 →
+      min v.b 659028 + min v.c 661339 + min v.a 569646 < 1887469) ∧
+    (eightPosition n 5 + eightPosition n 2 = 2 * eightPosition n 7 →
+      eightPosition n 5 ≠ eightPosition n 2 →
+      min v.d 626604 + min v.c 627363 + min v.a 405286 < 1658849)
   progression_two : eightPosition n 3 + eightPosition n 7 = 2 * eightPosition n 2 →
     eightPosition n 3 ≠ eightPosition n 7 →
     let L := Nine.low 8 1000000 n
@@ -57,6 +73,10 @@ theorem eight_restrictions {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     fun h => outer_factor h hj hbad, zero_occupied hij hj hbad ht hd,
     one_occupied hij hj hbad ht hd, three_previous hij hj hbad ht hd,
     orders_cover hij hj hbad ht hd, refined_cover hij hj hbad ht hd,
+    placements_cover hij hj hbad ht hd, fun p hp => ninth_eq hij hj hbad hp (ht p) (hd p),
+    ⟨Pair37.cut8813_min (large hij hj hbad) (by omega),
+      Pair37.cut9914_min (large hij hj hbad) (by omega)⟩,
+    ap_limits hij hj hbad ht hd,
     AP.row8_0_bound (large hij hj hbad) (ht 2) (ht 3) (ht 7) (hd 2) (hd 3) (hd 7),
     AP.row49_1_bound (large hij hj hbad) (ht 7) (ht 5) (ht 2) (hd 7) (hd 5) (hd 2),
     fun _ hp => force_part hij hj hbad hp, fun _ hp _ ha hs => carry_block hij hj hbad hp ha hs⟩

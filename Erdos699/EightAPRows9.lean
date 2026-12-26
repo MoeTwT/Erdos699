@@ -1,0 +1,148 @@
+module
+
+public import Erdos699.EightAPThin
+
+/-!
+# Joint bounds from the middle seed 9
+-/
+
+@[expose] public section
+namespace Erdos699.Peaks.Eight.AP
+open Slots Nine
+set_option exponentiation.threshold 1000000000
+set_option maxHeartbeats 150000
+set_option maxRecDepth 12000
+
+def row9_0 : CostRow :=
+  ⟨3,5,2,200,137,274,659028,661339,569646,
+   6243497100631984462763194459586332611497196285329942301718313919250743477639531240240612206126983942319653862242813245790895951358576570612580352,
+   1974285089898364174799388967874484899090652228011021312593183769385626070705559154513351354203796544493479440680312505629800863198687768873059102778391441293753292166083063412385250055446860045211131847461538523746888573835537681422043247815957503042152869474666372782882816,
+   207900,4560,1887469⟩
+
+theorem row9_0_valid : row9_0.valid := by decide +kernel
+
+theorem row9_0_ready : row9_0.ready :=
+  ready9 (A:=140) (D:=3) (m:=47) (k:=90) row9_0_valid (by decide +kernel)
+
+theorem row9_0_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 659028 + min (L 5) 661339 + min (L 2) 569646 < 1887469 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_0_valid row9_0_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_0] at ht
+    exact ht
+
+def row9_1 : CostRow :=
+  ⟨3,5,2,152,105,210,660039,667951,575342,
+   75153362648762663292463379097258784876021841565066235862633311089030688803667470190838367948312598497021919232,
+   22975205002905433001929193335492023105588895616071389490378264196375955663404863519503490782097971233050351614695388146478766141799446434796786071417540458500879082097884497483607858019852914740250369263137860,
+   273972,2673,1896340⟩
+
+theorem row9_1_valid : row9_1.valid := by decide +kernel
+
+theorem row9_1_ready : row9_1.ready :=
+  ready9 (A:=107) (D:=2) (m:=36) (k:=69) row9_1_valid (by decide +kernel)
+
+theorem row9_1_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 660039 + min (L 5) 667951 + min (L 2) 575342 < 1896340 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_1_valid row9_1_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_1] at ht
+    exact ht
+
+def row9_2 : CostRow :=
+  ⟨3,5,2,188,131,262,662162,675939,582222,
+   2907354897182427562197295231552018137414565442749272241125960796722557152453591693304764202855054262243050086425064711734138406514458624,
+   2050270474760588778743655088554716580711966723970099537000235590431338678710861865757214199430212243058690504975544071763971555071368775196657440500560009836241195284099751946113358349348876105804764142467351129267648381525021576929910263331606497780660436992,
+   222222,4042,1906883⟩
+
+theorem row9_2_valid : row9_2.valid := by decide +kernel
+
+theorem row9_2_ready : row9_2.ready :=
+  ready9 (A:=133) (D:=2) (m:=45) (k:=86) row9_2_valid (by decide +kernel)
+
+theorem row9_2_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 662162 + min (L 5) 675939 + min (L 2) 582222 < 1906883 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_2_valid row9_2_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_2] at ht
+    exact ht
+
+def row9_3 : CostRow :=
+  ⟨3,5,2,172,122,244,666536,692604,596577,
+   1322111937580497197903830616065542079656809365928562438569297590548811582472622691650378420879430569695182424050046716608512,
+   3802977020620788551705474837972736497821500492714921968863006969431363368062104754879592546248624530615776064113081088592385704908216491482501166891697045561691146956972987490249447885374743704105542376461741477731789111740906662088671232,
+   244498,3392,1929652⟩
+
+theorem row9_3_valid : row9_3.valid := by decide +kernel
+
+theorem row9_3_ready : row9_3.ready :=
+  ready9 (A:=123) (D:=1) (m:=42) (k:=80) row9_3_valid (by decide +kernel)
+
+theorem row9_3_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 666536 + min (L 5) 692604 + min (L 2) 596577 < 1929652 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_3_valid row9_3_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_3] at ht
+    exact ht
+
+def row9_4 : CostRow :=
+  ⟨3,5,2,196,135,270,706028,712409,613636,
+   2839213766779714416208296124562517712318911565184836172974571090549372219192960637992933791850638927971728600024477257552869537611776,
+   31196271654150497095690280133016090601301824844244645652136216062061193652436659104563762784911952734371965668170758410740219190445737622791364597245931465056541546334760453685777341099273644298063956982348648068980272669881585522075853558644101817776110465104570,
+   227272,4013,1981797⟩
+
+theorem row9_4_valid : row9_4.valid := by decide +kernel
+
+theorem row9_4_ready : row9_4.ready :=
+  ready9 (A:=136) (D:=1) (m:=48) (k:=87) row9_4_valid (by decide +kernel)
+
+theorem row9_4_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 706028 + min (L 5) 712409 + min (L 2) 613636 < 1981797 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_4_valid row9_4_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_4] at ht
+    exact ht
+
+def row9_5 : CostRow :=
+  ⟨3,5,2,192,127,254,758884,735373,633416,
+   5164499756173817179311838344006023748659411585658447025661318713081295244033682389259290706560275662871806343945494986752,
+   13405400072671611232857875327914642856164512544948407502539258370114918973919906936418445193572537096975028962517422955387082015475907401019744652452138368810446719285850160900271948135786041274928349710280032904199148252720648320758635146222279692,
+   249376,3453,2047239⟩
+
+theorem row9_5_valid : row9_5.valid := by decide +kernel
+
+theorem row9_5_ready : row9_5.ready :=
+  ready9 (A:=128) (D:=1) (m:=47) (k:=80) row9_5_valid (by decide +kernel)
+
+theorem row9_5_bound {n s3 s5 s2 : ℕ} (hn : 2^100000000 ≤ n)
+    (h3 : s3 < 8) (h5 : s5 < 8) (h2 : s2 < 8)
+    (d3 : top n 8 3 ∣ n-s3) (d5 : top n 8 5 ∣ n-s5) (d2 : top n 8 2 ∣ n-s2)
+    (hap : s5+s2 = 2*s3) (hne : s5 ≠ s2) :
+    let L := low 8 1000000 n
+    min (L 3) 758884 + min (L 5) 735373 + min (L 2) 633416 < 2047239 :=
+  by
+    have ht := CostRow.sound (n:=n) (i:=s3) (j:=s5) (l:=s2) row9_5_valid row9_5_ready hn h3 h5 h2 d3 d5 d2 hap hne
+    simp only [CostRow.value,row9_5] at ht
+    exact ht
+
+end Erdos699.Peaks.Eight.AP
