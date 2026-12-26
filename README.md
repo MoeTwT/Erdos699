@@ -14,7 +14,7 @@
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
-**第九列仍未完整证明。** 已覆盖所有 $n<2^{100000000}$，也已证明任意反例都必须满足 [$n\bmod 25200\in\{8976,10928,22528\}$](Erdos699/NineResidues.lean)。在前九项中，2、3、5、7 的最高幂恰好占据 $n,n-1,n-2,n-3$，每项一个。四个位置的 $4!=24$ 个排列中，只剩[列出的 3 种](Erdos699/NineCase3021.lean)，三种都要求 $16\mid n$。详见[位置约束](Erdos699/NineLocations.lean)和[推导过程](research/NineMethod.md)。
+**第九列仍未完整证明。** 已覆盖所有 $n<2^{475000000}$，也已证明任意反例都必须满足 [$n\bmod 25200\in\{8976,22528\}$](Erdos699/NineResidues.lean)。在前九项中，2、3、5、7 的最高幂恰好占据 $n,n-1,n-2,n-3$，每项一个。四个位置的 $4!=24$ 个排列中，只剩[列出的 2 种](Erdos699/NineCase0231.lean)。两种都要求 $2^{300000000}\mid n$ 和 $7^{100000000}\mid n-2$。另两项 $n-1,n-3$ 分别被 $3^{180000000}$ 和 $5^{100000000}$ 整除，顺序待定。详见[位置约束](Erdos699/NineLocations.lean)和[推导过程](research/NineMethod.md)。
 
 ## 剩余范围
 
@@ -30,7 +30,7 @@
 | $i=7$ 的全部合法三元组 | [总定理](Erdos699/SevenClosure.lean)、[最后一个排列](Erdos699/SevenOrder021.lean)和[分步说明](research/SevenMethod.md) |
 | $i=14$ 的全部合法三元组 | [总定理](Erdos699/FourteenClosure.lean)、[插值证书](Erdos699/FourteenPlasma.lean)、[无穷段覆盖](Erdos699/FourteenCover.lean)和[分步说明](research/FourteenMethod.md) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
-| $i=9$ 且 $n<2^{100000000}$ 的全部合法三元组 | [NineInitial](Erdos699/NineInitial.lean) 和 [证明过程](research/NineMethod.md) |
+| $i=9$ 且 $n<2^{475000000}$ 的全部合法三元组 | [NineLargeHeight](Erdos699/NineLargeHeight.lean) 和 [证明过程](research/NineMethod.md) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
 | $i=6$ 的反例必须有 $8,27,25$ 中至少一个整除 $n$。$i=7$ 时对应 $4,9,25$，$i=8$ 时对应 $4,9,25,49$ | [RowSixPowers](Erdos699/RowSixPowers.lean)、[RowEightPowers](Erdos699/RowEightPowers.lean) 和 [证明过程](research/SixMethod.md) |
 | $n\ge2^{1024}$ 时，$i=4,5,6,7,8,9,14$ 分别有对反例中 $j$ 的幂次下界，其中 $i=14$ 要求 $n^8<j^9$ | [EdgePowers](Erdos699/EdgePowers.lean) 和 [七个界](research/EdgeMethod.md) |

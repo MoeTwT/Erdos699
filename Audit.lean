@@ -26,7 +26,26 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
     Erdos699.NineRestrictions n :=
   @Erdos699.nine_restrictions
 
+set_option exponentiation.threshold 1000000000 in
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 → n < 2^475000000 →
+    ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j) :=
+  @Erdos699.nine_extended
+
+set_option exponentiation.threshold 1000000000 in
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j)) →
+    ∃ q ∈ Erdos699.Peaks.Nine.Portfolio.remaining2,
+      2^300000000 ∣ n ∧ 3^180000000 ∣ n-q.b ∧
+      5^100000000 ∣ n-q.c ∧ 7^100000000 ∣ n-q.d :=
+  @Erdos699.nine_large_divisors
+
 #print axioms Erdos699.nine_initial
+#print axioms Erdos699.Peaks.Nine.Portfolio.large_levels
+#print axioms Erdos699.nine_large_height
+#print axioms Erdos699.nine_large_divisors_at
+#print axioms Erdos699.nine_large_divisors
+#print axioms Erdos699.nine_two_seven
+#print axioms Erdos699.nine_extended
 #print axioms Erdos699.nine_restrictions
 #print axioms Erdos699.nine_prime_powers
 #print axioms Erdos699.nine_locations
@@ -37,7 +56,7 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
 #print axioms Erdos699.nine_of_residue
 #print axioms Erdos699.Peaks.Nine.Three.cut0_holds
 #print axioms Erdos699.Peaks.Nine.Three.cut1_holds
-#print axioms Erdos699.Peaks.Nine.Portfolio.mem_remaining3
+#print axioms Erdos699.Peaks.Nine.Portfolio.mem_remaining2
 #print axioms Erdos699.Peaks.Nine.P164.bound
 
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
@@ -45,14 +64,14 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
     Erdos699.NineLocations n :=
   @Erdos699.nine_locations
 
-example : Erdos699.Peaks.Nine.Portfolio.remaining3.length = 3 :=
-  Erdos699.Peaks.Nine.Portfolio.remaining3_length
+example : Erdos699.Peaks.Nine.Portfolio.remaining2.length = 2 :=
+  Erdos699.Peaks.Nine.Portfolio.remaining2_length
 
-example : Erdos699.Peaks.Nine.Portfolio.remaining3.Nodup :=
-  Erdos699.Peaks.Nine.Portfolio.remaining3_nodup
+example : Erdos699.Peaks.Nine.Portfolio.remaining2.Nodup :=
+  Erdos699.Peaks.Nine.Portfolio.remaining2_nodup
 
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
-    n % 25200 ∉ [8976,10928,22528] →
+    n % 25200 ∉ [8976,22528] →
     ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j) :=
   @Erdos699.nine_of_residue
 

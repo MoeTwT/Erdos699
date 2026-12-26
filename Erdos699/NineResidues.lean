@@ -3,7 +3,7 @@ module
 public import Erdos699.NineLocations
 
 /-!
-# Three residue classes for any counterexample in column nine
+# Two residue classes for any counterexample in column nine
 
 The peak of 5 occurs at a slot s ≤ 3. If it were just 5, slot s + 5
 would be a second maximizer. Thus we may use modulus 25 together with
@@ -42,7 +42,7 @@ private theorem two_fourth {n : ℕ} (h : NineLocations n)
     {pos : ℕ → ℕ} (ht : ∀ p, pos p < 9) (hd : ∀ p, top n 9 p ∣ n-pos p) :
     16 ∣ top n 9 2 := by
   have hz : pos 2 = 0 :=
-    (show ∀ q ∈ Portfolio.remaining3, q.a = 0 from by decide +kernel) _ (h pos ht hd)
+    (show ∀ q ∈ Portfolio.remaining2, q.a = 0 from by decide +kernel) _ (h pos ht hd)
   have he : 4 ≤ depth n 9 2 := by
     by_contra! hlt
     have hd8 : top n 9 2 ∣ 8 := pow_dvd_pow 2 (show depth n 9 2 ≤ 3 by omega)
@@ -66,7 +66,7 @@ private theorem combine_moduli (n : ℕ) :
 
 /-- The list bounds the residue of n alone, without a choice of peak positions. -/
 theorem nine_residues {n : ℕ} (hn : 9 ≤ n) (h : NineLocations n) :
-    n % 25200 ∈ [8976,10928,22528] := by
+    n % 25200 ∈ [8976,22528] := by
   choose pos ht hd using fun p => locate (by decide : 1 ≤ 9) n p
   obtain ⟨ha,hb,hc,hd',_⟩ := nine_location_bounds h ht hd
   have h2 : 16 ∣ n - pos 2 := (two_fourth h ht hd).trans (hd 2)
@@ -78,13 +78,13 @@ theorem nine_residues {n : ℕ} (hn : 9 ≤ n) (h : NineLocations n) :
   have hp : ⟨n % 16, n % 9, n % 25, n % 7⟩ = Quad.pack pos := by
     unfold Quad.pack
     congr 1 <;> omega
-  have hw : ∀ q ∈ Portfolio.remaining3,
-      combineSlots q ∈ [8976,10928,22528] := by decide +kernel
+  have hw : ∀ q ∈ Portfolio.remaining2,
+      combineSlots q ∈ [8976,22528] := by decide +kernel
   rw [← combine_moduli n, hp]
   exact hw _ (h pos ht hd)
 
 theorem nine_of_residue {n j : ℕ} (hij : 9 < j) (hj : j ≤ n/2)
-    (hr : n % 25200 ∉ [8976,10928,22528]) :
+    (hr : n % 25200 ∉ [8976,22528]) :
     ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (n.choose 9) (n.choose j) := by
   by_contra hbad
   exact hr (nine_residues (by omega) (nine_locations hij hj hbad))
