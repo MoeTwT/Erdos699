@@ -62,6 +62,26 @@ example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
 example : Erdos699.Peaks.Eight.remaining.length = 162 :=
   Erdos699.Peaks.Eight.remaining_length
 
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    Erdos699.Peaks.Nine.Quad.pack (Erdos699.eightPosition n) ∈ Erdos699.Peaks.Eight.narrow :=
+  fun _ _ hij hj hbad => (Erdos699.eight_restrictions hij hj hbad).narrow_order
+
+example : Erdos699.Peaks.Eight.narrow.length = 150 :=
+  Erdos699.Peaks.Eight.narrow_length
+
+#print axioms Erdos699.Peaks.Eight.FourthA.impossible
+#print axioms Erdos699.Peaks.Eight.LastFive.impossible
+#print axioms Erdos699.Peaks.Eight.no_5031_from_5130
+#print axioms Erdos699.Peaks.Eight.no_5130
+#print axioms Erdos699.Peaks.Eight.withoutTwoFour_exact
+#print axioms Erdos699.Peaks.Eight.force_two_or_four
+#print axioms Erdos699.Peaks.Eight.MiddleTwo.impossible
+#print axioms Erdos699.Peaks.Eight.Follow.impossible
+#print axioms Erdos699.Peaks.Eight.Signed.witness
+#print axioms Erdos699.Peaks.Eight.Homogeneous.check
+#print axioms Erdos699.Peaks.Eight.narrow_cover
+#print axioms Erdos699.Peaks.Eight.narrow_length
 #print axioms Erdos699.Peaks.Eight.Twins.impossible
 #print axioms Erdos699.Peaks.Eight.LastSeven.impossible
 #print axioms Erdos699.Peaks.Eight.SevenAtTwo.impossible

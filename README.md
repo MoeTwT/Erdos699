@@ -16,7 +16,7 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列仍有未排除的情形。** [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。位置 0、1 必须出现，2 和 3 至少出现一个。若有两个素数的最大幂出现在同一位置，则位置集合恰为 $\{0,1,2\}$。进一步的联合估计将候选缩减到[162 种有序排列](Erdos699/EightFiltered.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+**第八列仍有未排除的情形。** [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。位置 0、1 必须出现，2 和 3 至少出现一个。若有两个素数的最大幂出现在同一位置，则位置集合恰为 $\{0,1,2\}$。进一步的联合估计将候选缩减到[150 种有序排列](Erdos699/EightNarrow.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
 
 ## 剩余范围
 
