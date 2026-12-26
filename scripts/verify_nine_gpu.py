@@ -10,18 +10,33 @@ from pathlib import Path
 
 def inputs(path):
     source = path.read_text(encoding="utf-8")
+    split = f"public import Erdos699.{path.stem}Data\n" in source
+    data = source
+    if split:
+        data = path.with_name(path.stem + "Data.lean").read_text(encoding="utf-8")
+    nat = "Nat" if split else "ℕ"
 
     def weights(name):
-        block = source.split(f"def {name} (r : ℕ) : ℕ :=", 1)[1].split(".getD", 1)[0]
+        block = data.split(f"def {name} (r : {nat}) : {nat} :=", 1)[1].split(".getD", 1)[0]
         values = json.loads(block)
         if len(values) != 9 or any(type(x) is not int or x < 0 for x in values):
             raise ValueError(f"Unexpected {name} vector")
         return values
 
     m, axis = weights("m"), weights("axis")
-    table = json.loads(
-        source.split("def data : List (List ℕ) :=", 1)[1].split("\n\n", 1)[0]
-    )
+    raw = data.split(f"def data : List (List {nat}) :=", 1)[1].split("\n\n", 1)[0].strip()
+    if split:
+        if not raw.startswith("sevenRows! "):
+            raise ValueError("Expected packed decimal rows")
+        rows = json.loads(raw.removeprefix("sevenRows! "))
+        if not all(
+            isinstance(row, str) and re.fullmatch(r"[0-9]+(?: [0-9]+)*", row)
+            for row in rows
+        ):
+            raise ValueError("Invalid packed decimal row")
+        table = [list(map(int, row.split(" "))) for row in rows]
+    else:
+        table = json.loads(raw)
     sizes = re.search(
         r"certificate \(L:=data\) \(D:=(\d+)\) \(B:=(\d+)\) \(M:=(\d+)\) \(A:=(\d+)\)",
         source,
@@ -53,7 +68,15 @@ if __name__ == "__main__":
         else Path(__file__).resolve().parents[1] / "Erdos699"
     )
     cuda = runpy.run_path(str(Path(__file__).with_name("seven_jet_cuda.py")))
-    files = sorted(directory.glob("NinePoly[0-9]*.lean"))
+    files = []
+    for path in sorted(directory.glob("NinePoly[0-9]*.lean")):
+        # Packed certificates have one data file and several point proofs.
+        part = re.fullmatch(r"(NinePoly[0-9]+)(?:Data|J[0-9]+)", path.stem)
+        if part:
+            if not path.with_name(part[1] + ".lean").is_file():
+                raise ValueError(f"Missing main certificate for {path.name}")
+        else:
+            files.append(path)
     if not files:
         raise ValueError("No column-nine certificates found")
     for path in files:

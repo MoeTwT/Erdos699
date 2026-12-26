@@ -14,7 +14,7 @@
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
-**第九列已证明到 $n<2^{100000000}$。** 对更大的行，假设存在反例，则四个小素数的最高幂只能出现在[列出的 24 种位置组合](Erdos699/NineBranchCover.lean)中。它们全部落在 $n$ 至 $n-4$，只有 2 和 5 可能同位。若有最高幂出现在 $n-4$，则 3 和 7 的最高幂分别整除 $n$ 和 $n-1$。详见[位置约束](Erdos699/NineLocations.lean)和[推导过程](research/NineMethod.md)。这一列仍未完整证明。
+**第九列已证明到 $n<2^{100000000}$。** 对更大的行，若有反例，2、3、5、7 的最高幂必须分别占据 $n,n-1,n-2,n-3$ 四项，每项恰有一个。四个位置的 $4!=24$ 个排列中，只剩[列出的 15 种](Erdos699/NinePermutation.lean)。详见[位置约束](Erdos699/NineLocations.lean)和[推导过程](research/NineMethod.md)。这一列仍未完整证明。
 
 ## 剩余范围
 
