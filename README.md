@@ -14,7 +14,7 @@
 
 [等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,7,8,9,14\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
-**第七列只剩三个连续位置的四种排列。** 若有反例，则 $n\ge 2^{524288}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 必为 $(0,1,2)$ 的排列，其中 $n\bmod9$ 只能是 $0$ 或 $2$。对每个自然数 $N$，在 $[N,N^{5/4}]$ 中至多有一行反例，在 $[N,N^2]$ 中至多有两行。见[第七列的证明与剩余问题](research/SevenMethod.md)。
+**第七列只剩三个连续位置的四种排列。** 若有反例，则 $n\ge 2^{332200004}>10^{100000001}$，且 $(n\bmod8,n\bmod9,n\bmod25)$ 必为 $(0,1,2)$ 的排列，其中 $n\bmod9$ 只能是 $0$ 或 $2$。对每个自然数 $N$，在 $[N,N^{5/4}]$ 中至多有一行反例，在 $[N,N^2]$ 中至多有两行。见[第七列的证明与剩余问题](research/SevenMethod.md)。
 
 ## 已经通过 Lean 的结果
 
@@ -23,7 +23,7 @@
 | 结果 | 代码 |
 |---|---|
 | $i\ge35$ 的全部合法三元组 | [OmaThirtyFive](Erdos699/OmaThirtyFive.lean)、[OmaWindow](Erdos699/OmaWindow.lean) 和 [OmaDigits](Erdos699/OmaDigits.lean) |
-| $i=7$ 且 $n<2^{524288}$ 的全部合法三元组 | [SevenInitial](Erdos699/SevenInitial.lean) 和[区间检查](scripts/verify_seven.py) |
+| $i=7$ 且 $n<2^{332200004}$ 的全部合法三元组 | [初始段](Erdos699/SevenInitial.lean)、[53 个新区间](Erdos699/SevenLargeBands.lean) 与[拼接证明](Erdos699/SevenLargeCRT.lean) |
 | $i=7$ 的反例必须满足 $n^{23}<2^{105}G^{11}$，且 $G$ 的 $2,3,5$ 三个素数幂部分均大于 $n^{12057/26400}$ | [SevenConics](Erdos699/SevenConics.lean) 和 [SevenFactors](Erdos699/SevenFactors.lean) |
 | $i=7$ 的三个位置必须是 $0,1,2$ 的排列。按中项素数有六条联合限制 | [插值排除](Erdos699/SevenJetPositions.lean) 和[联合估计](Erdos699/SevenJoint.lean) |
 | $i=7$ 且 $n\equiv352\pmod{1800}$ 的全部合法三元组。若有反例，同一整数将同时满足 $W\ge405568$ 和 $W\le405550$ | [加权比较](Erdos699/SevenConsecutive.lean)、[上界](Erdos699/SevenJetCaps012.lean) 和[插值乘积](Erdos699/SevenJet012.lean) |

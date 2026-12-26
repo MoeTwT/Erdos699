@@ -1,6 +1,6 @@
 # 第七列只剩三个连续位置的四种排列
 
-对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{524288}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
+对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{332200004}>10^{100000001}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
@@ -19,6 +19,14 @@ $$
 [SevenInitial](../Erdos699/SevenInitial.lean) 覆盖全部 $n<2^{524288}$。最小合法行号是 16。在 $[16,65536)$ 中有 2326 个短区间，其中 267 个直接约束素数幂。其余部分分成 107 个区间，使用 765 个模逆元和 1903 个树节点。每个模逆元在 Lean 中从小初值逐步提升，最终还要直接检查乘积的余数。
 
 具体地，若 $A\mid n-u$、$B\mid n-v$ 且 $Az\equiv1\pmod B$，便有 $(n-u)/A\equiv(v-u)z\pmod B$。检查 $-6\le v-u\le6$ 得到在每个区间不可能同时达到的两个幂次。合并分支给出 $2P_2P_3P_5\le n^2$，再用 $K=4,m=6$ 的[阶乘比较](../Erdos699/SevenCompare.lean) 得到矛盾。该比较采用 Open Math Agents 的引理，原始声明与许可见源文件。
+
+### 从初始段接到公开证明的有限段终点
+
+[Plasma AI 的第七列证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete)在 $n\le10^{100000001}$ 与 $n-6\ge10^{100000000}$ 之间有重叠。这里以另一种区间划分在 Lean 中覆盖前一段。该步骤用到后文已经独立证明的四种排列和层数下界，它们只需要初始段给出的 $n\ge2^{524288}$，故没有循环依赖。
+
+令 $2^a\le n$，取 $e=\lfloor51a/80\rfloor$、$f=\lfloor3a/14\rfloor$。由 $a_2\ge1534$、$a_5\ge1206$ 以及 $5^3\le2^7$，可知 $2^e\mid n-t_2$，$5^f\mid n-t_5$。四种排列均有 $|t_2-t_5|=1$。写 $n-t_5=5^fu$，则 $5^fu\equiv\pm1\pmod{2^e}$。
+
+对目标指数 $b$，令 $g=b-\lfloor30f/13\rfloor$。Lean 内核检查 $5^fz\equiv1\pmod{2^e}$ 以及 $2^g\le z\le 2^e-2^g$。因此无论符号如何，均有 $u\ge2^g$。结合 $2^{30}\le5^{13}$ 得 $n\ge5^f2^g\ge2^b$。[53 个区间](../Erdos699/SevenLargeBands.lean)首尾相接，[拼接定理](../Erdos699/SevenLargeCRT.lean)将下界逐次提高到 $2^{332200004}$。再用 $10^{500}\le2^{1661}$ 与 $10<2^4$，得到严格不等式 $10^{100000001}<2^{332200004}$。定理 `through_decimal` 保留了原来的素数门槛与全部合法的 $j$。
 
 ## 无穷段
 
