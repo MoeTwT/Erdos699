@@ -70,6 +70,21 @@ example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
 example : Erdos699.Peaks.Eight.narrow.length = 150 :=
   Erdos699.Peaks.Eight.narrow_length
 
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    Erdos699.Peaks.Nine.Quad.pack (Erdos699.eightPosition n) ∈ Erdos699.Peaks.Eight.surviving :=
+  fun _ _ hij hj hbad => (Erdos699.eight_restrictions hij hj hbad).surviving_order
+
+example : Erdos699.Peaks.Eight.surviving.length = 139 :=
+  Erdos699.Peaks.Eight.surviving_length
+
+#print axioms Erdos699.Peaks.Eight.FourthB.impossible
+#print axioms Erdos699.Peaks.Eight.Later.impossible
+#print axioms Erdos699.Peaks.Eight.Split25.impossible
+#print axioms Erdos699.Peaks.Eight.no_3051
+#print axioms Erdos699.Peaks.Eight.only_3150
+#print axioms Erdos699.Peaks.Eight.surviving_cover
+#print axioms Erdos699.Peaks.Eight.surviving_length
 #print axioms Erdos699.Peaks.Eight.FourthA.impossible
 #print axioms Erdos699.Peaks.Eight.LastFive.impossible
 #print axioms Erdos699.Peaks.Eight.no_5031_from_5130
