@@ -1,4 +1,4 @@
-# 第九列的下界与三个必要位置
+# 第九列的下界与剩余的 44 种位置组合
 
 [第九列的有限段](../Erdos699/NineInitial.lean)已覆盖所有 $9<j\le n/2$ 且 $n<2^{100000000}$ 的情形。[第十四列](FourteenMethod.md)已完整证明。以下第九列的无穷段只给出反例必须满足的条件。第九列的分析思路参考 Plasma 的[完整数学论证](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_9_complete)，本仓库独立选择分界、权重和数值证书。
 
@@ -51,6 +51,41 @@ $$
 p^k\mid n-t,\qquad n^{b_t}\le (p^k)^{1000000}.
 $$
 
-因此四个位置互异时至多有 $6\cdot4!=144$ 种排列。若出现重复，重复位置有三种选择，每种有 $4!/2=12$ 种排列。合计 180 种。这一计数说明剩余工作量，未排除这 180 种排列。[等价化简](../Erdos699/Reduction.lean)只调用已证明的必要条件。
+因此四个位置互异时至多有 $6\cdot4!=144$ 种排列。若出现重复，重复位置有三种选择，每种有 $4!/2=12$ 种排列。合计 180 种。下面继续排除其中 136 种。[等价化简](../Erdos699/Reduction.lean)只调用已证明的必要条件。
 
-可用 NVIDIA GPU 运行 `python3 -B scripts/verify_nine_gpu.py` 独立复算三张插值表的系数正性和泰勒消失条件。Lean 内核直接验证证明所需的整数等式，无须 GPU。
+可用 NVIDIA GPU 运行 `python3 -B scripts/verify_nine_gpu.py` 独立复算四张插值表的系数正性和泰勒消失条件。Lean 内核直接验证证明所需的整数等式，无须 GPU。
+
+## 从 180 种缩到 44 种
+
+用 $q=(s_2,s_3,s_5,s_7)$ 记录位置，用 $x=(l_2,l_3,l_5,l_7)$ 记录指数。四个素数都可在达到最高幂的多个位置中任意选取。以下结论对每一种选法都成立。
+
+| 证明步骤 | 本步排除 | 剩余 |
+|---|---:|---:|
+| [54 次插值表与 32 条两素数不等式](../Erdos699/NinePortfolio.lean) | 103 | [77](../Erdos699/NineRemaining.lean) |
+| [12 条联合不等式](../Erdos699/NinePortfolioJoint.lean) | 23 | 54 |
+| [截断前的余量与三素数不等式](../Erdos699/NineSharpCover.lean) | 10 | 44 |
+
+[54 次插值表](../Erdos699/NinePoly54.lean)使用 $m=(72,63,60,62,48,43,37,32,28)$。令 $w=(m(s_2),m(s_3),m(s_5),m(s_7))$。反例必须满足
+
+$$
+w\cdot x\ge L=181\cdot10^6-\sum_i w_i-\lfloor 5187/100\rfloor.
+$$
+
+若两素数同位，两者的指数和小于 $10^6$。第一步在每个分支中按这个上界修正加权和。如果所有分支都得到 $w\cdot x<L$，相应位置组合就被排除。
+
+第二步使用形如 $\sum_i\min(a_i x_i,c_i)<C$ 的不等式。对于分支给出的逐项上界 $x\le A$，记 $e=\sum_i\min(a_i A_i,c_i)-(C-1)$。若 $e>0$，截断后的总和至少要减少 $e$。[非负线性组合](../Erdos699/NineCombine.lean)把这个约束转换成 $w\cdot x$ 的上界。[第三步](../Erdos699/NineSharp.lean)进一步计入 $a_i A_i$ 超过 $c_i$ 的部分。只有先消耗这段余量，减小 $x_i$ 才能让第 $i$ 个截断项下降。
+
+### 一次估计同时使用三个素数
+
+取 $a=s_3,b=s_7,c=s_2$。当 $a\ne c$ 时，令 $Y=|a-c|(n-b)$、$Z=|a-b|(n-c)$。[位置恒等式](../Erdos699/NineTriplePosition.lean)给出 $s\in\{0,1\}$ 使得 $X=Y-(-1)^s Z$ 是 $n-a$ 的整数倍。三个模数分别整除 $X,Y,Z$。在 $81=49+32$ 的帕德恒等式中，同一个正整数有两种表示。第一种提供 3 和 7 的幂，第二种提供 2 的幂。[整除下界](../Erdos699/NineTripleLower.lean)利用互素性合并三者，[解析上界](../Erdos699/NineTripleUpper.lean)用 $Y,Z\le8n$ 控制大小。当 $a=c$ 时，同位上界已经足够。
+
+经过[整数换算](../Erdos699/NineTriple.lean)，对 $n\ge 2^{100000000}$ 有[两条界](../Erdos699/NineThreeRows.lean)
+
+$$
+\begin{aligned}
+\min(l_3,853908)+\min(l_7,878873)+\min(l_2,655244)&<2372470,\\
+\min(l_3,874984)+\min(l_7,904055)+\min(l_2,613392)&<2359600.
+\end{aligned}
+$$
+
+最后一步的排除树使用第二条。Lean 检验每个分支的假设、各叶子上的严格不等式和列表覆盖关系。这些检验穷举的是位置组合，$n,j$ 始终保留全称量词。[最终必要条件](../Erdos699/NineLocations.lean)给出 $s_2,s_5<6$ 和 $s_3,s_7<5$，可能同位的只有 2 和 5。44 项列表长度及无重复性均已证明。列表中的组合仍需排除，尚未证明其中任何一种能产生反例。

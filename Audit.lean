@@ -29,6 +29,21 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
 #print axioms Erdos699.nine_initial
 #print axioms Erdos699.nine_restrictions
 #print axioms Erdos699.nine_prime_powers
+#print axioms Erdos699.nine_locations
+#print axioms Erdos699.nine_location_bounds
+#print axioms Erdos699.Peaks.Nine.Three.cut0_holds
+#print axioms Erdos699.Peaks.Nine.Three.cut1_holds
+
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j)) →
+    Erdos699.NineLocations n :=
+  @Erdos699.nine_locations
+
+example : Erdos699.Peaks.Nine.Portfolio.remaining44.length = 44 :=
+  Erdos699.Peaks.Nine.Portfolio.remaining44_length
+
+example : Erdos699.Peaks.Nine.Portfolio.remaining44.Nodup :=
+  Erdos699.Peaks.Nine.Portfolio.remaining44_nodup
 
 example : ∀ n j : ℕ, 14 < j → j ≤ n / 2 →
     ∃ p : ℕ, p.Prime ∧ 14 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 14) (Nat.choose n j) :=

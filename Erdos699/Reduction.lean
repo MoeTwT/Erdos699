@@ -47,7 +47,7 @@ public import Erdos699.RowSixPowers
 public import Erdos699.SevenClosure
 public import Erdos699.FourteenClosure
 public import Erdos699.RowEightPowers
-public import Erdos699.NineRestrictions
+public import Erdos699.NineLocations
 public import Erdos699.EdgePowers
 public import Erdos699.CubicStrongBound
 public import Erdos699.CubicFrontier
@@ -282,7 +282,7 @@ theorem reduction :
       ∀ n i j : ℕ, 3 ≤ i → (i ≤ 9 ∧ i ≠ 7) →
         12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
         (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
-        (i = 9 → NineRestrictions n) →
+        (i = 9 → NineRestrictions n ∧ NineLocations n) →
         (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
           (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3) ∧
           (i = 9 → n^4 < j^5)) →
@@ -326,7 +326,7 @@ theorem reduction :
     (split_bound hij hj (by omega) hbad) (Middle.gap (by omega) hij hj hbad) ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · exact le_of_not_gt (fun hs => hbad (of_sq_lt n i j hi hij hj hs))
   · rintro rfl
-    exact nine_restrictions hij hj hbad
+    exact ⟨nine_restrictions hij hj hbad, nine_locations hij hj hbad⟩
   · rintro rfl
     exact cubic_constraints hij hj hbad
   · rintro rfl

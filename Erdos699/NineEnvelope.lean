@@ -238,7 +238,7 @@ private theorem edge32 {n : ℕ} (hn : 2^100000000 ≤ n) (hn14 : 14 ≤ n) :
   holds_pair r32 hn hn14 numeric32 (common_one r32.seed rfl)
     910080 657630 (by decide +kernel)
 
-private theorem verified {n : ℕ} (hn : 2^100000000 ≤ n) (hn14 : 14 ≤ n) : Holds n baseEdges :=
+theorem verified {n : ℕ} (hn : 2^100000000 ≤ n) (hn14 : 14 ≤ n) : Holds n baseEdges :=
   (holds_cons (edge1 hn hn14)
     (holds_cons (edge2 hn hn14)
     (holds_cons (edge3 hn hn14)
@@ -313,7 +313,7 @@ private theorem computed : budget baseEdges (fun _ => 1000000) baseTree = true :
   decide +kernel
 
 /-- Enlarging the numerator interval can only raise the exponent of each prime. -/
-private theorem compare {n p : ℕ} (hp : 0 < p) :
+theorem compare {n p : ℕ} (hp : 0 < p) :
     low 9 1000000 n p ≤ Fourteen.level 1000000 n p := by
   refine (Nat.sub_le (levelAt 9 1000000 n p) 1).trans ?_
   apply Nat.clog_mono_right
