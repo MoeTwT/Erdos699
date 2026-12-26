@@ -16,6 +16,8 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
+**第八列仍有未排除的情形。** [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+
 ## 剩余范围
 
 [等价化简 `reduction_le_eight`](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
@@ -354,7 +356,7 @@ $$
 * [三阶的六次覆盖](research/CubicCover.md) 给出一种可能的公因子估计。中间的谱高度不等式尚未核实，全体行的计数不依赖它。
 * [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
 * [三阶与固定曲线](research/CubicCurve.md) 讨论插值和代数斜率，涉及外部丢番图逼近定理。
-* [八阶的谱高度论证](research/IndexEight.md) 尝试将 OpenAI 的谱高度预印本与[整数验证器](research/check_index_eight.py) 衔接。有限计算已经复跑，尚未在 Lean 中证明谱高度输入和整个区间覆盖。这部分不用于推导仓库内的 Lean 定理。
+* [八阶的谱高度论证](research/IndexEight.md) 尝试将 OpenAI 的谱高度预印本与[整数验证器](research/check_index_eight.py) 衔接。有限计算已经复跑，尚未在 Lean 中证明谱高度输入和整个区间覆盖。这部分不用于推导仓库内的 Lean 定理。另有[独立的第八列 Lean 结果](research/EightMethod.md)，包括更大的有限覆盖和无穷段必要条件。
 
 ## 复核
 
@@ -395,6 +397,7 @@ python3 -I -B scripts/verify_nine.py Erdos699
 python3 -I -B scripts/verify_row.py Erdos699
 python3 -I -B scripts/verify_six.py Erdos699
 python3 -I -B scripts/verify_eight.py Erdos699
+python3 -I -B scripts/verify_eight_initial.py Erdos699
 python3 -I -B scripts/verify_labels.py Erdos699
 python3 -I -B scripts/verify_cubic_edge.py Erdos699
 python3 -I -B research/verify_quartic.py

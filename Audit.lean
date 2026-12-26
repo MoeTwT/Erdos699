@@ -15,6 +15,26 @@ example : ∀ n j : ℕ, 7 < j → j ≤ n / 2 →
 
 #print axioms Erdos699.Seven.column_seven
 
+-- The finite bound and the necessary conditions have distinct types.
+set_option exponentiation.threshold 1000000000 in
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 → n < 2^100000000 →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.eight_initial
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    Erdos699.EightRestrictions n j :=
+  @Erdos699.eight_restrictions
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    n^168 ≤ 2^1905 * (Nat.gcd (n.choose 8) (n.choose j))^68 :=
+  @Erdos699.Peaks.Eight.P80.bound
+
+#print axioms Erdos699.eight_initial
+#print axioms Erdos699.Peaks.Eight.P80.bound
+#print axioms Erdos699.eight_restrictions
+#print axioms Erdos699.column_eight_iff
+
 -- Compare both declarations with closed propositions before reporting either status.
 private def expectedColumnNine : Prop :=
   ∀ {n j : ℕ}, 9 < j → j ≤ n / 2 →
