@@ -47,7 +47,7 @@ public import Erdos699.RowSixPowers
 public import Erdos699.SevenClosure
 public import Erdos699.FourteenClosure
 public import Erdos699.RowEightPowers
-public import Erdos699.NineLocations
+public import Erdos699.NineClosure
 public import Erdos699.EdgePowers
 public import Erdos699.CubicStrongBound
 public import Erdos699.CubicFrontier
@@ -66,8 +66,8 @@ public import Erdos699.Small
 /-!
 # What remains of the original statement
 
-We keep the unrestricted proposition in Target. The theorem below is a two-way
-reduction. No proof of the residual cases is assumed in the environment.
+The unrestricted proposition is in Target. The theorem reduction_le_eight gives
+the two-way reduction after column nine. The previous interface is retained.
 -/
 
 @[expose] public section
@@ -275,7 +275,7 @@ theorem squarefree_rows {n i j : ℕ} (hn : Squarefree n) (hi : 1 ≤ i)
   obtain ⟨p,hp,-,-,hd,-⟩ := small_square_of_failure hi hij hj hbad
   exact Nat.squarefree_iff_prime_squarefree.mp hn p hp (by simpa [sq] using hd)
 
-/-- The unrestricted question is equivalent to these remaining cases.
+/-- The earlier reduction, before the exclusion of the ninth column.
 All auxiliary constraints in the reverse direction are proved above. -/
 theorem reduction :
     Statement ↔
@@ -340,5 +340,73 @@ theorem reduction :
   · rintro rfl
     exact Row.nine hij hj hbad
   · exact fun hi4 hi5 hn => six_dvd_of_small_bad hn hi4 hi5 hij hj hbad
+
+/-- Every column from nine onwards, with no upper bound on the row. -/
+theorem columns_ge_nine {n i j : ℕ} (hi : 9 ≤ i) (hij : i < j) (hj : j ≤ n / 2) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_cases h : i = 9
+  · subst i
+    exact column_nine hij hj
+  exact columns_ge_ten (by omega) hij hj
+
+/-- A counterexample requires a repeated prime from 2, 3, 5, 7. -/
+theorem small_prime_square_of_failure {n i j : ℕ} (hi : 1 ≤ i)
+    (hij : i < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    ∃ p : ℕ, p.Prime ∧ p < i ∧ p ≤ 7 ∧ p^2 ∣ n := by
+  have hi9 : ¬9 ≤ i := fun h => hbad (columns_ge_nine h hij hj)
+  obtain ⟨p,hp,hl,_,hd,_⟩ := small_square_of_failure hi hij hj hbad
+  exact ⟨p,hp,hl,by omega,hd⟩
+
+/-- All columns are covered if none of the first four prime squares divides n. -/
+theorem of_no_small_square {n i j : ℕ} (h4 : ¬4 ∣ n) (h9 : ¬9 ∣ n)
+    (h25 : ¬25 ∣ n) (h49 : ¬49 ∣ n)
+    (hi : 1 ≤ i) (hij : i < j) (hj : j ≤ n/2) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_contra hbad
+  obtain ⟨p,hp,_,hp7,hd⟩ := small_prime_square_of_failure hi hij hj hbad
+  have h2 := hp.two_le
+  have ho := hp.eq_two_or_odd
+  rcases (show p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 by omega) with rfl|rfl|rfl|rfl
+  · exact h4 hd
+  · exact h9 hd
+  · exact h25 hd
+  · exact h49 hd
+
+/-- The remaining indices are 3, 4, 5, 6 and 8. The earlier reduction
+is retained for applications that use its auxiliary conditions at nine. -/
+theorem reduction_le_eight :
+    Statement ↔
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 8 ∧ i ≠ 7) →
+        12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
+        (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
+        (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
+          (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3)) →
+        (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
+          n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Rational.width i) →
+        n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
+        (n - i) ^ (i / 2) ≤ Middle.diagonal i * n ^ (Middle.small i).card *
+          Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
+        (i = 3 → CubicRestrictions n j) →
+        (i = 4 → 32 ∣ n ∨ 81 ∣ n) →
+        (i = 5 → 16 ∣ n ∨ 27 ∣ n) →
+        (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
+        (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
+        (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
+        ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  constructor
+  · intro h n i j hi _ hj' hj
+    intros
+    exact h n i j (by omega) (by omega) (by omega)
+  intro h
+  apply reduction.mpr
+  intro n i j hi hcols hij hj hsq ht _ hedge hr hb hm hc h4 h5 h6 h8 _ hd
+  by_cases h9 : i = 9
+  · subst i
+    exact column_nine (by omega) (by omega)
+  refine h n i j hi ⟨by omega,hcols.2⟩ hij hj hsq ht ?_ hr hb hm hc h4 h5 h6 h8 hd
+  intro hn
+  obtain ⟨e4,e5,e6,e8,_⟩ := hedge hn
+  exact ⟨e4,e5,e6,e8⟩
 
 end Erdos699

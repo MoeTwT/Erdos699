@@ -8,17 +8,17 @@
 
 **已证明几乎所有行满足原命题。** 对 $N\ge 2^{5125}$，至多有 $20N^{1/5}$ 行可能存在违规下标。当 $N\ge 2^{5256}$，还得到指数更小的上界 $150016N^{7/36}$。当 $N\ge2^{5301}$ 时，上界为 $15855616N^{11/57}$。当 $N\ge 2^{5304}$ 时，六点行列式给出 $1472064N^{5/26}$。以上结论同时覆盖所有 $i,j$，详见 [Density.lean](Erdos699/Density.lean)。
 
-**所有平方自由行都满足原命题。** 更一般地，任何反例均要求某个素数 $p<i$ 满足 $p\le13$ 和 $p^2\mid n$，而且若选出的 $p>7$，还必须有 $p^{46}\mid n$。见 [统一结论](Erdos699/Reduction.lean) 和 [各列的证明](research/SixMethod.md)。
+**对行号还有一个统一结论。** 若 $4,9,25,49$ 都不整除 $n$，那么这一行的全部合法下标都满足原命题。这也覆盖了所有平方自由行。见 [`of_no_small_square`](Erdos699/Reduction.lean)。
 
 **第七列已证明。** 对任意 $7<j\le n/2$，存在素数 $p\ge7$ 同时整除 $\binom n7$ 和 $\binom nj$。定理 [`Erdos699.Seven.column_seven`](Erdos699/SevenClosure.lean) 没有行号上限。详见[第七列的证明](research/SevenMethod.md)。
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
-**第九列仍未完整证明。** 已覆盖所有 $n<2^{475000000}$，以及所有 [$n\not\equiv8976\pmod{25200}$](Erdos699/NineResidues.lean) 的情形。若存在反例，2、3、5、7 的最高幂在前九项中的位置只能是 [0312](Erdos699/NineCase0132.lean)。[Lean 已证明](Erdos699/NineLocations.lean) $2^{300000000}\mid n$、$5^{100000000}\mid n-1$、$7^{100000000}\mid n-2$、$3^{180000000}\mid n-3$ 必须同时成立。详见[推导过程](research/NineMethod.md)。
+**第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
 ## 剩余范围
 
-[等价化简](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8,9\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
+[等价化简 `reduction_le_eight`](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。
 
 ## 已经通过 Lean 的结果
 
@@ -30,7 +30,7 @@
 | $i=7$ 的全部合法三元组 | [总定理](Erdos699/SevenClosure.lean)、[最后一个排列](Erdos699/SevenOrder021.lean)和[分步说明](research/SevenMethod.md) |
 | $i=14$ 的全部合法三元组 | [总定理](Erdos699/FourteenClosure.lean)、[插值证书](Erdos699/FourteenPlasma.lean)、[无穷段覆盖](Erdos699/FourteenCover.lean)和[分步说明](research/FourteenMethod.md) |
 | $i=9,14$ 的反例均有素数 $p<i$，分别满足 $p^{133}\mid n$ 或 $p^{46}\mid n$ | [RowHigh](Erdos699/RowHigh.lean) |
-| $i=9$ 且 $n<2^{475000000}$ 的全部合法三元组 | [NineLargeHeight](Erdos699/NineLargeHeight.lean) 和 [证明过程](research/NineMethod.md) |
+| $i=9$ 的全部合法三元组 | [区间下界](Erdos699/NineLargeHeight.lean)、[最后一个位置组合](Erdos699/NineCase0312.lean) 和 [总定理](Erdos699/NineClosure.lean) |
 | $i=4$ 的反例必须有 $32\mid n$ 或 $81\mid n$。$i=5$ 的反例必须有 $16\mid n$ 或 $27\mid n$ | [RowPowers](Erdos699/RowPowers.lean) 和 [证明过程](research/RowMethod.md) |
 | $i=6$ 的反例必须有 $8,27,25$ 中至少一个整除 $n$。$i=7$ 时对应 $4,9,25$，$i=8$ 时对应 $4,9,25,49$ | [RowSixPowers](Erdos699/RowSixPowers.lean)、[RowEightPowers](Erdos699/RowEightPowers.lean) 和 [证明过程](research/SixMethod.md) |
 | $n\ge2^{1024}$ 时，$i=4,5,6,7,8,9,14$ 分别有对反例中 $j$ 的幂次下界，其中 $i=14$ 要求 $n^8<j^9$ | [EdgePowers](Erdos699/EdgePowers.lean) 和 [七个界](research/EdgeMethod.md) |
@@ -349,7 +349,7 @@ $$
 * [三阶的另一种计数尝试](research/CubicCountNineFiftieths.md) 是待复核的纸笔草稿。上面的 $5/26$ 定理没有引用该草稿。
 
 * [第四列的多项式重数](research/QuarticObstruction.md) 给出三个位置的指数限制，配有独立的整数与有理数运算检查。
-* [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。第九列的无穷段仍待证明。第十四列已有[独立的 Lean 证明](research/FourteenMethod.md)。
+* [第 9、14 列的谱高度估计](research/NineSpectral.md) 讨论在外部预印本定理的前提下如何覆盖无穷段。独立程序只复算有理常数。[第九列](research/NineMethod.md)和[第十四列](research/FourteenMethod.md)的 Lean 证明均不依赖该预印本。
 
 * [三阶的六次覆盖](research/CubicCover.md) 给出一种可能的公因子估计。中间的谱高度不等式尚未核实，全体行的计数不依赖它。
 * [三阶与有理逼近](research/CubicFarey.md) 区分了已有 Lean 证明的距离界与手算的加强。
@@ -405,14 +405,15 @@ scripts/verify.sh --require-solution
 
 最后一条会在原定理缺失时返回非零。可选的 `scripts/replay.sh` 保留逐模块、独立进程复检方式。根模块只包含导入。Lean 4.37.1 已包含 [Lean 4.36 的模块路径缓存修复](https://github.com/leanprover/lean4/pull/16320)，构建完成后也可用 `lake env leanchecker --verbose Erdos699` 在同一进程中复检。
 
-审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。每次审计还会独立核对第七列、第十四列和所有 $i\ge10$ 的定理类型，并分别报告这些结果与原命题的状态。
+审计逐个检查项目中的定理及其传递公理依赖，只允许 `propext`、`Classical.choice`、`Quot.sound`。若出现 `Erdos699.erdos_699`，还会核对它的类型是否精确匹配原命题。CI 在推送、拉取请求和手动触发时运行。每次审计还会独立核对第七列、第九列、第十四列、所有 $i\ge9$ 以及所有 $i\ge10$ 的定理类型，并分别报告这些结果与原命题的状态。
 
 ### 可选的 GPU 复算
 
-Linux 上有 NVIDIA 驱动和支持 `sm_80` 的 GPU 时，可以用下列命令直接复算第七列和第十四列的分段取整不等式。脚本从 Lean 源文件提取权重和区间，先检查整数位宽，再在 GPU 上计算各个跳点、区间端点和最大差值。可在命令后指定一个或多个表文件。
+Linux 上有 NVIDIA 驱动和支持 `sm_80` 的 GPU 时，可以用下列命令直接复算第七列、第九列和第十四列的分段取整不等式。脚本从 Lean 源文件提取权重和区间，先检查整数位宽，再在 GPU 上计算各个跳点、区间端点和最大差值。可在命令后指定一个或多个表文件。
 
 ```bash
 python3 -I -B scripts/verify_seven_gpu.py
+python3 -I -B scripts/verify_seven_gpu.py Erdos699/NineFinalGcd*.lean
 python3 -I -B scripts/verify_seven_gpu.py Erdos699/FourteenGcd*.lean
 ```
 

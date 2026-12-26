@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently check the floor inequalities in the Lean tables for columns 7 and 14.
+"""Independently check the floor inequalities in the Lean tables for columns 7, 9 and 14.
 
 Run on Linux with the NVIDIA driver and an Ampere or later CUDA device.
 The CPU reads the tables and checks input sizes and overflow bounds. CUDA
@@ -259,7 +259,7 @@ def main():
         "tables",
         nargs="*",
         type=Path,
-        help="individual SevenRGcd, SevenTGcd, SevenUGcd or FourteenGcd files",
+        help="individual SevenRGcd, SevenTGcd, SevenUGcd, Nine*Gcd or FourteenGcd files",
     )
     args = parser.parse_args()
     if not __debug__:

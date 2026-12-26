@@ -15,7 +15,28 @@ example : ∀ n j : ℕ, 7 < j → j ≤ n / 2 →
 
 #print axioms Erdos699.Seven.column_seven
 
--- The ninth column is still open above the cutoff. Check both parts separately.
+-- Compare both declarations with closed propositions before reporting either status.
+private def expectedColumnNine : Prop :=
+  ∀ {n j : ℕ}, 9 < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j)
+
+private def expectedColumnsGeNine : Prop :=
+  ∀ {n i j : ℕ}, 9 ≤ i → i < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)
+
+example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j) :=
+  @Erdos699.column_nine
+
+example : ∀ n i j : ℕ, 9 ≤ i → i < j → j ≤ n / 2 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.columns_ge_nine
+
+#print axioms Erdos699.Peaks.Nine.Portfolio.exclude0312
+#print axioms Erdos699.column_nine
+#print axioms Erdos699.columns_ge_nine
+
+-- Retain the separate checks of the finite range and the intermediate restrictions.
 set_option exponentiation.threshold 1000000000 in
 example : ∀ n j : ℕ, 9 < j → j ≤ n / 2 → n < 2^100000000 →
     ∃ p : ℕ, p.Prime ∧ 9 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 9) (Nat.choose n j) :=
@@ -125,6 +146,57 @@ example : ∀ n i j : ℕ, 10 ≤ i → i < j → j ≤ n / 2 →
 #print axioms Erdos699.column_fourteen
 #print axioms Erdos699.columns_ge_ten
 
+-- Keep both reduction interfaces visible to downstream users.
+example :
+    Erdos699.Statement ↔
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 9 ∧ i ≠ 7) →
+        12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
+        (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
+        (i = 9 → Erdos699.NineRestrictions n ∧ Erdos699.NineLocations n) →
+        (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
+          (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3) ∧
+          (i = 9 → n^4 < j^5)) →
+        (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
+          n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Erdos699.Rational.width i) →
+        n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
+        (n - i) ^ (i / 2) ≤ Erdos699.Middle.diagonal i * n ^ (Erdos699.Middle.small i).card *
+          Erdos699.Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
+        (i = 3 → Erdos699.CubicRestrictions n j) →
+        (i = 4 → 32 ∣ n ∨ 81 ∣ n) →
+        (i = 5 → 16 ∣ n ∨ 27 ∣ n) →
+        (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
+        (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
+        (i = 9 → ∃ p : ℕ, p.Prime ∧ p < 9 ∧ p^133 ∣ n) →
+        (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
+        ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.reduction
+
+example :
+    Erdos699.Statement ↔
+      ∀ n i j : ℕ, 3 ≤ i → (i ≤ 8 ∧ i ≠ 7) →
+        12 * i < j → j + 1 < n / 2 → n ≤ j ^ 2 →
+        (3 * j + 2 < n ∨ n + i + 1 < 3 * j) →
+        (2^1024 ≤ n → (i = 4 → n^14 < j^25) ∧ (i = 5 → n^37 < j^50) ∧
+          (i = 6 → n^5 < j^8) ∧ (i = 8 → n^2 < j^3)) →
+        (∀ a q : ℕ, 2 ≤ q → a ≤ q → a.Coprime q →
+          n - i < i.factorial * (Nat.dist (q * j) (a * n) + q * i) ^ Erdos699.Rational.width i) →
+        n.choose (i / 2) ≤ n ^ (2 * i.primeCounting) →
+        (n - i) ^ (i / 2) ≤ Erdos699.Middle.diagonal i * n ^ (Erdos699.Middle.small i).card *
+          Erdos699.Middle.window i (n - 2 * j) * (i / 2 - 1).factorial →
+        (i = 3 → Erdos699.CubicRestrictions n j) →
+        (i = 4 → 32 ∣ n ∨ 81 ∣ n) →
+        (i = 5 → 16 ∣ n ∨ 27 ∣ n) →
+        (i = 6 → 8 ∣ n ∨ 27 ∣ n ∨ 25 ∣ n) →
+        (i = 8 → 4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n ∨ 49 ∣ n) →
+        (4 ≤ i → i ≤ 5 → 2 ^ 30 ≤ n → 6 ∣ Nat.gcd (n.choose i) (n.choose j)) →
+        ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.reduction_le_eight
+
+#print axioms Erdos699.reduction
+#print axioms Erdos699.reduction_le_eight
+#print axioms Erdos699.small_prime_square_of_failure
+#print axioms Erdos699.of_no_small_square
+
 run_cmd do
   let env ← getEnv
   for file in ← System.FilePath.readDir "Erdos699" do
@@ -146,9 +218,18 @@ run_cmd do
           throwError "{ci.name} depends on {ax}"
       checked := checked + 1
   if checked == 0 then throwError "No project theorems were audited"
+  if (← get).messages.hasErrors then throwError "Earlier audit checks failed"
+  for (declName, expectedName) in [(`Erdos699.column_nine, ``expectedColumnNine),
+      (`Erdos699.columns_ge_nine, ``expectedColumnsGeNine)] do
+    let some decl := env.find? declName | throwError "Missing theorem {declName}"
+    unless decl.isTheorem do throwError "Expected a theorem for {declName}"
+    let exactType ← liftTermElabM do
+      Meta.isDefEq decl.type (mkConst expectedName)
+    unless exactType do throwError "Unexpected theorem type for {declName}"
   logInfo m!"Audited {checked} theorem declarations in {modules} modules."
   logInfo "ERDOS699_I7=proved"
-  logInfo "ERDOS699_I9=partial"
+  logInfo "ERDOS699_I9=proved"
+  logInfo "ERDOS699_GE9=proved"
   logInfo "ERDOS699_I14=proved"
   logInfo "ERDOS699_GE10=proved"
   if let some decl := env.find? `Erdos699.erdos_699 then
