@@ -38,6 +38,21 @@ example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
 example : Erdos699.Peaks.Eight.orders.length = 276 :=
   Erdos699.Peaks.Eight.orders_length
 
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    Erdos699.Peaks.Nine.Quad.pack (Erdos699.eightPosition n) ∈ Erdos699.Peaks.Eight.refined :=
+  fun _ _ hij hj hbad => (Erdos699.eight_restrictions hij hj hbad).refined_order
+
+example : Erdos699.Peaks.Eight.refined.length = 202 :=
+  Erdos699.Peaks.Eight.refined_length
+
+#print axioms Erdos699.Peaks.Eight.collision_positions
+#print axioms Erdos699.Peaks.Eight.weighted_37
+#print axioms Erdos699.Peaks.Eight.two_of_last
+#print axioms Erdos699.Peaks.Eight.refined_length
+#print axioms Erdos699.Peaks.Eight.refined_cover
+#print axioms Erdos699.Peaks.Eight.AP.row8_0_bound
+#print axioms Erdos699.Peaks.Eight.AP.row49_1_bound
 #print axioms Erdos699.Peaks.Eight.two_or_three
 #print axioms Erdos699.Peaks.Eight.orders_length
 #print axioms Erdos699.eight_initial
