@@ -15,21 +15,20 @@ GRID = [(x, t-x) for t in range(7) for x in range(t//2+1)]
 ORDERS = (6, 1, 0, 0, 4, 4, 2, 4, 2, 0, 3, 4, 0, 2, 3, 4)
 
 # (levels, scale, number of moving curves, 4 row + 4 paired axis + diagonal
-# coefficients, weights at the 16 grid representatives). The last two
-# records override the default determined by the position of the 2-peak.
-DEFAULTS = [
-    ((1984,1760,1760), 150, 0, (15,11,10,8,10,10,14,11,6),
-     (26,20,9,22,36,39,21,32,44,20,20,35,18,17,22,36)),
-    ((1984,1760,1760), 150, 0, (26,16,18,19,8,9,5,1,24),
-     (40,13,12,16,35,40,24,26,50,25,26,24,1,28,24,44)),
-    ((1984,1760,1760), 150, 0, (19,12,13,16,12,9,11,5,16),
-     (40,20,4,18,36,39,24,26,50,24,22,29,2,25,27,42)),
-]
-SPECIAL = {
+# coefficients, weights at the 16 grid representatives).
+CERTIFICATES = {
     (0,1,2): ((1731,1963,1671), 1460, 30, (135,97,100,93,56,47,62,55,115),
               (407,133,118,208,366,364,213,319,396,156,237,337,67,199,245,438)),
     (2,1,0): ((1742,1583,2001), 94, 0, (8,6,6,10,9,7,8,8,0),
               (16,16,10,6,25,22,15,21,22,12,13,22,0,16,18,26)),
+    (0,2,1): ((1940,1776,1760), 60, 0, (6,4,4,4,4,4,5,5,4),
+              (12,8,3,10,15,15,8,13,18,8,8,14,6,6,9,18)),
+    (2,0,1): ((1940,1776,1760), 150, 0, (18,11,12,14,11,10,11,7,17),
+              (39,20,6,17,36,39,22,28,50,23,22,30,4,24,25,44)),
+    (1,0,2): ((1940,1776,1760), 150, 0, (26,17,20,21,10,6,6,1,19),
+              (39,15,10,20,37,38,27,24,48,22,26,27,0,27,27,42)),
+    (1,2,0): ((1940,1776,1760), 240, 0, (40,25,27,30,13,15,9,3,38),
+              (64,23,20,23,56,64,38,43,78,39,42,39,0,45,38,74)),
 }
 
 
@@ -58,6 +57,15 @@ def bounds(root):
     joint = [(row[0], ap["verify_row"](name, row)) for name,row in rows.items()]
     require(len(joint) == 6, "Joint bound count")
     return old + ordinary + extra, joint
+
+
+def additional_pairs(root):
+    """Ordinary and factorial-ratio edges that hold for any endpoint order."""
+    caps = run_path(str(Path(__file__).with_name("verify_seven_jet_caps58.py")))
+    edges = [caps["edge"](r) for name in ("JetCaps012", "Ratio012", "Levels210")
+             for r in caps["rows"]((root / f"Seven{name}.lean").read_text(encoding="utf-8"))]
+    require(len(edges) == 6, "Additional pair count")
+    return edges
 
 
 def eliminate(rows):
@@ -109,7 +117,7 @@ def pencil():
 
 
 def verify(t, pairs, joint):
-    levels, D, k, lines, weights = SPECIAL.get(t, DEFAULTS[t[0]])
+    levels, D, k, lines, weights = CERTIFICATES[t]
     v = dict(zip(BASES,levels,strict=True))
     require(min(levels) >= 1097 and max(levels) <= 2400 and sum(levels) >= 5019, "Level range")
     require(all(a+b <= 3922 for a,b in combinations(levels,2)), "Pair sums")
@@ -139,8 +147,12 @@ def verify(t, pairs, joint):
 
 
 if __name__ == "__main__":
-    pairs, joint = bounds(Path(sys.argv[1]) if len(sys.argv)>1 else Path("Erdos699"))
+    root = Path(sys.argv[1]) if len(sys.argv)>1 else Path("Erdos699")
+    pairs, joint = bounds(root)
+    extra = additional_pairs(root)
     pencil()
     for positions in permutations(range(3)):
-        verify(positions, pairs, joint)
+        # The two orders with 3 in the middle describe the earlier system only.
+        active = pairs if positions[1] == 1 else pairs + extra
+        verify(positions, active, joint)
     print("Verified all six obstructions for the specified bounds.")

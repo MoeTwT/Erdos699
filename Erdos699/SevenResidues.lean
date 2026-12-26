@@ -3,7 +3,7 @@ module
 public import Erdos699.SevenSpacing
 
 /-!
-# Lifting the five residue triples
+# Lifting the four residue triples
 
 The three offsets remain fixed as the moduli grow. The bound on the
 number of residue classes uses injectivity of the Chinese remainder
@@ -18,7 +18,7 @@ set_option exponentiation.threshold 3000000
 
 /-- A convenient small modulus for testing a row. -/
 def classes : Finset ℕ :=
-  {425,776,1026,1377,1450}
+  {425,776,1026,1377}
 
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 10000 in
@@ -80,9 +80,9 @@ private theorem same_class {n m k : ℕ}
   rw [← mul_pow] at hall
   exact hall
 
-/-- For each admissible k, at most five different residues occur modulo 30^k. -/
+/-- For each admissible k, at most four different residues occur modulo 30^k. -/
 theorem class_count {k : ℕ} (hk : 3 ≤ k) (S : Finset ℕ)
-    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ (5^k)^11 ≤ n^5 ∧ n % 30^k = r) : S.card ≤ 5 := by
+    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ (5^k)^11 ≤ n^5 ∧ n % 30^k = r) : S.card ≤ 4 := by
   classical
   have hw : ∀ r : ℕ, ∃ n : ℕ, r ∈ S → Bad n ∧ (5^k)^11 ≤ n^5 ∧ n % 30^k = r := by
     intro r
@@ -101,7 +101,7 @@ theorem class_count {k : ℕ} (hk : 3 ≤ k) (S : Finset ℕ)
       (he.trans (lift_tag h4 hk h5).symm))).trans h6)
 
 theorem high_class_count (S : Finset ℕ)
-    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ n % 30^100000 = r) : S.card ≤ 5 := by
+    (hS : ∀ r ∈ S, ∃ n : ℕ, Bad n ∧ n % 30^100000 = r) : S.card ≤ 4 := by
   apply class_count (k:=100000) (by decide)
   intro r hr
   obtain ⟨n,hb,he⟩ := hS r hr

@@ -1,17 +1,17 @@
-# 第七列只剩三个连续位置的五种排列
+# 第七列只剩三个连续位置的四种排列
 
 对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{524288}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-其中 $(0,1,2)$ 已被排除，剩下 $(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+其中 $(0,1,2)$ 和 $(2,1,0)$ 已被排除，剩下 $(0,2,1),(1,0,2),(1,2,0),(2,0,1)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
 
 ## 行号的限制
 
-* 在模 $1800$ 下，只可能有 $425,776,1026,1377,1450$ 这五个余数。
-* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有五个。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
-* 若两行 $n<m$ 都在第七列有反例，且 $n\equiv m\pmod{1800}$，则 $n^2<m-n$。对任意自然数 $N$，$[N,N^2]$ 中至多有 **5 个**可能的反例行号。对任意自然数 $t$，在 $n<2^{524288\cdot 2^t}$ 内至多有 $5t$ 个。这里按行号计数，同一行的多个 $j$ 只计一次。见 [SevenGap](../Erdos699/SevenGap.lean) 和 [SevenSpacing](../Erdos699/SevenSpacing.lean)。
+* 在模 $1800$ 下，只可能有 $425,776,1026,1377$ 这四个余数。
+* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有四个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
+* 若两行 $n<m$ 都在第七列有反例，且 $n\equiv m\pmod{1800}$，则 $n^2<m-n$。对任意自然数 $N$，$[N,N^2]$ 中至多有 **4 个**可能的反例行号。对任意自然数 $t$，在 $n<2^{524288\cdot 2^t}$ 内至多有 $4t$ 个。这里按行号计数，同一行的多个 $j$ 只计一次。见 [SevenGap](../Erdos699/SevenGap.lean) 和 [SevenSpacing](../Erdos699/SevenSpacing.lean)。
 
 ## 有限段
 
@@ -109,7 +109,50 @@ $$
 $$
 W\ge(429-260)\cdot2400-32=405568>405550.
 $$
-[合并上下界](../Erdos699/SevenConsecutive.lean)排除了整个排列，结合有限段可排除任意大小的 $n\equiv352\pmod{1800}$。另外五种排列仍未排除。
+[合并上下界](../Erdos699/SevenConsecutive.lean)排除了整个排列，结合有限段可排除任意大小的 $n\equiv352\pmod{1800}$。
+
+### 排除反向排列 $(2,1,0)$
+
+此时 $P_2\mid n-2$、$P_3\mid n-1$、$P_5\mid n$。上一节的 260 次乘积仍适用，交换两端的权重得到
+$$
+59a+78b+95c\ge405568.
+$$
+两端的乘积仍是 $n(n-2)$，可以沿用以 3 为中项的联合估计。再对 5 和 3 加一次比较，[层数界](../Erdos699/SevenLevels210.lean)给出 $a\le1789,\ b\le1761,\ c\ge1808$。
+
+**四点比较。** 目标是构造整数 $p,q$，使非零整数 $L=q-(n-1)p$ 同时含有足够多的因子 2、3、5。三个位置 $n-2,n-1,n$ 分别对应 $q-p,q,q+p$。对每个整数 $r\ge1$，取
+$$
+ A=41r,\quad B=r-1,\quad m=13r,\quad k=29r,\quad
+ \alpha=A+\tfrac12,\quad\beta=B+\tfrac12,\quad N=m+k=\alpha+\beta .
+$$
+定义
+$$
+ F_{\alpha,\beta,m}(X)=\sum_{j=0}^{m}
+ \binom{\alpha}{j}\binom{\beta}{m-j}(1+4X)^j,\qquad
+ p=F_{\alpha,\beta,m}(20),\quad q=9^{2A+1-2k}F_{\beta,\alpha,k}(20).
+$$
+若 $L=0$，就把 $(m,k)$ 换成 $(m+1,k-1)$。[系数恒等式](../Erdos699/SevenFourMatch.lean)给出
+$$
+ F_{\alpha,\beta,m}(X)\equiv
+ (1+4X)^{\alpha-k}F_{\beta,\alpha,k}(X)\pmod{X^{N+1}},
+$$
+其中半整数幂取截断级数。消去两组恒等式中的公共级数，得到的[行列式](../Erdos699/SevenFourDet.lean)次数至多为 $N+1$，又被 $X^{N+1}$ 整除。代入 $-1/4$ 得非零值，所以行列式是非零单项式，在 20 处也不为零。这保证两组 $L$ 至少一组非零。
+
+把 $(1+4X)^{\alpha-k}$ 截断到 $X^{N+1}$ 项，令 $h$ 为代入 20 后的值，记 $z=9^{2A+1-2k}$。因为 $1+4\cdot20=9^2$，有 $20^{N+2}\mid(h-z)(h+z)$。又有 $h\equiv1$、$z\equiv9\pmod{20}$，故 $h+z$ 恰含一个因子 2，而 $h-z$ 与 5 互素。由此 $4^{N+1}\mid h-z$，$5^{N+1}\mid h+z$。[整性与同余证明](../Erdos699/SevenFourIntegral.lean)对两组近似都给出
+$$
+ 4^{42r+1}\mid q-p,\qquad 9^{24r+1}\mid q,\qquad 5^{42r+1}\mid q+p .
+$$
+令 $M=2^{84}3^{48}5^{42}$，取[参数表](../Erdos699/SevenFourSharpRows.lean)中的整数 $H$ 和 $r=\lfloor\log_H(5n)\rfloor+1$。若 $a>1460,\ b>1323,\ c>1695$，则三个大素数幂分别含有上式的三个模数，因此 $180M^r\mid L$。另一方面，[两个加权高度界](../Erdos699/SevenFourSharpForms.lean)为
+$$
+ |p|\le 527\left(\frac{82\cdot13^{41}\cdot81^{13}}{81\cdot9^{28}\cdot4^{13}}\right)^r,\qquad
+ |q|\le10\left(\frac{83^{41}}{28}\right)^r .
+$$
+第一个括号至多为 $M/H$，第二个至多为 $M$。由于 $5n<H^r$，得到 $0<|L|<(527/5+10)M^r<180M^r$，[与整除性矛盾](../Erdos699/SevenFourBound.lean)。已经知道 $c\ge1808$，故必有 $a\le1460$ 或 $b\le1323$。分别使用两两估计，得到 $28a+34b+32c\le160730$。
+
+**插值下界。** 取 $(m_0,\ldots,m_6)=(32,34,28,27,21,18,15)$，总和为 175。四对轴线的重数为 $16,13,9,4$，共占 84 次。[24 次余因子](../Erdos699/SevenJet210.lean)的 325 个系数均为正，28 个格点上需要验证 329 个 Taylor 系数为零。对总次数 108 的乘积应用加权整除比较得到
+$$
+ 28a+34b+32c\ge(175-108)\cdot2400-24=160776>160730.
+$$
+[两界合并](../Erdos699/SevenReverse.lean)排除了所有 $n\equiv1450\pmod{1800}$。两个以 3 为中项的排列均已排除，故潜在反例必须满足 $n\bmod9\in\{0,2\}$。
 
 ### 行距
 
@@ -136,8 +179,11 @@ python3 -I -B scripts/verify_seven_ap.py Erdos699
 python3 -I -B scripts/verify_seven_squares.py Erdos699
 python3 -I -B scripts/verify_seven_012.py Erdos699
 python3 -I -B scripts/verify_seven_caps012.py Erdos699
+python3 -I -B scripts/verify_seven_levels210.py Erdos699
+python3 -I -B scripts/verify_seven_four_sharp.py Erdos699
+python3 -I -B scripts/verify_seven_210.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
 python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
 ```
 
-[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 检查了前六条联合限制和原有的成对估计，没有计入专为 $(0,1,2)$ 增加的估计。两个说明中的 Bézout 论证均未在 Lean 中形式化。
+[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个可行的抽象层数向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。

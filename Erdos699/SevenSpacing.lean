@@ -4,7 +4,7 @@ public import Erdos699.SevenGap
 public import Erdos699.SevenPatterns
 
 /-!
-# At most five exceptional rows in any interval [N,N²] in column seven
+# At most four exceptional rows in any interval [N,N²] in column seven
 
 No two rows in such an interval can have the same residue triple.
 -/
@@ -37,10 +37,10 @@ theorem gap_mod {n m : ℕ} (hn : Bad n) (hm : Bad m) (hnm : n < m)
   simp only [tag, Prod.mk.injEq]
   omega
 
-/-- At most five rows whenever the separation estimate forbids repetition. -/
+/-- At most four rows whenever the separation estimate forbids repetition. -/
 theorem interval (S : Finset ℕ) (hS : ∀ n ∈ S, Bad n)
     (hw : ∀ n ∈ S, ∀ m ∈ S, n < m → m ≤ n^2) :
-    S.card ≤ 5 := by
+    S.card ≤ 4 := by
   have hlt (n : ℕ) (hn : n ∈ S) (m : ℕ) (hm : m ∈ S)
       (he : tag n = tag m) (hl : n < m) : False :=
     (not_le_of_gt (gap (hS n hn) (hS m hm) hl he))
@@ -52,15 +52,15 @@ theorem interval (S : Finset ℕ) (hS : ∀ n ∈ S, Bad n)
     exact le_antisymm (le_of_not_gt (hlt m hm n hn he.symm))
       (le_of_not_gt (hlt n hn m hm he))
 
-/-- At most five distinct failing rows between N and its square, inclusive. -/
+/-- At most four distinct failing rows between N and its square, inclusive. -/
 theorem square_interval (N : ℕ) (S : Finset ℕ)
-    (hS : ∀ n ∈ S, N ≤ n ∧ n ≤ N^2 ∧ Bad n) : S.card ≤ 5 :=
+    (hS : ∀ n ∈ S, N ≤ n ∧ n ≤ N^2 ∧ Bad n) : S.card ≤ 4 :=
   interval S (fun n hn => (hS n hn).2.2) fun n hn m hm _ =>
     (hS m hm).2.1.trans (Nat.pow_le_pow_left (hS n hn).1 _)
 
 /-- The finite proof supplies the base case with zero additive allowance. -/
 theorem count (t : ℕ) (S : Finset ℕ)
-    (hS : ∀ n ∈ S, n < 2^(524288*2^t) ∧ Bad n) : S.card ≤ 5*t := by
+    (hS : ∀ n ∈ S, n < 2^(524288*2^t) ∧ Bad n) : S.card ≤ 4*t := by
   classical
   induction t generalizing S with
   | zero =>

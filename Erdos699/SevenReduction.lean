@@ -44,11 +44,41 @@ theorem residue352 {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 = 35
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
   outside hij hj (by rw [h]; decide +kernel)
 
+/-- The ordered offsets (2,1,0) correspond to this entire residue class. -/
+theorem residue1450 {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 = 1450) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
+  outside hij hj (by rw [h]; decide +kernel)
+
+/-- In a failing row the peak at 3 must occur at one of the two endpoints. -/
+theorem outside_mod_nine {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
+    (h : n % 9 ≠ 0) (h' : n % 9 ≠ 2) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by
+  apply outside hij hj
+  intro he
+  simp only [classes, Finset.mem_insert, Finset.mem_singleton] at he
+  omega
+
+theorem one_mod_three {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 3 = 1) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
+  outside_mod_nine hij hj (by omega) (by omega)
+
 theorem outside_high {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
     (h : (n % 2^100000,n % 3^100000,n % 5^100000) ∉ tags) :
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by
   by_contra hb
   exact h (high_tag ⟨j,hij,hj,hb⟩)
+
+/-- Only 2 or 5 can supply the large prime power at the middle position. -/
+theorem middle_power {n : ℕ} (h : Bad n) : 2^100000 ∣ n-1 ∨ 5^100000 ∣ n-1 := by
+  have hm : ∀ t ∈ tags, t.1 = 1 ∨ t.2.2 = 1 := by decide +kernel
+  have hpos : n % 2^100000 = 1 ∨ n % 5^100000 = 1 := hm _ (high_tag h)
+  rcases hpos with he | he
+  · left
+    rw [← he]
+    exact Nat.dvd_sub_mod n
+  · right
+    rw [← he]
+    exact Nat.dvd_sub_mod n
 
 theorem column_iff :
     (∀ n j : ℕ, 7 < j → j ≤ n/2 →
