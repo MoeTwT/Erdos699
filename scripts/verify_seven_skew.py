@@ -6,6 +6,7 @@ Usage: python3 -I -B scripts/verify_seven_skew.py [directory-containing-Lean-fil
 from math import comb
 from pathlib import Path
 import re
+import runpy
 import sys
 
 
@@ -38,6 +39,10 @@ def verify(root, name, expected, degree, bound, term_count):
     require(any(i+j == 0 and c > 0 for i,j,c in terms), "Constant coefficient")
     weight = sum(c for _,_,c in terms)
     require(weight <= 2**bound, "Coefficient sum")
+    if Path("/dev/nvidia0").exists():
+        gpu = runpy.run_path(str(Path(__file__).with_name("seven_jet_cuda.py")))
+        gpu["sparse"](terms, d, m, h, k, ell, skew=True)
+        return
     checks = 0
     for s in range(7):
         for t in range(7-s):

@@ -2,13 +2,14 @@
 """Recompute the degree-108 interpolation product for peak positions 2, 1, 0.
 
 Usage: python3 -I -B scripts/verify_seven_210.py [directory-containing-Lean-files]
-Only integer operations and Python's standard library are needed.
+On NVIDIA hosts this uses CUDA and NVRTC. Otherwise it uses Python integers.
 """
 
 from ast import literal_eval
 from math import comb
 from pathlib import Path
 import re
+import runpy
 import sys
 
 
@@ -40,6 +41,10 @@ def verify(directory):
             "Coefficients must be positive")
     weight = sum(map(sum, table))
     require(weight <= 2**256 and weight*9**24 < 2**336, "Coefficient bound")
+    if Path("/dev/nvidia0").exists():
+        gpu = runpy.run_path(str(Path(__file__).with_name("seven_jet_cuda.py")))
+        gpu["dense"](table, weights, axis)
+        return
     checks = 0
     for s in range(7):
         for t in range(7-s):

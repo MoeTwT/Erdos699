@@ -1,0 +1,174 @@
+.version 7.0
+.target sm_80
+.address_size 64
+// One thread evaluates the signed floor sum at one rational jump or
+// at both ends of a coarse interval. Each term occupies 24 bytes.
+// A nonzero v enables the two-carry adjustment on an exact axis.
+.visible .entry bands(
+ .param .u64 output, .param .u64 input, .param .u32 n,
+ .param .u32 start, .param .u32 cnt, .param .s64 base, .param .u32 x, .param .u32 y, .param .u32 z, .param .u32 v, .param .s64 scale
+){
+ .reg .pred %p<3>;
+ .reg .b32 %r<33>;
+ .reg .b64 %z<16>;
+ ld.param.u64 %z0,[output];
+ ld.param.u64 %z1,[input];
+ ld.param.u32 %r0,[n];
+ ld.param.u32 %r1,[start];
+ ld.param.u32 %r2,[cnt];
+ ld.param.s64 %z2,[base];
+ ld.param.u32 %r17,[x];
+ ld.param.u32 %r18,[y];
+ ld.param.u32 %r19,[z];
+ ld.param.u32 %r20,[v];
+ ld.param.s64 %z8,[scale];
+ mov.u32 %r3,%ctaid.x;
+ mov.u32 %r4,%ntid.x;
+ mov.u32 %r5,%tid.x;
+ mad.lo.u32 %r6,%r3,%r4,%r5;
+ setp.ge.u32 %p0,%r6,%r2;
+ @%p0 bra DONE;
+ add.u32 %r7,%r1,%r6;
+ mov.u32 %r8,0;
+LOOP:
+ ld.global.u32 %r9,[%z1];
+ ld.global.u32 %r10,[%z1+4];
+ ld.global.u32 %r11,[%z1+8];
+ ld.global.u32 %r12,[%z1+12];
+ ld.global.s64 %z3,[%z1+16];
+ mad.lo.u32 %r13,%r7,%r9,%r11;
+ div.u32 %r14,%r13,%r10;
+ min.u32 %r15,%r14,%r12;
+ cvt.u64.u32 %z4,%r15;
+ mul.lo.s64 %z5,%z3,%z4;
+ add.s64 %z2,%z2,%z5;
+ add.u64 %z1,%z1,24;
+ add.u32 %r8,%r8,1;
+ setp.lt.u32 %p1,%r8,%r0;
+ @%p1 bra LOOP;
+ setp.eq.u32 %p1,%r20,0;
+ @%p1 bra OUT;
+ add.u32 %r21,%r17,%r18;
+ add.u32 %r21,%r21,%r19;
+ mul.lo.u32 %r22,%r7,%r21;
+ div.u32 %r22,%r22,%r20;
+ mul.lo.u32 %r23,%r7,%r17;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ mul.lo.u32 %r23,%r7,%r18;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ mul.lo.u32 %r23,%r7,%r19;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ setp.ge.u32 %p2,%r22,2;
+ @%p2 sub.s64 %z2,%z2,%z8;
+OUT:
+ mul.wide.u32 %z6,%r6,8;
+ add.u64 %z7,%z0,%z6;
+ st.global.s64 [%z7],%z2;
+DONE:
+ ret;
+}
+// Same test with a 64-bit numerator for slopes exceeding the fast path.
+.visible .entry wide(
+ .param .u64 output, .param .u64 input, .param .u32 n,
+ .param .u32 start, .param .u32 cnt, .param .s64 base, .param .u32 x, .param .u32 y, .param .u32 z, .param .u32 v, .param .s64 scale
+){
+ .reg .pred %p<3>;
+ .reg .b32 %r<33>;
+ .reg .b64 %z<16>;
+ ld.param.u64 %z0,[output];
+ ld.param.u64 %z1,[input];
+ ld.param.u32 %r0,[n];
+ ld.param.u32 %r1,[start];
+ ld.param.u32 %r2,[cnt];
+ ld.param.s64 %z2,[base];
+ ld.param.u32 %r17,[x];
+ ld.param.u32 %r18,[y];
+ ld.param.u32 %r19,[z];
+ ld.param.u32 %r20,[v];
+ ld.param.s64 %z8,[scale];
+ mov.u32 %r3,%ctaid.x;
+ mov.u32 %r4,%ntid.x;
+ mov.u32 %r5,%tid.x;
+ mad.lo.u32 %r6,%r3,%r4,%r5;
+ setp.ge.u32 %p0,%r6,%r2;
+ @%p0 bra DONE;
+ add.u32 %r7,%r1,%r6;
+ mov.u32 %r8,0;
+LOOP:
+ ld.global.u32 %r9,[%z1];
+ ld.global.u32 %r10,[%z1+4];
+ ld.global.u32 %r11,[%z1+8];
+ ld.global.u32 %r12,[%z1+12];
+ ld.global.s64 %z3,[%z1+16];
+ mul.wide.u32 %z9,%r7,%r9;
+ cvt.u64.u32 %z10,%r11;
+ add.u64 %z9,%z9,%z10;
+ cvt.u64.u32 %z11,%r10;
+ div.u64 %z9,%z9,%z11;
+ cvt.u32.u64 %r14,%z9;
+ min.u32 %r15,%r14,%r12;
+ cvt.u64.u32 %z4,%r15;
+ mul.lo.s64 %z5,%z3,%z4;
+ add.s64 %z2,%z2,%z5;
+ add.u64 %z1,%z1,24;
+ add.u32 %r8,%r8,1;
+ setp.lt.u32 %p1,%r8,%r0;
+ @%p1 bra LOOP;
+ setp.eq.u32 %p1,%r20,0;
+ @%p1 bra OUT;
+ add.u32 %r21,%r17,%r18;
+ add.u32 %r21,%r21,%r19;
+ mul.lo.u32 %r22,%r7,%r21;
+ div.u32 %r22,%r22,%r20;
+ mul.lo.u32 %r23,%r7,%r17;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ mul.lo.u32 %r23,%r7,%r18;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ mul.lo.u32 %r23,%r7,%r19;
+ div.u32 %r23,%r23,%r20;
+ sub.u32 %r22,%r22,%r23;
+ setp.ge.u32 %p2,%r22,2;
+ @%p2 sub.s64 %z2,%z2,%z8;
+OUT:
+ mul.wide.u32 %z6,%r6,8;
+ add.u64 %z7,%z0,%z6;
+ st.global.s64 [%z7],%z2;
+DONE:
+ ret;
+}
+
+// Inclusive maximum scan. Each launch doubles the covered width.
+.visible .entry scan(.param .u64 dst, .param .u64 src, .param .u32 n, .param .u32 gap){
+ .reg .pred %p<3>;
+ .reg .b32 %r<8>;
+ .reg .b64 %d<10>;
+ ld.param.u64 %d0,[dst];
+ ld.param.u64 %d1,[src];
+ ld.param.u32 %r0,[n];
+ ld.param.u32 %r1,[gap];
+ mov.u32 %r2,%ctaid.x;
+ mov.u32 %r3,%ntid.x;
+ mov.u32 %r4,%tid.x;
+ mad.lo.u32 %r5,%r2,%r3,%r4;
+ setp.ge.u32 %p0,%r5,%r0;
+ @%p0 bra FIN;
+ mul.wide.u32 %d2,%r5,8;
+ add.u64 %d3,%d1,%d2;
+ add.u64 %d4,%d0,%d2;
+ ld.global.s64 %d5,[%d3];
+ setp.lt.u32 %p1,%r5,%r1;
+ @%p1 bra STORE;
+ mul.wide.u32 %d6,%r1,8;
+ sub.u64 %d7,%d3,%d6;
+ ld.global.s64 %d8,[%d7];
+ max.s64 %d5,%d5,%d8;
+STORE:
+ st.global.s64 [%d4],%d5;
+FIN:
+ ret;
+}

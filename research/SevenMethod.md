@@ -1,18 +1,18 @@
-# 第七列只剩两种排列
+# 第七列只剩排列 $(0,2,1)$
 
-对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{332200004}>10^{100000001}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
+对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{900000000}>10^{270900000}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-其中 $(0,1,2),(2,1,0),(2,0,1),(1,2,0)$ 已被排除，剩下 $(0,2,1),(1,0,2)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+其中 $(0,1,2),(2,1,0),(2,0,1),(1,2,0),(1,0,2)$ 已被排除，剩下 $(0,2,1)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
 
 ## 行号的限制
 
-* 在模 $1800$ 下，偶数行只能取余数 $776$，奇数行只能取余数 $1377$。
-* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有两个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
+* 余数只能是 $n\bmod1800=776$。
+* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有一个。它同时满足 $2^{100000}\mid n$、$3^{100000}\mid n-2$、$5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
 * $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，三个底数恰为 $2,3,5$。三个模数的指数可以独立选择，只需各自至少为 3，且相应模数不超过 $\sqrt n$。见 [lift_sqrt](../Erdos699/SevenResidues.lean)。
-* 任意两行反例 $n<m$ 必须满足 $n^5<(m-n)^4$。同奇偶时还满足 $n^{21}<(m-n)^{10}$。在 $[N,N^{5/4}]$ 内至多有一行，在 $[N,N^{21/10}]$ 内至多有两行。在 $n<2^{524288\cdot 2^t}$ 内至多有 $2t$ 行。同一行的多个 $j$ 只计一次。
+* 任意两行反例 $n<m$ 同为偶数，故 $n^{21}<(m-n)^{10}$。在 $[N,N^{21/10}]$ 内[至多有一行](../Erdos699/SevenReduction.lean)。同一行的多个 $j$ 只计一次。
 
 ## 有限段
 
@@ -221,6 +221,40 @@ $$
 
 [消元证书](../Erdos699/SevenForest120.lean)有 580 个分支节点和 3205 个叶节点。它与两个插值下界矛盾，从而[排除整个排列](../Erdos699/SevenOrder120.lean)，即所有 $n\equiv425\pmod{1800}$ 的合法行。
 
+### 排除 $(1,0,2)$
+
+[第一张插值表](../Erdos699/SevenJet102.lean)和[新的多项式对](../Erdos699/SevenJet102B.lean)给出
+$$
+72a+75b+64c\ge151999975,\qquad
+136a+180b+118c\ge316999900.
+$$
+第二个不等式用到两个 145 次多项式 $P,Q$。二者乘上相同的 336 次坐标直线因子后，总次数都是 481，七行的消失阶依次为 $180,136,118,120,96,80,68$。在 $X=j-8$、$Y=n-2j$ 上，两个变量都非负。存在三次多项式 $U,V$，使 $UP+VQ$ 的全部 11,175 个系数严格为正。因此在每个合法点都能选出一个非零的 $P$ 或 $Q$。次数上界只计入所选的多项式和坐标因子。[独立复核脚本](../scripts/verify_seven_102pair.py)检查两个多项式的 21,474 个低阶泰勒系数。
+
+[25 条联合估计](../Erdos699/SevenJoint102Rows.lean)中有九组新方向。为控制公因子估计的误差，[阶乘界](../Erdos699/SevenSharpEntropy.lean)按每个阶乘的实际自变量分别估计，[最小公倍数界](../Erdos699/SevenChebyshev.lean)利用周期 210 的恒等式和递推，给出 $\log\operatorname{lcm}(1,\ldots,x)\le(8/5)x\log 2$。对同斜率的两项，[打包比较](../Erdos699/SevenFloorFast3.lean)只需限制每一位上两个数之差的大小。上述等式和不等式均在 Lean 中证明。
+
+[消元证书](../Erdos699/SevenForest102.lean)含 211 个分支节点和 942 个叶节点。两个下界与 25 条估计不相容，故[排除整个排列](../Erdos699/SevenOrder102.lean)。此前奇数行只能满足此排列，因此第七列的所有奇数行均成立。
+
+### 剩余排列的行号下界
+
+#### 两个同余区段给出的行号下界
+
+排列 $(0,2,1)$ 给出 $2^{d_2}\mid n$，$3^{d_3}\mid n-2$，$5^{d_5}\mid n-1$。由[已有峰值下界](../Erdos699/SevenLimits.lean)可先推出 $n$ 为偶数，继而得到
+$$
+(2^{d_2})^{2400}>n^{1602},\quad
+(3^{d_3})^{2400}>n^{1249},\quad
+(5^{d_5})^{2400}>n^{1216}.
+$$
+若 $n\ge2^a$，利用 $3^5\le2^8$ 和 $5^3\le2^7$，分别取 $2400e\le1602a$、$3840g\le1249a$、$5600f\le1216a$，就可将上面三个整除式的指数降到 $e,g,f$。
+
+| 已证指数 $a$ | 新指数 $b$ | $e$ | $g$ | $f$ |
+|---:|---:|---:|---:|---:|
+| 332200004 | 550000000 | 220000000 | 107000000 | 72000000 |
+| 550000000 | 900000000 | 360000000 | 175000000 | 118000000 |
+
+每一行都求出一个自然数 $q$。内核检查 $q<3^g5^f$、$2^b\le q2^e$，并检查 $q2^e$ 除以 $3^g$ 余 2、除以 $5^f$ 余 1。于是 $q2^e$ 是 $n$ 模 $2^e3^g5^f$ 的最小非负代表元，从而 $2^b\le q2^e\le n$。[代表元引理](../Erdos699/SevenCRTBridge.lean)给出这一推理，[两段合并](../Erdos699/SevenCRT021.lean)只使用先前的全局下界和峰值估计。
+
+[拼接定理](../Erdos699/SevenReduction.lean)将行号下界用于全部剩余行。再由 $10^{301}<2^{1000}$ 得到十进制范围 $n\le 10^{270900000}$ 内的结论。下界以上的 $(0,2,1)$ 仍待排除。
+
 ### 不同排列之间的行距
 
 设 $n<m$ 为两行反例，$X,Y,Z$ 分别为两行在 2、3、5 处较小的素数幂。它们两两互素。记 $x,y,z$ 为 $n$ 行的三个幂，$x',y',z'$ 为 $m$ 行的三个幂。
@@ -265,6 +299,7 @@ python3 -I -B scripts/verify_seven_tight_pair.py Erdos699
 python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
 python3 -I -B scripts/verify_seven_floor120.py Erdos699
 python3 -I -B scripts/verify_seven_120A.py Erdos699
+python3 -I -B scripts/verify_seven_102pair.py Erdos699
 python3 -I -B scripts/verify_seven_middle_five.py Erdos699
 python3 -I -B scripts/verify_seven_limits.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py

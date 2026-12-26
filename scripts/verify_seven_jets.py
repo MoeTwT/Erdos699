@@ -6,6 +6,7 @@ Usage: python3 -I -B scripts/verify_seven_jets.py [directory-containing-Lean-fil
 from math import comb
 from pathlib import Path
 import re
+import runpy
 import sys
 
 
@@ -38,6 +39,10 @@ def verify(source, name, degree, bound, expected_sum):
     require(sum(c for _,_,c in terms) <= 2**bound, "Coefficient sum")
 
     # Translate the residual polynomial from (X−8,Y−8) to (X−s,Y−t).
+    if Path("/dev/nvidia0").exists():
+        gpu = runpy.run_path(str(Path(__file__).with_name("seven_jet_cuda.py")))
+        gpu["sparse"](terms, d, m, h, k, ell, skew=False)
+        return
     checks = 0
     for s in range(7):
         for t in range(7-s):

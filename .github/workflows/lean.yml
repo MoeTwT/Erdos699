@@ -43,7 +43,7 @@ jobs:
         sha: ${{ fromJSON(needs.revisions.outputs.shas) }}
     name: Build proofs and audit axioms · ${{ matrix.sha }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 345
     env:
       LEAN_NUM_THREADS: 2
     steps:
@@ -68,7 +68,9 @@ jobs:
         with:
           auto-config: "false"
           use-mathlib-cache: "true"
-          build: "false"
+          # Save the project objects along with Mathlib in lean-action's cache.
+          # The subsequent verification still checks every source and dependency.
+          build: "true"
       - name: Verify theorems and report the status of the original conjecture
         run: scripts/verify.sh
       - name: Cross-check the interval certificates for j at most 12i
@@ -110,6 +112,9 @@ jobs:
       - name: Check the degree-302 interpolation for offsets (1,2,0)
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_120A.py') != ''
         run: python3 -I -B scripts/verify_seven_120A.py Erdos699
+      - name: Check both signed interpolation tables for offsets (1,0,2)
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_102pair.py') != ''
+        run: python3 -I -B scripts/verify_seven_102pair.py Erdos699
       - name: Check the four-point bound and interpolation for offsets (2,1,0)
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_210.py') != ''
         run: |
