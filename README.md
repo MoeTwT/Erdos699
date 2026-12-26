@@ -16,7 +16,7 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列仍有未排除的情形。** [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+**第八列仍有未排除的情形。** [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。四个最大素数幂必须占据位置 0、1 和 2 或 3 中的至少一个，且只能属于[276 种有序排列](Erdos699/EightOrders.lean)之一。详见[完整推导与剩余问题](research/EightMethod.md)。
 
 ## 剩余范围
 

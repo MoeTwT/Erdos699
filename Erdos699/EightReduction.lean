@@ -1,8 +1,6 @@
 module
 
-public import Erdos699.EightEarlyPositions
-public import Erdos699.EightFirst
-public import Erdos699.EightResidues
+public import Erdos699.EightOrders
 
 /-!
 # Necessary conditions for an exceptional eighth column
@@ -27,6 +25,7 @@ structure EightRestrictions (n j : ℕ) : Prop where
   zero : ∃ p ∈ indices 8, eightPosition n p = 0
   one : ∃ p ∈ indices 8, eightPosition n p = 1
   at_least_three : 3 ≤ (previous (eightPosition n)).card
+  order : Nine.Quad.pack (eightPosition n) ∈ Eight.orders
   factors : ∀ p ∈ indices 8,
     n^Eight.threshold p < (p^(Nat.gcd (n.choose 8) (n.choose j)).factorization p)^1000000
   digits : ∀ p ∈ indices 8, ∀ a ≤ depth n 8 p,
@@ -45,6 +44,7 @@ theorem eight_restrictions {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
   exact ⟨large hij hj hbad, P80.bound hij hj, (row_mod49 hij hj hbad).1,
     fun h => outer_factor h hj hbad, zero_occupied hij hj hbad ht hd,
     one_occupied hij hj hbad ht hd, three_previous hij hj hbad ht hd,
+    orders_cover hij hj hbad ht hd,
     fun _ hp => force_part hij hj hbad hp, fun _ hp _ ha hs => carry_block hij hj hbad hp ha hs⟩
 
 theorem column_eight_iff :

@@ -30,6 +30,16 @@ example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
     n^168 ≤ 2^1905 * (Nat.gcd (n.choose 8) (n.choose j))^68 :=
   @Erdos699.Peaks.Eight.P80.bound
 
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) →
+    Erdos699.Peaks.Nine.Quad.pack (Erdos699.eightPosition n) ∈ Erdos699.Peaks.Eight.orders :=
+  fun _ _ hij hj hbad => (Erdos699.eight_restrictions hij hj hbad).order
+
+example : Erdos699.Peaks.Eight.orders.length = 276 :=
+  Erdos699.Peaks.Eight.orders_length
+
+#print axioms Erdos699.Peaks.Eight.two_or_three
+#print axioms Erdos699.Peaks.Eight.orders_length
 #print axioms Erdos699.eight_initial
 #print axioms Erdos699.Peaks.Eight.P80.bound
 #print axioms Erdos699.eight_restrictions
