@@ -32,6 +32,32 @@ theorem residue {n : ℕ} (h : Bad n) : n % 1800 ∈ classes := by
   exact (table ⟨n%1800, Nat.mod_lt _ (by decide)⟩).mp (he.symm ▸ tag_mem h :
     tag (n%1800) ∈ tags)
 
+/-- The three exponents can be chosen independently, up to the square-root cutoff. -/
+theorem lift_sqrt {n a b c : ℕ} (h : Bad n) (ha : 3 ≤ a) (hb : 3 ≤ b) (hc : 3 ≤ c)
+    (ua : (2^a)^2 ≤ n) (ub : (3^b)^2 ≤ n) (uc : (5^c)^2 ≤ n) :
+    (n % 2^a, n % 3^b, n % 5^c) = tag n := by
+  have hn := floor_of_bad h
+  obtain ⟨h₂,h₃,h₅⟩ := large_powers h
+  obtain ⟨j,hij,hj,hbad⟩ := h
+  obtain ⟨hp,d₂,d₃,d₅⟩ := pattern hij hj hbad
+  have small : ∀ t ∈ tags, t.1 ≤ 2 ∧ t.2.1 ≤ 2 ∧ t.2.2 ≤ 2 := by decide +kernel
+  obtain ⟨t₂,t₃,t₅⟩ := small _ hp
+  have step {p k t : ℕ} (hp : 2 ≤ p) (hk : 3 ≤ k) (ht : t ≤ 2)
+      (hu : (p^k)^2 ≤ n) (hl : n < (top n 7 p)^2) (hd : top n 7 p ∣ n-t) :
+      n % p^k = t := by
+    have he : k ≤ depth n 7 p := by
+      by_contra! hh
+      exact (not_le_of_gt hl) ((Nat.pow_le_pow_left (Nat.pow_le_pow_right
+        (by omega : 0 < p) hh.le) _).trans hu)
+    have hv : p^k ∣ n-t := (pow_dvd_pow _ he).trans hd
+    have hw : 8 ≤ p^k := (Nat.pow_le_pow_left hp 3).trans (Nat.pow_le_pow_right (by omega) hk)
+    have hr := Nat.add_mod (n-t) t (p^k)
+    rw [Nat.sub_add_cancel (by omega : t ≤ n), Nat.mod_eq_zero_of_dvd hv, zero_add,
+      Nat.mod_mod, Nat.mod_eq_of_lt (by omega : t < p^k)] at hr
+    exact hr
+  exact Prod.ext (step (by decide) ha t₂ ua h₂ d₂)
+    (Prod.ext (step (by decide) hb t₃ ub h₃ d₃) (step (by decide) hc t₅ uc h₅ d₅))
+
 theorem lift_tag {k n : ℕ} (h : Bad n) (hk : 3 ≤ k) (hu : (5^k)^11 ≤ n^5) :
     (n % 2^k, n % 3^k, n % 5^k) = tag n := by
   have ht := tag_mem h

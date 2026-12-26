@@ -113,6 +113,16 @@ jobs:
           python3 -I -B scripts/verify_seven_levels210.py Erdos699
           python3 -I -B scripts/verify_seven_four_sharp.py Erdos699
           python3 -I -B scripts/verify_seven_210.py Erdos699
+      - name: Verify the peak powers and spacing estimates in column seven
+        if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_102.py') != ''
+        run: |
+          python3 -I -B scripts/verify_seven_102.py Erdos699
+          python3 -I -B scripts/verify_seven_dynamic_five.py Erdos699
+          python3 -I -B scripts/verify_seven_tight_pair.py Erdos699
+          python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
+          python3 -I -B scripts/verify_seven_floor120.py Erdos699
+          python3 -I -B scripts/verify_seven_middle_five.py Erdos699
+          python3 -I -B scripts/verify_seven_limits.py Erdos699
       - name: Check the earlier estimates for all six permutations
         if: github.event_name != 'workflow_dispatch' || inputs.revision == '' || hashFiles('scripts/verify_seven_ap_barrier.py') != ''
         run: python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699

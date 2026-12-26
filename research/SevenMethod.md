@@ -11,7 +11,8 @@ $$
 
 * 在模 $1800$ 下，只可能有 $425,776,1026,1377$ 这四个余数。
 * 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有四个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
-* 若两行 $n<m$ 都在第七列有反例，且 $n\equiv m\pmod{1800}$，则 $n^2<m-n$。对任意自然数 $N$，$[N,N^2]$ 中至多有 **4 个**可能的反例行号。对任意自然数 $t$，在 $n<2^{524288\cdot 2^t}$ 内至多有 $4t$ 个。这里按行号计数，同一行的多个 $j$ 只计一次。见 [SevenGap](../Erdos699/SevenGap.lean) 和 [SevenSpacing](../Erdos699/SevenSpacing.lean)。
+* $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，三个底数恰为 $2,3,5$。三个模数的指数可以独立选择，只需各自至少为 3，且相应模数不超过 $\sqrt n$。见 [lift_sqrt](../Erdos699/SevenResidues.lean)。
+* 任意两行反例 $n<m$ 必须满足 $n^5<(m-n)^4$。同奇偶时还满足 $n^{21}<(m-n)^{10}$。在 $[N,N^{5/4}]$ 内至多有一行，在 $[N,N^{21/10}]$ 内至多有两行。在 $n<2^{524288\cdot 2^t}$ 内至多有 $2t$ 行。同一行的多个 $j$ 只计一次。
 
 ## 有限段
 
@@ -154,15 +155,46 @@ $$
 $$
 [两界合并](../Erdos699/SevenReverse.lean)排除了所有 $n\equiv1450\pmod{1800}$。两个以 3 为中项的排列均已排除，故潜在反例必须满足 $n\bmod9\in\{0,2\}$。
 
-### 行距
+### 三个素数幂都超过平方根
 
-设 $n<m$，$d=m-n$，两行有相同的位置三元组。三个素数幂逐项取较小值，三者互素，乘积整除 $d$。若都来自 $n$，乘积大于 $n^2$。若其中两个来自 $m$，这两个的乘积已大于 $m$，不可能整除 $d$。
+用在 $(0,1,2)$ 和 $(2,1,0)$ 上的两个乘积，其格点消失条件与三个小素数的位置无关。改变位置只会重排左边的系数。因此可以把这两个乘积和[第三个乘积](../Erdos699/SevenJet102.lean)同时用于剩余四种排列。令 $a=a_2,b=a_3,c=a_5$，若 $(w_0,w_1,w_2;L)$ 取下列任一行，则
+$$
+ w_{t_2}a+w_{t_3}b+w_{t_5}c\ge L.
+$$
 
-剩下的情况是两个来自 $n$，一个来自 $m$。在 $n$ 行去掉的幂至多为 $n$，保留的两幂乘积的 26400 次方大于 $n^{55199-26400}=n^{28799}$。因此
+| $w_0$ | $w_1$ | $w_2$ | $L$ |
+|---:|---:|---:|---:|
+| 95 | 78 | 59 | 405568 |
+| 32 | 34 | 28 | 160776 |
+| 75 | 72 | 64 | 364776 |
+
+第三个乘积的行重数为 $(75,72,64,59,47,39,32)$，总和为 388。四对直线的重数为 $36,29,20,9$，加上关于 $x-8,y-x$ 的 48 次余因子，总次数为 $188+48=236$。余因子有 1225 个正系数，常数项也为正。Lean 验证了 28 个格点的消失条件与系数和上界 $2^{448}$。因而第三行的右端为 $2400(388-236)-24=364776$。
+
+[新的 Padé 比较](../Erdos699/SevenDynamicAP.lean)允许先合并各块，再对可用的素数幂取整。以 $(1,2,0)$ 为例，若 $a\le1533$，[27 个两两限制](../Erdos699/SevenFloor120.lean)给出 $72a+64b+75c\le364771$，与第三行矛盾。以 5 为中项时，[两端的乘积估计](../Erdos699/SevenMiddleFive.lean)给出 $a\ge1603$。[四种排列的合并证明](../Erdos699/SevenLimits.lean)得到
 $$
-d^{26400}>n^{28799}m^{12057}\ge n^{28799}d^{12057}.
+ a\ge1534,\quad b\ge1250,\quad c\ge1206,\quad a+b+c\ge5101,\quad a+c\ge2935.
 $$
-若 $d\le n^2$，则 $d^{14343}\le n^{28686}$，矛盾。所以 $d>n^2$。每种排列在 $[N,N^2]$ 中至多对应一个反例行号。
+由上取整的定义，$P_p^{2400}>n^{a_p-1}$。三个幂均严格大于 $\sqrt n$。因此只要 $n,n-1,n-2$ 中有一个数不含这么大的 2、3 或 5 的幂，[原来的素数结论](../Erdos699/SevenReduction.lean)就对这一行的全部合法 $j$ 成立。这些界约束的是 $P_p$，不能直接把它们代入 $G$ 的素数幂部分。
+
+### 不同排列之间的行距
+
+设 $n<m$ 为两行反例，$X,Y,Z$ 分别为两行在 2、3、5 处较小的素数幂。它们两两互素。记 $x,y,z$ 为 $n$ 行的三个幂，$x',y',z'$ 为 $m$ 行的三个幂。
+
+两行奇偶性相同时，中项的素数相同，两个端点保持原位置或互换。因此 $XYZ$ 整除 $m-n$ 或 $m+n-2$。若有两个较小幂来自一行，利用总层数下界并扣除第三个幂至多 2400 层，这两个幂的乘积的 2400 次方大于该行号的 2699 次方。三个较小幂全来自同一行时直接用总层数。于是
+$$
+ (XYZ)^{2400}>n^{5098}\quad\text{或}\quad
+ (XYZ)^{2400}>n^{2699}m^{1205}.
+$$
+
+任意两行都有 $XZ\le2m$。这是因为 2 和 5 的位置始终相邻，两行对应位置的和或差有一个共同值。由 $X^{2400}>n^{1533}$ 和 $Z^{2400}>n^{1205}$ 先得 $m>4n$。设两行在 2 和 3 处的位置分别为 $(u,v)$ 和 $(s,t)$。$XY$ 整除[行列式](../Erdos699/SevenDeterminant.lean)
+$$
+ (n-u)(m-t)-(n-v)(m-s)=m(v-u)+n(s-t)+ut-vs.
+$$
+因 $u\ne v$ 且四个位置都在 0 到 2 之间，行列式非零，绝对值至多 $4m$。所以 $XY\le4m$。
+
+若 $X=x'$，则 $(XZ)^{2400}>n^{1205}m^{1533}$。若 $X=x$ 且 $Y=y'$ 或 $Z=z'$，则对应的两幂乘积的 2400 次方大于 $n^{1533}m^{1205}$。最后若三个幂都来自 $n$，由 $(xyz)^{2400}>n^{5098}$ 和 $x^{2400}>n^{1533}$，两个乘积 $xy,xz$ 至少有一个的 2400 次方大于 $n^{3001}$。
+
+上述各式都形如 $n^u m^v<(4m)^{2400}$。设 $D=\max(n,m-n)$，由 $m\le2D$ 和 $n\ge 2^{524288}$ 可吸收常数，得到 $n^{u-1}<D^{2400-v}$。因此只要 $q\le p$ 且 $p(2400-v)\le q(u-1)$，就有 $n^p<(m-n)^q$。[行距证明](../Erdos699/SevenSeparation.lean)对任意两行取 $(p,q)=(5,4)$，同奇偶时取 $(21,10)$。[计数证明](../Erdos699/SevenSpacing.lean)随后按奇偶性分组，每组在 $[N,N^2]$ 内至多一行。
 
 ## 复核与限度
 
@@ -182,8 +214,15 @@ python3 -I -B scripts/verify_seven_caps012.py Erdos699
 python3 -I -B scripts/verify_seven_levels210.py Erdos699
 python3 -I -B scripts/verify_seven_four_sharp.py Erdos699
 python3 -I -B scripts/verify_seven_210.py Erdos699
+python3 -I -B scripts/verify_seven_102.py Erdos699
+python3 -I -B scripts/verify_seven_dynamic_five.py Erdos699
+python3 -I -B scripts/verify_seven_tight_pair.py Erdos699
+python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
+python3 -I -B scripts/verify_seven_floor120.py Erdos699
+python3 -I -B scripts/verify_seven_middle_five.py Erdos699
+python3 -I -B scripts/verify_seven_limits.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
 python3 -I -B scripts/verify_seven_ap_barrier.py Erdos699
 ```
 
-[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个可行的抽象层数向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。
+[公开的第七列计算辅助证明](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/index_7_complete) 另有联合余因子估计与大规模数值证书。这里的 Lean 证明没有假设其计算正确，也没有使用谱高度预印本。[方法限制](SevenBarrier.md) 解释了为什么只使用最初十个两两估计时，仅提高多项式次数仍会遇到困难。[连续位置的障碍](SevenAPBarrier.md) 对剩下的四种排列检查了 81 条两两限制和各自适用的联合限制，并给出同一个满足旧限制的抽象层数向量。新的[两两估计](../Erdos699/SevenTightRefined.lean)已排除这个向量。两个说明中的 Bézout 论证均未在 Lean 中形式化。

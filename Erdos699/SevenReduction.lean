@@ -18,7 +18,8 @@ set_option exponentiation.threshold 1000000
 
 def Restrictions (n j : ℕ) : Prop :=
   2^524288 ≤ n ∧ (4 ∣ n ∨ 9 ∣ n ∨ 25 ∣ n) ∧ n % 1800 ∈ classes ∧
-  tag n ∈ tags ∧ AtSlots n (n%8) (n%9) (n%25) ∧ Joint n ∧
+  tag n ∈ tags ∧ AtSlots n (n%8) (n%9) (n%25) ∧ Joint n ∧ Limits n ∧
+  (∀ t : ℕ, t < 3 → ∃ p ∈ ({2,3,5} : Finset ℕ), ∃ e : ℕ, p^e ∣ n-t ∧ n < (p^e)^2) ∧
   (∀ k : ℕ, 3 ≤ k → (5^k)^11 ≤ n^5 → (n % 2^k, n % 3^k, n % 5^k) = tag n) ∧
   (let g := Nat.gcd (n.choose 7) (n.choose j)
    n^23 < 2^105 * g^11 ∧ n^12057 < (2^g.factorization 2)^26400 ∧
@@ -32,7 +33,15 @@ theorem restrictions {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
   obtain ⟨ht,hd⟩ := pattern hij hj hb
   exact ⟨hn,Row.seven hij hj hb,residue h,ht,hd,
     joint hn hij hj hb (tag_shape ht) hd.1 hd.2.1 hd.2.2,
-    fun _ => lift_tag h,growth (le_trans (by decide +kernel) hn) hij hj,strong_factors hn hij hj hb⟩
+    limits h, dominant h, fun _ => lift_tag h,growth (le_trans (by decide +kernel) hn) hij hj,strong_factors hn hij hj hb⟩
+
+/-- A single factor without a sufficiently large power suffices. -/
+theorem of_small_factor {n j t : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (ht : t < 3)
+    (hs : ∀ p ∈ ({2,3,5} : Finset ℕ), ∀ e : ℕ, p^e ∣ n-t → (p^e)^2 ≤ n) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by
+  by_contra hb
+  obtain ⟨p,hp,e,hd,hg⟩ := dominant ⟨j,hij,hj,hb⟩ t ht
+  exact (not_le_of_gt hg) (hs p hp e hd)
 
 theorem outside {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 ∉ classes) :
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by

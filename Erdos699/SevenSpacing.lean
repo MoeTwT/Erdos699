@@ -1,12 +1,11 @@
 module
 
-public import Erdos699.SevenGap
-public import Erdos699.SevenPatterns
+public import Erdos699.SevenSeparation
 
 /-!
-# At most four exceptional rows in any interval [N,N²] in column seven
+# At most two exceptional rows in any interval [N,N²] in column seven
 
-No two rows in such an interval can have the same residue triple.
+No two rows in such an interval can have the same parity.
 -/
 
 @[expose] public section
@@ -37,30 +36,49 @@ theorem gap_mod {n m : ℕ} (hn : Bad n) (hm : Bad m) (hnm : n < m)
   simp only [tag, Prod.mk.injEq]
   omega
 
-/-- At most four rows whenever the separation estimate forbids repetition. -/
-theorem interval (S : Finset ℕ) (hS : ∀ n ∈ S, Bad n)
-    (hw : ∀ n ∈ S, ∀ m ∈ S, n < m → m ≤ n^2) :
-    S.card ≤ 4 := by
+/-- At most one exceptional row in the interval from N to N^(5/4). -/
+theorem short_interval (N : ℕ) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, N ≤ n ∧ n^4 ≤ N^5 ∧ Bad n) : S.card ≤ 1 := by
+  have hlt (n : ℕ) (hn : n ∈ S) (m : ℕ) (hm : m ∈ S) (hl : n < m) : False := by
+    have hx := gap_all (hS n hn).2.2 (hS m hm).2.2 hl
+    exact (not_le_of_gt hx) ((Nat.pow_le_pow_left (Nat.sub_le m n) _).trans
+      ((hS m hm).2.1.trans (Nat.pow_le_pow_left (hS n hn).1 _)))
+  exact card_le_one.mpr fun n hn m hm =>
+    le_antisymm (le_of_not_gt (hlt m hm n hn)) (le_of_not_gt (hlt n hn m hm))
+
+/-- Up to N^(21/10) at most one exceptional row of each parity can occur. -/
+theorem long_interval (S : Finset ℕ) (hS : ∀ n ∈ S, Bad n)
+    (hw : ∀ n ∈ S, ∀ m ∈ S, n < m → m^10 ≤ n^21) : S.card ≤ 2 := by
   have hlt (n : ℕ) (hn : n ∈ S) (m : ℕ) (hm : m ∈ S)
-      (he : tag n = tag m) (hl : n < m) : False :=
-    (not_le_of_gt (gap (hS n hn) (hS m hm) hl he))
-      ((Nat.sub_le m n).trans (hw n hn m hm hl))
-  rw [← tags_card]
-  apply card_le_card_of_injOn tag
-  · exact fun n hn => tag_mem (hS n hn)
+      (he : n%2 = m%2) (hl : n < m) : False :=
+    (not_le_of_gt (gap_same_parity (hS n hn) (hS m hm) hl he))
+      ((Nat.pow_le_pow_left (Nat.sub_le m n) _).trans (hw n hn m hm hl))
+  suffices S.card ≤ (range 2).card by simpa using this
+  apply card_le_card_of_injOn (fun n => n%2)
+  · exact fun n _ => mem_range.mpr (Nat.mod_lt n (by decide))
   · intro n hn m hm he
     exact le_antisymm (le_of_not_gt (hlt m hm n hn he.symm))
       (le_of_not_gt (hlt n hn m hm he))
 
-/-- At most four distinct failing rows between N and its square, inclusive. -/
+theorem interval (S : Finset ℕ) (hS : ∀ n ∈ S, Bad n)
+    (hw : ∀ n ∈ S, ∀ m ∈ S, n < m → m ≤ n^2) :
+    S.card ≤ 2 := by
+  apply long_interval S hS
+  intro n hn m hm hl
+  have h := floor_of_bad (hS n hn)
+  refine (Nat.pow_le_pow_left (hw n hn m hm hl) _).trans ?_
+  rw [← pow_mul]
+  exact Nat.pow_le_pow_right (by omega) (by decide)
+
+/-- At most two distinct failing rows between N and its square, inclusive. -/
 theorem square_interval (N : ℕ) (S : Finset ℕ)
-    (hS : ∀ n ∈ S, N ≤ n ∧ n ≤ N^2 ∧ Bad n) : S.card ≤ 4 :=
+    (hS : ∀ n ∈ S, N ≤ n ∧ n ≤ N^2 ∧ Bad n) : S.card ≤ 2 :=
   interval S (fun n hn => (hS n hn).2.2) fun n hn m hm _ =>
     (hS m hm).2.1.trans (Nat.pow_le_pow_left (hS n hn).1 _)
 
 /-- The finite proof supplies the base case with zero additive allowance. -/
 theorem count (t : ℕ) (S : Finset ℕ)
-    (hS : ∀ n ∈ S, n < 2^(524288*2^t) ∧ Bad n) : S.card ≤ 4*t := by
+    (hS : ∀ n ∈ S, n < 2^(524288*2^t) ∧ Bad n) : S.card ≤ 2*t := by
   classical
   induction t generalizing S with
   | zero =>
