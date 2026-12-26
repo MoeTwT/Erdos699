@@ -64,6 +64,20 @@ theorem residue1026 {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 = 1
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
   outside hij hj (by rw [h]; decide +kernel)
 
+/-- This residue would put the three peaks at (1,2,0). -/
+theorem residue425 {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : n % 1800 = 425) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) :=
+  outside hij hj (by rw [h]; decide +kernel)
+
+/-- The peak at five can only occur at the middle or the last position. -/
+theorem outside_mod_twenty_five {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2)
+    (h : n % 25 ≠ 1) (h' : n % 25 ≠ 2) :
+    ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by
+  apply outside hij hj
+  intro he
+  simp only [classes, Finset.mem_insert, Finset.mem_singleton] at he
+  omega
+
 /-- Every failing row has remainder zero or one modulo eight. -/
 theorem outside_mod_eight {n j : ℕ} (hij : 7 < j) (hj : j ≤ n/2) (h : 2 ≤ n % 8) :
     ∃ p : ℕ, p.Prime ∧ 7 ≤ p ∧ p ∣ Nat.gcd (n.choose 7) (n.choose j) := by

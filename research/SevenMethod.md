@@ -1,16 +1,16 @@
-# 第七列只剩三个连续位置的三种排列
+# 第七列只剩两种排列
 
 对 $7<j\le n/2$，若 $G=\gcd(\binom n7,\binom nj)$ 没有素因子 $p\ge7$，则必有 $n\ge 2^{332200004}>10^{100000001}$。在 $n,n-1,\ldots,n-6$ 中取最大的 $2,3,5$ 的幂，分别记为 $P_2,P_3,P_5$，令 $P_p\mid n-t_p$。这三个位置唯一，且
 $$
 (t_2,t_3,t_5)=(n\bmod8,n\bmod9,n\bmod25),\qquad
 \{t_2,t_3,t_5\}=\{0,1,2\}.
 $$
-其中 $(0,1,2),(2,1,0),(2,0,1)$ 已被排除，剩下 $(0,2,1),(1,0,2),(1,2,0)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
+其中 $(0,1,2),(2,1,0),(2,0,1),(1,2,0)$ 已被排除，剩下 $(0,2,1),(1,0,2)$。[第七列的等价命题](../Erdos699/SevenReduction.lean) 和[全题的等价归约](../Erdos699/Reduction.lean) 均保留原来的素数门槛。
 
 ## 行号的限制
 
-* 在模 $1800$ 下，只可能有 $425,776,1377$ 这三个余数。
-* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有三个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
+* 在模 $1800$ 下，偶数行只能取余数 $776$，奇数行只能取余数 $1377$。
+* 对任意 $k\ge3$ 且 $5^{11k}\le n^5$，三个余数 $n\bmod 2^k,n\bmod 3^k,n\bmod 5^k$ 仍为原来的三个位置。特别地，$k=100000$ 对所有候选行都成立。因此模 $30^{100000}$ 的余数至多有两个。中间位置只能分给 2 或 5，所以还要求 $2^{100000}\mid n-1$ 或 $5^{100000}\mid n-1$。见 [SevenResidues](../Erdos699/SevenResidues.lean)。
 * $n,n-1,n-2$ 各自有一个大于 $\sqrt n$ 的素数幂因子，三个底数恰为 $2,3,5$。三个模数的指数可以独立选择，只需各自至少为 3，且相应模数不超过 $\sqrt n$。见 [lift_sqrt](../Erdos699/SevenResidues.lean)。
 * 任意两行反例 $n<m$ 必须满足 $n^5<(m-n)^4$。同奇偶时还满足 $n^{21}<(m-n)^{10}$。在 $[N,N^{5/4}]$ 内至多有一行，在 $[N,N^{21/10}]$ 内至多有两行。在 $n<2^{524288\cdot 2^t}$ 内至多有 $2t$ 行。同一行的多个 $j$ 只计一次。
 
@@ -208,6 +208,19 @@ $$
 
 按 $\log p$ 求和后，取整函数给出阶乘的对数。相等的斜率消去主项中的 $N\log N$，余项由[阶乘估计](../Erdos699/SevenLogFactorial.lean)和[有理对数界](../Erdos699/SevenEntropy.lean)控制。[统一下界](../Erdos699/SevenAnalytic.lean) 对每个 $r\ge t$ 证明 $(yr+1)L^r\le U$。例如[方向 $(1,2,2)$](../Erdos699/SevenGcd1_2_2.lean) 取 $(x,y,z)=(18,36,36)$、$t=1450456$、$L=16270975$。因此这里的有限核验对行号和 Padé 指数都没有设置上限。
 
+### 排除 $(1,2,0)$
+
+沿用上一节的 $a,b,c$。对这个排列，先前的 236 次插值和[新的 302 次插值](../Erdos699/SevenJet120A.lean)分别给出
+$$
+72a+64b+75c\ge151999975,\qquad
+82a+72b+118c\ge197999900.
+$$
+第二个多项式包含 200 次坐标直线因子。剩余的 102 次多项式在 $X=x-8,Y=y-x$ 中有 5356 个正系数。由于 $x=j\ge8$ 且 $y=n-j\ge x$，它的值严格为正。Lean 在 28 个格点核验了所需的 5351 个低阶 Taylor 系数。
+
+[31 条联合估计](../Erdos699/SevenJoint120Rows.lean)中，11 条直接使用公因子 1，另 20 条用上节的进位估计。其中 6 条复用已经证明的方向，另外 14 条按比例和置换合并为 13 组。为验证较长的区间，[分段引理](../Erdos699/SevenFloorBridge.lean)在前段核验所有跳点，随后在每一小段上分别用右端点控制正项、左端点控制负项和补偿项。最后一段之后用总斜率相等给出统一界。这覆盖所有素数幂及所有允许的逼近阶数。
+
+[消元证书](../Erdos699/SevenForest120.lean)有 580 个分支节点和 3205 个叶节点。它与两个插值下界矛盾，从而[排除整个排列](../Erdos699/SevenOrder120.lean)，即所有 $n\equiv425\pmod{1800}$ 的合法行。
+
 ### 不同排列之间的行距
 
 设 $n<m$ 为两行反例，$X,Y,Z$ 分别为两行在 2、3、5 处较小的素数幂。它们两两互素。记 $x,y,z$ 为 $n$ 行的三个幂，$x',y',z'$ 为 $m$ 行的三个幂。
@@ -251,6 +264,7 @@ python3 -I -B scripts/verify_seven_dynamic_five.py Erdos699
 python3 -I -B scripts/verify_seven_tight_pair.py Erdos699
 python3 -I -B scripts/verify_seven_tight_refined.py Erdos699
 python3 -I -B scripts/verify_seven_floor120.py Erdos699
+python3 -I -B scripts/verify_seven_120A.py Erdos699
 python3 -I -B scripts/verify_seven_middle_five.py Erdos699
 python3 -I -B scripts/verify_seven_limits.py Erdos699
 python3 -I -B scripts/verify_seven_barrier.py
