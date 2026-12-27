@@ -1,0 +1,769 @@
+module
+
+public import Erdos699.EightSixLeftPoly92Data
+public import Erdos699.SevenJetChunks
+public import Erdos699.SevenJetDenseWide
+
+/-!
+# Taylor conditions at first coordinate 0
+-/
+
+@[expose] public section
+namespace Erdos699.Peaks.Eight.SixLeft.P92
+open Erdos699.Seven.Jet
+
+set_option Elab.async false
+set_option maxRecDepth 100000
+set_option maxHeartbeats 180000000
+
+private noncomputable def v00_88 : Nat :=
+  sevenBlock! data 1676 24 0 0 88 5 0
+
+private theorem q00_88 : Dense.pack (data.drop 88) 1676 24 0 0 0 = v00_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v00_80 : Nat :=
+  sevenBlock! data 1676 24 0 0 80 8 v00_88
+
+private theorem p00_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 24 0 0 v00_88 = v00_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_80 : Dense.pack (data.drop 80) 1676 24 0 0 0 = v00_80 :=
+  Dense.suffix (start := 80) (count := 8) q00_88 p00_80
+
+private noncomputable def v00_72 : Nat :=
+  sevenBlock! data 1676 24 0 0 72 8 v00_80
+
+private theorem p00_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 24 0 0 v00_80 = v00_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_72 : Dense.pack (data.drop 72) 1676 24 0 0 0 = v00_72 :=
+  Dense.suffix (start := 72) (count := 8) q00_80 p00_72
+
+private noncomputable def v00_64 : Nat :=
+  sevenBlock! data 1676 24 0 0 64 8 v00_72
+
+private theorem p00_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 24 0 0 v00_72 = v00_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_64 : Dense.pack (data.drop 64) 1676 24 0 0 0 = v00_64 :=
+  Dense.suffix (start := 64) (count := 8) q00_72 p00_64
+
+private noncomputable def v00_56 : Nat :=
+  sevenBlock! data 1676 24 0 0 56 8 v00_64
+
+private theorem p00_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 24 0 0 v00_64 = v00_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_56 : Dense.pack (data.drop 56) 1676 24 0 0 0 = v00_56 :=
+  Dense.suffix (start := 56) (count := 8) q00_64 p00_56
+
+private noncomputable def v00_48 : Nat :=
+  sevenBlock! data 1676 24 0 0 48 8 v00_56
+
+private theorem p00_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 24 0 0 v00_56 = v00_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_48 : Dense.pack (data.drop 48) 1676 24 0 0 0 = v00_48 :=
+  Dense.suffix (start := 48) (count := 8) q00_56 p00_48
+
+private noncomputable def v00_40 : Nat :=
+  sevenBlock! data 1676 24 0 0 40 8 v00_48
+
+private theorem p00_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 24 0 0 v00_48 = v00_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_40 : Dense.pack (data.drop 40) 1676 24 0 0 0 = v00_40 :=
+  Dense.suffix (start := 40) (count := 8) q00_48 p00_40
+
+private noncomputable def v00_32 : Nat :=
+  sevenBlock! data 1676 24 0 0 32 8 v00_40
+
+private theorem p00_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 24 0 0 v00_40 = v00_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_32 : Dense.pack (data.drop 32) 1676 24 0 0 0 = v00_32 :=
+  Dense.suffix (start := 32) (count := 8) q00_40 p00_32
+
+private noncomputable def v00_24 : Nat :=
+  sevenBlock! data 1676 24 0 0 24 8 v00_32
+
+private theorem p00_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 24 0 0 v00_32 = v00_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_24 : Dense.pack (data.drop 24) 1676 24 0 0 0 = v00_24 :=
+  Dense.suffix (start := 24) (count := 8) q00_32 p00_24
+
+private noncomputable def v00_16 : Nat :=
+  sevenBlock! data 1676 24 0 0 16 8 v00_24
+
+private theorem p00_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 24 0 0 v00_24 = v00_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_16 : Dense.pack (data.drop 16) 1676 24 0 0 0 = v00_16 :=
+  Dense.suffix (start := 16) (count := 8) q00_24 p00_16
+
+private noncomputable def v00_8 : Nat :=
+  sevenBlock! data 1676 24 0 0 8 8 v00_16
+
+private theorem p00_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 24 0 0 v00_16 = v00_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q00_8 : Dense.pack (data.drop 8) 1676 24 0 0 0 = v00_8 :=
+  Dense.suffix (start := 8) (count := 8) q00_16 p00_8
+
+private theorem p00_0 : Dense.pack (data.take 8) 1676 24 0 0 v00_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed00 : Dense.widePack data 1676 24 0 0 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q00_8 p00_0
+
+private noncomputable def v01_88 : Nat :=
+  sevenBlock! data 1676 13 0 1 88 5 0
+
+private theorem q01_88 : Dense.pack (data.drop 88) 1676 13 0 1 0 = v01_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v01_80 : Nat :=
+  sevenBlock! data 1676 13 0 1 80 8 v01_88
+
+private theorem p01_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 13 0 1 v01_88 = v01_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_80 : Dense.pack (data.drop 80) 1676 13 0 1 0 = v01_80 :=
+  Dense.suffix (start := 80) (count := 8) q01_88 p01_80
+
+private noncomputable def v01_72 : Nat :=
+  sevenBlock! data 1676 13 0 1 72 8 v01_80
+
+private theorem p01_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 13 0 1 v01_80 = v01_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_72 : Dense.pack (data.drop 72) 1676 13 0 1 0 = v01_72 :=
+  Dense.suffix (start := 72) (count := 8) q01_80 p01_72
+
+private noncomputable def v01_64 : Nat :=
+  sevenBlock! data 1676 13 0 1 64 8 v01_72
+
+private theorem p01_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 13 0 1 v01_72 = v01_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_64 : Dense.pack (data.drop 64) 1676 13 0 1 0 = v01_64 :=
+  Dense.suffix (start := 64) (count := 8) q01_72 p01_64
+
+private noncomputable def v01_56 : Nat :=
+  sevenBlock! data 1676 13 0 1 56 8 v01_64
+
+private theorem p01_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 13 0 1 v01_64 = v01_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_56 : Dense.pack (data.drop 56) 1676 13 0 1 0 = v01_56 :=
+  Dense.suffix (start := 56) (count := 8) q01_64 p01_56
+
+private noncomputable def v01_48 : Nat :=
+  sevenBlock! data 1676 13 0 1 48 8 v01_56
+
+private theorem p01_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 13 0 1 v01_56 = v01_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_48 : Dense.pack (data.drop 48) 1676 13 0 1 0 = v01_48 :=
+  Dense.suffix (start := 48) (count := 8) q01_56 p01_48
+
+private noncomputable def v01_40 : Nat :=
+  sevenBlock! data 1676 13 0 1 40 8 v01_48
+
+private theorem p01_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 13 0 1 v01_48 = v01_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_40 : Dense.pack (data.drop 40) 1676 13 0 1 0 = v01_40 :=
+  Dense.suffix (start := 40) (count := 8) q01_48 p01_40
+
+private noncomputable def v01_32 : Nat :=
+  sevenBlock! data 1676 13 0 1 32 8 v01_40
+
+private theorem p01_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 13 0 1 v01_40 = v01_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_32 : Dense.pack (data.drop 32) 1676 13 0 1 0 = v01_32 :=
+  Dense.suffix (start := 32) (count := 8) q01_40 p01_32
+
+private noncomputable def v01_24 : Nat :=
+  sevenBlock! data 1676 13 0 1 24 8 v01_32
+
+private theorem p01_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 13 0 1 v01_32 = v01_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_24 : Dense.pack (data.drop 24) 1676 13 0 1 0 = v01_24 :=
+  Dense.suffix (start := 24) (count := 8) q01_32 p01_24
+
+private noncomputable def v01_16 : Nat :=
+  sevenBlock! data 1676 13 0 1 16 8 v01_24
+
+private theorem p01_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 13 0 1 v01_24 = v01_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_16 : Dense.pack (data.drop 16) 1676 13 0 1 0 = v01_16 :=
+  Dense.suffix (start := 16) (count := 8) q01_24 p01_16
+
+private noncomputable def v01_8 : Nat :=
+  sevenBlock! data 1676 13 0 1 8 8 v01_16
+
+private theorem p01_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 13 0 1 v01_16 = v01_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q01_8 : Dense.pack (data.drop 8) 1676 13 0 1 0 = v01_8 :=
+  Dense.suffix (start := 8) (count := 8) q01_16 p01_8
+
+private theorem p01_0 : Dense.pack (data.take 8) 1676 13 0 1 v01_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed01 : Dense.widePack data 1676 13 0 1 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q01_8 p01_0
+
+private noncomputable def v02_88 : Nat :=
+  sevenBlock! data 1676 8 0 2 88 5 0
+
+private theorem q02_88 : Dense.pack (data.drop 88) 1676 8 0 2 0 = v02_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v02_80 : Nat :=
+  sevenBlock! data 1676 8 0 2 80 8 v02_88
+
+private theorem p02_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 8 0 2 v02_88 = v02_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_80 : Dense.pack (data.drop 80) 1676 8 0 2 0 = v02_80 :=
+  Dense.suffix (start := 80) (count := 8) q02_88 p02_80
+
+private noncomputable def v02_72 : Nat :=
+  sevenBlock! data 1676 8 0 2 72 8 v02_80
+
+private theorem p02_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 8 0 2 v02_80 = v02_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_72 : Dense.pack (data.drop 72) 1676 8 0 2 0 = v02_72 :=
+  Dense.suffix (start := 72) (count := 8) q02_80 p02_72
+
+private noncomputable def v02_64 : Nat :=
+  sevenBlock! data 1676 8 0 2 64 8 v02_72
+
+private theorem p02_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 8 0 2 v02_72 = v02_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_64 : Dense.pack (data.drop 64) 1676 8 0 2 0 = v02_64 :=
+  Dense.suffix (start := 64) (count := 8) q02_72 p02_64
+
+private noncomputable def v02_56 : Nat :=
+  sevenBlock! data 1676 8 0 2 56 8 v02_64
+
+private theorem p02_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 8 0 2 v02_64 = v02_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_56 : Dense.pack (data.drop 56) 1676 8 0 2 0 = v02_56 :=
+  Dense.suffix (start := 56) (count := 8) q02_64 p02_56
+
+private noncomputable def v02_48 : Nat :=
+  sevenBlock! data 1676 8 0 2 48 8 v02_56
+
+private theorem p02_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 8 0 2 v02_56 = v02_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_48 : Dense.pack (data.drop 48) 1676 8 0 2 0 = v02_48 :=
+  Dense.suffix (start := 48) (count := 8) q02_56 p02_48
+
+private noncomputable def v02_40 : Nat :=
+  sevenBlock! data 1676 8 0 2 40 8 v02_48
+
+private theorem p02_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 8 0 2 v02_48 = v02_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_40 : Dense.pack (data.drop 40) 1676 8 0 2 0 = v02_40 :=
+  Dense.suffix (start := 40) (count := 8) q02_48 p02_40
+
+private noncomputable def v02_32 : Nat :=
+  sevenBlock! data 1676 8 0 2 32 8 v02_40
+
+private theorem p02_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 8 0 2 v02_40 = v02_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_32 : Dense.pack (data.drop 32) 1676 8 0 2 0 = v02_32 :=
+  Dense.suffix (start := 32) (count := 8) q02_40 p02_32
+
+private noncomputable def v02_24 : Nat :=
+  sevenBlock! data 1676 8 0 2 24 8 v02_32
+
+private theorem p02_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 8 0 2 v02_32 = v02_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_24 : Dense.pack (data.drop 24) 1676 8 0 2 0 = v02_24 :=
+  Dense.suffix (start := 24) (count := 8) q02_32 p02_24
+
+private noncomputable def v02_16 : Nat :=
+  sevenBlock! data 1676 8 0 2 16 8 v02_24
+
+private theorem p02_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 8 0 2 v02_24 = v02_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_16 : Dense.pack (data.drop 16) 1676 8 0 2 0 = v02_16 :=
+  Dense.suffix (start := 16) (count := 8) q02_24 p02_16
+
+private noncomputable def v02_8 : Nat :=
+  sevenBlock! data 1676 8 0 2 8 8 v02_16
+
+private theorem p02_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 8 0 2 v02_16 = v02_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q02_8 : Dense.pack (data.drop 8) 1676 8 0 2 0 = v02_8 :=
+  Dense.suffix (start := 8) (count := 8) q02_16 p02_8
+
+private theorem p02_0 : Dense.pack (data.take 8) 1676 8 0 2 v02_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed02 : Dense.widePack data 1676 8 0 2 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q02_8 p02_0
+
+private noncomputable def v03_88 : Nat :=
+  sevenBlock! data 1676 22 0 3 88 5 0
+
+private theorem q03_88 : Dense.pack (data.drop 88) 1676 22 0 3 0 = v03_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v03_80 : Nat :=
+  sevenBlock! data 1676 22 0 3 80 8 v03_88
+
+private theorem p03_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 22 0 3 v03_88 = v03_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_80 : Dense.pack (data.drop 80) 1676 22 0 3 0 = v03_80 :=
+  Dense.suffix (start := 80) (count := 8) q03_88 p03_80
+
+private noncomputable def v03_72 : Nat :=
+  sevenBlock! data 1676 22 0 3 72 8 v03_80
+
+private theorem p03_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 22 0 3 v03_80 = v03_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_72 : Dense.pack (data.drop 72) 1676 22 0 3 0 = v03_72 :=
+  Dense.suffix (start := 72) (count := 8) q03_80 p03_72
+
+private noncomputable def v03_64 : Nat :=
+  sevenBlock! data 1676 22 0 3 64 8 v03_72
+
+private theorem p03_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 22 0 3 v03_72 = v03_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_64 : Dense.pack (data.drop 64) 1676 22 0 3 0 = v03_64 :=
+  Dense.suffix (start := 64) (count := 8) q03_72 p03_64
+
+private noncomputable def v03_56 : Nat :=
+  sevenBlock! data 1676 22 0 3 56 8 v03_64
+
+private theorem p03_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 22 0 3 v03_64 = v03_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_56 : Dense.pack (data.drop 56) 1676 22 0 3 0 = v03_56 :=
+  Dense.suffix (start := 56) (count := 8) q03_64 p03_56
+
+private noncomputable def v03_48 : Nat :=
+  sevenBlock! data 1676 22 0 3 48 8 v03_56
+
+private theorem p03_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 22 0 3 v03_56 = v03_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_48 : Dense.pack (data.drop 48) 1676 22 0 3 0 = v03_48 :=
+  Dense.suffix (start := 48) (count := 8) q03_56 p03_48
+
+private noncomputable def v03_40 : Nat :=
+  sevenBlock! data 1676 22 0 3 40 8 v03_48
+
+private theorem p03_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 22 0 3 v03_48 = v03_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_40 : Dense.pack (data.drop 40) 1676 22 0 3 0 = v03_40 :=
+  Dense.suffix (start := 40) (count := 8) q03_48 p03_40
+
+private noncomputable def v03_32 : Nat :=
+  sevenBlock! data 1676 22 0 3 32 8 v03_40
+
+private theorem p03_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 22 0 3 v03_40 = v03_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_32 : Dense.pack (data.drop 32) 1676 22 0 3 0 = v03_32 :=
+  Dense.suffix (start := 32) (count := 8) q03_40 p03_32
+
+private noncomputable def v03_24 : Nat :=
+  sevenBlock! data 1676 22 0 3 24 8 v03_32
+
+private theorem p03_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 22 0 3 v03_32 = v03_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_24 : Dense.pack (data.drop 24) 1676 22 0 3 0 = v03_24 :=
+  Dense.suffix (start := 24) (count := 8) q03_32 p03_24
+
+private noncomputable def v03_16 : Nat :=
+  sevenBlock! data 1676 22 0 3 16 8 v03_24
+
+private theorem p03_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 22 0 3 v03_24 = v03_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_16 : Dense.pack (data.drop 16) 1676 22 0 3 0 = v03_16 :=
+  Dense.suffix (start := 16) (count := 8) q03_24 p03_16
+
+private noncomputable def v03_8 : Nat :=
+  sevenBlock! data 1676 22 0 3 8 8 v03_16
+
+private theorem p03_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 22 0 3 v03_16 = v03_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q03_8 : Dense.pack (data.drop 8) 1676 22 0 3 0 = v03_8 :=
+  Dense.suffix (start := 8) (count := 8) q03_16 p03_8
+
+private theorem p03_0 : Dense.pack (data.take 8) 1676 22 0 3 v03_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed03 : Dense.widePack data 1676 22 0 3 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q03_8 p03_0
+
+private noncomputable def v04_88 : Nat :=
+  sevenBlock! data 1676 18 0 4 88 5 0
+
+private theorem q04_88 : Dense.pack (data.drop 88) 1676 18 0 4 0 = v04_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v04_80 : Nat :=
+  sevenBlock! data 1676 18 0 4 80 8 v04_88
+
+private theorem p04_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 18 0 4 v04_88 = v04_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_80 : Dense.pack (data.drop 80) 1676 18 0 4 0 = v04_80 :=
+  Dense.suffix (start := 80) (count := 8) q04_88 p04_80
+
+private noncomputable def v04_72 : Nat :=
+  sevenBlock! data 1676 18 0 4 72 8 v04_80
+
+private theorem p04_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 18 0 4 v04_80 = v04_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_72 : Dense.pack (data.drop 72) 1676 18 0 4 0 = v04_72 :=
+  Dense.suffix (start := 72) (count := 8) q04_80 p04_72
+
+private noncomputable def v04_64 : Nat :=
+  sevenBlock! data 1676 18 0 4 64 8 v04_72
+
+private theorem p04_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 18 0 4 v04_72 = v04_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_64 : Dense.pack (data.drop 64) 1676 18 0 4 0 = v04_64 :=
+  Dense.suffix (start := 64) (count := 8) q04_72 p04_64
+
+private noncomputable def v04_56 : Nat :=
+  sevenBlock! data 1676 18 0 4 56 8 v04_64
+
+private theorem p04_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 18 0 4 v04_64 = v04_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_56 : Dense.pack (data.drop 56) 1676 18 0 4 0 = v04_56 :=
+  Dense.suffix (start := 56) (count := 8) q04_64 p04_56
+
+private noncomputable def v04_48 : Nat :=
+  sevenBlock! data 1676 18 0 4 48 8 v04_56
+
+private theorem p04_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 18 0 4 v04_56 = v04_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_48 : Dense.pack (data.drop 48) 1676 18 0 4 0 = v04_48 :=
+  Dense.suffix (start := 48) (count := 8) q04_56 p04_48
+
+private noncomputable def v04_40 : Nat :=
+  sevenBlock! data 1676 18 0 4 40 8 v04_48
+
+private theorem p04_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 18 0 4 v04_48 = v04_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_40 : Dense.pack (data.drop 40) 1676 18 0 4 0 = v04_40 :=
+  Dense.suffix (start := 40) (count := 8) q04_48 p04_40
+
+private noncomputable def v04_32 : Nat :=
+  sevenBlock! data 1676 18 0 4 32 8 v04_40
+
+private theorem p04_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 18 0 4 v04_40 = v04_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_32 : Dense.pack (data.drop 32) 1676 18 0 4 0 = v04_32 :=
+  Dense.suffix (start := 32) (count := 8) q04_40 p04_32
+
+private noncomputable def v04_24 : Nat :=
+  sevenBlock! data 1676 18 0 4 24 8 v04_32
+
+private theorem p04_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 18 0 4 v04_32 = v04_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_24 : Dense.pack (data.drop 24) 1676 18 0 4 0 = v04_24 :=
+  Dense.suffix (start := 24) (count := 8) q04_32 p04_24
+
+private noncomputable def v04_16 : Nat :=
+  sevenBlock! data 1676 18 0 4 16 8 v04_24
+
+private theorem p04_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 18 0 4 v04_24 = v04_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_16 : Dense.pack (data.drop 16) 1676 18 0 4 0 = v04_16 :=
+  Dense.suffix (start := 16) (count := 8) q04_24 p04_16
+
+private noncomputable def v04_8 : Nat :=
+  sevenBlock! data 1676 18 0 4 8 8 v04_16
+
+private theorem p04_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 18 0 4 v04_16 = v04_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q04_8 : Dense.pack (data.drop 8) 1676 18 0 4 0 = v04_8 :=
+  Dense.suffix (start := 8) (count := 8) q04_16 p04_8
+
+private theorem p04_0 : Dense.pack (data.take 8) 1676 18 0 4 v04_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed04 : Dense.widePack data 1676 18 0 4 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q04_8 p04_0
+
+private noncomputable def v05_88 : Nat :=
+  sevenBlock! data 1676 7 0 5 88 5 0
+
+private theorem q05_88 : Dense.pack (data.drop 88) 1676 7 0 5 0 = v05_88 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private noncomputable def v05_80 : Nat :=
+  sevenBlock! data 1676 7 0 5 80 8 v05_88
+
+private theorem p05_80 :
+    Dense.pack ((data.drop 80).take 8) 1676 7 0 5 v05_88 = v05_80 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_80 : Dense.pack (data.drop 80) 1676 7 0 5 0 = v05_80 :=
+  Dense.suffix (start := 80) (count := 8) q05_88 p05_80
+
+private noncomputable def v05_72 : Nat :=
+  sevenBlock! data 1676 7 0 5 72 8 v05_80
+
+private theorem p05_72 :
+    Dense.pack ((data.drop 72).take 8) 1676 7 0 5 v05_80 = v05_72 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_72 : Dense.pack (data.drop 72) 1676 7 0 5 0 = v05_72 :=
+  Dense.suffix (start := 72) (count := 8) q05_80 p05_72
+
+private noncomputable def v05_64 : Nat :=
+  sevenBlock! data 1676 7 0 5 64 8 v05_72
+
+private theorem p05_64 :
+    Dense.pack ((data.drop 64).take 8) 1676 7 0 5 v05_72 = v05_64 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_64 : Dense.pack (data.drop 64) 1676 7 0 5 0 = v05_64 :=
+  Dense.suffix (start := 64) (count := 8) q05_72 p05_64
+
+private noncomputable def v05_56 : Nat :=
+  sevenBlock! data 1676 7 0 5 56 8 v05_64
+
+private theorem p05_56 :
+    Dense.pack ((data.drop 56).take 8) 1676 7 0 5 v05_64 = v05_56 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_56 : Dense.pack (data.drop 56) 1676 7 0 5 0 = v05_56 :=
+  Dense.suffix (start := 56) (count := 8) q05_64 p05_56
+
+private noncomputable def v05_48 : Nat :=
+  sevenBlock! data 1676 7 0 5 48 8 v05_56
+
+private theorem p05_48 :
+    Dense.pack ((data.drop 48).take 8) 1676 7 0 5 v05_56 = v05_48 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_48 : Dense.pack (data.drop 48) 1676 7 0 5 0 = v05_48 :=
+  Dense.suffix (start := 48) (count := 8) q05_56 p05_48
+
+private noncomputable def v05_40 : Nat :=
+  sevenBlock! data 1676 7 0 5 40 8 v05_48
+
+private theorem p05_40 :
+    Dense.pack ((data.drop 40).take 8) 1676 7 0 5 v05_48 = v05_40 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_40 : Dense.pack (data.drop 40) 1676 7 0 5 0 = v05_40 :=
+  Dense.suffix (start := 40) (count := 8) q05_48 p05_40
+
+private noncomputable def v05_32 : Nat :=
+  sevenBlock! data 1676 7 0 5 32 8 v05_40
+
+private theorem p05_32 :
+    Dense.pack ((data.drop 32).take 8) 1676 7 0 5 v05_40 = v05_32 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_32 : Dense.pack (data.drop 32) 1676 7 0 5 0 = v05_32 :=
+  Dense.suffix (start := 32) (count := 8) q05_40 p05_32
+
+private noncomputable def v05_24 : Nat :=
+  sevenBlock! data 1676 7 0 5 24 8 v05_32
+
+private theorem p05_24 :
+    Dense.pack ((data.drop 24).take 8) 1676 7 0 5 v05_32 = v05_24 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_24 : Dense.pack (data.drop 24) 1676 7 0 5 0 = v05_24 :=
+  Dense.suffix (start := 24) (count := 8) q05_32 p05_24
+
+private noncomputable def v05_16 : Nat :=
+  sevenBlock! data 1676 7 0 5 16 8 v05_24
+
+private theorem p05_16 :
+    Dense.pack ((data.drop 16).take 8) 1676 7 0 5 v05_24 = v05_16 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_16 : Dense.pack (data.drop 16) 1676 7 0 5 0 = v05_16 :=
+  Dense.suffix (start := 16) (count := 8) q05_24 p05_16
+
+private noncomputable def v05_8 : Nat :=
+  sevenBlock! data 1676 7 0 5 8 8 v05_16
+
+private theorem p05_8 :
+    Dense.pack ((data.drop 8).take 8) 1676 7 0 5 v05_16 = v05_8 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+private theorem q05_8 : Dense.pack (data.drop 8) 1676 7 0 5 0 = v05_8 :=
+  Dense.suffix (start := 8) (count := 8) q05_16 p05_8
+
+private theorem p05_0 : Dense.pack (data.take 8) 1676 7 0 5 v05_8 = 0 := by
+  rw [← Dense.widePack_eq]
+  decide +kernel
+
+theorem packed05 : Dense.widePack data 1676 7 0 5 0 = 0 := by
+  rw [Dense.widePack_eq]
+  exact Dense.first (count := 8) q05_8 p05_0
+
+end Erdos699.Peaks.Eight.SixLeft.P92

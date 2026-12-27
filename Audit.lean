@@ -78,6 +78,63 @@ example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
 example : Erdos699.Peaks.Eight.surviving.length = 139 :=
   Erdos699.Peaks.Eight.surviving_length
 
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    Erdos699.Peaks.Nine.Quad.pack (Erdos699.eightPosition n) ∈ Erdos699.Peaks.Eight.focused :=
+  fun _ _ hij hj hbad => (Erdos699.eight_restrictions hij hj hbad).focused_order
+
+example : Erdos699.Peaks.Eight.focused.length = 100 :=
+  Erdos699.Peaks.Eight.focused_length
+
+#print axioms Erdos699.Peaks.Eight.OnlyFour.impossible
+#print axioms Erdos699.Peaks.Eight.OddSeven.impossible
+#print axioms Erdos699.Peaks.Eight.OddThree.impossible
+#print axioms Erdos699.Peaks.Eight.EndSix.impossible
+#print axioms Erdos699.Peaks.Eight.WideFour.impossible
+#print axioms Erdos699.Peaks.Eight.FlatThree.impossible
+#print axioms Erdos699.Peaks.Eight.FlatSeven.impossible
+#print axioms Erdos699.Peaks.Eight.VarSeven.impossible
+#print axioms Erdos699.Peaks.Eight.VarThree.impossible
+#print axioms Erdos699.Peaks.Eight.TrimSeven.impossible
+#print axioms Erdos699.Peaks.Eight.Joint35.impossible
+#print axioms Erdos699.Peaks.Eight.SixRight.impossible
+#print axioms Erdos699.Peaks.Eight.SixLeft.impossible
+#print axioms Erdos699.Peaks.Eight.Product00121102.impossible
+#print axioms Erdos699.Peaks.Eight.Product0121.impossible
+#print axioms Erdos699.Peaks.Eight.Product01221022.impossible
+#print axioms Erdos699.Peaks.Eight.Product1020.impossible
+#print axioms Erdos699.Peaks.Eight.Product2101.impossible
+#print axioms Erdos699.Peaks.Eight.Product0102.impossible
+#print axioms Erdos699.Peaks.Eight.Product0201.impossible
+#print axioms Erdos699.Peaks.Eight.Product2010.impossible
+#print axioms Erdos699.Peaks.Eight.Product1012.impossible
+#print axioms Erdos699.Peaks.Eight.Product02111200.impossible
+#print axioms Erdos699.Peaks.Eight.Product20112100.impossible
+#print axioms Erdos699.Peaks.Eight.Product0221.impossible
+#print axioms Erdos699.Peaks.Eight.Product1210.impossible
+#print axioms Erdos699.Peaks.Eight.no_1034
+#print axioms Erdos699.Peaks.Eight.no_3150
+#print axioms Erdos699.Peaks.Eight.no_1430
+#print axioms Erdos699.Peaks.Eight.no_1403
+#print axioms Erdos699.Peaks.Eight.no_1304
+#print axioms Erdos699.Peaks.Eight.no_1043
+#print axioms Erdos699.Peaks.Eight.focused_cover
+#print axioms Erdos699.Peaks.Eight.focused_length
+#print axioms Erdos699.Peaks.Eight.withoutTwo_length
+#print axioms Erdos699.Peaks.Eight.repeated_length
+#print axioms Erdos699.Peaks.Eight.withoutTwo_slots
+#print axioms Erdos699.Peaks.Eight.two_or_four
+#print axioms Erdos699.Peaks.Eight.near_peak
+#print axioms Erdos699.Peaks.Eight.near_residue
+#print axioms Erdos699.Peaks.Eight.residues_mem
+#print axioms Erdos699.Peaks.Eight.congruent_of_residues
+#print axioms Erdos699.Peaks.Eight.rows_in_block
+#print axioms Erdos699.Peaks.Eight.growth_sum
+#print axioms Erdos699.Peaks.Eight.same_growth
+#print axioms Erdos699.Peaks.Eight.same_growth_sharp
+#print axioms Erdos699.Peaks.Eight.rows_in_growth
+#print axioms Erdos699.Peaks.Eight.count_of_power_gap
+#print axioms Erdos699.Peaks.Eight.count_exceptional_rows
 #print axioms Erdos699.Peaks.Eight.FourthB.impossible
 #print axioms Erdos699.Peaks.Eight.Later.impossible
 #print axioms Erdos699.Peaks.Eight.Split25.impossible
@@ -304,6 +361,47 @@ example :
 #print axioms Erdos699.reduction_le_eight
 #print axioms Erdos699.small_prime_square_of_failure
 #print axioms Erdos699.of_no_small_square
+
+#print axioms Erdos699.Peaks.Eight.Abs.interpolate
+#print axioms Erdos699.Peaks.Eight.Abs.force_zero
+#print axioms Erdos699.Peaks.Eight.wronskian_impossible
+#print axioms Erdos699.Peaks.Eight.abs_gap
+#print axioms Erdos699.Peaks.Eight.chains_small
+#print axioms Erdos699.Peaks.Eight.overlap_of_profile
+#print axioms Erdos699.Peaks.Eight.absolute_count
+#print axioms Erdos699.eight_exceptional_finite
+#print axioms Erdos699.eight_eventually
+
+example {s : Finset ℕ}
+    (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    s.card ≤ 1175149600 := by
+  have h := Erdos699.Peaks.Eight.absolute_count hbad
+  rw [Erdos699.Peaks.Eight.focused_length] at h
+  exact h
+
+example : ∃ N : ℕ, ∀ n ≥ N, ∀ j : ℕ, 8 < j → j ≤ n/2 →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j) :=
+  Erdos699.eight_eventually
+
+#print axioms Erdos699.eight_of_avoiding_two_four
+
+example {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1500000)
+    (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)
+    (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    s.card ≤ 100 := by
+  rw [← Erdos699.Peaks.Eight.focused_length]
+  exact Erdos699.Peaks.Eight.rows_in_block hk hk' hbox hbad
+
+set_option exponentiation.threshold 1000000000 in
+example {s : Finset ℕ} (t : ℕ)
+    (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    s.card ≤ t * 200 := by
+  have h := Erdos699.Peaks.Eight.count_exceptional_rows t hbad
+  rw [Erdos699.Peaks.Eight.focused_length] at h
+  exact h
 
 run_cmd do
   let env ← getEnv
