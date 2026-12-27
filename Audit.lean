@@ -442,6 +442,47 @@ example {s : Finset ℕ} (t : ℕ)
 #print axioms Erdos699.coprime_ge_seven
 #print axioms Erdos699.prime_power_ge_seven
 #print axioms Erdos699.prime_power_count_ge_seven
+#print axioms Erdos699.Peaks.Eight.collision_middle_prime
+#print axioms Erdos699.Peaks.Eight.collision_middle_gcd
+#print axioms Erdos699.Peaks.Eight.collision_middle_opposite
+#print axioms Erdos699.Peaks.Eight.collision_middle_gcd_square
+#print axioms Erdos699.Peaks.Eight.repeated_shift_power
+#print axioms Erdos699.Peaks.Eight.repeated_outside_power
+#print axioms Erdos699.Peaks.Eight.near_power_bound
+#print axioms Erdos699.Peaks.Eight.offset_pattern
+#print axioms Erdos699.Peaks.Eight.interval_prime
+#print axioms Erdos699.Peaks.Eight.interval_support
+#print axioms Erdos699.Peaks.Eight.eight_large_primes
+#print axioms Erdos699.Peaks.Eight.endpoint_shift_prime
+#print axioms Erdos699.Peaks.Eight.endpoint_shift_power
+#print axioms Erdos699.Peaks.Eight.endpoint_outside_power
+#print axioms Erdos699.Peaks.Eight.endpoint_other_prime
+#print axioms Erdos699.Peaks.Eight.reduced_pair_primes
+#print axioms Erdos699.Peaks.Eight.endpoint_two_primes
+#print axioms Erdos699.smooth_interval_ge_seven
+#print axioms Erdos699.few_large_primes_ge_seven
+#print axioms Erdos699.sparse_endpoint_ge_seven
+#print axioms Erdos699.prime_power_endpoint_ge_seven
+
+example {n i j t : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (ht : t < 8) (hs : ∀ p : ℕ, p.Prime → p ∣ n-t → p < 8) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.smooth_interval_ge_seven hi hij hj ht hs
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hc : ((n.choose 8).primeFactors.filter fun p => 8 ≤ p).card < 8) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.few_large_primes_ge_seven hi hij hj hc
+
+example {n i j x : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2) (hx : x = j ∨ x = n-j)
+    (hs : (x.primeFactors.filter fun p => 8 ≤ p).card ≤ 1) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.sparse_endpoint_ge_seven hi hij hj hx hs
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hh : IsPrimePow j ∨ IsPrimePow (n-j)) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.prime_power_endpoint_ge_seven hi hij hj hh
 
 example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
     (hs : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd n j → p < 8) :
