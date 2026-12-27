@@ -430,6 +430,32 @@ example {s : Finset ℕ} (t : ℕ)
 #print axioms Erdos699.Peaks.Eight.high_digits_power
 #print axioms Erdos699.Peaks.Eight.rowClasses_check
 #print axioms Erdos699.Peaks.Eight.class_of_failure
+#print axioms Erdos699.Peaks.Eight.row_wheel
+#print axioms Erdos699.Peaks.Eight.row_smooth_form
+#print axioms Erdos699.Peaks.Eight.row_lte_bound
+#print axioms Erdos699.Peaks.Eight.shared_large_prime
+#print axioms Erdos699.Peaks.Eight.row_shift_primes
+#print axioms Erdos699.Peaks.Eight.off_row_primes
+#print axioms Erdos699.Peaks.Eight.neither_prime_power
+#print axioms Erdos699.Peaks.Eight.prime_power_placement
+#print axioms Erdos699.smooth_gcd_ge_seven
+#print axioms Erdos699.coprime_ge_seven
+#print axioms Erdos699.prime_power_ge_seven
+#print axioms Erdos699.prime_power_count_ge_seven
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hs : ∀ p : ℕ, p.Prime → p ∣ Nat.gcd n j → p < 8) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.smooth_gcd_ge_seven hi hij hj hs
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (h7 : 7 ∣ n) (hh : IsPrimePow j ∨ IsPrimePow (n-j)) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.prime_power_ge_seven hi hij hj h7 hh
+
+example : Erdos699.Peaks.Eight.primePowerPlacements.length = 56 :=
+  Erdos699.Peaks.Eight.primePowerPlacements_length
+
 #print axioms Erdos699.outside_row_classes_ge_seven
 
 example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)

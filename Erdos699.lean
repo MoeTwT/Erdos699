@@ -4,6 +4,7 @@ public import Erdos699.CubicColumnGap
 public import Erdos699.CubicEdgeFourteen
 public import Erdos699.Density
 public import Erdos699.Eighth
+public import Erdos699.EightRowFactors
 public import Erdos699.EightUniform
 public import Erdos699.IndexBound
 public import Erdos699.NineLargeHeight
