@@ -5,9 +5,12 @@ public import Erdos699.CubicEdgeFourteen
 public import Erdos699.Density
 public import Erdos699.Eighth
 public import Erdos699.EightEndpointFactors
+public import Erdos699.EightFourPrimes
 public import Erdos699.EightMidGcd
+public import Erdos699.EightPredecessor
 public import Erdos699.EightPrimeIndexMass
 public import Erdos699.EightRowFactors
+public import Erdos699.EightSignedPeaks
 public import Erdos699.EightUniform
 public import Erdos699.IndexBound
 public import Erdos699.NineLargeHeight

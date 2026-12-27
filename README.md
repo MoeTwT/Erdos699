@@ -24,6 +24,8 @@
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
 * $n,n-1,\ldots,n-7$ 中至少一个数的所有素因子都小于 8，或 $\binom n8$ [含有的不同大素因子少于八个](Erdos699/EightIntervalFactors.lean)。这里大素因子指至少为 11 的素因子。
 
+在唯一有位置重合的 2110 情形下，还证明了 [$j(n-j)$ 必须含有至少四个不同的大素因子](Erdos699/EightFourPrimes.lean)，且 $j,n-j$ 中至少一个含有三个。另有一条关于 $n-2,n-1,n$ 的[加权乘积下界](Erdos699/EightSignedPeaks.lean)。这些条件尚未排除整个 2110 情形。
+
 对任意 $0\le a\le b$、$b>0$，若 $b\le n^{0.133980}$ 且 $|bj-an|\le n^{0.633980}$，则[有理近似定理](Erdos699/EightKrawtchoukDen.lean)给出第八列所需的公共素因子。另有[适用于更大分母的区域](Erdos699/EightTwistDen.lean)，允许 $b$ 和 $|bj-an|$ 同时达到 $n^{0.230210}$。[高位数位限制](Erdos699/EightHighDigits.lean)对每个整除 $\binom n8$ 的素数 $p\ge 8$ 及每个不超过 $n$ 的幂 $p^e$，同时限制 $n$ 除以该幂的商与余数。结合第七列和第九列以上的证明，可取[同一个行号门槛](Erdos699/EightUniform.lean)覆盖全部 $i\ge 7$，但门槛的数值尚不明确。
 
 ## 剩余范围

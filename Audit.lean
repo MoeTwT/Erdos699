@@ -463,6 +463,19 @@ example {s : Finset ℕ} (t : ℕ)
 #print axioms Erdos699.few_large_primes_ge_seven
 #print axioms Erdos699.sparse_endpoint_ge_seven
 #print axioms Erdos699.prime_power_endpoint_ge_seven
+#print axioms Erdos699.Peaks.Eight.predecessor_shift_power
+#print axioms Erdos699.Peaks.Eight.repeated_far_mass
+#print axioms Erdos699.Peaks.Eight.repeated_far_prime
+#print axioms Erdos699.Peaks.Eight.repeated_four_primes
+#print axioms Erdos699.Peaks.Eight.signed_peaks
+#print axioms Erdos699.Peaks.Eight.repeated_signed_peaks
+#print axioms Erdos699.few_product_primes_ge_seven
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hr : Erdos699.Peaks.Eight.hasCollision (Erdos699.Peaks.Eight.residues n 3))
+    (hs : ((j*(n-j)).primeFactors.filter fun p => 8 ≤ p).card ≤ 3) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.few_product_primes_ge_seven hi hij hj hr (.inl hs)
 
 example {n i j t : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
     (ht : t < 8) (hs : ∀ p : ℕ, p.Prime → p ∣ n-t → p < 8) :
