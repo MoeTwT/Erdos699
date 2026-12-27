@@ -437,6 +437,51 @@ example : Erdos699.CyclicEight.rowClasses76.length = 76 ∧
   ⟨Erdos699.CyclicEight.rowClasses76_check.1, Erdos699.CyclicEight.rowClasses76_check.2.2.1,
     Erdos699.CyclicEight.rowClasses76_check.2.2.2.1⟩
 
+-- The two new projections, the rank estimate and the resulting residue table.
+#print axioms Erdos699.Peaks.Eight.Ord6210.P142.witness
+#print axioms Erdos699.Peaks.Eight.Ord7021.P127.witness
+#print axioms Erdos699.Peaks.Eight.FourPoint.EqualFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.price_lower_sharp
+#print axioms Erdos699.CyclicEight.order6210
+#print axioms Erdos699.CyclicEight.progression6210
+#print axioms Erdos699.CyclicEight.order7021
+#print axioms Erdos699.CyclicEight.progression7021
+#print axioms Erdos699.CyclicEight.cover74
+#print axioms Erdos699.CyclicEight.no_last_position
+#print axioms Erdos699.CyclicEight.last_position_ge_seven
+#print axioms Erdos699.CyclicEight.outside_row_classes74_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block74_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count74_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨6,2,1,0⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order6210
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 6545126 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression6210
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨7,0,2,1⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order7021
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 5516127 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression7021
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    n % 8 = 7 ∨ n % 9 = 7 ∨ n % 25 = 7 ∨ n % 49 = 7 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.last_position_ge_seven
+
+example : Erdos699.CyclicEight.rowClasses74.length = 74 ∧
+    6545126 ∉ Erdos699.CyclicEight.rowClasses74 ∧
+    5516127 ∉ Erdos699.CyclicEight.rowClasses74 :=
+  ⟨Erdos699.CyclicEight.rowClasses74_check.1, Erdos699.CyclicEight.rowClasses74_check.2.2.1,
+    Erdos699.CyclicEight.rowClasses74_check.2.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
