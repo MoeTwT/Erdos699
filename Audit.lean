@@ -525,6 +525,40 @@ example : Erdos699.CyclicEight.rowClasses73.length = 73 ∧
     927129 ∉ Erdos699.CyclicEight.rowClasses73 :=
   ⟨Erdos699.CyclicEight.rowClasses73_check.1, Erdos699.CyclicEight.rowClasses73_check.2.2.1⟩
 
+-- Exclude 0431 for every row and check the resulting count.
+#print axioms Erdos699.Peaks.Eight.FourPoint.P23fFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.P23eFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.P27dFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.pair_bounds
+#print axioms Erdos699.Peaks.Eight.Hk.pole_prices
+#print axioms Erdos699.CyclicEight.RowCover.at_level
+#print axioms Erdos699.CyclicEight.RowCover.filtered_count
+#print axioms Erdos699.CyclicEight.missesTwo_iff
+#print axioms Erdos699.Peaks.Eight.Ord0431.P178.witness
+#print axioms Erdos699.Peaks.Eight.Ord0431.upper_at
+#print axioms Erdos699.CyclicEight.order0431
+#print axioms Erdos699.CyclicEight.progression0431
+#print axioms Erdos699.CyclicEight.cover72
+#print axioms Erdos699.CyclicEight.placements72_nodup
+#print axioms Erdos699.CyclicEight.outside_row_classes72_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block72_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count72_ge_seven
+#print axioms Erdos699.CyclicEight.no_cube_rows72_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨0,4,3,1⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order0431
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 3872128 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression0431
+
+example : Erdos699.CyclicEight.placements72.length = 72 ∧
+    Erdos699.CyclicEight.placements72.Nodup ∧ 3872128 ∉ Erdos699.CyclicEight.rowClasses72 :=
+  ⟨Erdos699.CyclicEight.placements72_length, Erdos699.CyclicEight.placements72_nodup,
+    Erdos699.CyclicEight.rowClasses72_check.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
