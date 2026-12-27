@@ -3,7 +3,7 @@ module
 public import Erdos699.EightAdaptiveInterp
 public import Erdos699.EightAdaptiveHeight
 public import Erdos699.EightAdaptiveBudget
-public import Erdos699.EightOverlapWeak2061
+public import Erdos699.EightSix2061Overlap
 public import Erdos699.EightMixedCount
 
 /-!
@@ -80,11 +80,11 @@ private theorem product_dvd {n m Z : ℕ} {K : ℕ → ℕ} (hd : ∀ p ∈ indi
 
 private theorem force_zero {n m r i : ℕ} {K : ℕ → ℕ} {A B D : ℤ[X]} (hn : 0 < n) (hlm : n^(r-(r/510+3)) ≤ m)
     (hl : let L := low 9 1000000 n; let M := low 9 1000000 m; let h := r-(r/510+3)
-          2354000*h ≤ min (K 2*L 2) (h*M 2) + min (K 3*L 3) (h*M 3) +
+          2380000*h ≤ min (K 2*L 2) (h*M 2) + min (K 3*L 3) (h*M 3) +
             min (K 5*L 5) (h*M 5) + min (K 7*L 7) (h*M 7))
     (hv : ∀ p ∈ indices 8, ∃ s t : ℕ, s ≤ n ∧ t ≤ m ∧ top n 9 p ∣ n-s ∧ top m 9 p ∣ m-t ∧
       ∀ j < K p + (r/510+2), jet (form A B D t) s j = 0)
-    (hi : i < (r/510+3)) (hu : (jet (form A B D m) n i).natAbs^1000000 < n^(2354000*(r-(r/510+3)))) :
+    (hi : i < (r/510+3)) (hu : (jet (form A B D m) n i).natAbs^1000000 < n^(2380000*(r-(r/510+3)))) :
     jet (form A B D m) n i = 0 := by
   by_contra hne
   have hd (p : ℕ) (hp : p ∈ indices 8) : factor n m K p ∣ (jet (form A B D m) n i).natAbs := by
@@ -104,11 +104,11 @@ theorem gap2061 {n m j k r : ℕ}
     (hik : 8 < k) (hk : k ≤ m/2)
     (hbad' : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (m.choose 8) (m.choose k))
     (hrn : residues n 3 = ⟨2,0,6,1⟩) (hrm : residues m 3 = ⟨2,0,6,1⟩)
-    (hr : 303 ≤ r) (hlm : n^(r-(3+min 1 (r/510))) ≤ m) (hum : m < n^(r-(2+min 1 (r/510)))) : False := by
+    (hr : 119 ≤ r) (hlm : n^(r-(3+min 1 (r/510))) ≤ m) (hum : m < n^(r-(2+min 1 (r/510)))) : False := by
   have hx := Residual.ranges_of_order hij hj hbad (Or.inl hrn)
   have hy := Residual.ranges_of_order hik hk hbad' (Or.inl hrm)
-  have ho := CommonPeaks.overlap2061_weak hij hj hbad hrn hik hk hbad' hrm
-  obtain ⟨K,hK,hl⟩ := budget hx hy ho (h:=r-(r/510+3))
+  have ho := Six2061.overlap hij hj hbad hrn hik hk hbad' hrm
+  obtain ⟨K,hK,hl⟩ := budgetFive hx hy ho (h:=r-(r/510+3))
   have hp : ∀ a, primeFor a ∈ indices 8 := by decide +kernel
   let s := fun a => n % (primeFor a)^3
   let t := fun a => m % (primeFor a)^3
@@ -124,7 +124,7 @@ theorem gap2061 {n m j k r : ℕ}
   have hlower : n^(r-(r/510+3)) ≤ m :=
     (Nat.pow_le_pow_right (Nat.zero_lt_of_lt hn1) (by omega : r-(r/510+3) ≤ r-(3+min 1 (r/510)))).trans hlm
   refine force_zero (r:=r) (K:=K) (Nat.zero_lt_of_lt hn1) hlower hl ?_ hi
-    (Adaptive.height hn hn1 hr hum hA hB hD ha hb hd i)
+    (Adaptive.height_five hn hn1 hr hum hA hB hD ha hb hd i)
   intro p hp'
   obtain ⟨a,ha'⟩ : ∃ a : Fin 4, primeFor a = p := by
     rcases four_cases hp' with rfl|rfl|rfl|rfl <;> decide +kernel
@@ -132,10 +132,10 @@ theorem gap2061 {n m j k r : ℕ}
     (abs_position hij hj hbad hp').2, (abs_position hik hk hbad' hp').2, ?_⟩
   simpa only [s,t,ha'] using hz a
 
-private theorem chain_large {s : Finset ℕ} {P Q k : ℕ} (hq : 0 < Q) (hspan : 300*Q^k ≤ P^k)
+private theorem chain_large {s : Finset ℕ} {P Q k : ℕ} (hq : 0 < Q) (hspan : 116*Q^k ≤ P^k)
     (hs : k < s.card) (hp : ∀ n ∈ s, 1 < n)
     (hg : ∀ n ∈ s, ∀ m ∈ s, n < m → n^P ≤ m^Q) :
-    ∃ n ∈ s, ∃ m ∈ s, n^300 ≤ m := by
+    ∃ n ∈ s, ∃ m ∈ s, n^116 ≤ m := by
   let f := s.orderEmbOfFin rfl
   let z : Fin s.card := ⟨0,by omega⟩
   have hf (i : Fin s.card) : f i ∈ s := s.orderEmbOfFin_mem rfl i
@@ -154,10 +154,10 @@ private theorem chain_large {s : Finset ℕ} {P Q k : ℕ} (hq : 0 < Q) (hspan :
   rw [← pow_mul]
   exact (Nat.pow_le_pow_right (Nat.zero_lt_of_lt (hp _ (hf z))) hspan).trans (h k hs)
 
-theorem count2061 {s : Finset ℕ} (hr : ∀ n ∈ s, residues n 3 = ⟨2,0,6,1⟩)
+theorem count2061_five {s : Finset ℕ} (hr : ∀ n ∈ s, residues n 3 = ⟨2,0,6,1⟩)
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ 6 := by
+    s.card ≤ 5 := by
   have hg (n : ℕ) (hn : n ∈ s) (m : ℕ) (hm : m ∈ s) (hlt : n < m) : n^259 ≤ m^100 := by
     obtain ⟨j,hij,hj,h₁⟩ := hbad n hn
     obtain ⟨k,hik,hk,h₂⟩ := hbad m hm
@@ -168,7 +168,7 @@ theorem count2061 {s : Finset ℕ} (hr : ∀ n ∈ s, residues n 3 = ⟨2,0,6,1�
     omega
   by_contra! hs
   obtain ⟨n,hn,m,hm,h⟩ := chain_large (by decide : 0 < 100)
-    (by decide : 300*100^6 ≤ 259^6) hs hp hg
+    (by decide : 116*100^5 ≤ 259^5) hs hp hg
   obtain ⟨j,hij,hj,h₁⟩ := hbad n hn
   obtain ⟨j',hij',hj',h₂⟩ := hbad m hm
   have hb := hp n hn
@@ -180,5 +180,11 @@ theorem count2061 {s : Finset ℕ} (hr : ∀ n ∈ s, residues n 3 = ⟨2,0,6,1�
     exact Nat.pow_log_le_self _ (Nat.ne_of_gt (Nat.zero_lt_of_lt (hp _ hm)))
   · rw [show r-(2+min 1 (r/510)) = Nat.log n m + 1 by unfold r; omega]
     exact Nat.lt_pow_succ_log_self hb m
+
+theorem count2061 {s : Finset ℕ} (hr : ∀ n ∈ s, residues n 3 = ⟨2,0,6,1⟩)
+    (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    s.card ≤ 6 :=
+  (count2061_five hr hbad).trans (by decide)
 
 end Erdos699.Peaks.Eight.Adaptive

@@ -4,7 +4,7 @@ public import Erdos699.EightAdaptiveGap
 public import Erdos699.EightOrder2071
 
 /-!
-# Six possible exceptional rows across the two progressions
+# Five possible exceptional rows across the two progressions
 
 On the progression corresponding to 2071 there are no exceptions.
 On the other progression, every exceptional pair with first index at
@@ -16,12 +16,12 @@ indices to depend on the row.
 namespace Erdos699.CyclicEight
 open Erdos699.Peaks.Eight Erdos699.Peaks.Nine
 
-theorem six_rows_ge_seven {s : Finset ℕ}
+theorem five_rows_ge_seven {s : Finset ℕ}
     (hr : ∀ n ∈ s, n % 9261000 = 7729506 ∨ n % 9261000 = 468882)
     (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
-    s.card ≤ 6 := by
-  apply Adaptive.count2061
+    s.card ≤ 5 := by
+  apply Adaptive.count2061_five
   · intro n hn
     rcases hr n hn with he|he
     · unfold residues
@@ -36,5 +36,12 @@ theorem six_rows_ge_seven {s : Finset ℕ}
     obtain ⟨i,j,hi,hij,hj,h⟩ := hbad n hn
     obtain rfl := failure_ge_seven hi hij hj h
     exact ⟨j,hij,hj,h⟩
+
+theorem six_rows_ge_seven {s : Finset ℕ}
+    (hr : ∀ n ∈ s, n % 9261000 = 7729506 ∨ n % 9261000 = 468882)
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 6 :=
+  (five_rows_ge_seven hr hbad).trans (by decide)
 
 end Erdos699.CyclicEight

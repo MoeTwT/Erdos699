@@ -726,26 +726,33 @@ $$
 
 ### 给四个素数分配不同的插值条件
 
-[2061 的任意两行](../Erdos699/EightOverlapWeak2061.lean)满足
+对任意一个 2061 反例行，令 $a,b,c,d$ 为对应素数 $2,3,5,7$ 的整数下指数。用 [74 次](../Erdos699/EightSix2061Lower74.lean)和 [132 次](../Erdos699/EightSix2061Lower132.lean)两组插值多项式得到
 $$
-O=\sum_{p=2,3,5,7}\min(x_p,y_p)\ge2266000.
+71a+91b+34c+83d \ge 200999669,\qquad
+111a+121b+52c+106d \ge 276999524.
+$$
+第二个下界结合下文的四条附加限制与已有估计，给出 $a+b+c\ge1630000$、$a+c\ge792000$、$a+b\ge1272000$。将这些下界与互补坐标上的下界相加，可将[先前的重叠下界](../Erdos699/EightOverlapWeak2061.lean)从 $2266000$ 提高到 $2302000$。
+
+[2061 的任意两行](../Erdos699/EightSix2061Overlap.lean)满足
+$$
+O=\sum_{p=2,3,5,7}\min(x_p,y_p)\ge2302000.
 $$
 这里 $x_p,y_p$ 是两行对应的整数下指数，单位为百万分之一。每个分量在 $271845$ 和 $1000000$ 之间，两组分量的和各自至少为 $2590000$。固定同样的插值阶数时，$O$ 未必足够。以下改为只限制四个阶数的总和。
 
-令 $r\ge303$，$e=\lfloor r/510\rfloor+2$，$h=r-e-1$。从 $x_p>y_p$ 的位置取出 $h(x_p-y_p)$ 单位权重。在 $y_p>x_p$ 的位置分别加入 $J_p$ 单位，每处最多加入 $h(y_p-x_p)$。令 $\sum J_p$ 等于可取出的总量和可加入的总量中较小的一个。用 $u_+=\max(u,0)$，取
+令 $r\ge119$，$e=\lfloor r/510\rfloor+2$，$h=r-e-1$。从 $x_p>y_p$ 的位置取出 $h(x_p-y_p)$ 单位权重。在 $y_p>x_p$ 的位置分别加入 $J_p$ 单位，每处最多加入 $h(y_p-x_p)$。令 $\sum J_p$ 等于可取出的总量和可加入的总量中较小的一个。用 $u_+=\max(u,0)$，取
 $$
 K_p=1+\left\lfloor\frac{10^6h-h(x_p-y_p)_++J_p}{10^6}\right\rfloor.
 $$
 [分配引理](../Erdos699/EightAdaptiveBudget.lean)给出 $\sum K_p\le4h+4$，并且
 $$
 \sum_p\min(K_px_p,hy_p)\ge hO+\frac{271845}{10^6}\sum_p J_p
-\ge 2354000h.
+\ge 2380000h.
 $$
 最后一步使用 $\sum J_p\ge h(2590000-O)$。每个素数要求 $K_p+e$ 个连续的泰勒系数为零，这样[条件总数至多为 $4r$](../Erdos699/EightAdaptiveInterp.lean)。最后需要检查的系数下标为 $e$，故平移后仍保留至少 $K_p$ 次幂。
 
-若 $m\ge n^{300}$，可取 $r=\lfloor\log_n m\rfloor+3+\min(1,\lfloor\lfloor\log_n m\rfloor/506\rfloor)$。上面的乘积下界与[系数高度上界](../Erdos699/EightAdaptiveHeight.lean)迫使代入后的前 $e+1$ 个系数都为零，而两次消元排除了这种情形。另一方面，相邻两行满足 $m^{100}\ge n^{259}$。若有七个不同的例外行，首尾相隔六步，$(259/100)^6>300$，与上述结论矛盾。[因此 2061 至多有六个例外行](../Erdos699/EightAdaptiveGap.lean)。
+若 $m\ge n^{116}$，可取 $r=\lfloor\log_n m\rfloor+3+\min(1,\lfloor\lfloor\log_n m\rfloor/506\rfloor)$。上面的乘积下界与[系数高度上界](../Erdos699/EightAdaptiveHeight.lean)迫使代入后的前 $e+1$ 个系数都为零，而两次消元排除了这种情形。另一方面，相邻两行满足 $m^{100}\ge n^{259}$。若有六个不同的例外行，首尾相隔五步，$(259/100)^5>116$，与上述结论矛盾。[因此 2061 至多有五个例外行](../Erdos699/EightAdaptiveGap.lean)。
 
-结合下文对 2071 的排除，[两条等差数列合计也至多六行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。这一结论没有给出六个具体行号，也没有排除这些例外行存在的可能性。
+结合下文对 2071 的排除，[两条等差数列合计也至多五行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。这一结论仍允许存在例外行。
 
 ### 2061 的四个附加限制
 
@@ -773,7 +780,17 @@ l=\max\left(0,\sum_i(d_i+\mathbf 1_{i\notin J})-1\right).
 $$
 若 $a+b\le k$ 且 $a+pl+b+k+2\le S$，则 $p^b\mid\Delta$。[有限域插值和 Frobenius 映射](../Erdos699/EightFourFrob.lean)给出一个首一多项式及相应低次余式。[平移得到的行关系](../Erdos699/EightFourReduction.lean)末项位置各不相同，因此可以[提升成对角线全为一的三角矩阵](../Erdos699/EightFourDet.lean)，从 $b$ 行分别提出因子 $p$。[乘积下界](../Erdos699/EightFourWitness.lean)允许不同素数各自选择 $J,b$，并且全部使用同一个非零整数 $\Delta$。
 
-这里尚缺 $2,3,7$ 处的精细估计、素数乘积的显式下界以及对应的行列式绝对值上界。还需在比较上下界时处理整数插值引入的倍数。上述定理本身不能排除 2061。
+对 $p>9$，因 $p\nmid504$，上述整除性也适用于[原有理子式 $q$ 的分子](../Erdos699/EightFourRational.lean)。对每个素数分别在 16 个子集 $J$ 上取
+$$
+B_p=\max_J\max(0,\min(k-a,S-a-pl-k)).
+$$
+[乘积定理](../Erdos699/EightFourMass.lean)表明，存在同一个非零子式 $q$，使任意只含 $p>9$ 的素数有限集 $T$ 都满足
+$$
+\prod_{p\in T}p^{B_p}\le |\operatorname{num}(q)|\left(\prod_{p\in T}p\right)^2.
+$$
+这里的两个指数单位来自额外两列。清除分母时引入的倍数已从这个估计中消去。
+
+[两组多项式下界的联合检验](../Erdos699/EightSix2061Tree.lean)进一步给出一个[条件结论](../Erdos699/EightSix2061Alternative.lean)。如果某一 2061 反例行还满足表 `ordinary` 中列出的 75 条不等式，那么对任意 $s,t,u\in[0,1]$，[三个局部代价](../Erdos699/EightSix2061Price.lean)之和严格小于 $337574/10^6$。这一步通过精确有理数上界控制取整误差。要排除 2061，还须证明这 75 条限制总是成立，并从小素数估计、素数乘积的显式下界与行列式绝对值上界推出相反的不等式。
 
 ### 对第二个下标的限制
 

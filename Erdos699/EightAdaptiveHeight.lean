@@ -16,7 +16,7 @@ open Abs Polynomial
 set_option maxHeartbeats 1200000
 set_option exponentiation.threshold 1000000000
 
-private theorem height_raw {n m r : ℕ} (hn : 0 < n) (hr : 303 ≤ r)
+private theorem height_raw {n m r : ℕ} (hn : 0 < n) (hr : 119 ≤ r)
     (hum : m < n^(r-(2+min 1 (r/510)))) {A B D : ℤ[X]}
     (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hD : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
     (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))
@@ -70,11 +70,37 @@ theorem height {n m r : ℕ} (hn : 2^100000000 ≤ n) (hn1 : 1 < n) (hr : 303 �
     (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(4000*r))
     (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(4000*r)) (i : ℕ) :
     (jet (form A B D m) n i).natAbs^1000000 < n^(2354000*(r-(r/510+3))) :=
-  (Nat.pow_le_pow_left (height_raw (Nat.zero_lt_of_lt hn1) hr hum
+  (Nat.pow_le_pow_left (height_raw (Nat.zero_lt_of_lt hn1) (by omega) hum
     hA hB hD ha hb hd i) _).trans_lt (height_scale (by decide : 0 < 2) hn hn1 hr)
 
+private theorem height_scale_five {n x r : ℕ} (hx : 0 < x) (hn : x^100000000 ≤ n) (hn1 : 1 < n)
+    (hr : 119 ≤ r) :
+    (x^(4010*r) * n^(2*r+28*r/83-(2+min 1 (r/510))))^1000000 < n^(2380000*(r-(r/510+3))) := by
+  have hs : (x^(4010*r))^1000000 ≤ n^(41*r) := by
+    refine le_trans ?_ (Nat.pow_le_pow_left hn (41*r))
+    rw [← pow_mul, ← pow_mul]
+    exact Nat.pow_le_pow_right hx (by omega)
+  rw [mul_pow]
+  refine (Nat.mul_le_mul_right _ hs).trans_lt ?_
+  rw [← pow_mul, ← pow_add]
+  apply Nat.pow_lt_pow_right hn1
+  by_cases h : 125 ≤ r
+  · omega
+  have hsmall : r = 119 ∨ r = 120 ∨ r = 121 ∨ r = 122 ∨ r = 123 ∨ r = 124 := by omega
+  rcases hsmall with rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+
+theorem height_five {n m r : ℕ} (hn : 2^100000000 ≤ n) (hn1 : 1 < n) (hr : 119 ≤ r)
+    (hum : m < n^(r-(2+min 1 (r/510)))) {A B D : ℤ[X]}
+    (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hD : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
+    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))
+    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(4000*r))
+    (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(4000*r)) (i : ℕ) :
+    (jet (form A B D m) n i).natAbs^1000000 < n^(2380000*(r-(r/510+3))) :=
+  (Nat.pow_le_pow_left (height_raw (Nat.zero_lt_of_lt hn1) hr hum
+    hA hB hD ha hb hd i) _).trans_lt (height_scale_five (by decide : 0 < 2) hn hn1 hr)
+
 open AbsWronskian in
-private theorem short_of_scale {r n m e : ℕ} (he : 100000000 ≤ e) (hr : 303 ≤ r) (hn : 2^e ≤ n)
+private theorem short_of_scale {r n m e : ℕ} (he : 100000000 ≤ e) (hr : 119 ≤ r) (hn : 2^e ≤ n)
     (hm : n^(r-(3+min 1 (r/510))) ≤ m) {A B D : ℤ[X]}
     (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hC : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
     (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))
@@ -98,7 +124,7 @@ private theorem short_of_scale {r n m e : ℕ} (he : 100000000 ≤ e) (hr : 303 
     ⟨by omega, hc⟩ hne hdiv
 
 open AbsWronskian in
-theorem impossible {r n m : ℕ} (hr : 303 ≤ r) (hn : 2^100000000 ≤ n)
+theorem impossible {r n m : ℕ} (hr : 119 ≤ r) (hn : 2^100000000 ≤ n)
     (hm : n^(r-(3+min 1 (r/510))) ≤ m) {A B D : ℤ[X]}
     (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hC : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
     (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))

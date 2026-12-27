@@ -20,7 +20,7 @@ set_option exponentiation.threshold 1000000000
 
 def primeFor (a : Fin 4) := [2,3,5,7].getD a.val 2
 
-private theorem short_jet {r d s : ℕ} (hr : 303 ≤ r) (hs : s < 8) (hd : d ≤ (2*r+28*r/83-(2+min 1 (r/510))))
+private theorem short_jet {r d s : ℕ} (hr : 119 ≤ r) (hs : s < 8) (hd : d ≤ (2*r+28*r/83-(2+min 1 (r/510))))
     (v : Vec d (4000*r)) (i : ℕ) :
     (jet (poly v) s i).natAbs ≤ 2^((4012*r-9)) := by
   have h (j : ℕ) : ((poly v).coeff j).natAbs ≤ 2^(4000*r) := by
@@ -30,7 +30,7 @@ private theorem short_jet {r d s : ℕ} (hr : 303 ≤ r) (hs : s < 8) (hd : d �
   rw [show 8 = 2^3 by decide, ← pow_mul, ← pow_add]
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
-private theorem box_count {r : ℕ} (hr : 303 ≤ r) :
+private theorem box_count {r : ℕ} (hr : 119 ≤ r) :
     Fintype.card (Fin 4 → Fin r → Fin (2^(4012*r))) < Fintype.card (Values r) := by
   simp only [Values, Vec, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin, ← pow_mul,
     ← pow_add]
@@ -42,7 +42,7 @@ private theorem box_count {r : ℕ} (hr : 303 ≤ r) :
 private def pairedTest {r : ℕ} (v : Values r) (s t i : ℕ) : ℤ :=
   jet (form (poly v.1) (poly v.2.1) (poly v.2.2) t) s i
 
-private theorem pairedTest_bound {r s t : ℕ} (hr : 303 ≤ r) (v : Values r) (hs : s < 8) (ht : t < 8)
+private theorem pairedTest_bound {r s t : ℕ} (hr : 119 ≤ r) (v : Values r) (hs : s < 8) (ht : t < 8)
     (i : ℕ) : (pairedTest v s t i).natAbs ≤ 2^((4012*r-2)) := by
   rw [pairedTest, jet_form]
   refine (Int.natAbs_add_le _ _).trans (le_trans
@@ -56,7 +56,7 @@ private theorem pairedTest_bound {r s t : ℕ} (hr : 303 ≤ r) (v : Values r) (
   rw [pow_add]
   omega
 
-private def packPair {r : ℕ} (hr : 303 ≤ r) (v : Values r) {s t : ℕ} (hs : s < 8) (ht : t < 8) (i : ℕ) :
+private def packPair {r : ℕ} (hr : 119 ≤ r) (v : Values r) {s t : ℕ} (hs : s < 8) (ht : t < 8) (i : ℕ) :
     Fin (2^(4012*r)) :=
   ⟨(pairedTest v s t i + (2^((4012*r-2)):ℕ)).toNat, by
     have ht := pairedTest_bound hr v hs ht i
@@ -66,7 +66,7 @@ private def packPair {r : ℕ} (hr : 303 ≤ r) (v : Values r) {s t : ℕ} (hs :
     have hp : 0 < (2:ℕ)^((4012*r-2)) := Nat.pow_pos (by decide)
     omega⟩
 
-private theorem packPair_eq {r s t i : ℕ} (hr : 303 ≤ r) {v w : Values r} (hs : s < 8) (ht : t < 8)
+private theorem packPair_eq {r s t i : ℕ} (hr : 119 ≤ r) {v w : Values r} (hs : s < 8) (ht : t < 8)
     (h : packPair hr v hs ht i = packPair hr w hs ht i) : pairedTest v s t i = pairedTest w s t i := by
   have hh := congrArg Fin.val h
   change (pairedTest v s t i + (2^((4012*r-2)):ℕ)).toNat = (pairedTest w s t i + (2^((4012*r-2)):ℕ)).toNat at hh
@@ -74,7 +74,7 @@ private theorem packPair_eq {r s t i : ℕ} (hr : 303 ≤ r) {v w : Values r} (h
   have := pairedTest_bound hr w hs ht i
   omega
 
-private theorem capacity {r : ℕ} (hr : 303 ≤ r) (K : ℕ → ℕ)
+private theorem capacity {r : ℕ} (hr : 119 ≤ r) (K : ℕ → ℕ)
     (hk : K 2 + K 3 + K 5 + K 7 ≤ 4*r) :
     Fintype.card ((a : Fin 4) → Fin (K (primeFor a)) → Fin (2^(4012*r))) <
       Fintype.card (Values r) := by
@@ -86,7 +86,7 @@ private theorem capacity {r : ℕ} (hr : 303 ≤ r) (K : ℕ → ℕ)
   rw [mul_one, ← pow_add, ← pow_add, ← pow_add, ← pow_mul (2^(4012*r)) r 4]
   exact Nat.pow_le_pow_right (n := 2^(4012*r)) (by positivity) (by omega)
 
-theorem interpolate {r : ℕ} (hr : 303 ≤ r) (K : ℕ → ℕ)
+theorem interpolate {r : ℕ} (hr : 119 ≤ r) (K : ℕ → ℕ)
     (hk : K 2 + K 3 + K 5 + K 7 ≤ 4*r) (s t : Fin 4 → ℕ)
     (hs : ∀ a, s a < 8) (ht : ∀ a, t a < 8) :
     ∃ A B D : ℤ[X], A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510))) ∧ B.natDegree ≤ (r+28*r/83) ∧ D.natDegree ≤ (28*r/83+(2+min 1 (r/510))) ∧

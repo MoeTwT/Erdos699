@@ -75,23 +75,11 @@ private theorem total {x y : Quad} (hx : Residual.ranges x) (h : ℕ) :
   simp only [common, available, Nat.mul_add]
   omega
 
-private theorem value {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
-    (ho : 2266000 ≤ common x y) {h : ℕ} :
-    1000000*(2354000*h) ≤ 1000000*(h*common x y) + 271845*min (available h x y) (available h y x) := by
-  have hx' := total (y:=y) hx h
-  have hy' := total (y:=x) hy h
-  rw [show common y x = common x y by simp only [common, min_comm]] at hy'
-  have ht := Nat.mul_le_mul_left h ho
-  rw [Nat.mul_comm h 2266000] at ht
-  omega
-
-theorem budget {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
-    (ho : 2266000 ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d)
-    {h : ℕ} :
+private theorem allocate {x y : Quad} (hx : Residual.ranges x) {h goal : ℕ}
+    (hv : 1000000*(goal*h) ≤ 1000000*(h*common x y) + 271845*min (available h x y) (available h y x)) :
     ∃ K : ℕ → ℕ, K 2 + K 3 + K 5 + K 7 ≤ 4*h+4 ∧
-      2354000*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
+      goal*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
         min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) := by
-  have hv := value (h:=h) hx hy ho
   have hh' := min_le_left (available h x y) (available h y x)
   obtain ⟨i,j,k,l,hi,hj,hk,hl,hij⟩ := parts
     (a:=move h y.a x.a) (b:=move h y.b x.b) (c:=move h y.c x.c) (d:=move h y.d x.d)
@@ -119,9 +107,45 @@ theorem budget {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
     have hh := Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
       (gain (by omega) ha hi) (gain (by omega) hb hj)) (gain (by omega) hc hk))
       (gain (by omega) hd hl)
-    change 2354000*h ≤ min (order h x.a y.a i*x.a) (h*y.a) +
+    change goal*h ≤ min (order h x.a y.a i*x.a) (h*y.a) +
       min (order h x.b y.b j*x.b) (h*y.b) + min (order h x.c y.c k*x.c) (h*y.c) +
       min (order h x.d y.d l*x.d) (h*y.d)
     omega
+
+private theorem value {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
+    (ho : 2266000 ≤ common x y) {h : ℕ} :
+    1000000*(2354000*h) ≤ 1000000*(h*common x y) + 271845*min (available h x y) (available h y x) := by
+  have hx' := total (y:=y) hx h
+  have hy' := total (y:=x) hy h
+  rw [show common y x = common x y by simp only [common, min_comm]] at hy'
+  have ht := Nat.mul_le_mul_left h ho
+  rw [Nat.mul_comm h 2266000] at ht
+  omega
+
+theorem budget {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
+    (ho : 2266000 ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d)
+    {h : ℕ} :
+    ∃ K : ℕ → ℕ, K 2 + K 3 + K 5 + K 7 ≤ 4*h+4 ∧
+      2354000*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
+        min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) :=
+  allocate hx (value (h:=h) hx hy ho)
+
+private theorem valueFive {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
+    (ho : 2302000 ≤ common x y) {h : ℕ} :
+    1000000*(2380000*h) ≤ 1000000*(h*common x y) + 271845*min (available h x y) (available h y x) := by
+  have hx' := total (y:=y) hx h
+  have hy' := total (y:=x) hy h
+  rw [show common y x = common x y by simp only [common, min_comm]] at hy'
+  have ht := Nat.mul_le_mul_left h ho
+  rw [Nat.mul_comm h 2302000] at ht
+  omega
+
+theorem budgetFive {x y : Quad} (hx : Residual.ranges x) (hy : Residual.ranges y)
+    (ho : 2302000 ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d)
+    {h : ℕ} :
+    ∃ K : ℕ → ℕ, K 2 + K 3 + K 5 + K 7 ≤ 4*h+4 ∧
+      2380000*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
+        min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) :=
+  allocate hx (valueFive (h:=h) hx hy ho)
 
 end Erdos699.Peaks.Eight.Adaptive

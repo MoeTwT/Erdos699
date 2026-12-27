@@ -427,6 +427,18 @@ example : Erdos699.CyclicEight.rowClasses77.length = 77 ∧
 #print axioms Erdos699.Peaks.Eight.FourPoint.scaled_interpolant
 #print axioms Erdos699.Peaks.Eight.FourPoint.simultaneous
 #print axioms Erdos699.Peaks.Eight.FourPoint.product_bound
+#print axioms Erdos699.Peaks.Eight.FourPoint.numerator
+#print axioms Erdos699.Peaks.Eight.FourPoint.prime_product
+#print axioms Erdos699.Peaks.Eight.AP.Interval.Fine.sound
+#print axioms Erdos699.Peaks.Eight.TwoProductTree.sound
+#print axioms Erdos699.Peaks.Eight.Six2061.lower74
+#print axioms Erdos699.Peaks.Eight.Six2061.lower132
+#print axioms Erdos699.Peaks.Eight.Six2061.overlap
+#print axioms Erdos699.Peaks.Eight.Six2061.upper
+#print axioms Erdos699.Peaks.Eight.Six2061.price_of_real_loss
+#print axioms Erdos699.Peaks.Eight.Six2061.loss_lt_of_ordinary
+#print axioms Erdos699.Peaks.Eight.Adaptive.count2061_five
+#print axioms Erdos699.CyclicEight.five_rows_ge_seven
 #print axioms Erdos699.Peaks.Eight.AP.Interval.Binomial.sound
 #print axioms Erdos699.Peaks.Eight.AP.Interval.BinomialSharp.sound
 #print axioms Erdos699.Peaks.Eight.BinomialCuts.necessary
@@ -456,15 +468,15 @@ example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
     Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩) →
     (∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
-    s.card ≤ 6 :=
-  @Erdos699.Peaks.Eight.Adaptive.count2061
+    s.card ≤ 5 :=
+  @Erdos699.Peaks.Eight.Adaptive.count2061_five
 
 example : ∀ {s : Finset ℕ},
     (∀ n ∈ s, n % 9261000 = 7729506 ∨ n % 9261000 = 468882) →
     (∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)) →
-    s.card ≤ 6 :=
-  @Erdos699.CyclicEight.six_rows_ge_seven
+    s.card ≤ 5 :=
+  @Erdos699.CyclicEight.five_rows_ge_seven
 
 example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
     Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩ ∨ Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,7,1⟩) →
