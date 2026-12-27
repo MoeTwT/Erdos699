@@ -10,9 +10,9 @@ import Erdos699.EightAPBridge
 /-!
 # Two exceptional rows of similar normalized depths cannot be too far apart
 
-A polynomial of degree two in the larger row and weighted degree 234r
-vanishes at four points with multiplicity 100r in the first variable.
-The prime powers force its first ⌊r/4⌋ Taylor coefficients to vanish after
+A polynomial of degree two in the larger row and weighted degree 2r + ⌊28r/83⌋ − 2 − min(1,⌊r/510⌋)
+vanishes at four points with multiplicity r in the first variable.
+The prime powers force its first ⌊r/510⌋ + 3 Taylor coefficients to vanish after
 specialization. Elimination of the second variable excludes this.
 -/
 
@@ -24,7 +24,7 @@ open Slots Nine Abs
 set_option maxHeartbeats 1400000
 set_option exponentiation.threshold 1000000000
 
-private theorem abs_position {n j p : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+theorem abs_position {n j p : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
     (hp : p ∈ indices 8) : n % p^3 < 8 ∧ top n 9 p ∣ n - n % p^3 := by
   obtain ⟨t,ht,hd⟩ := locate (by decide : 1 ≤ 8) n p
@@ -49,17 +49,19 @@ theorem abs_gap {n m j k r : ℕ}
     (heq : residues n 3 = residues m 3)
     (hl : let L := Nine.low 9 1000000 n; let M := Nine.low 9 1000000 m
           2350000 ≤ min (L 2) (M 2) + min (L 3) (M 3) + min (L 5) (M 5) + min (L 7) (M 7))
-    (hr : 1000 ≤ r) (hlm : n^(100*r) ≤ m) (hum : m < n^(100*(r+1))) : False := by
+    (hr : 397 ≤ r) (hlm : n^(r-(3+min 1 (r/510))) ≤ m) (hum : m < n^(r-(2+min 1 (r/510)))) : False := by
   have hp : ∀ a, primeAt a ∈ indices 8 := by decide +kernel
   let s := fun a => n % (primeAt a)^3
   have hs (a : Fin 4) : s a < 8 := (abs_position hij hj hbad (hp a)).1
-  obtain ⟨A,B,D,hA,hB,hD,ha,hb,hd,hne,hz⟩ := interpolate (by omega : 0 < r) s hs
+  obtain ⟨A,B,D,hA,hB,hD,ha,hb,hd,hne,hz⟩ := interpolate hr s hs
   have hn1 : 1 < n := by omega
   have hn := large hij hj hbad
   apply wronskian_impossible hr hn hlm hA hB hD ha hb hd hne
   apply jet_dvd
   intro i hi
-  refine force_zero (Nat.zero_lt_of_lt hn1) hlm hl ?_ hi
+  have hlower : n^(r-(r/510+3)) ≤ m :=
+    (Nat.pow_le_pow_right (Nat.zero_lt_of_lt hn1) (by omega : r-(r/510+3) ≤ r-(3+min 1 (r/510)))).trans hlm
+  refine force_zero (r:=r) (Nat.zero_lt_of_lt hn1) hlower hl ?_ hi
     (Abs.height hn hn1 hr hum hA hB hD ha hb hd i)
   intro p hp'
   obtain ⟨a,ha'⟩ : ∃ a : Fin 4, primeAt a = p := by

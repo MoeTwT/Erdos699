@@ -1,6 +1,7 @@
 module
 
 public import Erdos699.EightGrowth
+public import Erdos699.EightStagger
 import Erdos699.EightEarlyGridBounds
 
 /-!
@@ -19,11 +20,6 @@ open Finset Nine
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 1000000000
-
-def pairedProfile (x : Quad) : ℕ × ℕ × ℕ :=
-  ((x.a + x.b + 727234 - (x.c + x.d)) / 153000,
-   (x.a + x.c + 1285454 - (x.b + x.d)) / 170000,
-   (x.a + x.d + 725574 - (x.b + x.c)) / 159000)
 
 def pairedBounds (x : Quad) : Prop :=
   2470584 ≤ x.sum ∧
@@ -95,45 +91,105 @@ theorem paired_bounds {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     clear hn
     omega
 
-theorem paired_profile_mem {x : Quad} (h : pairedBounds x) :
-    pairedProfile x ∈ range 10 ×ˢ range 12 ×ˢ range 10 := by
-  simp only [pairedBounds, Quad.sum] at h
-  simp only [pairedProfile, mem_product, mem_range]
-  refine ⟨?_, ?_, ?_⟩
-  all_goals apply (Nat.div_lt_iff_lt_mul (by decide)).mpr; omega
+open Stagger
 
-private theorem same_bin {u v d : ℕ} (hd : 0 < d) (he : u/d = v/d) :
-    u < v+d ∧ v < u+d := by
-  have ha := Nat.mod_add_div u d
-  have hb := Nat.mod_add_div v d
-  rw [he] at ha
-  have := Nat.mod_lt u hd
-  have := Nat.mod_lt v hd
+def axes (x : Quad) : ℕ × ℕ × ℕ :=
+  (x.a + x.c + 1285454 - (x.b + x.d),
+   x.a + x.b + 777672 - (x.c + x.d),
+   x.b + x.c + 949768 - (x.a + x.d))
+
+theorem covered {x : Quad} (h : pairedBounds x) :
+    ∃ t, good (axes x).1 (axes x).2.1 (axes x).2.2 t := by
+  simp only [pairedBounds, Quad.sum] at h
+  apply cover <;> simp only [axes] <;> omega
+
+noncomputable def pairedProfile (x : Quad) : ℕ × ℕ × ℕ := by
+  classical
+  exact if h : pairedBounds x then Classical.choose (covered h) else (0,0,0)
+
+private theorem profile_good {x : Quad} (h : pairedBounds x) :
+    good (axes x).1 (axes x).2.1 (axes x).2.2 (pairedProfile x) := by
+  unfold pairedProfile
+  rw [dite_eq_left h]
+  exact Classical.choose_spec (covered h)
+
+theorem paired_profile_mem {x : Quad} (h : pairedBounds x) :
+    pairedProfile x ∈ range 9 ×ˢ range 9 ×ˢ range 10 := by
+  obtain ⟨h₁,h₂,h₃,_⟩ := profile_good h
+  exact mem_product.mpr ⟨mem_range.mpr h₁,mem_product.mpr ⟨mem_range.mpr h₂,mem_range.mpr h₃⟩⟩
+
+/-- A shared peak for 3 and 5 restricts the last coordinate to three layers. -/
+theorem collision_profile {x : Quad} (h : pairedBounds x) (hs : x.b + x.c < 1000000) :
+    (pairedProfile x).2.2 < 3 := by
+  have hv := (profile_good h).2.2.2.2.2.1
+  have ht := h.1
+  clear h
+  simp only [Quad.sum, axes, err, side] at ht hv
+  omega
+
+private theorem near (x y : ℕ) : x ≤ y + err x y ∧ y ≤ x + err x y := by
+  unfold err
+  omega
+
+private theorem frame {x : Quad} {t : ℕ × ℕ × ℕ}
+    (hx : pairedBounds x) (hg : good (axes x).1 (axes x).2.1 (axes x).2.2 t) :
+    let u := side t.2.1
+    let v := center t.1 t.2.1 t.2.2
+    let w := side t.2.2
+    let S := x.sum
+    (2*(x.a + x.b) + 777672 ≤ S + u + 120584 ∧ S + u ≤ 2*(x.a + x.b) + 777672 + 120584) ∧
+    (2*(x.a + x.c) + 1285454 ≤ S + v + 120584 ∧ S + v ≤ 2*(x.a + x.c) + 1285454 + 120584) ∧
+    (2*(x.b + x.c) + 949768 ≤ S + w + 120584 ∧ S + w ≤ 2*(x.b + x.c) + 949768 + 120584) ∧
+    (4*x.a + 1113358 + w ≤ S + u + v + 241168 ∧ S + u + v ≤ 4*x.a + 1113358 + w + 241168) ∧
+    (4*x.b + 441986 + v ≤ S + u + w + 241168 ∧ S + u + w ≤ 4*x.b + 441986 + v + 241168) ∧
+    (4*x.c + 1457550 + u ≤ S + v + w + 241168 ∧ S + v + w ≤ 4*x.c + 1457550 + u + 241168) ∧
+    (4*x.d + u + v + w ≤ S + 3012894 + 241168 ∧ S + 3012894 ≤ 4*x.d + u + v + w + 241168) := by
+  obtain ⟨_,_,_,ha,hb,hc,hs⟩ := hg
+  have h₁ := near (axes x).1 (center t.1 t.2.1 t.2.2)
+  have h₂ := near (axes x).2.1 (side t.2.1)
+  have h₃ := near (axes x).2.2 (side t.2.2)
+  simp only [pairedBounds, Quad.sum, axes] at *
   omega
 
 theorem paired_overlap {x y : Quad} (hx : pairedBounds x) (hy : pairedBounds y)
     (he : pairedProfile x = pairedProfile y) :
     2350000 ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d := by
-  simp only [pairedBounds, Quad.sum] at hx hy
-  simp only [pairedProfile, Prod.mk.injEq] at he
-  have hu : x.a+x.b+y.c+y.d ≤ y.a+y.b+x.c+x.d+152999 ∧
-      y.a+y.b+x.c+x.d ≤ x.a+x.b+y.c+y.d+152999 := by
-    have hc := same_bin (by decide : 0 < 153000) he.1
-    clear he
+  have hg := profile_good hx
+  rw [he] at hg
+  have hs := hx.1
+  have ht := hy.1
+  obtain ⟨ha,hb,hc,hd,he',hf,hg'⟩ := frame hx hg
+  obtain ⟨ka,kb,kc,kd,ke,kf,kg⟩ := frame hy (profile_good hy)
+  clear hx hy he hg
+  simp only [Quad.sum] at *
+  have ca : 2350000 ≤ x.a + x.b + y.c + y.d ∧ 2350000 ≤ y.a + y.b + x.c + x.d := by
+    clear * - hs ht ha ka
     omega
-  have hv : x.a+x.c+y.b+y.d ≤ y.a+y.c+x.b+x.d+169999 ∧
-      y.a+y.c+x.b+x.d ≤ x.a+x.c+y.b+y.d+169999 := by
-    have hc := same_bin (by decide : 0 < 170000) he.2.1
-    clear he hu
+  clear ha ka
+  have cb : 2350000 ≤ x.a + y.b + x.c + y.d ∧ 2350000 ≤ y.a + x.b + y.c + x.d := by
+    clear * - hs ht hb kb
     omega
-  have hw : x.a+x.d+y.b+y.c ≤ y.a+y.d+x.b+x.c+158999 ∧
-      y.a+y.d+x.b+x.c ≤ x.a+x.d+y.b+y.c+158999 := by
-    have hc := same_bin (by decide : 0 < 159000) he.2.2
-    clear he hu hv
+  clear hb kb
+  have cc : 2350000 ≤ x.a + y.b + y.c + x.d ∧ 2350000 ≤ y.a + x.b + x.c + y.d := by
+    clear * - hs ht hc kc
     omega
-  have h1 := hx.1
-  have h2 := hy.1
-  clear hx hy he
+  clear hc kc
+  have cd : 2350000 ≤ x.a + y.b + y.c + y.d ∧ 2350000 ≤ y.a + x.b + x.c + x.d := by
+    clear * - hs ht hd kd
+    omega
+  clear hd kd
+  have ce : 2350000 ≤ y.a + x.b + y.c + y.d ∧ 2350000 ≤ x.a + y.b + x.c + x.d := by
+    clear * - hs ht he' ke
+    omega
+  clear he' ke
+  have cf : 2350000 ≤ y.a + y.b + x.c + y.d ∧ 2350000 ≤ x.a + x.b + y.c + x.d := by
+    clear * - hs ht hf kf
+    omega
+  clear hf kf
+  have cg : 2350000 ≤ y.a + y.b + y.c + x.d ∧ 2350000 ≤ x.a + x.b + x.c + y.d := by
+    clear * - hs ht hg' kg
+    omega
+  clear hg' kg
   omega
 
 end Erdos699.Peaks.Eight

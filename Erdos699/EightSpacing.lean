@@ -18,10 +18,10 @@ open Slots Nine
 def residues (n k : ℕ) : Quad :=
   ⟨n % 2^k, n % 3^k, n % 5^k, n % 7^k⟩
 
-theorem residues_mem {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+private theorem residues_eq_pack {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
     (hk : 3 ≤ k) (hk' : k ≤ 1500000) :
-    residues n k ∈ concentrated := by
+    residues n k = Quad.pack (fun p => n % top n 8 p) := by
   let pos := fun p => n % top n 8 p
   have ht (p : ℕ) : pos p < 8 := by
     obtain ⟨s,hs,h⟩ := locate (by decide : 1 ≤ 8) n p
@@ -38,8 +38,22 @@ theorem residues_mem {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     · exact (Nat.pow_le_pow_left hpr.two_le 3).trans (Nat.pow_le_pow_right hpr.pos hk)
     · exact (Nat.pow_le_pow_left h8 k).trans ((pow_mul 2 3 k).symm.le.trans
         (Nat.pow_le_pow_right (by decide) (by omega)))
-  unfold residues
+  change residues n k = Quad.pack pos
+  unfold residues Quad.pack
   rw [he 2 (by decide), he 3 (by decide), he 5 (by decide), he 7 (by decide)]
+
+theorem residues_mem {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
+    (hk : 3 ≤ k) (hk' : k ≤ 1500000) :
+    residues n k ∈ concentrated := by
+  let pos := fun p => n % top n 8 p
+  have ht (p : ℕ) : pos p < 8 := by
+    obtain ⟨s,hs,h⟩ := locate (by decide : 1 ≤ 8) n p
+    have he : pos p = s % top n 8 p :=
+      ((Nat.modEq_iff_dvd' (by omega : s ≤ n)).mpr h).symm
+    exact he.trans_lt ((Nat.mod_le _ _).trans_lt hs)
+  have hd (p : ℕ) : top n 8 p ∣ n - pos p := Nat.dvd_sub_mod n
+  rw [residues_eq_pack hij hj hbad hk hk']
   exact concentrated_cover hij hj hbad ht hd
 
 theorem congruent_of_residues {n m k : ℕ} (h : residues n k = residues m k) :
@@ -51,6 +65,30 @@ theorem congruent_of_residues {n m k : ℕ} (h : residues n k = residues m k) :
   exact step (p:=6) (q:=35) (by decide)
     (step (p:=2) (q:=3) (by decide) (congrArg Quad.a h) (congrArg Quad.b h))
     (step (p:=5) (q:=7) (by decide) (congrArg Quad.c h) (congrArg Quad.d h))
+
+/-- Some two of the four prime powers occur at the same offset. -/
+abbrev hasCollision (w : Quad) : Prop :=
+  w.a = w.b ∨ w.a = w.c ∨ w.a = w.d ∨ w.b = w.c ∨ w.b = w.d ∨ w.c = w.d
+
+/-- A collision forces the pair 3 and 5 at offset 1, with no other collision. -/
+theorem repeated_residues {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
+    (hr : hasCollision (residues n 3)) (hk : 3 ≤ k) (hk' : k ≤ 1500000) :
+    residues n k = ⟨2,1,1,0⟩ := by
+  have h : residues n 3 ∈ shared :=
+    List.mem_filter.mpr ⟨residues_mem hij hj hbad le_rfl (by decide), decide_eq_true hr⟩
+  rw [shared_eq, List.mem_singleton] at h
+  rw [residues_eq_pack hij hj hbad hk hk']
+  rw [residues_eq_pack hij hj hbad le_rfl (by decide)] at h
+  exact h
+
+theorem repeated_congruence {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+    (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
+    (hr : hasCollision (residues n 3)) :
+    n ≡ 7745626 [MOD 210^3] := by
+  apply congruent_of_residues
+  rw [repeated_residues hij hj hbad hr le_rfl (by decide)]
+  decide +kernel
 
 theorem rows_in_block {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1500000)
     (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)

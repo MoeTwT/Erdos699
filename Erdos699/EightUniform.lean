@@ -1,6 +1,8 @@
 module
 
 public import Erdos699.EightReduction
+public import Erdos699.EightRowClasses
+public import Erdos699.EightHighDigits
 public import Erdos699.Reduction
 
 /-!
@@ -26,6 +28,15 @@ theorem failure_ge_seven {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ 
     exact (hbad (Seven.column_seven hij hj)).elim
   by_contra he
   exact hbad (columns_ge_nine (by omega) hij hj)
+
+/-- A single congruence test suffices for every column from seven onwards. -/
+theorem outside_row_classes_ge_seven {n i j : ℕ}
+    (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hc : n % 9261000 ∉ rowClasses) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) := by
+  by_contra hbad
+  obtain rfl := failure_ge_seven hi hij hj hbad
+  exact hc (class_of_failure hij hj hbad)
 
 /-- An unconditional region around every rational slope of sufficiently small denominator. -/
 theorem rational_strip_ge_seven {n i j a b : ℕ}
@@ -75,7 +86,7 @@ theorem endpoint_gap_ge_seven {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j
 theorem exceptional_count_ge_seven {s : Finset ℕ}
     (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
-    s.card ≤ 14 * (concentrated.length * 1200) := by
+    s.card ≤ 1701 + 7 * ((concentrated.length - 1) * 810) := by
   have h8 (n : ℕ) (hn : n ∈ s) : ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j) := by
     obtain ⟨i,j,hi,hij,hj,h⟩ := hbad n hn

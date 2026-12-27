@@ -1,0 +1,275 @@
+module
+
+public import Erdos699.EightCuts237FifthD
+public import Erdos699.EightCuts237SixthB
+public import Erdos699.EightCuts237Third
+public import Erdos699.EightEarlyFlipMid3_5_5
+public import Erdos699.EightEarlyFlipMid4_7_12
+public import Erdos699.EightEarlyFlipMid9_16_16
+public import Erdos699.EightJointSlots
+public import Erdos699.NineGcd8_11_22
+public import Erdos699.NineHeightGcd1_2_2
+
+/-!
+# Capped inequalities for position pattern 1026
+-/
+
+@[expose] public section
+namespace Erdos699.Peaks.Eight.Flip1026.Part2
+open Slots Nine Nine.Combine Fourteen ProductBound
+
+set_option Elab.async false
+set_option exponentiation.threshold 1000000000
+set_option maxRecDepth 60000
+set_option maxHeartbeats 30000000
+
+def cut22 : Row := ⟨⟨1,1,0,1⟩, ⟨615654,914455,0,790108⟩, 2294588⟩
+
+theorem bound22 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut22.holds (levels n) := by
+  have h : min (low 9 1000000 n 2) 615654 + min (low 9 1000000 n 3) 914455 + min (low 9 1000000 n 7) 790108 < 2294588 :=
+    Erdos699.Peaks.Eight.Grid.StrongerFifthD.cut75 hn.large ((show 9 ≤ 14 by decide).trans hn.hn14)
+  clear hn
+  simp only [cut22, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+def cut23 : Row := ⟨⟨1,1,0,1⟩, ⟨601414,762576,0,873987⟩, 2220769⟩
+
+theorem bound23 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut23.holds (levels n) := by
+  have h : min (low 9 1000000 n 2) 601414 + min (low 9 1000000 n 3) 762576 + min (low 9 1000000 n 7) 873987 < 2220769 :=
+    Erdos699.Peaks.Eight.Grid.StrongerSixthB.cut31 hn.large ((show 9 ≤ 14 by decide).trans hn.hn14)
+  clear hn
+  simp only [cut23, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+def cut24 : Row := ⟨⟨1,1,0,1⟩, ⟨584497,870017,0,913192⟩, 2317782⟩
+
+theorem bound24 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut24.holds (levels n) := by
+  have h : min (low 9 1000000 n 2) 584497 + min (low 9 1000000 n 3) 870017 + min (low 9 1000000 n 7) 913192 < 2317782 :=
+    Erdos699.Peaks.Eight.Grid.StrongerThird.cut0 hn.large ((show 9 ≤ 14 by decide).trans hn.hn14)
+  clear hn
+  simp only [cut24, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+def cut25 : Row := ⟨⟨1,1,0,1⟩, ⟨567374,899269,0,902601⟩, 2319399⟩
+
+theorem bound25 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut25.holds (levels n) := by
+  have h : min (low 9 1000000 n 2) 567374 + min (low 9 1000000 n 3) 899269 + min (low 9 1000000 n 7) 902601 < 2319399 :=
+    Erdos699.Peaks.Eight.Grid.StrongerThird.cut15 hn.large ((show 9 ≤ 14 by decide).trans hn.hn14)
+  clear hn
+  simp only [cut25, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r26 : Joint :=
+  ⟨⟨16,15,1,24,33,66,1000,78601,24128,
+   6635146742828593886912664187148520718911422168569342276,
+   2082326473787898686243933283791400751467663727469304358633538174204735846652674801899110638202035216260560106052386989666455757638501483329424142878977378438343577647100206081,
+   77025096361162829823997242980508351517753700630847422384576300000000000000000000000000000000000000000000000000000000000000,
+   4046718250966,493950,96417,
+   5300650479031997776553036868832488926569371865479456245303698227169005002599977795503806547738832035601464658075430681311386996069157928581059356752439922420320068037794165,
+   2586,2817778⟩,
+   .square ⟨2,4,1778222⟩, .two ⟨3,1,446249⟩ ⟨5,1,653743⟩⟩
+
+private theorem numeric26 : r26.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common26 : r26.seed.common :=
+  common_from r26.seed Erdos699.Peaks.Fourteen.Factors.f8_11_22 (by decide +kernel)
+
+def cut26 : Row := ⟨⟨1,1,1,0⟩, ⟨889111,446249,653743,0⟩, 1958885⟩
+
+theorem bound26 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut26.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1778222 +
+      (min (low 9 1000000 n 3) 446249 + min (low 9 1000000 n 5) 653743) < 2817778 :=
+    hn.joint r26 numeric26 common26 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 889111 + min (low 9 1000000 n 3) 446249 + min (low 9 1000000 n 5) 653743 < 1958885 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut26, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r27 : Joint :=
+  ⟨⟨16,15,1,47,94,94,1000,77520,32260,
+   104451988637280297656599431542599586226598543072946543953400499248940447225121772847836556112068249032879110,
+   1799617480143436761634797053789257566933799106286595636787585550304299506326499776393856789455375454879893870301857281971028861852995302265375037887802809809709593751079853494527510492660082719688427187312707937942521191699415220082018602527002513657364376146116274869876040313701038316403337772728000965349076321185516876471105771018421,
+   17229135611423800253779750686164600776497748214325540379059500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+   3882040358400,262637,40643425289513009152,
+   44284141898446484804111258865881952717043634592101857868707940729418220565537209370865552979751607991000557778158193664411453806647898334904643762802625744568123765239223074010817511185059244817041882902869155086568860187439474608146999233589841336559782530983542059071844075408415544968624376308826910843569472370053,
+   8537,2762631⟩,
+   .square ⟨2,4,1481274⟩, .two ⟨3,1,586941⟩ ⟨5,1,859853⟩⟩
+
+private theorem numeric27 : r27.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common27 : r27.seed.common :=
+  common_from r27.seed Erdos699.Peaks.Fourteen.HeightFactors.f1_2_2 (by decide +kernel)
+
+def cut27 : Row := ⟨⟨1,1,1,0⟩, ⟨740637,586941,744116,0⟩, 2046844⟩
+
+theorem bound27 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut27.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1481274 +
+      (min (low 9 1000000 n 3) 586941 + min (low 9 1000000 n 5) 859853) < 2762631 :=
+    hn.joint r27 numeric27 common27 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 740637 + min (low 9 1000000 n 3) 586941 + min (low 9 1000000 n 5) 744116 < 2046844 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut27, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r28 : Joint :=
+  ⟨⟨16,15,1,33,55,55,1000,67188,32313,
+   6793290899558733280100243241895017195777680961505659030082641094182488929,
+   194404610280147522756730325785604603952626379099076499818152392420787316857100684651145641454805716316813333175717285134965963261292447014823631213642720562294002011823114767390872235871034660366325729452,
+   28617147626533607965999382858458056605667879769023471869355600000000000000000000000000000000000000000000000000000000000000000000000,
+   2527515889906,461502,78603979075,
+   2473404995269731668461111110958294843550073720241106702166222365632830401340595237544595003061554616343065836072625054954954899654359514369152182770716814376486448882740609528106131693308300882,
+   3091,2949544⟩,
+   .square ⟨2,4,1624487⟩, .two ⟨3,1,643687⟩ ⟨5,1,942985⟩⟩
+
+private theorem numeric28 : r28.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common28 : r28.seed.common :=
+  by
+    intro k s hk hs
+    exact (FlipMid.f3_5_5 ((show 402987 ≤ r28.seed.t by decide +kernel).trans hk) hs _ _ _).toSlot
+
+def cut28 : Row := ⟨⟨1,1,1,0⟩, ⟨812243,643687,681371,0⟩, 2137301⟩
+
+theorem bound28 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut28.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1624487 +
+      (min (low 9 1000000 n 3) 643687 + min (low 9 1000000 n 5) 942985) < 2949544 :=
+    hn.joint r28 numeric28 common28 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 812243 + min (low 9 1000000 n 3) 643687 + min (low 9 1000000 n 5) 681371 < 2137301 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut28, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r29 : Joint :=
+  ⟨⟨16,15,1,33,55,55,1000,67188,32313,
+   6793290899558733280100243241895017195777680961505659030082641094182488929,
+   194404610280147522756730325785604603952626379099076499818152392420787316857100684651145641454805716316813333175717285134965963261292447014823631213642720562294002011823114767390872235871034660366325729452,
+   28617147626533607965999382858458056605667879769023471869355600000000000000000000000000000000000000000000000000000000000000000000000,
+   2527515889906,461502,78603979075,
+   2473404995269731668461111110958294843550073720241106702166222365632830401340595237544595003061554616343065836072625054954954899654359514369152182770716814376486448882740609528106131693308300882,
+   3091,2949544⟩,
+   .square ⟨2,4,1624487⟩, .two ⟨3,1,643687⟩ ⟨5,1,942985⟩⟩
+
+private theorem numeric29 : r29.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common29 : r29.seed.common :=
+  by
+    intro k s hk hs
+    exact (FlipMid.f3_5_5 ((show 402987 ≤ r29.seed.t by decide +kernel).trans hk) hs _ _ _).toSlot
+
+def cut29 : Row := ⟨⟨1,1,1,0⟩, ⟨812243,643687,691870,0⟩, 2142551⟩
+
+theorem bound29 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut29.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1624487 +
+      (min (low 9 1000000 n 3) 643687 + min (low 9 1000000 n 5) 942985) < 2949544 :=
+    hn.joint r29 numeric29 common29 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 812243 + min (low 9 1000000 n 3) 643687 + min (low 9 1000000 n 5) 691870 < 2142551 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut29, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r30 : Joint :=
+  ⟨⟨16,15,1,24,42,72,1000,88387,25462,
+   148346169633958983743067624141807672901785934698268472192,
+   208977381330933623258342973834352159116586068891272153716964864567172753365223132033032002323925203904959009865110765205489689728377554575018894231369574364683629344648193597585068301048090858543598,
+   1408714355877567666690305013046689779873941348803783253620020000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+   5754186508139,426542,21464,
+   9736969772751838404538559106820519482682384091035387974141446142377935147223257547521431233693626537458069325382035035408125232948192322027581065970928065598210957882966828177413343272456205740,
+   3316,2734546⟩,
+   .square ⟨2,4,1637923⟩, .two ⟨3,1,446195⟩ ⟨5,1,653664⟩⟩
+
+private theorem numeric30 : r30.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common30 : r30.seed.common :=
+  by
+    intro k s hk hs
+    exact (FlipMid.f4_7_12 ((show 377634 ≤ r30.seed.t by decide +kernel).trans hk) hs _ _ _).toSlot
+
+def cut30 : Row := ⟨⟨1,1,1,0⟩, ⟨818961,446195,653664,0⟩, 1917203⟩
+
+theorem bound30 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut30.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1637923 +
+      (min (low 9 1000000 n 3) 446195 + min (low 9 1000000 n 5) 653664) < 2734546 :=
+    hn.joint r30 numeric30 common30 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 818961 + min (low 9 1000000 n 3) 446195 + min (low 9 1000000 n 5) 653664 < 1917203 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut30, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r31 : Joint :=
+  ⟨⟨16,15,1,27,48,48,1000,70632,32293,
+   1795311705049674081048108816823810609071446009579184519177222,
+   18795399150041264230307929616952213942739280678558746593957575167107768151206319263709700844898035066345110459737685679732053768280806654594672527333981085015699794472080026637,
+   12415524432196126759585597557521868861433063340321720731567700000000000000000000000000000000000000000000000000000000,
+   2936454428967,523103,2855927080,
+   7804728801917419752204397965112055011758225627348212296413675201721300654156411618809061213437575568901837098700079880680987135007662730660476107114051385373606947976,
+   2383,2882736⟩,
+   .square ⟨2,4,1569309⟩, .two ⟨3,1,621823⟩ ⟨5,1,910955⟩⟩
+
+private theorem numeric31 : r31.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common31 : r31.seed.common :=
+  by
+    intro k s hk hs
+    exact (FlipMid.f9_16_16 ((show 458491 ≤ r31.seed.t by decide +kernel).trans hk) hs _ _ _).toSlot
+
+def cut31 : Row := ⟨⟨1,1,1,0⟩, ⟨784654,621823,691605,0⟩, 2098082⟩
+
+theorem bound31 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut31.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1569309 +
+      (min (low 9 1000000 n 3) 621823 + min (low 9 1000000 n 5) 910955) < 2882736 :=
+    hn.joint r31 numeric31 common31 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 784654 + min (low 9 1000000 n 3) 621823 + min (low 9 1000000 n 5) 691605 < 2098082 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut31, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+private def r32 : Joint :=
+  ⟨⟨16,15,1,27,48,48,1000,70632,32293,
+   1795311705049674081048108816823810609071446009579184519177222,
+   18795399150041264230307929616952213942739280678558746593957575167107768151206319263709700844898035066345110459737685679732053768280806654594672527333981085015699794472080026637,
+   12415524432196126759585597557521868861433063340321720731567700000000000000000000000000000000000000000000000000000000,
+   2936454428967,523103,2855927080,
+   7804728801917419752204397965112055011758225627348212296413675201721300654156411618809061213437575568901837098700079880680987135007662730660476107114051385373606947976,
+   2383,2882736⟩,
+   .square ⟨2,4,1569309⟩, .two ⟨3,1,621823⟩ ⟨5,1,910955⟩⟩
+
+private theorem numeric32 : r32.numeric 1000000 100000000 := by decide +kernel
+
+private theorem common32 : r32.seed.common :=
+  by
+    intro k s hk hs
+    exact (FlipMid.f9_16_16 ((show 458491 ≤ r32.seed.t by decide +kernel).trans hk) hs _ _ _).toSlot
+
+def cut32 : Row := ⟨⟨1,1,1,0⟩, ⟨784654,621823,714004,0⟩, 2109282⟩
+
+theorem bound32 {n : ℕ} (hn : JointSlots.Input n ⟨1,0,2,6⟩) : cut32.holds (levels n) := by
+  have source : min (2 * low 9 1000000 n 2) 1569309 +
+      (min (low 9 1000000 n 3) 621823 + min (low 9 1000000 n 5) 910955) < 2882736 :=
+    hn.joint r32 numeric32 common32 (fun _ => Or.inr rfl)
+  rw [Nat.add_comm] at source
+  have h : min (low 9 1000000 n 2) 784654 + min (low 9 1000000 n 3) 621823 + min (low 9 1000000 n 5) 714004 < 2109282 :=
+    JointSlots.reduce_square source (by decide) (by decide) (by decide)
+  clear source
+  clear hn
+  simp only [cut32, Row.holds, Row.value, levels, Quad.pack, one_mul, zero_mul, min_self]
+  omega
+
+end Erdos699.Peaks.Eight.Flip1026.Part2

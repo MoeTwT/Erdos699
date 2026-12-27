@@ -14,17 +14,17 @@ open Polynomial
 set_option maxHeartbeats 1200000
 set_option exponentiation.threshold 1000000000
 
-private theorem height_raw {n m r : ℕ} (hn : 0 < n) (hr : 0 < r)
-    (hum : m < n^(100*(r+1))) {A B D : ℤ[X]}
-    (hA : A.natDegree ≤ 234*r) (hB : B.natDegree ≤ 134*r) (hD : D.natDegree ≤ 34*r)
-    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(300000*r))
-    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(300000*r))
-    (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(300000*r)) (i : ℕ) :
-    (jet (form A B D m) n i).natAbs ≤ 2^(301000*r) * n^(234*r+200) := by
+private theorem height_raw {n m r : ℕ} (hn : 0 < n) (hr : 397 ≤ r)
+    (hum : m < n^(r-(2+min 1 (r/510)))) {A B D : ℤ[X]}
+    (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hD : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
+    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))
+    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(4000*r))
+    (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(4000*r)) (i : ℕ) :
+    (jet (form A B D m) n i).natAbs ≤ 2^(4010*r) * n^(2*r+28*r/83-(2+min 1 (r/510))) := by
   have one {P : ℤ[X]} {d k : ℕ} (hP : P.natDegree ≤ d)
-      (hp : ∀ j, (P.coeff j).natAbs ≤ 2^(300000*r)) (hd : d ≤ 234*r)
-      (hk : 100*(r+1)*k+d ≤ 234*r+200) :
-      m^k * (jet P n i).natAbs ≤ 2^(300480*r) * n^(234*r+200) := by
+      (hp : ∀ j, (P.coeff j).natAbs ≤ 2^(4000*r)) (hd : d ≤ (2*r+28*r/83-(2+min 1 (r/510))))
+      (hk : (r-(2+min 1 (r/510)))*k+d ≤ 2*r+28*r/83-(2+min 1 (r/510))) :
+      m^k * (jet P n i).natAbs ≤ 2^(4005*r) * n^(2*r+28*r/83-(2+min 1 (r/510))) := by
     refine (Nat.mul_le_mul (Nat.pow_le_pow_left hum.le k)
       (jet_bound i hP hp le_rfl hn)).trans ?_
     rw [mul_left_comm, ← pow_mul, ← pow_add]
@@ -41,29 +41,34 @@ private theorem height_raw {n m r : ℕ} (hn : 0 < n) (hr : 0 < r)
   simp only [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
   refine (Nat.add_le_add (Nat.add_le_add h1 h2) h3).trans ?_
   refine le_trans ?_ (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (by omega : 2+300480*r ≤ 301000*r)))
-  rw [pow_add (2:ℕ) 2 (300480*r), mul_assoc]
+    (by omega : 2+4005*r ≤ 4010*r)))
+  rw [pow_add (2:ℕ) 2 (4005*r), mul_assoc]
   omega
 
-private theorem height_scale {n x r : ℕ} (hn : x^100000000 ≤ n) (hn1 : 1 < n)
-    (hr : 1000 ≤ r) :
-    (x^(301000*r) * n^(234*r+200))^1000000 < n^(2350000*(100*r-r/4)) := by
-  have hs : (x^(301000*r))^1000000 ≤ n^(3010*r) := by
-    refine le_trans ?_ (Nat.pow_le_pow_left hn (3010*r))
-    rw [← pow_mul, ← pow_mul, show 301000*r*1000000 = 100000000*(3010*r) by ring]
+private theorem height_scale {n x r : ℕ} (hx : 0 < x) (hn : x^100000000 ≤ n) (hn1 : 1 < n)
+    (hr : 397 ≤ r) :
+    (x^(4010*r) * n^(2*r+28*r/83-(2+min 1 (r/510))))^1000000 < n^(2350000*(r-(r/510+3))) := by
+  have hs : (x^(4010*r))^1000000 ≤ n^(41*r) := by
+    refine le_trans ?_ (Nat.pow_le_pow_left hn (41*r))
+    rw [← pow_mul, ← pow_mul]
+    exact Nat.pow_le_pow_right hx (by omega)
   rw [mul_pow]
   refine (Nat.mul_le_mul_right _ hs).trans_lt ?_
   rw [← pow_mul, ← pow_add]
-  exact Nat.pow_lt_pow_right hn1 (by omega)
+  apply Nat.pow_lt_pow_right hn1
+  by_cases h : 401 ≤ r
+  · omega
+  have hsmall : r = 397 ∨ r = 398 ∨ r = 399 ∨ r = 400 := by omega
+  rcases hsmall with rfl|rfl|rfl|rfl <;> decide
 
-theorem height {n m r : ℕ} (hn : 2^100000000 ≤ n) (hn1 : 1 < n) (hr : 1000 ≤ r)
-    (hum : m < n^(100*(r+1))) {A B D : ℤ[X]}
-    (hA : A.natDegree ≤ 234*r) (hB : B.natDegree ≤ 134*r) (hD : D.natDegree ≤ 34*r)
-    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(300000*r))
-    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(300000*r))
-    (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(300000*r)) (i : ℕ) :
-    (jet (form A B D m) n i).natAbs^1000000 < n^(2350000*(100*r-r/4)) :=
-  (Nat.pow_le_pow_left (height_raw (Nat.zero_lt_of_lt hn1) (by clear hn; omega) hum
-    hA hB hD ha hb hd i) _).trans_lt (height_scale hn hn1 hr)
+theorem height {n m r : ℕ} (hn : 2^100000000 ≤ n) (hn1 : 1 < n) (hr : 397 ≤ r)
+    (hum : m < n^(r-(2+min 1 (r/510)))) {A B D : ℤ[X]}
+    (hA : A.natDegree ≤ (2*r+28*r/83-(2+min 1 (r/510)))) (hB : B.natDegree ≤ (r+28*r/83)) (hD : D.natDegree ≤ (28*r/83+(2+min 1 (r/510))))
+    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(4000*r))
+    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(4000*r))
+    (hd : ∀ i, (D.coeff i).natAbs ≤ 2^(4000*r)) (i : ℕ) :
+    (jet (form A B D m) n i).natAbs^1000000 < n^(2350000*(r-(r/510+3))) :=
+  (Nat.pow_le_pow_left (height_raw (Nat.zero_lt_of_lt hn1) hr hum
+    hA hB hD ha hb hd i) _).trans_lt (height_scale (by decide : 0 < 2) hn hn1 hr)
 
 end Erdos699.Peaks.Eight.Abs
