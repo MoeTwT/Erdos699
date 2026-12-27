@@ -596,6 +596,44 @@ example : Erdos699.CyclicEight.placements71.length = 71 ∧
   ⟨Erdos699.CyclicEight.placements71_length, Erdos699.CyclicEight.placements71_nodup,
     Erdos699.CyclicEight.rowClasses71_check.2.2.1⟩
 
+-- Exclude 0143 for every row and check the resulting count.
+#print axioms Erdos699.Peaks.Eight.Ord0143.P232.witness
+#print axioms Erdos699.Peaks.Eight.Ord0143.upper_at
+#print axioms Erdos699.CyclicEight.order0143
+#print axioms Erdos699.CyclicEight.progression0143
+#print axioms Erdos699.CyclicEight.cover70
+#print axioms Erdos699.CyclicEight.placements70_nodup
+#print axioms Erdos699.CyclicEight.outside_row_classes70_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block70_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count70_ge_seven
+#print axioms Erdos699.CyclicEight.no_cube_rows70_ge_seven
+#print axioms Erdos699.CyclicEight.unique_0413
+#print axioms Erdos699.CyclicEight.multiple_eight_ge_seven
+#print axioms Erdos699.CyclicEight.short_classes_check
+#print axioms Erdos699.CyclicEight.outside_short_classes
+#print axioms Erdos699.CyclicEight.short_classes_count
+#print axioms Erdos699.CyclicEight.short_classes_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨0,1,4,3⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order0143
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 928504 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression0143
+
+example : Erdos699.CyclicEight.placements70.length = 70 ∧
+    Erdos699.CyclicEight.placements70.Nodup ∧ 928504 ∉ Erdos699.CyclicEight.rowClasses70 :=
+  ⟨Erdos699.CyclicEight.placements70_length, Erdos699.CyclicEight.placements70_nodup,
+    Erdos699.CyclicEight.rowClasses70_check.2.2.1⟩
+
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    (n % 45 = 13 ∨ n % 45 = 39 ∨ n % 35 = 24) →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.short_classes_ge_seven
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
