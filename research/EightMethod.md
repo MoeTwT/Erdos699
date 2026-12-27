@@ -579,7 +579,7 @@ $$
 $$
 取 $k=3$，四个余数与 $7745626$ 相同。前面的高度估计已排除这一情形。
 
-[余数表](../Erdos699/EightRowClasses.lean)列出 79 个互异的最小非负代表。Lean 检验每个剩余排列都对应表中某个数模 $8,27,125,343$ 的四个余数。若 $n$ 是反例行，中国剩余定理就给出 $n$ 与相应代表模 $210^3=9261000$ 同余。因此，[对任意 $i\ge7$](../Erdos699/EightUniform.lean)，只要 $n$ 的余数不在表中，原命题即成立。再去掉 $7745626$ 得到[最终的 78 个余数](../Erdos699/EightCyclicClasses.lean)。每个余数仍对应无穷多行，不能由这张表断言存在反例。
+[余数表](../Erdos699/EightRowClasses.lean)列出 79 个互异的最小非负代表。Lean 检验每个剩余排列都对应表中某个数模 $8,27,125,343$ 的四个余数。若 $n$ 是反例行，中国剩余定理就给出 $n$ 与相应代表模 $210^3=9261000$ 同余。因此，[对任意 $i\ge7$](../Erdos699/EightUniform.lean)，只要 $n$ 的余数不在表中，原命题即成立。去掉 $7745626$ 后得到[78 个余数](../Erdos699/EightCyclicClasses.lean)。下文再排除 $468882$ 和 $7729506$，得到[76 个余数](../Erdos699/EightOrder2061.lean)。每个余数仍对应无穷多行，不能由这张表断言存在反例。
 
 ### 同一排列的两个反例行必须相隔多远
 
@@ -601,7 +601,7 @@ $$
 \#\{n<2^{100000000\cdot2^t}:\text{第八列在第 }n\text{ 行有反例}\}\le 158t\qquad(t\in\mathbb N).
 $$
 
-[这一步](../Erdos699/EightCounting.lean)只计算互异的行号。[新的计数证明](../Erdos699/EightChainCount.lean)直接沿同一类中递增的行号使用 $n^{183823}\le m^{119302}$。连续 $k$ 步后有 $n_0^{183823^k}\le n_k^{119302^k}$。由 $2^{58}119302^{93}\le183823^{93}$，只要 $58k\ge93t$，就有 $n_k\ge n_0^{2^t}$。因此在同一范围内每种排列至多有 $\lceil93t/58\rceil$ 行，合计[至多 $78\lceil93t/58\rceil$ 行](../Erdos699/EightCyclicClasses.lean)。
+[这一步](../Erdos699/EightCounting.lean)只计算互异的行号。[新的计数证明](../Erdos699/EightChainCount.lean)直接沿同一类中递增的行号使用 $n^{183823}\le m^{119302}$。连续 $k$ 步后有 $n_0^{183823^k}\le n_k^{119302^k}$。由 $2^{58}119302^{93}\le183823^{93}$，只要 $58k\ge93t$，就有 $n_k\ge n_0^{2^t}$。因此在同一范围内每种排列至多有 $\lceil93t/58\rceil$ 行，结合下文的两项排除，合计[至多 $76\lceil93t/58\rceil$ 行](../Erdos699/EightOrder2061.lean)。
 
 ### 对大素数的每一层进位同时施加限制
 
@@ -720,6 +720,8 @@ $$
 
 ### 只用行距和重叠对 2061 和 2071 计数
 
+这一节记录行距方法能给出的中间上界。下文分别用行列式和插值排除了这两种排列。
+
 两组中素数 $2,3,7$ 的最高幂都分别落在 $n-2,n,n-1$。只用这三个共同位置，[两行就满足](../Erdos699/EightResidualGap.lean) $n^{19}\le(m-n)^9$。排列相同时可加上素数 5，得到 $n^{259}\le(m-n)^{100}$。
 
 [2071 的任意两行](../Erdos699/EightCommonOverlap2071.lean)都满足重叠下界。对 [2061](../Erdos699/EightCommonOverlap2061.lean)，按素数 2 的下指数是否小于 533316 分组，每组内都满足该下界。[这个分组也适用于两种排列的并集](../Erdos699/EightCommonOverlapMixed.lean)。结合相应的行距和远距离排除，[2071 至多 7 行，2061 至多 14 行，两组合起来至多 16 行](../Erdos699/EightResidualCount.lean)。这是只用行距和重叠得到的界。下文的 125 次插值证明进一步将 2071 的上界降至零。
@@ -752,7 +754,7 @@ $$
 
 若 $m\ge n^{116}$，可取 $r=\lfloor\log_n m\rfloor+3+\min(1,\lfloor\lfloor\log_n m\rfloor/506\rfloor)$。上面的乘积下界与[系数高度上界](../Erdos699/EightAdaptiveHeight.lean)迫使代入后的前 $e+1$ 个系数都为零，而两次消元排除了这种情形。另一方面，相邻两行满足 $m^{100}\ge n^{259}$。若有六个不同的例外行，首尾相隔五步，$(259/100)^5>116$，与上述结论矛盾。[因此 2061 至多有五个例外行](../Erdos699/EightAdaptiveGap.lean)。
 
-结合下文对 2071 的排除，[两条等差数列合计也至多五行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。这一结论仍允许存在例外行。
+结合下文对 2071 的排除，[两条等差数列合计也至多五行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。只用行距得到的这一上界仍允许存在例外行。
 
 ### 2061 的四个附加限制
 
@@ -790,7 +792,7 @@ $$
 $$
 这里的两个指数单位来自额外两列。清除分母时引入的倍数已从这个估计中消去。
 
-[两组多项式下界的联合检验](../Erdos699/EightSix2061Tree.lean)进一步给出一个[条件结论](../Erdos699/EightSix2061Alternative.lean)。如果某一 2061 反例行还满足表 `ordinary` 中列出的 75 条不等式，那么对任意 $s,t,u\in[0,1]$，[三个局部代价](../Erdos699/EightSix2061Price.lean)之和严格小于 $337574/10^6$。这一步通过精确有理数上界控制取整误差。要排除 2061，还须证明这 75 条限制总是成立，并从小素数估计、素数乘积的显式下界与行列式绝对值上界推出相反的不等式。
+[两组多项式下界的联合检验](../Erdos699/EightSix2061Tree.lean)进一步给出一个[条件结论](../Erdos699/EightSix2061Alternative.lean)。如果某一 2061 反例行还满足表 `ordinary` 中列出的 75 条不等式，那么对任意 $s,t,u\in[0,1]$，[三个局部代价](../Erdos699/EightSix2061Price.lean)之和严格小于 $337574/10^6$。这一步通过精确有理数上界控制取整误差。[75 条限制的完整证明](../Erdos699/EightFineOrdinary.lean)只需要由反例必然得到的最高幂条件。下一节解释如何将局部代价和同一个非零行列式联系起来。
 
 ### 对第二个下标的限制
 
@@ -804,6 +806,51 @@ $$
 | 2071 | 190895 | 277379 | 590280 | 696173（$t=7$） |
 
 另一方面，设 $n(n-1)(n-2)=T^2R$。用循环高度估计配合新的进位限制，[2061 必有 $R^{100}>n^{19}$，2071 必有 $R^{100}>n^{23}$](../Erdos699/EightCommonSquare.lean)。从 $n(n-1)$ 除去最大平方因子和所有 $2,3,5,7$ 因子，所得的平方自由数 $Q$ 同时整除 $j(n-j)$ 与 $H_0H_1$，并满足 [$Q^{10}>n$](../Erdos699/EightSquareEndpoints.lean)。2071 还有[只用 $n-1$ 的版本](../Erdos699/EightSquareMiddle.lean)，其相应的平方自由部分整除 $H_1$，且百次方大于 $n$。
+
+## 排除 2061
+
+[定理 `order2061`](../Erdos699/EightOrder2061.lean)覆盖任意 $8<j\le n/2$，其中
+$$
+(n\bmod8,n\bmod27,n\bmod125,n\bmod343)=(2,0,6,1).
+$$
+这等价于 $n\equiv7729506\pmod{9261000}$。下面的估计都作用于**同一个非零有理子式** $q$。设 $q=N/B$ 为最简分数，$B>0$。
+
+### 有限素数给出的严格下界
+
+反设存在反例。利用已证的 $n\ge2^{100000000}$，[选择整数尺度](../Erdos699/EightFourLocalScale.lean) $R\ge5000$，使
+$$
+12185R\le\log n<12185(R+1).
+$$
+取 $S=10000R$、$k=432R$ 以及 $m=(2516,2392,2639,2453)R$。在上述四极点矩阵中选取非零的 $k$ 阶子式，固定其列。对 $p>9$ 取最优的 $B_p$，用[阶乘与取整函数的估计](../Erdos699/EightFourFloorRank.lean)把分子整除性转为
+$$
+\log|N|\ge0.061580\,kS.
+$$
+
+[分母的素因子](../Erdos699/EightFourLocalDen.lean)只能是 $2,3,7$。对每个素数，先按[局部主部](../Erdos699/EightFourParts.lean)拆分最高次系数。若某个因子的常数项恰好达到预计的赋值，便能[递推控制商的各阶系数](../Erdos699/EightFourLocalCoeff.lean)。在 2 处接近的两对极点是 $\{0,8\}$ 和 $\{7,9\}$，在 3 和 7 处分别是 $\{0,9\}$ 和 $\{0,7\}$。[逐处估计](../Erdos699/EightFourLocalPoles.lean)与[整系数换基](../Erdos699/EightFourLocalBasis.lean)将这些赋值界推广到允许缺列的行列式。
+
+由[分母估计](../Erdos699/EightFourLocalInput.lean)和上述 75 条限制，$\log B<0.337574\,kS$。因此[每个假想反例都给出](../Erdos699/EightFourOrderWitness.lean)
+$$
+\log|q|=\log|N|-\log B>-0.275994\,kS.
+$$
+
+### 复数取值给出的相反上界
+
+将插值多项式[从有理数映到复数](../Erdos699/EightFourComplexTransfer.lean)，保持同一个子式。取次数至多为 $2k$ 的测试多项式 $Q$。分式 $Q/D$ 的分母次数至少比分子高二次，所以[四个留数之和为零](../Erdos699/EightFourVerticalParts.lean)。在相邻极点之间的三条竖线上，对称配对高度 $y$ 和 $-y$ 后积分。[一阶极点](../Erdos699/EightFourSymmetric.lean)的积分为 $\pi$ 乘水平位移的符号，[高阶极点](../Erdos699/EightFourHigher.lean)的积分为零。三条线的权重来自相邻插值数据的差，绝对值依次是 $n-1,1,2$。
+
+用 Cauchy 密度 $2/(r(1+(y/r)^2))$ 控制每条线的积分，便能[为每个测试多项式选取一个点](../Erdos699/EightFourVerticalSample.lean)。对称化的行列式关于每一行的矩阵参数分别线性，因而可以[连续选点 $k$ 次](../Erdos699/EightFourSelectMoment.lean)，得到两个交错式的乘积。每个点可以独立选择竖线和高度。
+
+将点按竖线分组。单条线上有 $l$ 个点时，作 [Cayley 变换](../Erdos699/EightFourRealCircle.lean) $z=(r+iy)/(r-iy)$。利用[有限矩阵求和恒等式](../Erdos699/EightFourSampling.lean)控制交错式的平方。令 $L$ 为这条线的衰减指数，$d=L-l$，用[二项式 Toeplitz 行列式的精确公式](../Erdos699/EightFourToeplitzProduct.lean)
+$$
+\det\left(\binom{2d}{d+i-j}\right)_{0\le i,j<l}
+=\prod_{j=0}^{l-1}\frac{j!\,(2d+j)!}{(d+j)!^2},
+$$
+其中越界的二项式系数取零。这一步也覆盖空组。
+
+[三条线的参数](../Erdos699/EightFourArchParams.lean)取横坐标 $(19875,74170,86023)/10000$，衰减指数 $(1256,1528,1446)R$。将阶乘取对数后，[切线估计](../Erdos699/EightFourArchSupport.lean)同时覆盖所有满足 $l_0+l_1+l_2=k$ 的分配。主项除以 $kS$ 后至多为 $-0.276420$，[误差](../Erdos699/EightFourArchAssembly.lean)至多为 $0.000245$。因此[上界定理](../Erdos699/EightFourArchMinor.lean)给出
+$$
+\log|q|\le-0.275994\,kS,
+$$
+与严格下界矛盾。[合并定理](../Erdos699/EightOrder2061.lean)由此排除整条等差数列，无需为行号设上限。
 
 ## 排除 2071
 
@@ -835,7 +882,7 @@ L<343\,998\,800.
 $$
 这与下界矛盾。[合并定理](../Erdos699/EightSeven2071.lean)没有给行号设置上限。分支检查处理的是覆盖所有可能行的必要不等式。
 
-由中国剩余定理，2071 对应 $n\equiv468882\pmod{9261000}$。这一整条等差数列上，所有合法的 $i\ge7$ 都满足原结论。[新的余数表](../Erdos699/EightOrder2071.lean)有 77 项。2061 对应 $n\equiv7729506\pmod{9261000}$，它仍在表内。
+由中国剩余定理，2071 对应 $n\equiv468882\pmod{9261000}$。这一整条等差数列上，所有合法的 $i\ge7$ 都满足原结论。单独排除 2071 后的[余数表](../Erdos699/EightOrder2071.lean)有 77 项。再应用 2061 的排除，得到[76 项的表](../Erdos699/EightOrder2061.lean)。
 
 ## 仅用插值法的限制
 

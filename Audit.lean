@@ -405,6 +405,38 @@ example : Erdos699.CyclicEight.rowClasses77.length = 77 ∧
     468882 ∉ Erdos699.CyclicEight.rowClasses77 :=
   ⟨Erdos699.CyclicEight.rowClasses77_check.1, Erdos699.CyclicEight.rowClasses77_check.2.2.1⟩
 
+-- The ordinary estimates and both sides of the four-pole comparison.
+#print axioms Erdos699.Peaks.Eight.FineRows.ordinary_valid
+#print axioms Erdos699.Peaks.Eight.FourPoint.Floor.rank_minor
+#print axioms Erdos699.Peaks.Eight.FourPoint.Local.denominator_input
+#print axioms Erdos699.Peaks.Eight.FourPoint.Local.real_obstruction
+#print axioms Erdos699.Peaks.Eight.FourPoint.Local.order_witness
+#print axioms Erdos699.Peaks.Eight.FourPoint.Select.hankel_bound
+#print axioms Erdos699.Peaks.Eight.FourPoint.Arch.support
+#print axioms Erdos699.Peaks.Eight.FourPoint.Arch.minor_log
+#print axioms Erdos699.Peaks.Eight.FourPoint.Vertical.sample
+#print axioms Erdos699.Peaks.Eight.FourPoint.complex_minor_norm
+#print axioms Erdos699.CyclicEight.order2061
+#print axioms Erdos699.CyclicEight.progression2061
+#print axioms Erdos699.CyclicEight.outside_row_classes76_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block76_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count76_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order2061
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 7729506 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression2061
+
+example : Erdos699.CyclicEight.rowClasses76.length = 76 ∧
+    7729506 ∉ Erdos699.CyclicEight.rowClasses76 ∧
+    468882 ∉ Erdos699.CyclicEight.rowClasses76 :=
+  ⟨Erdos699.CyclicEight.rowClasses76_check.1, Erdos699.CyclicEight.rowClasses76_check.2.2.1,
+    Erdos699.CyclicEight.rowClasses76_check.2.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
