@@ -1,4 +1,5 @@
 name: Lean verification
+run-name: Lean verification · ${{ inputs.revision || github.sha }}
 on:
   push:
   pull_request:
@@ -35,44 +36,112 @@ jobs:
           print("shas=" + json.dumps(list(dict.fromkeys(commits + [head]))),
                 file=open(os.environ["GITHUB_OUTPUT"], "a"))
           PY
-  verify:
+  core:
     needs: revisions
-    strategy:
+    strategy: &per-revision
       fail-fast: false
       matrix:
         sha: ${{ fromJSON(needs.revisions.outputs.shas) }}
-    name: Build proofs and audit axioms · ${{ matrix.sha }}
+    name: Build the common proofs · ${{ matrix.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 345
-    env:
+    env: &lean-env
       LEAN_NUM_THREADS: 2
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ matrix.sha }}
           persist-credentials: false
-      - name: Confirm the exact revision
+      - &confirm
+        name: Confirm the exact revision
         env:
           EXPECTED_SHA: ${{ matrix.sha }}
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           echo "Verified checkout of \`$EXPECTED_SHA\`" >> "$GITHUB_STEP_SUMMARY"
-      - name: Make room for Mathlib and compiled proof objects
+      - &space
+        name: Make room for Mathlib and compiled proof objects
         if: runner.environment == 'github-hosted'
         run: |
           df -h "$GITHUB_WORKSPACE"
-          # These SDKs belong only to this disposable Linux runner.
-          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /usr/local/.ghcup /opt/ghc
+          # Only unused SDKs on the disposable hosted Linux VM. Keep Python and Node.
+          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /usr/local/.ghcup /opt/ghc \
+            /usr/share/swift /usr/lib/jvm /usr/local/share/powershell /opt/az /opt/google/chrome \
+            /opt/hostedtoolcache/{CodeQL,go,Java_*,Ruby,PyPy} /usr/local/aws-cli /usr/local/aws-sam-cli
           df -h "$GITHUB_WORKSPACE"
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+      - &setup
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           auto-config: "false"
           use-mathlib-cache: "true"
-          # Save the project objects along with Mathlib in lean-action's cache.
-          # The subsequent verification still checks every source and dependency.
-          build: "true"
+          # Build explicitly below. Never archive Mathlib or transient setup files.
+          use-github-cache: "false"
+          build: "false"
+      - &mathlib-space
+        name: Release downloaded Mathlib archives and record free space
+        if: runner.environment == 'github-hosted'
+        run: |
+          if test -d "$HOME/.cache/mathlib"; then
+            find "$HOME/.cache/mathlib" -type f -name '*.ltar' -delete
+          fi
+          df -h "$GITHUB_WORKSPACE"
+      - name: Reuse the common proof build
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with: &core-cache
+          path: .lake/build
+          key: core-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json', 'lakefile.toml', 'Erdos699/*.lean', '!Erdos699/Eight*.lean') }}
+          restore-keys: |
+            core-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-
+      - name: Build the dependency closure of the reduction
+        if: hashFiles('Erdos699/Reduction.lean') != ''
+        run: lake build +Erdos699.Reduction:olean
+      - &discard-setup
+        name: Discard compiler input lists after Lake exits
+        if: always()
+        run: |
+          for dir in .lake/build/ir vendor/CyclicHeight/.lake/build/ir; do
+            if test -d "$dir"; then
+              find "$dir" -type f -name '*.setup.json' -delete
+            fi
+          done
+          df -h "$GITHUB_WORKSPACE"
+  verify:
+    needs: [revisions, core]
+    # A failed or unavailable checkpoint must never bypass verification of another SHA.
+    if: ${{ !cancelled() && needs.revisions.result == 'success' }}
+    strategy: *per-revision
+    name: Build proofs and audit axioms · ${{ matrix.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env: *lean-env
+    steps:
+      - *checkout
+      - *confirm
+      - *space
+      - *setup
+      - *mathlib-space
+      - name: Restore the common proofs for Lake to recheck
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with: *core-cache
+      - name: Reuse eighth-column and cyclic height builds
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .lake/build/lib/lean/Erdos699/Eight*
+            .lake/build/ir/Erdos699/Eight*
+            vendor/CyclicHeight/.lake/build
+          key: eighth-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ matrix.sha }}
+          restore-keys: |
+            eighth-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-
+      - name: Build the first group of eighth-column proofs
+        if: hashFiles('Erdos699/EightFocused.lean') != ''
+        run: lake build +Erdos699.EightFocused:olean
+      - *discard-setup
+      # This runs the full lake build and the complete axiom audit, including on a cache miss.
       - name: Verify theorems and report the status of the original conjecture
         run: scripts/verify.sh
+      - *discard-setup
       - name: Cross-check the interval certificates for j at most 12i
         run: python3 -I -B scripts/verify_oma_band.py
       - name: Replay the separate finite calculation for column eight
