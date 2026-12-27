@@ -18,7 +18,7 @@
 
 **第八列的反例行至多有 15,979 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[绝对计数证明](Erdos699/EightAffineCount.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
 
-**2071 已排除，2061 至多 6 行。** 对任意 $n\equiv468882\pmod{9261000}$，所有合法的 $i\ge7$ 都满足原题结论。[无条件定理](Erdos699/EightOrder2071.lean)和[证明过程](research/EightMethod.md#排除-2071)给出这一整条等差数列的证明。2061 对应余数 $7729506$，仍须排除[至多 6 个可能的反例行](Erdos699/EightSixRows2061.lean)。它们还须满足[公因子上界](Erdos699/EightResidualBounds.lean)与[平方自由部分的下界](Erdos699/EightCommonSquare.lean)。
+**2071 已排除，2061 至多 6 行。** 对任意 $n\equiv468882\pmod{9261000}$，所有合法的 $i\ge7$ 都满足原题结论。[无条件定理](Erdos699/EightOrder2071.lean)和[证明过程](research/EightMethod.md#排除-2071)给出这一整条等差数列的证明。2061 对应余数 $7729506$，仍须排除[至多 6 个可能的反例行](Erdos699/EightSixRows2061.lean)。它们还须满足[公因子上界](Erdos699/EightResidualBounds.lean)与[平方自由部分的下界](Erdos699/EightCommonSquare.lean)。另有[四个附加限制](Erdos699/EightBinomial2061.lean)，以及[四极点行列式的非零性和整除性证明](research/EightMethod.md#四极点-hankel-行列式)。
 
 **唯一有位置重合的排列 2110 已排除。** 反例中，$2,3,5,7$ 的最高幂在 $n,n-1,\ldots,n-7$ 中必须落在四个不同的位置。对 2110，[加权乘积下界](Erdos699/EightSignedPeaks.lean)与[两个符号的高度上界](Erdos699/EightCyclicClosure.lean)矛盾。证明使用了 [OpenAI 的循环高度不等式及其移植版](vendor/CyclicHeight/README.md)，完整源码随项目构建。
 

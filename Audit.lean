@@ -421,6 +421,16 @@ example : Erdos699.CyclicEight.rowClasses77.length = 77 ∧
 #print axioms Erdos699.Peaks.Eight.Adaptive.gap2061
 #print axioms Erdos699.Peaks.Eight.Adaptive.count2061
 #print axioms Erdos699.CyclicEight.six_rows_ge_seven
+#print axioms Erdos699.Peaks.Eight.FourPoint.four_pole_minor
+#print axioms Erdos699.Peaks.Eight.FourPoint.reduction_dvd
+#print axioms Erdos699.Peaks.Eight.FourFrob.low_remainder
+#print axioms Erdos699.Peaks.Eight.FourPoint.scaled_interpolant
+#print axioms Erdos699.Peaks.Eight.FourPoint.simultaneous
+#print axioms Erdos699.Peaks.Eight.FourPoint.product_bound
+#print axioms Erdos699.Peaks.Eight.AP.Interval.Binomial.sound
+#print axioms Erdos699.Peaks.Eight.AP.Interval.BinomialSharp.sound
+#print axioms Erdos699.Peaks.Eight.BinomialCuts.necessary
+#print axioms Erdos699.Peaks.Eight.BinomialCuts.high_seven
 #print axioms Erdos699.Peaks.Eight.Residual.count2071
 #print axioms Erdos699.Peaks.Eight.Residual.count_both
 #print axioms Erdos699.Peaks.Eight.CommonPeaks.valid

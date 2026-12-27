@@ -747,6 +747,34 @@ $$
 
 结合下文对 2071 的排除，[两条等差数列合计也至多六行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。这一结论没有给出六个具体行号，也没有排除这些例外行存在的可能性。
 
+### 2061 的四个附加限制
+
+令 $a,b,c,d$ 分别为 $2,3,5,7$ 的整数下指数。用[有限二项式变换](../Erdos699/EightBinomialQ.lean)估计第二个多项式，并在[第一个多项式的估计](../Erdos699/EightBinomialP.lean)中保留自由权重。由于 $b\ge763120$，将[四条已核验的不等式](../Erdos699/EightBinomialCuts.lean)中的第二项换成它的上限，得到[以下必要条件](../Erdos699/EightBinomial2061.lean)。
+
+| $u$ | $v$ | $w$，满足 $\min(a,u)+\min(d,v)<w$ |
+|---:|---:|---:|
+| 547459 | 845301 | 1373342 |
+| 503663 | 873329 | 1354803 |
+| 507779 | 900326 | 1373608 |
+| 455203 | 912797 | 1352600 |
+
+例如，若 $d\ge897397$，最后一条给出 $a\le455202$。
+
+### 四极点 Hankel 行列式
+
+取 $t=(0,7,8,9)$，$c=(0,n-1,n-2,n)$，$m_i>k$，$S=\sum_i m_i$ 和 $D=\prod_i(X-t_i)^{m_i}$。先在有理数域内取插值多项式 $N$，使 $N\equiv c_i\pmod{(X-t_i)^{m_i}}$。令 $W_j$ 为 $X^jN$ 除以 $D$ 的余式中 $X^{S-1}$ 的系数。考虑 $k\times(k+2)$ 的矩阵 $(W_{i+j})$，行列下标从零开始。
+
+若各行之间存在非零线性关系，其系数给出次数小于 $k$ 的非零多项式 $Q$。令 $R$ 为 $QN$ 除以 $D$ 的余式。若 $R\ne0$ 且 $\deg R>S-k-3$，把 $R$ 乘以 $X^{S-1-\deg R}$ 就会在对应列得到非零项。因此 $R$ 为零或次数至多为 $S-k-3$。而 $R'Q-RQ'$ 在各点至少有 $m_i-1$ 重零点，总重数至少为 $S-4$，次数上界只有 $S-5$。它必须恒为零。由[重数转移](../Erdos699/EightFourContact.lean)，若 $R-c_iQ\ne0$，则 $(X-t_i)^{m_i}\mid Q$，与 $\deg Q<k$ 矛盾。故 $R=c_iQ$ 对每个 $i$ 成立。前两个 $c_i$ 不同，矛盾。这证明了[满秩](../Erdos699/EightFourMoment.lean)及[非零子式的存在](../Erdos699/EightFourMinor.lean)。
+
+为同时处理各个素数，[整数插值](../Erdos699/EightFourIntegral.lean)把所有 $c_i$ 乘以同一个 $504^{S^2}$。选择一个非零整数子式 $\Delta$ 后固定其列。对素数 $p>9$，写 $m_i=pd_i+r_i$，其中 $0\le r_i<p$。任选位置子集 $J$，置
+$$
+a=\sum_{i\in J}r_i,\qquad
+l=\max\left(0,\sum_i(d_i+\mathbf 1_{i\notin J})-1\right).
+$$
+若 $a+b\le k$ 且 $a+pl+b+k+2\le S$，则 $p^b\mid\Delta$。[有限域插值和 Frobenius 映射](../Erdos699/EightFourFrob.lean)给出一个首一多项式及相应低次余式。[平移得到的行关系](../Erdos699/EightFourReduction.lean)末项位置各不相同，因此可以[提升成对角线全为一的三角矩阵](../Erdos699/EightFourDet.lean)，从 $b$ 行分别提出因子 $p$。[乘积下界](../Erdos699/EightFourWitness.lean)允许不同素数各自选择 $J,b$，并且全部使用同一个非零整数 $\Delta$。
+
+这里尚缺 $2,3,7$ 处的精细估计、素数乘积的显式下界以及对应的行列式绝对值上界。还需在比较上下界时处理整数插值引入的倍数。上述定理本身不能排除 2061。
+
 ### 对第二个下标的限制
 
 定义 $H_t=\operatorname{lcm}_{0\le u\le t}\gcd(n-t,j-u)$，则 $H_0=\gcd(n,j)$。固定 $p$ 和它的偏移 $t=s_p$。若 $p^k$ 同时整除 $n-t$ 和某个 $j-u$，它也整除 $(n-j)-(t-u)$。因此覆盖三角格点的多项式在 $(u,t-u)$ 处的消失重数已经计入了这一部分。对每个小素数分别扣去能这样计入的最大指数，得到[新的加权不等式](../Erdos699/EightResidualPeaks.lean)。扣除后剩余的素数幂[乘上整个 $H_t$ 仍整除 $n-t$](../Erdos699/EightResidualDivisor.lean)。
