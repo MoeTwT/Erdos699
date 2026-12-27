@@ -10,9 +10,9 @@ import Erdos699.EightAPBridge
 /-!
 # Two exceptional rows of similar normalized depths cannot be too far apart
 
-A polynomial of degree two in the larger row and weighted degree 240r
+A polynomial of degree two in the larger row and weighted degree 234r
 vanishes at four points with multiplicity 100r in the first variable.
-The prime powers force its first r Taylor coefficients to vanish after
+The prime powers force its first ⌊r/4⌋ Taylor coefficients to vanish after
 specialization. Elimination of the second variable excludes this.
 -/
 
@@ -48,7 +48,7 @@ theorem abs_gap {n m j k r : ℕ}
     (hbad' : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (m.choose 8) (m.choose k))
     (heq : residues n 3 = residues m 3)
     (hl : let L := Nine.low 9 1000000 n; let M := Nine.low 9 1000000 m
-          2430000 ≤ min (L 2) (M 2) + min (L 3) (M 3) + min (L 5) (M 5) + min (L 7) (M 7))
+          2350000 ≤ min (L 2) (M 2) + min (L 3) (M 3) + min (L 5) (M 5) + min (L 7) (M 7))
     (hr : 1000 ≤ r) (hlm : n^(100*r) ≤ m) (hum : m < n^(100*(r+1))) : False := by
   have hp : ∀ a, primeAt a ∈ indices 8 := by decide +kernel
   let s := fun a => n % (primeAt a)^3

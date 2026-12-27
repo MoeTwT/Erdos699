@@ -14,7 +14,7 @@ namespace Erdos699.Peaks.Eight
 theorem count_exceptional_rows {s : Finset ℕ} (t : ℕ)
     (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ t * (2 * focused.length) := by
+    s.card ≤ t * (2 * concentrated.length) := by
   refine count_of_power_gap (A:=2^100000000) (b:=2) t
     (fun n => residues n 3) (by decide) ?_ ?_ ?_
   · intro n hn

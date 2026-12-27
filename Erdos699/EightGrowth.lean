@@ -207,8 +207,8 @@ theorem rows_in_growth {s : Finset ℕ} {a : ℕ}
     (hbox : ∀ n ∈ s, a ≤ n ∧ (n-a)^119302 < a^183823)
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ focused.length := by
-  refine le_trans ?_ focused.toFinset_card_le
+    s.card ≤ concentrated.length := by
+  refine le_trans ?_ concentrated.toFinset_card_le
   refine Finset.card_le_card_of_injOn (fun n => residues n 3) ?_ ?_
   · intro n hn
     obtain ⟨j,hij,hj,h⟩ := hbad n hn

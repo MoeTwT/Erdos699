@@ -1,6 +1,7 @@
 module
 
 public import Erdos699.EightTwoFour
+public import Erdos699.EightConcentrated
 
 /-!
 # Spacing of possible exceptional rows in column eight
@@ -20,7 +21,7 @@ def residues (n k : ℕ) : Quad :=
 theorem residues_mem {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     (hbad : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j))
     (hk : 3 ≤ k) (hk' : k ≤ 1500000) :
-    residues n k ∈ focused := by
+    residues n k ∈ concentrated := by
   let pos := fun p => n % top n 8 p
   have ht (p : ℕ) : pos p < 8 := by
     obtain ⟨s,hs,h⟩ := locate (by decide : 1 ≤ 8) n p
@@ -39,7 +40,7 @@ theorem residues_mem {n j k : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
         (Nat.pow_le_pow_right (by decide) (by omega)))
   unfold residues
   rw [he 2 (by decide), he 3 (by decide), he 5 (by decide), he 7 (by decide)]
-  exact focused_cover hij hj hbad ht hd
+  exact concentrated_cover hij hj hbad ht hd
 
 theorem congruent_of_residues {n m k : ℕ} (h : residues n k = residues m k) :
     n ≡ m [MOD 210^k] := by
@@ -55,8 +56,8 @@ theorem rows_in_block {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1
     (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ focused.length := by
-  refine le_trans ?_ focused.toFinset_card_le
+    s.card ≤ concentrated.length := by
+  refine le_trans ?_ concentrated.toFinset_card_le
   refine Finset.card_le_card_of_injOn (fun n => residues n k) ?_ ?_
   · intro n hn
     obtain ⟨j,hij,hj,h⟩ := hbad n hn

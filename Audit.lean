@@ -366,8 +366,8 @@ example :
 #print axioms Erdos699.Peaks.Eight.Abs.force_zero
 #print axioms Erdos699.Peaks.Eight.wronskian_impossible
 #print axioms Erdos699.Peaks.Eight.abs_gap
-#print axioms Erdos699.Peaks.Eight.chains_small
-#print axioms Erdos699.Peaks.Eight.overlap_of_profile
+#print axioms Erdos699.Peaks.Eight.paired_chains_small
+#print axioms Erdos699.Peaks.Eight.paired_overlap
 #print axioms Erdos699.Peaks.Eight.absolute_count
 #print axioms Erdos699.eight_exceptional_finite
 #print axioms Erdos699.eight_eventually
@@ -375,9 +375,9 @@ example :
 example {s : Finset ℕ}
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ 1175149600 := by
+    s.card ≤ 1528800 := by
   have h := Erdos699.Peaks.Eight.absolute_count hbad
-  rw [Erdos699.Peaks.Eight.focused_length] at h
+  rw [Erdos699.Peaks.Eight.concentrated_length] at h
   exact h
 
 example : ∃ N : ℕ, ∀ n ≥ N, ∀ j : ℕ, 8 < j → j ≤ n/2 →
@@ -390,18 +390,58 @@ example {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1500000)
     (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ 100 := by
-  rw [← Erdos699.Peaks.Eight.focused_length]
+    s.card ≤ 91 := by
+  rw [← Erdos699.Peaks.Eight.concentrated_length]
   exact Erdos699.Peaks.Eight.rows_in_block hk hk' hbox hbad
 
 set_option exponentiation.threshold 1000000000 in
 example {s : Finset ℕ} (t : ℕ)
     (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ t * 200 := by
+    s.card ≤ t * 182 := by
   have h := Erdos699.Peaks.Eight.count_exceptional_rows t hbad
-  rw [Erdos699.Peaks.Eight.focused_length] at h
+  rw [Erdos699.Peaks.Eight.concentrated_length] at h
   exact h
+
+#print axioms Erdos699.Peaks.Eight.paired_bounds
+#print axioms Erdos699.Peaks.Eight.growth_paired
+#print axioms Erdos699.Peaks.Eight.concentrated_cover
+#print axioms Erdos699.Peaks.Eight.shared_eq
+#print axioms Erdos699.Peaks.Eight.rational_strip_sharp
+#print axioms Erdos699.rational_strip_ge_seven
+#print axioms Erdos699.twisted_strip_ge_seven
+#print axioms Erdos699.Peaks.Eight.rational_strip_twist
+#print axioms Erdos699.Peaks.Eight.Road2120.impossible
+#print axioms Erdos699.Peaks.Eight.Sides1602.impossible
+#print axioms Erdos699.Peaks.Eight.slot_gcd_lt
+#print axioms Erdos699.Peaks.Eight.slot_carry_of_large
+#print axioms Erdos699.Peaks.Eight.slot_power_lt
+#print axioms Erdos699.Peaks.Eight.of_large_slot_power
+#print axioms Erdos699.endpoint_gap_ge_seven
+#print axioms Erdos699.exceptional_count_ge_seven
+#print axioms Erdos699.eventually_ge_seven
+
+example : Erdos699.Peaks.Eight.concentrated.length = 91 :=
+  Erdos699.Peaks.Eight.concentrated_length
+
+set_option exponentiation.threshold 1000000000 in
+example {n i j a b : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hb : 0 < b) (ha : a ≤ b) (hden : b^1000000 ≤ n^133980)
+    (hdis : Nat.dist (b*j) (a*n) ^ 1000000 ≤ n^633980) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.rational_strip_ge_seven hi hij hj hb ha hden hdis
+
+example {s : Finset ℕ}
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 1528800 := by
+  have h := Erdos699.exceptional_count_ge_seven hbad
+  rw [Erdos699.Peaks.Eight.concentrated_length] at h
+  exact h
+
+example : ∃ N : ℕ, ∀ n ≥ N, ∀ i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.eventually_ge_seven
 
 run_cmd do
   let env ← getEnv

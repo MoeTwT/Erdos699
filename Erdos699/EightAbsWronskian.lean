@@ -207,21 +207,21 @@ end AbsWronskian
 open AbsWronskian in
 private theorem wronskian_of_scale {r n m e : ℕ} (he : 100000000 ≤ e) (hr : 1000 ≤ r) (hn : 2^e ≤ n)
     (hm : n^(100*r) ≤ m) {A B D : ℤ[X]}
-    (hA : A.natDegree ≤ 240*r) (hB : B.natDegree ≤ 140*r) (hC : D.natDegree ≤ 40*r)
-    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(60000*r))
-    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(60000*r))
-    (hc : ∀ i, (D.coeff i).natAbs ≤ 2^(60000*r))
+    (hA : A.natDegree ≤ 234*r) (hB : B.natDegree ≤ 134*r) (hC : D.natDegree ≤ 34*r)
+    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(300000*r))
+    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(300000*r))
+    (hc : ∀ i, (D.coeff i).natAbs ≤ 2^(300000*r))
     (hne : A ≠ 0 ∨ B ≠ 0 ∨ D ≠ 0)
-    (hdiv : (X - C (n:ℤ))^r ∣ A + C (m:ℤ) * B + C (m:ℤ)^2 * D) : False := by
+    (hdiv : (X - C (n:ℤ))^(r/4) ∣ A + C (m:ℤ) * B + C (m:ℤ)^2 * D) : False := by
   have hn0 : 0 < n := (Nat.pow_pos (by decide : 0 < 2)).trans_le hn
-  have hH : 60000*r < 2^(60000*r) := Nat.lt_two_pow_self
-  have hm' : 2^(60000*r) < m := by
+  have hH : 300000*r < 2^(300000*r) := Nat.lt_two_pow_self
+  have hm' : 2^(300000*r) < m := by
     refine lt_of_lt_of_le ?_ ((Nat.pow_le_pow_left hn (100*r)).trans hm)
     rw [← pow_mul]
     exact pow_lt_pow_right₀ (by decide : 1 < (2:ℕ))
       (lt_of_lt_of_le (by omega) (Nat.mul_le_mul_right _ he))
-  have hs : ((2^(60000*r))^7)^7 < n^(r-1-1) := by
-    refine lt_of_lt_of_le ?_ (Nat.pow_le_pow_left hn (r-1-1))
+  have hs : ((2^(300000*r))^7)^7 < n^(r/4-1-1) := by
+    refine lt_of_lt_of_le ?_ (Nat.pow_le_pow_left hn (r/4-1-1))
     rw [← pow_mul, ← pow_mul, ← pow_mul]
     exact pow_lt_pow_right₀ (by decide : 1 < (2:ℕ))
       (lt_of_lt_of_le (by omega) (Nat.mul_le_mul_right _ he))
@@ -231,12 +231,12 @@ private theorem wronskian_of_scale {r n m e : ℕ} (he : 100000000 ≤ e) (hr : 
 open AbsWronskian in
 theorem wronskian_impossible {r n m : ℕ} (hr : 1000 ≤ r) (hn : 2^100000000 ≤ n)
     (hm : n^(100*r) ≤ m) {A B D : ℤ[X]}
-    (hA : A.natDegree ≤ 240*r) (hB : B.natDegree ≤ 140*r) (hC : D.natDegree ≤ 40*r)
-    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(60000*r))
-    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(60000*r))
-    (hc : ∀ i, (D.coeff i).natAbs ≤ 2^(60000*r))
+    (hA : A.natDegree ≤ 234*r) (hB : B.natDegree ≤ 134*r) (hC : D.natDegree ≤ 34*r)
+    (ha : ∀ i, (A.coeff i).natAbs ≤ 2^(300000*r))
+    (hb : ∀ i, (B.coeff i).natAbs ≤ 2^(300000*r))
+    (hc : ∀ i, (D.coeff i).natAbs ≤ 2^(300000*r))
     (hne : A ≠ 0 ∨ B ≠ 0 ∨ D ≠ 0)
-    (hdiv : (X - C (n:ℤ))^r ∣ A + C (m:ℤ) * B + C (m:ℤ)^2 * D) : False := by
+    (hdiv : (X - C (n:ℤ))^(r/4) ∣ A + C (m:ℤ) * B + C (m:ℤ)^2 * D) : False := by
   exact wronskian_of_scale le_rfl hr hn hm hA hB hC ha hb hc hne hdiv
 
 end Erdos699.Peaks.Eight

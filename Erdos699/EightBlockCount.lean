@@ -16,9 +16,9 @@ open Finset Nine
 
 private theorem count_slices {s : Finset ℕ} {A b : ℕ} (r : ℕ) (f : ℕ → Quad)
     (hbox : ∀ n ∈ s, A ≤ n ∧ n^b < A^(b+r))
-    (hmem : ∀ n ∈ s, f n ∈ focused)
+    (hmem : ∀ n ∈ s, f n ∈ concentrated)
     (hgap : ∀ n ∈ s, ∀ m ∈ s, n < m → f n = f m → n^(b+1) ≤ m^b) :
-    s.card ≤ r * focused.length := by
+    s.card ≤ r * concentrated.length := by
   induction r generalizing s with
   | zero =>
     have hem : s = ∅ := by
@@ -29,7 +29,7 @@ private theorem count_slices {s : Finset ℕ} {A b : ℕ} (r : ℕ) (f : ℕ →
     simp [hem]
   | succ r ih =>
     let P := fun n : ℕ => n^b < A^(b+r)
-    have hsmall : (s.filter P).card ≤ r * focused.length :=
+    have hsmall : (s.filter P).card ≤ r * concentrated.length :=
       ih (fun n h => ⟨(hbox n (mem_filter.mp h).1).1, (mem_filter.mp h).2⟩)
         (fun n h => hmem n (mem_filter.mp h).1)
         (fun n h m h' => hgap n (mem_filter.mp h).1 m (mem_filter.mp h').1)
@@ -45,8 +45,8 @@ private theorem count_slices {s : Finset ℕ} {A b : ℕ} (r : ℕ) (f : ℕ →
         _ ≤ n^b * n := Nat.mul_le_mul hlo (hbox n hn').1
         _ = n^(b+1) := (pow_succ _ _).symm
         _ ≤ m^b := hgap n hn' m hm' hlt he
-    have hbig : T.card ≤ focused.length := by
-      refine le_trans ?_ focused.toFinset_card_le
+    have hbig : T.card ≤ concentrated.length := by
+      refine le_trans ?_ concentrated.toFinset_card_le
       refine card_le_card_of_injOn f ?_ ?_
       · intro n hn
         exact List.mem_toFinset.mpr (hmem n (mem_filter.mp hn).1)
@@ -57,9 +57,9 @@ private theorem count_slices {s : Finset ℕ} {A b : ℕ} (r : ℕ) (f : ℕ →
 
 theorem count_of_power_gap {s : Finset ℕ} {A b : ℕ} (t : ℕ) (f : ℕ → Quad)
     (hb : 0 < b) (hbox : ∀ n ∈ s, A ≤ n ∧ n < A^(2^t))
-    (hmem : ∀ n ∈ s, f n ∈ focused)
+    (hmem : ∀ n ∈ s, f n ∈ concentrated)
     (hgap : ∀ n ∈ s, ∀ m ∈ s, n < m → f n = f m → n^(b+1) ≤ m^b) :
-    s.card ≤ t * (b * focused.length) := by
+    s.card ≤ t * (b * concentrated.length) := by
   induction t generalizing s with
   | zero =>
     have hem : s = ∅ := by
@@ -72,11 +72,11 @@ theorem count_of_power_gap {s : Finset ℕ} {A b : ℕ} (t : ℕ) (f : ℕ → Q
   | succ t ih =>
     let X := A^(2^t)
     let P := fun n : ℕ => n < X
-    have hsmall : (s.filter P).card ≤ t * (b * focused.length) :=
+    have hsmall : (s.filter P).card ≤ t * (b * concentrated.length) :=
       ih (fun n h => ⟨(hbox n (mem_filter.mp h).1).1, (mem_filter.mp h).2⟩)
         (fun n h => hmem n (mem_filter.mp h).1)
         (fun n h m h' => hgap n (mem_filter.mp h).1 m (mem_filter.mp h').1)
-    have hbig : (s.filter fun n => ¬ P n).card ≤ b * focused.length := by
+    have hbig : (s.filter fun n => ¬ P n).card ≤ b * concentrated.length := by
       refine count_slices (A:=X) b f ?_ (fun n h => hmem n (mem_filter.mp h).1)
         (fun n h m h' => hgap n (mem_filter.mp h).1 m (mem_filter.mp h').1)
       intro n hn

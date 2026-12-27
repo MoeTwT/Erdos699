@@ -5,7 +5,7 @@ public import Erdos699.EightAbsBase
 /-!
 # An auxiliary polynomial for four arbitrary small positions
 
-There are 420r + 3 coefficients and 400r Taylor coefficients to
+There are 402r + 3 coefficients and 400r Taylor coefficients to
 match. Since the degree in the second variable is two, the
 interpolation equations only require evaluations in that variable.
 -/
@@ -49,10 +49,10 @@ private theorem diff_bound {d H : ℕ} (v w : Vec d H) :
   have := poly_coeff w i
   omega
 
-private theorem small_jet {r d s : ℕ} (hs : s < 8) (hd : d ≤ 240*r)
-    (v : Vec d (60000*r)) (i : ℕ) :
-    (jet (poly v) s i).natAbs ≤ 2^(61200*r) := by
-  have h (j : ℕ) : ((poly v).coeff j).natAbs ≤ 2^(60000*r) := by
+private theorem small_jet {r d s : ℕ} (hs : s < 8) (hd : d ≤ 234*r)
+    (v : Vec d (300000*r)) (i : ℕ) :
+    (jet (poly v) s i).natAbs ≤ 2^(301200*r) := by
+  have h (j : ℕ) : ((poly v).coeff j).natAbs ≤ 2^(300000*r) := by
     have := poly_coeff v j
     omega
   refine (jet_bound i (poly_degree v) h (le_of_lt hs) (by decide)).trans ?_
@@ -60,13 +60,13 @@ private theorem small_jet {r d s : ℕ} (hs : s < 8) (hd : d ≤ 240*r)
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
 private abbrev Values (r : ℕ) :=
-  Vec (240*r) (60000*r) × Vec (140*r) (60000*r) × Vec (40*r) (60000*r)
+  Vec (234*r) (300000*r) × Vec (134*r) (300000*r) × Vec (34*r) (300000*r)
 
 private def test {r : ℕ} (v : Values r) (s i : ℕ) : ℤ :=
   jet (form (poly v.1) (poly v.2.1) (poly v.2.2) s) s i
 
 private theorem test_bound {r s : ℕ} (hr : 0 < r) (v : Values r) (hs : s < 8)
-    (i : ℕ) : (test v s i).natAbs ≤ 2^(61300*r) := by
+    (i : ℕ) : (test v s i).natAbs ≤ 2^(301300*r) := by
   rw [test, jet_form]
   refine (Int.natAbs_add_le _ _).trans (le_trans
     (Nat.add_le_add (Int.natAbs_add_le _ _) le_rfl) ?_)
@@ -75,44 +75,44 @@ private theorem test_bound {r s : ℕ} (hr : 0 < r) (v : Values r) (hs : s < 8)
     (Nat.mul_le_mul hs.le (small_jet hs (by omega) v.2.1 i)))
     (Nat.mul_le_mul (Nat.pow_le_pow_left hs.le 2) (small_jet hs (by omega) v.2.2 i))).trans ?_
   refine le_trans ?_ (Nat.pow_le_pow_right (by decide : 0 < 2)
-    (by omega : 7+61200*r ≤ 61300*r))
+    (by omega : 7+301200*r ≤ 301300*r))
   rw [pow_add]
   omega
 
 private def encode {r : ℕ} (hr : 0 < r) (v : Values r) {s : ℕ} (hs : s < 8) (i : ℕ) :
-    Fin (2^(61500*r)) :=
-  ⟨(test v s i + (2^(61300*r):ℕ)).toNat, by
+    Fin (2^(301500*r)) :=
+  ⟨(test v s i + (2^(301300*r):ℕ)).toNat, by
     have ht := test_bound hr v hs i
-    have hu : 2^2 * 2^(61300*r) ≤ (2:ℕ)^(61500*r) := by
+    have hu : 2^2 * 2^(301300*r) ≤ (2:ℕ)^(301500*r) := by
       rw [← pow_add]
       exact Nat.pow_le_pow_right (by decide) (by omega)
-    have hp : 0 < (2:ℕ)^(61300*r) := Nat.pow_pos (by decide)
+    have hp : 0 < (2:ℕ)^(301300*r) := Nat.pow_pos (by decide)
     omega⟩
 
 private theorem encode_eq {r s i : ℕ} (hr : 0 < r) {v w : Values r} (hs : s < 8)
     (h : encode hr v hs i = encode hr w hs i) : test v s i = test w s i := by
   have hh := congrArg Fin.val h
-  change (test v s i + (2^(61300*r):ℕ)).toNat = (test w s i + (2^(61300*r):ℕ)).toNat at hh
+  change (test v s i + (2^(301300*r):ℕ)).toNat = (test w s i + (2^(301300*r):ℕ)).toNat at hh
   have := test_bound hr v hs i
   have := test_bound hr w hs i
   omega
 
 private theorem count {r : ℕ} (hr : 0 < r) :
-    Fintype.card (Fin 4 → Fin (100*r) → Fin (2^(61500*r))) < Fintype.card (Values r) := by
+    Fintype.card (Fin 4 → Fin (100*r) → Fin (2^(301500*r))) < Fintype.card (Values r) := by
   simp only [Values, Vec, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin, ← pow_mul,
     ← pow_add]
   apply Nat.pow_lt_pow_right (by decide : 1 < 2)
-  have h : 0 < 600000*(r*r) + 180000*r := Nat.add_pos_right _ (Nat.mul_pos (by decide) hr)
+  have h : 0 < 900000*r := Nat.mul_pos (by decide) hr
   convert Nat.lt_add_of_pos_right h using 1
   ring
 
 theorem interpolate {r : ℕ} (hr : 0 < r) (s : Fin 4 → ℕ) (hs : ∀ a, s a < 8) :
-    ∃ A B D : ℤ[X], A.natDegree ≤ 240*r ∧ B.natDegree ≤ 140*r ∧ D.natDegree ≤ 40*r ∧
-      (∀ i, (A.coeff i).natAbs ≤ 2^(60000*r)) ∧
-      (∀ i, (B.coeff i).natAbs ≤ 2^(60000*r)) ∧
-      (∀ i, (D.coeff i).natAbs ≤ 2^(60000*r)) ∧
+    ∃ A B D : ℤ[X], A.natDegree ≤ 234*r ∧ B.natDegree ≤ 134*r ∧ D.natDegree ≤ 34*r ∧
+      (∀ i, (A.coeff i).natAbs ≤ 2^(300000*r)) ∧
+      (∀ i, (B.coeff i).natAbs ≤ 2^(300000*r)) ∧
+      (∀ i, (D.coeff i).natAbs ≤ 2^(300000*r)) ∧
       (A ≠ 0 ∨ B ≠ 0 ∨ D ≠ 0) ∧ ∀ a, ∀ i < 100*r, jet (form A B D (s a)) (s a) i = 0 := by
-  let f : Values r → Fin 4 → Fin (100*r) → Fin (2^(61500*r)) :=
+  let f : Values r → Fin 4 → Fin (100*r) → Fin (2^(301500*r)) :=
     fun v a i => encode hr v (hs a) i.val
   obtain ⟨v,w,hne,he⟩ := Fintype.exists_ne_map_eq_of_card_lt f (count hr)
   have ha := diff_bound v.1 w.1

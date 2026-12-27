@@ -16,7 +16,9 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列的反例行至多有 1,175,149,600 个，仍需证明没有反例。** [绝对计数及有限性证明](Erdos699/EightAbsolute.lean)给出对所有充分大的 $n$ 成立的结论，尚未确定从哪个行号开始。 [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。位置 0、1 必须出现，2 和 3 至少出现一个。若有两个素数的最大幂出现在同一位置，则位置集合恰为 $\{0,1,2\}$。进一步的联合估计将候选缩减到[100 种有序排列](Erdos699/EightFocused.lean)。位置 2 和 4 至少出现一个，因而得到[不限制行号的同余判据](Erdos699/EightTwoFour.lean)。对 $3\le k\le 1500000$，任意连续 $210^k$ 个行号中[至多有 100 行](Erdos699/EightSpacing.lean)可能出现第八列反例。对任意自然数 $t$，在 $n<2^{100000000\cdot 2^t}$ 的范围内，[至多有 $200t$ 个反例行](Erdos699/EightCounting.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+**第八列的反例行至多有 1,528,800 个，仍需证明没有反例。** [绝对计数及有限性证明](Erdos699/EightAbsolute.lean)给出对所有充分大的 $n$ 成立的结论，尚未确定从哪个行号开始。 [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。位置 0、1 必须出现，2 和 3 至少出现一个。若有两个素数的最大幂出现在同一位置，则位置集合恰为 $\{0,1,2\}$。进一步的联合估计将候选缩减到[91 种有序排列](Erdos699/EightConcentrated.lean)。位置 2 和 4 至少出现一个，因而得到[不限制行号的同余判据](Erdos699/EightTwoFour.lean)。对 $3\le k\le 1500000$，任意连续 $210^k$ 个行号中[至多有 91 行](Erdos699/EightSpacing.lean)可能出现第八列反例。对任意自然数 $t$，在 $n<2^{100000000\cdot 2^t}$ 的范围内，[至多有 $182t$ 个反例行](Erdos699/EightCounting.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+
+对任意 $0\le a\le b$、$b>0$，若 $b\le n^{0.133980}$ 且 $|bj-an|\le n^{0.633980}$，则[有理近似定理](Erdos699/EightKrawtchoukDen.lean)给出第八列所需的公共素因子。另有[适用于更大分母的区域](Erdos699/EightTwistDen.lean)，允许 $b$ 和 $|bj-an|$ 同时达到 $n^{0.230210}$。结合第七列和第九列以上的证明，可取[同一个行号门槛](Erdos699/EightUniform.lean)覆盖全部 $i\ge 7$，但门槛的数值尚不明确。
 
 ## 剩余范围
 

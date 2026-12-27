@@ -1,6 +1,7 @@
 module
 
 public import Erdos699.EightCounting
+public import Erdos699.EightTwistGrid
 public import Erdos699.EightAbsolute
 public import Erdos699.EightAPBridge
 public import Erdos699.EightPair37First
@@ -38,6 +39,13 @@ structure EightRestrictions (n j : ℕ) : Prop where
   narrow_order : Nine.Quad.pack (eightPosition n) ∈ Eight.narrow
   surviving_order : Nine.Quad.pack (eightPosition n) ∈ Eight.surviving
   focused_order : Nine.Quad.pack (eightPosition n) ∈ Eight.focused
+  concentrated_order : Nine.Quad.pack (eightPosition n) ∈ Eight.concentrated
+  avoids_rationals : ∀ a b : ℕ, 0 < b → a ≤ b → b^1000000 ≤ n^133980 →
+    n^633980 < Nat.dist (b*j) (a*n) ^ 1000000
+  avoids_twist : ∀ a b : ℕ, 0 < b → a ≤ b →
+    (b^2 * max b (Nat.dist (b*j) (a*n)))^1000000 ≤ n^690630 →
+    n^633980 < Nat.dist (b*j) (a*n) ^ 1000000
+  grid_gcd : ∀ t s : ℕ, t < 8 → s ≤ t → (Nat.gcd (n-t) (j-s))^1000000 < n^769800
   same_depth : ∀ p ∈ indices 8, depth n 9 p = depth n 8 p
   joint_three_seven :
     let v := Nine.levels n
@@ -80,7 +88,10 @@ theorem eight_restrictions {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     orders_cover hij hj hbad ht hd, refined_cover hij hj hbad ht hd,
     placements_cover hij hj hbad ht hd, remaining_cover hij hj hbad ht hd,
     narrow_cover hij hj hbad ht hd, surviving_cover hij hj hbad ht hd,
-    focused_cover hij hj hbad ht hd,
+    focused_cover hij hj hbad ht hd, concentrated_cover hij hj hbad ht hd,
+    fun _ _ hb ha hd' => Nat.lt_of_not_ge (fun h => hbad (rational_strip_sharp hij hj hb ha hd' h)),
+    fun _ _ hb ha hd' => Nat.lt_of_not_ge (fun h => hbad (rational_strip_twist hij hj hb ha hd' h)),
+    fun _ _ ht' hs => slot_gcd_lt hij hj hbad ht' hs,
     fun p hp => ninth_eq hij hj hbad hp (ht p) (hd p),
     ⟨Pair37.cut8813_min (large hij hj hbad) (by omega),
       Pair37.cut9914_min (large hij hj hbad) (by omega)⟩,
