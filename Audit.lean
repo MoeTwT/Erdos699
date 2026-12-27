@@ -382,6 +382,51 @@ example :
 #print axioms Erdos699.CyclicEight.exceptional_count78_ge_seven
 #print axioms Erdos699.CyclicEight.rows_in_block78_ge_seven
 #print axioms Erdos699.CyclicEight.scaled_count78_ge_seven
+-- Check separate placements and the bound independent of the placement.
+#print axioms Erdos699.Peaks.Eight.mixed_abs_gap
+#print axioms Erdos699.Peaks.Eight.Affine.product_le
+#print axioms Erdos699.Peaks.Eight.Affine.separation
+#print axioms Erdos699.Peaks.Eight.Affine.count_ge_seven
+#print axioms Erdos699.Peaks.Eight.Residual.common2061
+#print axioms Erdos699.Peaks.Eight.Residual.common2071
+#print axioms Erdos699.Peaks.Eight.Residual.gap
+#print axioms Erdos699.Peaks.Eight.Residual.same_gap
+#print axioms Erdos699.Peaks.Eight.Residual.count2061
+#print axioms Erdos699.Peaks.Eight.Residual.count2071
+#print axioms Erdos699.Peaks.Eight.Residual.count_both
+#print axioms Erdos699.Peaks.Eight.CommonPeaks.valid
+#print axioms Erdos699.Peaks.Eight.CommonPeaks.square2061
+#print axioms Erdos699.Peaks.Eight.CommonPeaks.square2071
+#print axioms Erdos699.Peaks.Eight.CommonPeaks.of_small_quotient
+#print axioms Erdos699.Peaks.Eight.squarefree_endpoints
+#print axioms Erdos699.Peaks.Eight.squarefree_middle
+
+example : ∀ {s : Finset ℕ}, (∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+    ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)) →
+    s.card ≤ 15979 :=
+  @Erdos699.Peaks.Eight.Affine.count_ge_seven
+
+example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
+    Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,7,1⟩) →
+    (∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    s.card ≤ 7 :=
+  @Erdos699.Peaks.Eight.Residual.count2071
+
+example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
+    Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩) →
+    (∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    s.card ≤ 14 :=
+  @Erdos699.Peaks.Eight.Residual.count2061
+
+example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
+    Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩ ∨ Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,7,1⟩) →
+    (∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
+    s.card ≤ 16 :=
+  @Erdos699.Peaks.Eight.Residual.count_both
+
 #print axioms Erdos699.Peaks.Eight.allowedProfiles_card
 #print axioms Erdos699.Peaks.Eight.count_with_profiles
 #print axioms Erdos699.Peaks.Eight.count_power_classes
