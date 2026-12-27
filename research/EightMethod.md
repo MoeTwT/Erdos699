@@ -724,6 +724,29 @@ $$
 
 [2071 的任意两行](../Erdos699/EightCommonOverlap2071.lean)都满足重叠下界。对 [2061](../Erdos699/EightCommonOverlap2061.lean)，按素数 2 的下指数是否小于 533316 分组，每组内都满足该下界。[这个分组也适用于两种排列的并集](../Erdos699/EightCommonOverlapMixed.lean)。结合相应的行距和远距离排除，[2071 至多 7 行，2061 至多 14 行，两组合起来至多 16 行](../Erdos699/EightResidualCount.lean)。这是只用行距和重叠得到的界。下文的 125 次插值证明进一步将 2071 的上界降至零。
 
+### 给四个素数分配不同的插值条件
+
+[2061 的任意两行](../Erdos699/EightOverlapWeak2061.lean)满足
+$$
+O=\sum_{p=2,3,5,7}\min(x_p,y_p)\ge2266000.
+$$
+这里 $x_p,y_p$ 是两行对应的整数下指数，单位为百万分之一。每个分量在 $271845$ 和 $1000000$ 之间，两组分量的和各自至少为 $2590000$。固定同样的插值阶数时，$O$ 未必足够。以下改为只限制四个阶数的总和。
+
+令 $r\ge303$，$e=\lfloor r/510\rfloor+2$，$h=r-e-1$。从 $x_p>y_p$ 的位置取出 $h(x_p-y_p)$ 单位权重。在 $y_p>x_p$ 的位置分别加入 $J_p$ 单位，每处最多加入 $h(y_p-x_p)$。令 $\sum J_p$ 等于可取出的总量和可加入的总量中较小的一个。用 $u_+=\max(u,0)$，取
+$$
+K_p=1+\left\lfloor\frac{10^6h-h(x_p-y_p)_++J_p}{10^6}\right\rfloor.
+$$
+[分配引理](../Erdos699/EightAdaptiveBudget.lean)给出 $\sum K_p\le4h+4$，并且
+$$
+\sum_p\min(K_px_p,hy_p)\ge hO+\frac{271845}{10^6}\sum_p J_p
+\ge 2354000h.
+$$
+最后一步使用 $\sum J_p\ge h(2590000-O)$。每个素数要求 $K_p+e$ 个连续的泰勒系数为零，这样[条件总数至多为 $4r$](../Erdos699/EightAdaptiveInterp.lean)。最后需要检查的系数下标为 $e$，故平移后仍保留至少 $K_p$ 次幂。
+
+若 $m\ge n^{300}$，可取 $r=\lfloor\log_n m\rfloor+3+\min(1,\lfloor\lfloor\log_n m\rfloor/506\rfloor)$。上面的乘积下界与[系数高度上界](../Erdos699/EightAdaptiveHeight.lean)迫使代入后的前 $e+1$ 个系数都为零，而两次消元排除了这种情形。另一方面，相邻两行满足 $m^{100}\ge n^{259}$。若有七个不同的例外行，首尾相隔六步，$(259/100)^6>300$，与上述结论矛盾。[因此 2061 至多有六个例外行](../Erdos699/EightAdaptiveGap.lean)。
+
+结合下文对 2071 的排除，[两条等差数列合计也至多六行](../Erdos699/EightSixRows2061.lean)，每行允许独立选择合法的 $i\ge7$ 和 $j$。这一结论没有给出六个具体行号，也没有排除这些例外行存在的可能性。
+
 ### 对第二个下标的限制
 
 定义 $H_t=\operatorname{lcm}_{0\le u\le t}\gcd(n-t,j-u)$，则 $H_0=\gcd(n,j)$。固定 $p$ 和它的偏移 $t=s_p$。若 $p^k$ 同时整除 $n-t$ 和某个 $j-u$，它也整除 $(n-j)-(t-u)$。因此覆盖三角格点的多项式在 $(u,t-u)$ 处的消失重数已经计入了这一部分。对每个小素数分别扣去能这样计入的最大指数，得到[新的加权不等式](../Erdos699/EightResidualPeaks.lean)。扣除后剩余的素数幂[乘上整个 $H_t$ 仍整除 $n-t$](../Erdos699/EightResidualDivisor.lean)。

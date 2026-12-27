@@ -415,6 +415,12 @@ example : Erdos699.CyclicEight.rowClasses77.length = 77 ∧
 #print axioms Erdos699.Peaks.Eight.Residual.gap
 #print axioms Erdos699.Peaks.Eight.Residual.same_gap
 #print axioms Erdos699.Peaks.Eight.Residual.count2061
+#print axioms Erdos699.Peaks.Eight.CommonPeaks.overlap2061_weak
+#print axioms Erdos699.Peaks.Eight.Adaptive.budget
+#print axioms Erdos699.Peaks.Eight.Adaptive.interpolate
+#print axioms Erdos699.Peaks.Eight.Adaptive.gap2061
+#print axioms Erdos699.Peaks.Eight.Adaptive.count2061
+#print axioms Erdos699.CyclicEight.six_rows_ge_seven
 #print axioms Erdos699.Peaks.Eight.Residual.count2071
 #print axioms Erdos699.Peaks.Eight.Residual.count_both
 #print axioms Erdos699.Peaks.Eight.CommonPeaks.valid
@@ -440,8 +446,15 @@ example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
     Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩) →
     (∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j)) →
-    s.card ≤ 14 :=
-  @Erdos699.Peaks.Eight.Residual.count2061
+    s.card ≤ 6 :=
+  @Erdos699.Peaks.Eight.Adaptive.count2061
+
+example : ∀ {s : Finset ℕ},
+    (∀ n ∈ s, n % 9261000 = 7729506 ∨ n % 9261000 = 468882) →
+    (∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j)) →
+    s.card ≤ 6 :=
+  @Erdos699.CyclicEight.six_rows_ge_seven
 
 example : ∀ {s : Finset ℕ}, (∀ n ∈ s,
     Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,6,1⟩ ∨ Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,7,1⟩) →
