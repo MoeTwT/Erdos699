@@ -482,6 +482,49 @@ example : Erdos699.CyclicEight.rowClasses74.length = 74 ∧
   ⟨Erdos699.CyclicEight.rowClasses74_check.1, Erdos699.CyclicEight.rowClasses74_check.2.2.1,
     Erdos699.CyclicEight.rowClasses74_check.2.2.2.1⟩
 
+-- Three-pole estimates and the exclusion of the order 1340.
+#print axioms Erdos699.Peaks.Eight.Ord1340.P181.witness
+#print axioms Erdos699.Peaks.Eight.FourPoint.P27aFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.P27bFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.P27cFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.P23bFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Ord1340.upper_at
+#print axioms Erdos699.CyclicEight.last_two_primes
+#print axioms Erdos699.CyclicEight.last_few_primes_ge_seven
+#print axioms Erdos699.CyclicEight.last_factor
+#print axioms Erdos699.CyclicEight.last_divisibilities
+#print axioms Erdos699.CyclicEight.last_divisor_ge_seven
+#print axioms Erdos699.CyclicEight.order1340
+#print axioms Erdos699.CyclicEight.progression1340
+#print axioms Erdos699.CyclicEight.cover73
+#print axioms Erdos699.CyclicEight.outside_row_classes73_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block73_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count73_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨1,3,4,0⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order1340
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 927129 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression1340
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    ((¬ Nat.gcd (n-7) (Nat.choose n j) ∣ 420) ∨
+      (¬ n-7 ∣ 420 * Nat.gcd (Nat.choose j 8) (Nat.choose (n-j) 8))) →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.last_divisor_ge_seven
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    ((n-7).primeFactors.filter fun p => 8 ≤ p).card ≤ 1 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.last_few_primes_ge_seven
+
+example : Erdos699.CyclicEight.rowClasses73.length = 73 ∧
+    927129 ∉ Erdos699.CyclicEight.rowClasses73 :=
+  ⟨Erdos699.CyclicEight.rowClasses73_check.1, Erdos699.CyclicEight.rowClasses73_check.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le

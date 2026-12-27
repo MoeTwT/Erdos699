@@ -17,6 +17,8 @@ public import Erdos699.EightFourWitness
 public import Erdos699.EightMidGcd
 public import Erdos699.EightOrder2061
 public import Erdos699.EightOrder2071
+public import Erdos699.EightOrders73
+public import Erdos699.EightLastPrimes
 public import Erdos699.EightOrders74
 public import Erdos699.EightSixRows2061
 public import Erdos699.EightSix2061Alternative
