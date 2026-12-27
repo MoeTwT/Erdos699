@@ -18,11 +18,11 @@
 
 **第八列的反例行至多有 15,979 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[绝对计数证明](Erdos699/EightAffineCount.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
 
-**2071 至多 7 行，2061 至多 14 行，两组合计至多 16 行。** [两组的计数证明](Erdos699/EightResidualCount.lean)允许行号任意大。若这两组存在反例，还须同时满足[公因子上界](Erdos699/EightResidualBounds.lean)与[平方自由部分的下界](Erdos699/EightCommonSquare.lean)。详见[行距和计数推导](research/EightMethod.md#不区分排列的绝对上界)。
+**2071 已排除，2061 至多 14 行。** 对任意 $n\equiv468882\pmod{9261000}$，所有合法的 $i\ge7$ 都满足原题结论。[无条件定理](Erdos699/EightOrder2071.lean)和[证明过程](research/EightMethod.md#排除-2071)给出这一整条等差数列的证明。2061 对应余数 $7729506$，仍须排除[至多 14 个可能的反例行](Erdos699/EightResidualCount.lean)。它们还须满足[公因子上界](Erdos699/EightResidualBounds.lean)与[平方自由部分的下界](Erdos699/EightCommonSquare.lean)。
 
 **唯一有位置重合的排列 2110 已排除。** 反例中，$2,3,5,7$ 的最高幂在 $n,n-1,\ldots,n-7$ 中必须落在四个不同的位置。对 2110，[加权乘积下界](Erdos699/EightSignedPeaks.lean)与[两个符号的高度上界](Erdos699/EightCyclicClosure.lean)矛盾。证明使用了 [OpenAI 的循环高度不等式及其移植版](vendor/CyclicHeight/README.md)，完整源码随项目构建。
 
-**还剩 78 种候选排列。** 若 $n$ 模 $9\,261\,000$ 的余数不在[这 78 个数](Erdos699/EightCyclicClasses.lean)中，则所有合法的 $i\ge7$ 都成立。位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 78 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，[至多有 $78\lceil93t/58\rceil$ 个反例行](Erdos699/EightChainCount.lean)。详见[证明过程和剩余问题](research/EightMethod.md)。
+**还剩 77 种候选排列。** 若 $n$ 模 $9\,261\,000$ 的余数不在[这 77 个数](Erdos699/EightOrder2071.lean)中，则所有合法的 $i\ge7$ 都成立。位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 77 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，[至多有 $77\lceil93t/58\rceil$ 个反例行](Erdos699/EightOrder2071.lean)。详见[证明过程和剩余问题](research/EightMethod.md)。
 
 **若 $j$ 或 $n-j$ 是素数幂，所有合法的 $i\ge7$ 都成立。** 这对任意行号有效。更一般地，以下任一条件都足够。
 

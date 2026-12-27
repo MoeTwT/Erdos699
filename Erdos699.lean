@@ -9,6 +9,7 @@ public import Erdos699.EightCyclicClasses
 public import Erdos699.EightEndpointFactors
 public import Erdos699.EightFourPrimes
 public import Erdos699.EightMidGcd
+public import Erdos699.EightOrder2071
 public import Erdos699.EightPredecessor
 public import Erdos699.EightPrimeIndexMass
 public import Erdos699.EightResidualCount

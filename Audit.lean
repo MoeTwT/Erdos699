@@ -382,6 +382,29 @@ example :
 #print axioms Erdos699.CyclicEight.exceptional_count78_ge_seven
 #print axioms Erdos699.CyclicEight.rows_in_block78_ge_seven
 #print axioms Erdos699.CyclicEight.scaled_count78_ge_seven
+-- The exclusion uses neither a height parameter nor a finite row bound.
+#print axioms Erdos699.Peaks.Eight.Seven2071.P125.witness
+#print axioms Erdos699.Peaks.Eight.Seven2071.bound
+#print axioms Erdos699.Peaks.Eight.Seven2071.impossible
+#print axioms Erdos699.CyclicEight.order2071
+#print axioms Erdos699.CyclicEight.progression2071
+#print axioms Erdos699.CyclicEight.outside_row_classes77_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block77_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count77_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨2,0,7,1⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order2071
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 468882 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression2071
+
+example : Erdos699.CyclicEight.rowClasses77.length = 77 ∧
+    468882 ∉ Erdos699.CyclicEight.rowClasses77 :=
+  ⟨Erdos699.CyclicEight.rowClasses77_check.1, Erdos699.CyclicEight.rowClasses77_check.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
