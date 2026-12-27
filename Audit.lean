@@ -559,6 +559,32 @@ example : Erdos699.CyclicEight.placements72.length = 72 ∧
   ⟨Erdos699.CyclicEight.placements72_length, Erdos699.CyclicEight.placements72_nodup,
     Erdos699.CyclicEight.rowClasses72_check.2.2.1⟩
 
+-- Exclude 0341 for every row and check the resulting count.
+#print axioms Erdos699.Peaks.Eight.Ord0341.P194.witness
+#print axioms Erdos699.Peaks.Eight.Ord0341.upper_at
+#print axioms Erdos699.CyclicEight.order0341
+#print axioms Erdos699.CyclicEight.progression0341
+#print axioms Erdos699.CyclicEight.cover71
+#print axioms Erdos699.CyclicEight.placements71_nodup
+#print axioms Erdos699.CyclicEight.outside_row_classes71_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block71_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count71_ge_seven
+#print axioms Erdos699.CyclicEight.no_cube_rows71_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨0,3,4,1⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order0341
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 2442504 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression0341
+
+example : Erdos699.CyclicEight.placements71.length = 71 ∧
+    Erdos699.CyclicEight.placements71.Nodup ∧ 2442504 ∉ Erdos699.CyclicEight.rowClasses71 :=
+  ⟨Erdos699.CyclicEight.placements71_length, Erdos699.CyclicEight.placements71_nodup,
+    Erdos699.CyclicEight.rowClasses71_check.2.2.1⟩
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le
