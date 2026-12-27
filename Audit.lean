@@ -559,6 +559,17 @@ example : Erdos699.CyclicEight.placements72.length = 72 ∧
   ⟨Erdos699.CyclicEight.placements72_length, Erdos699.CyclicEight.placements72_nodup,
     Erdos699.CyclicEight.rowClasses72_check.2.2.1⟩
 
+-- Translation at 125 and the scaling of the sampling points.
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.translated_det
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.translated_hankel
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.distances_dvd
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.moments_three
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.minor_three
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.denominator_three
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.exponents_le
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.sample_scale
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.selected_scale
+
 -- Exclude 0341 for every row and check the resulting count.
 #print axioms Erdos699.Peaks.Eight.Ord0341.P194.witness
 #print axioms Erdos699.Peaks.Eight.Ord0341.upper_at

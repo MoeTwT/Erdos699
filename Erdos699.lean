@@ -15,6 +15,8 @@ public import Erdos699.EightFourMass
 public import Erdos699.EightFourMinor
 public import Erdos699.EightFourWitness
 public import Erdos699.EightMidGcd
+public import Erdos699.EightNext25Scale
+public import Erdos699.EightNext25Three
 public import Erdos699.EightOrder2061
 public import Erdos699.EightOrder2071
 public import Erdos699.EightOrders72
