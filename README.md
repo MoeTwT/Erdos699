@@ -16,15 +16,20 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列的反例行至多有 443,961 个，仍需证明没有反例。** [绝对计数及有限性证明](Erdos699/EightAbsolute.lean)给出对所有充分大的 $n$ 成立的结论，尚未确定从哪个行号开始。 [有限段定理](Erdos699/EightEarly.lean)已经覆盖 $n<2^{100000000}$。对所有 $8<j\le n/2$，[80 次插值证明](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。位置 0、1 必须出现，2 和 3 至少出现一个。若有两个素数的最大幂出现在同一位置，则按 2、3、5、7 的顺序，[四个位置只能是 2110](Erdos699/EightSpacing.lean)。这种情况下 $n\equiv 7745626\pmod{210^3}$，反例行总数至多为 1,701。进一步的联合估计将候选缩减到[79 种有序排列](Erdos699/EightConcentrated.lean)。若 $n$ 模 $9\,261\,000$ 的余数不在[这 79 个数](Erdos699/EightRowClasses.lean)中，则[所有 $i\ge7$ 都成立](Erdos699/EightUniform.lean)。位置 2 和 4 至少出现一个，因而得到[不限制行号的同余判据](Erdos699/EightTwoFour.lean)。对 $3\le k\le 1500000$，任意连续 $210^k$ 个行号中[至多有 79 行](Erdos699/EightSpacing.lean)可能出现第八列反例。对任意自然数 $t$，在 $n<2^{100000000\cdot 2^t}$ 的范围内，[至多有 $158t$ 个反例行](Erdos699/EightCounting.lean)。详见[完整推导与剩余问题](research/EightMethod.md)。
+**第八列的反例行至多有 300,846 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[绝对计数证明](Erdos699/EightCyclicClasses.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
+
+**唯一有位置重合的排列 2110 已排除。** 反例中，$2,3,5,7$ 的最高幂在 $n,n-1,\ldots,n-7$ 中必须落在四个不同的位置。对 2110，[加权乘积下界](Erdos699/EightSignedPeaks.lean)与[两个符号的高度上界](Erdos699/EightCyclicClosure.lean)矛盾。证明使用了 [OpenAI 的循环高度不等式及其移植版](vendor/CyclicHeight/README.md)，完整源码随项目构建。
+
+**还剩 78 种候选排列。** 若 $n$ 模 $9\,261\,000$ 的余数不在[这 78 个数](Erdos699/EightCyclicClasses.lean)中，则所有合法的 $i\ge7$ 都成立。位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 78 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，[至多有 $78\lceil93t/58\rceil$ 个反例行](Erdos699/EightChainCount.lean)。详见[证明过程和剩余问题](research/EightMethod.md)。
 
 **若 $j$ 或 $n-j$ 是素数幂，所有合法的 $i\ge7$ 都成立。** 这对任意行号有效。更一般地，以下任一条件都足够。
 
 * $j$ 或 $n-j$ [至多含一个不同的、至少为 11 的素因子](Erdos699/EightEndpointFactors.lean)。这里允许任意次幂的 $2,3,5,7$。
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
-* $n,n-1,\ldots,n-7$ 中至少一个数的所有素因子都小于 8，或 $\binom n8$ [含有的不同大素因子少于八个](Erdos699/EightIntervalFactors.lean)。这里大素因子指至少为 11 的素因子。
+* $n,n-1,\ldots,n-7$ 中[至少一个数的所有素因子都小于 8](Erdos699/EightIntervalFactors.lean)。
+* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ [含有的不同大素因子少于 12 个](Erdos699/EightTwelveFactors.lean)。这里大素因子指至少为 11 的素因子。
 
-在唯一有位置重合的 2110 情形下，还证明了 [$j(n-j)$ 必须含有至少四个不同的大素因子](Erdos699/EightFourPrimes.lean)，且 $j,n-j$ 中至少一个含有三个。另有一条关于 $n-2,n-1,n$ 的[加权乘积下界](Erdos699/EightSignedPeaks.lean)。这些条件尚未排除整个 2110 情形。
+对所有 $8<j\le n/2$，[80 次插值](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。
 
 对任意 $0\le a\le b$、$b>0$，若 $b\le n^{0.133980}$ 且 $|bj-an|\le n^{0.633980}$，则[有理近似定理](Erdos699/EightKrawtchoukDen.lean)给出第八列所需的公共素因子。另有[适用于更大分母的区域](Erdos699/EightTwistDen.lean)，允许 $b$ 和 $|bj-an|$ 同时达到 $n^{0.230210}$。[高位数位限制](Erdos699/EightHighDigits.lean)对每个整除 $\binom n8$ 的素数 $p\ge 8$ 及每个不超过 $n$ 的幂 $p^e$，同时限制 $n$ 除以该幂的商与余数。结合第七列和第九列以上的证明，可取[同一个行号门槛](Erdos699/EightUniform.lean)覆盖全部 $i\ge 7$，但门槛的数值尚不明确。
 

@@ -13,3 +13,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Erdos699"
+
+[[require]]
+name = "CyclicHeight"
+path = "vendor/CyclicHeight"

@@ -1,4 +1,7 @@
 import Erdos699
+import OAI.NumberTheory.Beal.Cyclic.Bridge
+import OAI.NumberTheory.Beal.Cyclic.LocalEstimate
+import OAI.NumberTheory.Beal.SpectralBound.Inequality
 import Lean
 
 open Lean Elab Command
@@ -369,6 +372,46 @@ example :
 #print axioms Erdos699.Peaks.Eight.paired_chains_small
 #print axioms Erdos699.Peaks.Eight.paired_overlap
 #print axioms Erdos699.Peaks.Eight.absolute_count
+-- No height hypothesis is present in the repeated-placement theorem.
+#print axioms OAI.NumberTheory.Beal.Spectral.inequality
+#print axioms OAI.NumberTheory.Beal.Cyclic.localBridge
+#print axioms OAI.NumberTheory.Beal.Cyclic.global_of_spectral
+#print axioms Erdos699.CyclicEight.repeated_placement
+#print axioms Erdos699.CyclicEight.rowClasses78_check
+#print axioms Erdos699.CyclicEight.outside_row_classes78_ge_seven
+#print axioms Erdos699.CyclicEight.exceptional_count78_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block78_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count78_ge_seven
+#print axioms Erdos699.Peaks.Eight.allowedProfiles_card
+#print axioms Erdos699.Peaks.Eight.count_with_profiles
+#print axioms Erdos699.Peaks.Eight.count_power_classes
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n / 2 →
+    Erdos699.Peaks.Eight.hasCollision (Erdos699.Peaks.Eight.residues n 3) →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.repeated_placement
+
+example : Erdos699.CyclicEight.rowClasses78.length = 78 ∧
+    7745626 ∉ Erdos699.CyclicEight.rowClasses78 :=
+  ⟨Erdos699.CyclicEight.rowClasses78_check.1, Erdos699.CyclicEight.rowClasses78_check.2.2.1⟩
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hc : n % 9261000 ∉ Erdos699.CyclicEight.rowClasses78) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.CyclicEight.outside_row_classes78_ge_seven hi hij hj hc
+
+example {s : Finset ℕ}
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 300846 :=
+  Erdos699.CyclicEight.exceptional_count78_ge_seven hbad
+
+example {s : Finset ℕ} (t : ℕ)
+    (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ ((93*t+57)/58) * 78 :=
+  Erdos699.CyclicEight.scaled_count78_ge_seven t hbad
+
 #print axioms Erdos699.eight_exceptional_finite
 #print axioms Erdos699.eight_eventually
 
@@ -453,6 +496,24 @@ example {s : Finset ℕ} (t : ℕ)
 #print axioms Erdos699.Peaks.Eight.interval_prime
 #print axioms Erdos699.Peaks.Eight.interval_support
 #print axioms Erdos699.Peaks.Eight.eight_large_primes
+#print axioms Erdos699.Peaks.Eight.unoccupied_small_power
+#print axioms Erdos699.Peaks.Eight.unoccupied_other
+#print axioms Erdos699.Peaks.Eight.unoccupied_two
+#print axioms Erdos699.Peaks.Eight.twelve_large_primes
+#print axioms Erdos699.Peaks.Eight.twelve_endpoint_primes
+#print axioms Erdos699.fewer_than_twelve_ge_seven
+#print axioms Erdos699.fewer_than_twelve_endpoints_ge_seven
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hc : ((n.choose 8).primeFactors.filter fun p => 8 ≤ p).card < 12) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.fewer_than_twelve_ge_seven hi hij hj hc
+
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hc : ((Nat.gcd (j.choose 8) ((n-j).choose 8)).primeFactors.filter fun p => 8 ≤ p).card < 12) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.fewer_than_twelve_endpoints_ge_seven hi hij hj hc
+
 #print axioms Erdos699.Peaks.Eight.endpoint_shift_prime
 #print axioms Erdos699.Peaks.Eight.endpoint_shift_power
 #print axioms Erdos699.Peaks.Eight.endpoint_outside_power

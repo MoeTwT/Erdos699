@@ -484,6 +484,22 @@ $$
 
 于是 $P_q\mid cp^u((p^{12})^{2(d-u)}-1)$。利用 $q\mid p^{12}-1$ 和[赋值提升](../Erdos699/EightNearPower.lean)，得到 $P_q\le2^{80}d$。行号下界保证 $d\ge4096$，所以 $P_q^{25}\le2^d\le n$，与 $P_q^{10^6}>n^{40000}$ 矛盾。八个位置的大素因子两两不同，因为它们除 $n$ 所得的余数分别为 $0,\ldots,7$。因此[第八列反例要求](../Erdos699/EightIntervalFactors.lean) $\binom n8$ 至少含有八个不同的大素因子。
 
+### 从八个大素因子提高到十二个
+
+若 $0\le t<8$ 不属于集合 $\{n\bmod 8,n\bmod 27,n\bmod 125,n\bmod343\}$，称该位置未被占用。每个反例至少有四个这样的位置。对 $p=2,3,5,7$，若 $p^e\mid n-t$ 且 $p^e\ge8$，则最大幂的位置 $s_p$ 也有 $p^e\mid n-s_p$，从而 $t=s_p=n\bmod p^3$，矛盾。故 $n-t$ 的全部小素数幂都整除 $420$。
+
+对每个整除 $n-t$ 的大素数 $p$，令 $Q_p=p^{v_p(n-t)}$。无进位条件给出 $j\bmod Q_p\le t$。若所有余数都等于某个 $s\le t$，则
+$$
+n-t\mid 420\,g,\qquad g=\gcd(n-t,j-s).
+$$
+因此 $n\le512g$，与[格点上的公因子界](../Erdos699/EightTwistGrid.lean) $g^{1000000}<n^{769800}$ 和 $n\ge2^{100000000}$ 矛盾。这就证明[每个未占位置都有两个不同的大素因子](../Erdos699/EightUnoccupied.lean)，而且可以使相应的余数不同。
+
+按 $n\bmod p$ 对 $\binom n8$ 的大素因子分组。八组每组至少有一个，至少四组各多一个，所以[至少有 12 个不同的大素因子](../Erdos699/EightTwelveFactors.lean)。对 $x=j,n-j$，由
+$$
+\binom nx \binom x8=\binom n8\binom{n-8}{x-8}
+$$
+和 $p\nmid\binom nx=\binom nj$，可知上述每个素数同时整除 $\binom j8$ 与 $\binom{n-j}8$。因而只检验这两个较小二项式的公因子也能得到一个充分条件。
+
 ### 2110 的四个大素因子和两个乘积
 
 在 2110 中，对 $x=j,n-j$，令 $F_x$ 为 $S_x$ 中满足 $3\le n\bmod p\le7$ 的所有素数幂的乘积。估计第七列的公因子时，可将来自 $n-1$ 和 $n-2$ 的大素数幂也计入 $(n-1)(n-2)$。[移位估计](../Erdos699/EightFarShift.lean)给出 $n<2^{105}F_x^{11}$。因此两个下标各有一个来自 $n-3,\ldots,n-7$ 的大素因子。这两个素因子都不整除 $n$，故彼此不同。再计入整除 $n$ 的公共素因子，以及整除 $n-1$ 且必整除其中一个下标的素因子，可知 [$j(n-j)$ 至少有四个不同的大素因子](../Erdos699/EightFourPrimes.lean)，其中一个下标至少有三个。
@@ -492,7 +508,37 @@ $$
 $$
 n^{203}<\max\{A^{40} B^{100} C^{100} D^{100},\ A^{100} B^{100} C^{100} D^{40}\}.
 $$
-如果能对这三个连续整数证明上式右侧至多为 $n^{203}$，就能排除 2110。这个上界仍待验证。
+### 用两个符号排除 2110
+
+关键在于同时证明上述两个乘积都不超过 $n^{203}$。这里使用 [OpenAI 已形式化的循环高度不等式](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Cyclic/Global.lean)，并借鉴 [Berish 对有符号高度的应用](https://erdosproblems.ai/wiki/library/factorials_binomials/berish_2026_proof_brocard_ramanujan_conjecture/proposition_2)。用到的证明来自 [Lean 4.36.0 移植版](https://github.com/b-mehta/OpenAIproofs/tree/3a83dd7b2f8c75e6f79ed946f42bc19884ffd0f7)。[本地依赖](../vendor/CyclicHeight/README.md)保留了所需源码和许可证，并适配项目的 Lean 和 Mathlib 4.37.1。
+
+记 $M=n-1$，$L=\log n$，下面的对数均取自然底。先把四个指数分别增大到 $a=v_2(n-2),b=v_3(M),c=v_5(M),d=v_7(n)$。反例的稳定余数给出 $a,d\ge1$，$b,c\ge3$，且 $2,7\nmid M$。取 $z=M$ 和 $z=-M$ 各做一次估计。
+
+[高度不等式的特化](../Erdos699/EightCyclicFrame.lean)采用六边形、参数 $q=3$、单个点 $(z,1)$ 和集合 $\{z,z^{-1}\}$。互逆两个数的集合满足所需的对称性。取 $H=\tfrac23L+1$，则
+$$
+9\le H,\qquad \log(M^{2/3}+1)\le H.
+$$
+对每个素数 $p$ 选择允许的局部值 $g_p$ 后，有 $\sum_p g_p\log p\le H+2$。这里 $2$ 已覆盖判别式项和高度不等式中的附加常数。
+
+对 $p=2,7$，$z$ 在相应的素数幂模数下等于 $+1$ 或 $-1$。当 $z=M$ 时，$2$ 对应正号、$7$ 对应负号，换成 $z=-M$ 后两者互换。令 $e$ 为该素数幂的指数。[局部证明](../Erdos699/EightCyclicActive.lean)给出的局部值分别为 $\frac23(e-1)$ 和 $\frac4{15}(e-1)$。[系数比较](../Erdos699/EightCyclicScore.lean)只需取八次幂并精确验证
+$$
+81/(4/3)\ge(5/3)^8,\qquad 81/12\ge(19/15)^8.
+$$
+
+对 $p=3,5$，取 $g_3=-1/2,g_5=0$。对其余素数取 $g_p=-\frac23v_p(M)$。[这一项](../Erdos699/EightCyclicInactive.lean)计入了 $M$ 在 $3,5$ 以外的全部余因子。记 $(\alpha,\beta)$ 为 $2,7$ 对应的两个系数，则[求和](../Erdos699/EightCyclicEstimate.lean)得到
+$$
+\alpha(a-1)\log2+\beta(d-1)\log7+
+ \tfrac23(b\log3+c\log5-\log M)-\tfrac12\log3
+ \le \tfrac23 L+3.
+$$
+两侧乘以 150，利用 $\log M\le L$ 并放宽常数，得到
+$$
+150\alpha\,a\log2 + 100b\log3 + 100c\log5 + 150\beta\,d\log7
+\le 200L+1200\le203L.
+$$
+最后一步使用已证的 $n\ge2^{100000000}$。[转回整数](../Erdos699/EightCyclicIntegral.lean)，两个符号恰好对应上述两个乘积各自的上界，与严格下界矛盾。
+
+[无条件定理](../Erdos699/EightCyclicClosure.lean)将谱不等式和局部估计的证明代入高度定理。因此反例的四个位置必须两两不同。由 [78 个余数类的核验](../Erdos699/EightCyclicClasses.lean)，$n\equiv7745626\bmod9261000$ 的所有行都满足原题对 $i\ge7$ 的要求。
 
 ### 远离小分母有理数
 
@@ -525,15 +571,15 @@ $$
 $$
 否则取 $g=\gcd(n-t,j-s)$、$a=(j-s)/g$、$b=(n-t)/g$。此时 $b\le n^{0.2302}$ 且 $|bj-an|=|bs-at|\le 7b$。利用行号下界吸收常数 7，落入上述区域。特别地，若某个 $n-t$ 含有素数幂因子 $p^e\ge n^{0.7698}$ 且 $p\ge 8$，则该行的第八列对所有合法 $j$ 均成立。
 
-[区间计数定理](../Erdos699/EightSpacing.lean)还给出一个对任意起点都成立的上界。取 $3\le k\le1500000$。四个模数 $2^k,3^k,5^k,7^k$ 都至少为 8，并且各自整除对应的顶幂，所以反例行 $n$ 模这四个数所得的余数正好是它的四个位置。同一排列的两个反例行必然模 $210^k$ 同余，在同一个长度为 $210^k$ 的半开区间内只能是同一行。因此任意连续 $210^k$ 个行号中至多有 79 个行号可能出现反例，同一行的多个列号只计一次。
+[区间计数定理](../Erdos699/EightSpacing.lean)还给出一个对任意起点都成立的上界。取 $3\le k\le1500000$。四个模数 $2^k,3^k,5^k,7^k$ 都至少为 8，并且各自整除对应的顶幂，所以反例行 $n$ 模这四个数所得的余数正好是它的四个位置。同一排列的两个反例行必然模 $210^k$ 同余，在同一个长度为 $210^k$ 的半开区间内只能是同一行。结合[排除 2110 的结果](../Erdos699/EightCyclicClasses.lean)，任意连续 $210^k$ 个行号中至多有 78 个行号可能出现反例，同一行的多个列号只计一次。
 
 若四个余数有重复，[重合情形定理](../Erdos699/EightSpacing.lean)进一步给出在 $3\le k\le1500000$ 时
 $$
 (n\bmod 2^k,n\bmod 3^k,n\bmod 5^k,n\bmod 7^k)=(2,1,1,0).
 $$
-取 $k=3$，四个余数与 $7745626$ 相同，所以 $n\equiv7745626\pmod{9261000}$。这是必要条件。
+取 $k=3$，四个余数与 $7745626$ 相同。前面的高度估计已排除这一情形。
 
-[余数表](../Erdos699/EightRowClasses.lean)列出 79 个互异的最小非负代表。Lean 检验每个剩余排列都对应表中某个数模 $8,27,125,343$ 的四个余数。若 $n$ 是反例行，中国剩余定理就给出 $n$ 与相应代表模 $210^3=9261000$ 同余。因此，[对任意 $i\ge7$](../Erdos699/EightUniform.lean)，只要 $n$ 的余数不在表中，原命题即成立。表中每个余数仍对应无穷多行，不能由这张表断言存在反例。
+[余数表](../Erdos699/EightRowClasses.lean)列出 79 个互异的最小非负代表。Lean 检验每个剩余排列都对应表中某个数模 $8,27,125,343$ 的四个余数。若 $n$ 是反例行，中国剩余定理就给出 $n$ 与相应代表模 $210^3=9261000$ 同余。因此，[对任意 $i\ge7$](../Erdos699/EightUniform.lean)，只要 $n$ 的余数不在表中，原命题即成立。再去掉 $7745626$ 得到[最终的 78 个余数](../Erdos699/EightCyclicClasses.lean)。每个余数仍对应无穷多行，不能由这张表断言存在反例。
 
 ### 同一排列的两个反例行必须相隔多远
 
@@ -555,7 +601,7 @@ $$
 \#\{n<2^{100000000\cdot2^t}:\text{第八列在第 }n\text{ 行有反例}\}\le 158t\qquad(t\in\mathbb N).
 $$
 
-[计数定理](../Erdos699/EightCounting.lean)只计算互异的行号。这些必要条件仍允许存在非常稀疏的反例，第八列尚未完全解决。
+[这一步](../Erdos699/EightCounting.lean)只计算互异的行号。[新的计数证明](../Erdos699/EightChainCount.lean)直接沿同一类中递增的行号使用 $n^{183823}\le m^{119302}$。连续 $k$ 步后有 $n_0^{183823^k}\le n_k^{119302^k}$。由 $2^{58}119302^{93}\le183823^{93}$，只要 $58k\ge93t$，就有 $n_k\ge n_0^{2^t}$。因此在同一范围内每种排列至多有 $\lceil93t/58\rceil$ 行，合计[至多 $78\lceil93t/58\rceil$ 行](../Erdos699/EightCyclicClasses.lean)。
 
 ### 对大素数的每一层进位同时施加限制
 
@@ -637,14 +683,20 @@ $$
 
 ### 每组至多 7 行
 
-由于 $43\cdot2350000>101\cdot10^6$，把同组的重合量下界代入[间距证明](../Erdos699/EightAbsCount.lean)，得到 $n<m$ 时 $n^{101}\le m^{43}$。若同组有 8 个互异行号 $n_0<\dots<n_7$，连续使用 7 次得到 $n_0^{101^7}\le n_7^{43^7}$。由 $101^7\ge394\cdot43^7$ 可知 $n_7\ge n_0^{394}$，与上节矛盾。因此[全部可能的反例行数](../Erdos699/EightAbsolute.lean)满足
+由于 $43\cdot2350000>101\cdot10^6$，把同组的重合量下界代入[间距证明](../Erdos699/EightAbsCount.lean)，得到 $n<m$ 时 $n^{101}\le m^{43}$。若同组有 8 个互异行号 $n_0<\dots<n_7$，连续使用 7 次得到 $n_0^{101^7}\le n_7^{43^7}$。由 $101^7\ge394\cdot43^7$ 可知 $n_7\ge n_0^{394}$，与上节矛盾。所以每个排列的每个网格中心至多有 7 个反例行。
+
+### 缩小网格中心的范围
+
+[中心筛选](../Erdos699/EightProfileCount.lean)将每个中心代入上文的四个坐标公式。用总和下界 $2470584$ 反推，四个整数坐标分别至少为 $394336,610336,182336,594336$，至多为对应下指数的四倍加 $482336$。这使得对下指数的单项上界、三个一组的上界和 23 条二选一的素数对估计都能用于筛选网格。Lean 核验 810 个网格中心中只有 551 个保留。任意反例必须落入其中之一。
+
+去掉重合排列后，[所有 $i\ge7$ 的反例行总数](../Erdos699/EightCyclicClasses.lean)因此满足
 $$
-\#\{n:\text{第八列在第 }n\text{ 行有反例}\}\le1701+7\cdot 78\cdot810=443\,961.
+\#\{n:\text{第 }n\text{ 行在某个 }i\ge7\text{ 处有反例}\}
+\le 7\cdot78\cdot551=300\,846.
 $$
-其中有位置重合的反例行只需考虑 2110 这一种排列，所以至多有 $7\cdot243=1701$ 行。
 
 因此存在某个 $N$，使得对所有 $n\ge N$ 及所有 $8<j\le n/2$，原题要求的公共素因子都存在。结合已证的第七列及第九列以上情形，[同一个 $N$ 对所有 $i\ge7$ 都有效](../Erdos699/EightUniform.lean)。上述数值限制的是反例行数，无法确定最后一个可能的反例行的位置。还需排除全部例外才能得到完整的第八列结论。
 
 ## 仅用插值法的限制
 
-对 36 种排列，各给出一组归一化指数和相应的[带权直线覆盖](eight_line_covers/line_covers.md)。例如 0123 可取 $(0.84,0.56,0.68,0.66)$。在这些指定的指数上，任意次数的多项式若只利用三角格点的逐行消失重数，则次数至少等于剩余行权重与重数的内积，因而不能从这种次数比较得到严格矛盾。证明沿用 [Plasma 的直线覆盖论证](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/index_8_curve_obstruction)，有理数证书可用 `python3 -I -B research/eight_line_covers/verify_lines.py` 独立复算。这项方法分析没有断言这些实数轮廓对应实际的整数行，也未用作 Lean 证明的前提。
+对 37 种排列，各给出一组归一化指数和相应的[带权直线覆盖](eight_line_covers/line_covers.md)。例如 0123 的表中取值为 $(0.85,0.575,0.68045,0.6625)$。在 2061 上取 $(0.585,0.835,0.520,0.854)$，只用 13 条直线，权重之和为 $6195276000/6217920000<1$。在这些指定的指数上，任意次数的多项式若只利用三角格点的逐行消失重数，则次数至少等于剩余行权重与重数的内积，因而不能从这种次数比较得到严格矛盾。证明沿用 [Plasma 的直线覆盖论证](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/index_8_curve_obstruction)，有理数证书可用 `python3 -I -B research/eight_line_covers/verify_lines.py` 独立复算。这项方法分析没有断言这些实数轮廓对应实际的整数行，也未用作 Lean 证明的前提。
