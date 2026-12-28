@@ -59,11 +59,21 @@ theorem floor_spec {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     clear * - hs hd hm
     omega
 
-theorem count_on {s : Finset ℕ} {U : Finset Cell}
+/-- Sum arbitrary cell costs once a logarithmic span and a sufficient
+chain length have been proved for each cell. The two indices j can differ. -/
+theorem count_with {s : Finset ℕ} {U : Finset Cell}
+    (limit fee : Cell → ℕ)
+    (length_ok : ∀ t, limit t * (13*4000004)^(fee t) ≤ (rate t)^(fee t))
+    (gap : ∀ {n m j k : ℕ}, 8 < j → j ≤ n/2 →
+      (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) →
+      8 < k → k ≤ m/2 →
+      (¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (m.choose 8) (m.choose k)) →
+      pairedProfile (levels n) = pairedProfile (levels m) →
+      m < n^(limit (pairedProfile (levels n))))
     (hm : ∀ n ∈ s, pairedProfile (levels n) ∈ U)
     (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
       ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
-    s.card ≤ ∑ t ∈ U, cost t := by
+    s.card ≤ ∑ t ∈ U, fee t := by
   let f := fun n => pairedProfile (levels n)
   have hf : (s : Set ℕ).MapsTo f U := fun n hn => hm n hn
   rw [card_eq_sum_card_fiberwise hf]
@@ -72,23 +82,22 @@ theorem count_on {s : Finset ℕ} {U : Finset Cell}
   let z := s.filter fun n => f n = t
   have sub : z ⊆ s := filter_subset _ _
   have eq {n : ℕ} (hn : n ∈ z) : pairedProfile (levels n) = t := (mem_filter.mp hn).2
-  change z.card ≤ cost t
+  change z.card ≤ fee t
   rcases z.eq_empty_or_nonempty with hz | hz
   · simp [hz]
   let a := z.min' hz
   have ha : a ∈ z := z.min'_mem hz
   obtain ⟨j,hij,hj,h⟩ := hbad a (sub ha)
   have ha0 : 0 < a := by omega
-  refine Layers.Potential.weighted_chain (s:=z) (A:=a) (Z:=span (floorAt t))
+  refine Layers.Potential.weighted_chain (s:=z) (A:=a) (Z:=limit t)
     (P:=rate t) (Q:=13*4000004) (L:=1) (H:=1) (fun _ => 1)
     ha0 (by decide) (by decide) (fun _ _ => ⟨le_rfl,le_rfl⟩) ?_ ?_ ?_
-  · simpa only [mul_one,one_mul] using cost_spec t
+  · simpa only [mul_one,one_mul] using length_ok t
   · intro m hm'
     obtain ⟨l,hil,hl,h'⟩ := hbad m (sub hm')
-    have hf' := floor_spec hij hj h
-    dsimp only at hf'
-    rw [eq ha] at hf'
-    exact ⟨z.min'_le _ hm', upper hij hj h hil hl h' ((eq ha).trans (eq hm').symm) hf'⟩
+    have hh := gap hij hj h hil hl h' ((eq ha).trans (eq hm').symm)
+    rw [eq ha] at hh
+    exact ⟨z.min'_le _ hm', hh⟩
   · intro n hn m hm' hlt
     obtain ⟨j₁,hi₁,hj₁,h₁⟩ := hbad n (sub hn)
     obtain ⟨j₂,hi₂,hj₂,h₂⟩ := hbad m (sub hm')
@@ -101,6 +110,15 @@ theorem count_on {s : Finset ℕ} {U : Finset Cell}
       exact Nat.pow_le_pow_left hu _
     · rw [max_eq_left hw, pow_mul, pow_mul m]
       exact Nat.pow_le_pow_left (Affine.separation hi₁ hj₁ h₁ hi₂ hj₂ h₂ hlt he) _
+
+theorem count_on {s : Finset ℕ} {U : Finset Cell}
+    (hm : ∀ n ∈ s, pairedProfile (levels n) ∈ U)
+    (hbad : ∀ n ∈ s, ∃ j : ℕ, 8 < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    s.card ≤ ∑ t ∈ U, cost t := by
+  refine count_with (fun t => span (floorAt t)) cost cost_spec ?_ hm hbad
+  intro n m j k hij hj h hik hk h' he
+  exact upper hij hj h hik hk h' he (floor_spec hij hj h)
 
 theorem count_ge_seven {s : Finset ℕ}
     (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧

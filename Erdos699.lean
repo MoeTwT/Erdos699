@@ -1,5 +1,9 @@
 module
 
+public import Erdos699.CappedCombination
+public import Erdos699.CenteredRatio
+public import Erdos699.ColumnBorderCases
+public import Erdos699.EightExactCount
 public import Erdos699.CubicColumnGap
 public import Erdos699.CubicEdgeFourteen
 public import Erdos699.Density

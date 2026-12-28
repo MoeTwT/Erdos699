@@ -1,5 +1,7 @@
 # Four reusable arguments from earlier proofs
 
+The [guide to the solved columns](SolvedColumns.md) places these four arguments in a wider inventory and explains the subsequent improvement from 4,746 to [4,425 exceptional rows](../Erdos699/EightExactCount.lean).
+
 The original [statement](../Erdos699/Target.lean) is open. Throughout this note a failure at index $i$ means that $i<j\le n/2$ and no prime $p\ge i$ divides both binomial coefficients. The estimates below give necessary conditions on a failure. None assumes that a failure exists.
 
 | Earlier computation | Reusable argument | Application |
@@ -140,4 +142,4 @@ In the last column a shifted row contributes an extra $3^9\ge2^{14}$. These smal
 
 ## What remains
 
-The global row count leaves the 68 individual candidate placements intact. The two uniqueness results still allow at most 65 of them to occur simultaneously. Increasing the receiving floor in Section 1 can shorten a chain only until the current threshold of 116 takes effect. To eliminate a placement outright one could try to contradict its allowed residues for $j$ using the valuation formula of Section 4. The arguments here leave all five open indices unresolved.
+The global row count leaves the 68 individual candidate placements intact. The two uniqueness results still allow at most 65 of them to occur simultaneously. The bound in Section 1 stops improving at a threshold of 116. The later [shorter interpolation argument](../Erdos699/EightExactBudget.lean) lowers this threshold for some groups. To eliminate a placement outright one could try to contradict its allowed residues for $j$ using the valuation formula of Section 4. The arguments here leave all five open indices unresolved.

@@ -815,6 +815,88 @@ example {s : Finset ℕ}
     s.card ≤ 5854 :=
   Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_ge_seven hbad
 
+-- Transferring results from the solved columns to the five remaining ones.
+example {n i j : ℕ} (hi : 2 ≤ i) (hij : i ≤ j) (hj : j ≤ n/2) :
+    2^i < Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.CenteredRatio.strict hi hij hj
+
+example {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 11 ≤ p ∧ 11 ≤ q ∧ p ≠ q ∧
+      p ∣ n+1 ∧ q ∣ n-8 ∧ q ∣ n.choose j :=
+  Erdos699.ColumnBorder.eight hij hj hb
+
+example {n j : ℕ} (hij : 4 < j) (hj : j ≤ n/2) (hn : 2^1024 ≤ n)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    4^120*n^269 ≤ j^480 :=
+  Erdos699.Peaks.PeakDivisor.quartic hij hj hn hb
+
+example {s : Finset ℕ}
+    (h : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 4425 :=
+  Erdos699.Peaks.Eight.Exact.count_ge_seven h
+
+#print axioms Erdos699.CappedCombination.Pair.attained
+#print axioms Erdos699.CappedCombination.Pair.bound
+#print axioms Erdos699.CappedCombination.Pair.eight
+#print axioms Erdos699.CappedCombination.Pair.eight_support
+#print axioms Erdos699.CappedCombination.Pair.envelope
+#print axioms Erdos699.CappedCombination.Pair.vertices
+#print axioms Erdos699.CappedCombination.combine
+#print axioms Erdos699.CappedCombination.truncate
+#print axioms Erdos699.CenteredRatio.descending
+#print axioms Erdos699.CenteredRatio.gcd_lower
+#print axioms Erdos699.CenteredRatio.six
+#print axioms Erdos699.CenteredRatio.strict
+#print axioms Erdos699.ColumnBorder.above
+#print axioms Erdos699.ColumnBorder.eight
+#print axioms Erdos699.ColumnBorder.exterior
+#print axioms Erdos699.ColumnBorder.pair
+#print axioms Erdos699.ColumnBorder.prime_dvd
+#print axioms Erdos699.ColumnBorder.six
+#print axioms Erdos699.ColumnBorder.smooth_successor
+#print axioms Erdos699.ColumnBorder.split
+#print axioms Erdos699.OrderTransfer.exact_budget
+#print axioms Erdos699.Peaks.Eight.Exact.coarse_budget
+#print axioms Erdos699.Peaks.Eight.Exact.coarse_le
+#print axioms Erdos699.Peaks.Eight.Exact.cost_spec
+#print axioms Erdos699.Peaks.Eight.Exact.count_ge_seven
+#print axioms Erdos699.Peaks.Eight.Exact.four_exact
+#print axioms Erdos699.Peaks.Eight.Exact.orders
+#print axioms Erdos699.Peaks.Eight.Exact.retreat_spec
+#print axioms Erdos699.Peaks.Eight.Exact.span_spec
+#print axioms Erdos699.Peaks.Eight.Exact.total_cost
+#print axioms Erdos699.Peaks.Eight.Exact.upper
+#print axioms Erdos699.Peaks.Eight.ShortSpan.interpolate_orders
+#print axioms Erdos699.Peaks.Eight.Transfer.count_on
+#print axioms Erdos699.Peaks.Eight.Transfer.count_with
+#print axioms Erdos699.Peaks.Eight.Transfer.floor_spec
+#print axioms Erdos699.Peaks.Eight.WindowCaps.basic
+#print axioms Erdos699.Peaks.Eight.WindowCaps.caps_of_failure
+#print axioms Erdos699.Peaks.Eight.WindowCaps.complement
+#print axioms Erdos699.Peaks.Eight.WindowCaps.floor_spec
+#print axioms Erdos699.Peaks.Eight.WindowCaps.floors_spec
+#print axioms Erdos699.Peaks.Eight.WindowCaps.pair25_of_failure
+#print axioms Erdos699.Peaks.Eight.WindowCaps.pair35_of_failure
+#print axioms Erdos699.Peaks.Eight.WindowCaps.rescale
+#print axioms Erdos699.Peaks.Eight.WindowCaps.seven_floor
+#print axioms Erdos699.Peaks.Eight.WindowCaps.triple235_of_failure
+#print axioms Erdos699.Peaks.PeakDivisor.dvd_mass
+#print axioms Erdos699.Peaks.PeakDivisor.except_one
+#print axioms Erdos699.Peaks.PeakDivisor.index_order
+#print axioms Erdos699.Peaks.PeakDivisor.quartic
+#print axioms Erdos699.Peaks.PeakDivisor.scaled_total
+#print axioms Erdos699.Peaks.PeakDivisor.small_indices
+#print axioms Erdos699.Peaks.PeakDivisor.weighted
+#print axioms Erdos699.Peaks.Window.broad
+#print axioms Erdos699.Peaks.Window.eight_endpoints
+#print axioms Erdos699.Peaks.Window.level_le
+#print axioms Erdos699.Peaks.Window.shifted
+#print axioms Erdos699.Peaks.Window.short
+#print axioms Erdos699.Peaks.Window.six_mass
+#print axioms Erdos699.Peaks.Window.six_two
+
 -- Prime powers in the upper window, and prime counts at the eight positions.
 #print axioms Erdos699.common_prime_power_band
 #print axioms Erdos699.common_prime_power_window

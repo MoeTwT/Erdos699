@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **4,746** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightTransferCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
+| $i=8$ | At most **4,425** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightExactCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -40,6 +40,10 @@ j+1<\lfloor n/2\rfloor,\qquad n\le j^2,
 $$
 
 and either $3j+2<n$ or $n+i+1<3j$. There is no general upper bound on $n$ in this reduction.
+
+### Reusing the solved columns
+
+The [guide to the solved columns](research/SolvedColumns.md) groups the earlier proofs into 18 methods and explains seven further applications. For example, [pairing the outer factors](Erdos699/CenteredRatio.lean) gives $\gcd(\binom ni,\binom nj)>2^i$ whenever $2\le i\le j\le n/2$. Applying the ninth column in two consecutive rows shows that [a failure at eight](Erdos699/ColumnBorderCases.lean) requires distinct primes of size at least 11 dividing $n+1$ and $n-8$, respectively. This proves the eighth column whenever all prime factors of $n+1$ are at most 7.
 
 ### Restrictions from three consecutive offsets
 
@@ -115,9 +119,9 @@ The five classes together can contain at most two exceptional rows. Keep one cla
 - Every block of $210^k$ consecutive rows contains at most **65** exceptional rows for $3\le k\le1{,}500{,}000$.
 - Below $2^{100000000\cdot 2^t}$ the [weighted chain bound](Erdos699/LayerPotential.lean) gives at most $63\lceil(137t+8)/100\rceil+2$ exceptional rows. For example, at $t=10$ the bound falls from 1,073 to 884. At $t=0$ the initial range theorem gives zero.
 
-A separate argument gives an absolute bound. The [interval certificates](Erdos699/EightProfileBoxRows.lean) leave 354 groups of exponent ranges. Earlier work used the same upper bound on the span of every group and obtained [5,854 rows](Erdos699/EightProfileCount5854.lean). A [general redistribution lemma](Erdos699/OrderTransfer.lean) lets each group use its own bound. Summing gives [at most 4,746 distinct exceptional rows for all $i\ge7$ combined](Erdos699/EightTransferCount.lean). The proof does not locate the last possible row.
+A separate argument gives an absolute bound. The [interval certificates](Erdos699/EightProfileBoxRows.lean) leave 354 groups of exponent ranges. Using one span for all groups gave [5,854 rows](Erdos699/EightProfileCount5854.lean). Redistributing the interpolation orders within each group lowered the bound to [4,746](Erdos699/EightTransferCount.lean). An [exact order budget](Erdos699/ExactOrders.lean) and [sharper lower bounds on each coordinate](Erdos699/EightWindowCaps.lean) now give [at most 4,425 distinct exceptional rows for all $i\ge7$ combined](Erdos699/EightExactCount.lean). The proof does not locate the last possible row.
 
-[How the four methods work](research/TransferMethods.md) · [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
+[The first four methods](research/TransferMethods.md) · [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
 
 ### What polynomial interpolation can prove
 
