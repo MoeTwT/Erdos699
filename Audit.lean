@@ -704,6 +704,97 @@ example {s : Finset ℕ}
     s.card ≤ 7420 :=
   Erdos699.Peaks.Eight.ProfileSpeed.count_ge_seven hbad
 
+-- The order 0162 and the resulting residue restrictions.
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s2Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x2.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price2
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s5Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x5.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price5
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s42Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x42.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price42
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s46Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x46.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price46
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank25s48Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Real0162x48.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price48
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s49Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x49.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price49
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s52Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.Real0162x52.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price52
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank25s53Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Real0162x53.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price53
+#print axioms Erdos699.Peaks.Eight.FourPoint.Ord0162Rank25s55Floor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Real0162x55.arch
+#print axioms Erdos699.Peaks.Eight.Ord0162.price55
+#print axioms Erdos699.Peaks.Eight.Ord0162.proved_prices
+#print axioms Erdos699.Peaks.Eight.Ord0162.valid
+#print axioms Erdos699.Peaks.Eight.Ord0162.upper
+#print axioms Erdos699.Peaks.Eight.Ord0162.upper_at
+#print axioms Erdos699.Peaks.Eight.Ord0162.P188.witness_of_good
+#print axioms Erdos699.Peaks.Eight.Ord0162.P188.witness
+#print axioms Erdos699.Peaks.Eight.Ord0162.main_bound
+#print axioms Erdos699.Peaks.Eight.Ord0162.impossible
+#print axioms Erdos699.CyclicEight.order0162
+#print axioms Erdos699.CyclicEight.progression0162
+#print axioms Erdos699.CyclicEight.rowClasses68_check
+#print axioms Erdos699.CyclicEight.placements68_length
+#print axioms Erdos699.CyclicEight.placements68_nodup
+#print axioms Erdos699.CyclicEight.cover68
+#print axioms Erdos699.CyclicEight.outside_row_classes68_ge_seven
+#print axioms Erdos699.CyclicEight.short0162_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block68_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count68_ge_seven
+#print axioms Erdos699.CyclicEight.no_cube_rows68_ge_seven
+#print axioms Erdos699.CyclicEight.five_slot68_ge_seven
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.cell_floors
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.inspectBox_sound
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.checks_sound
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.strips_valid
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.certificates_checked
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.retained_card
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.retained_steps
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.stays_retained
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_on
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_of_table
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.tables_of_failure
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.count
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨0,1,6,2⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order0162
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 2256256 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression0162
+
+example : Erdos699.CyclicEight.placements68.length = 68 ∧
+    Erdos699.CyclicEight.placements68.Nodup ∧ 2256256 ∉ Erdos699.CyclicEight.rowClasses68 :=
+  ⟨Erdos699.CyclicEight.placements68_length, Erdos699.CyclicEight.placements68_nodup,
+    Erdos699.CyclicEight.rowClasses68_check.2.2.1⟩
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    (n % 25 = 6 ∨ n % 45 = 1) →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.short0162_ge_seven
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → 6 ≤ n % 125 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.five_slot68_ge_seven
+
+example {s : Finset ℕ}
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 5854 :=
+  Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_ge_seven hbad
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le

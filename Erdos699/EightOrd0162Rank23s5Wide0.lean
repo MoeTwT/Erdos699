@@ -1,0 +1,175 @@
+module
+
+public import Erdos699.EightOrd0162Rank23s5Weights
+
+/-!
+# Coarse estimates after the last exact sample
+-/
+
+@[expose] public section
+namespace Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s5Floor
+open Erdos699.Seven.Analytic Floor
+
+set_option Elab.async false
+set_option maxHeartbeats 110000000
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 1000000000
+
+private theorem plus4Rate0x :
+    Bands.exactRates (plus4.take 0) = true := by
+  decide +kernel
+
+private theorem minus4Rate0x :
+    Bands.exactRates (minus4.take 0) = true := by
+  decide +kernel
+
+private theorem reduced0 :
+    Fast6.ready (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) 749030080 36019565295464 3600000 = true := by
+  decide +kernel
+
+private theorem band0_0 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 20480 21942 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_1 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 21942 23405 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_2 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 23405 24868 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_3 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 24868 26331 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_4 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 26331 27794 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_5 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 27794 29257 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_6 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 29257 30720 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_7 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 55 16 30720 32182 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_8 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 56 16 32182 33645 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_9 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 56 16 33645 35108 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_10 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 56 16 35108 36571 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_11 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 56 16 36571 38034 749030080 36019565295464 37 3600000 = true := by
+  decide +kernel
+
+private theorem band0_12 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 57 16 38034 39497 749030080 36019565295464 38 3600000 = true := by
+  decide +kernel
+
+private theorem band0_13 :
+    Fast6.band (Bands.reduced plus4 minus4 0 0)
+      (Bands.reduced minus4 plus4 0 0) fees4
+      ((minus4.take 0).map Term.w).sum 57 16 39497 40960 749030080 36019565295464 38 3600000 = true := by
+  decide +kernel
+
+private theorem strip0 : Bands.Band plus4 minus4 fees4 0 327680 655360 :=
+  (Bands.join
+      (Bands.join
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=20480) (t:=21942) (u:=16)
+      (by decide) (l:=327680) (h:=351072) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_0))
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=21942) (t:=23405) (u:=16)
+      (by decide) (l:=351072) (h:=374480) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_1))
+      (Bands.prune (j:=0) (k:=0) (s:=23405) (t:=24868) (u:=16)
+      (by decide) (l:=374480) (h:=397888) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_2))))
+      (Bands.join
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=24868) (t:=26331) (u:=16)
+      (by decide) (l:=397888) (h:=421296) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_3))
+      (Bands.prune (j:=0) (k:=0) (s:=26331) (t:=27794) (u:=16)
+      (by decide) (l:=421296) (h:=444704) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_4)))
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=27794) (t:=29257) (u:=16)
+      (by decide) (l:=444704) (h:=468112) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_5))
+      (Bands.prune (j:=0) (k:=0) (s:=29257) (t:=30720) (u:=16)
+      (by decide) (l:=468112) (h:=491520) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_6)))))
+      (Bands.join
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=30720) (t:=32182) (u:=16)
+      (by decide) (l:=491520) (h:=514912) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_7))
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=32182) (t:=33645) (u:=16)
+      (by decide) (l:=514912) (h:=538320) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_8))
+      (Bands.prune (j:=0) (k:=0) (s:=33645) (t:=35108) (u:=16)
+      (by decide) (l:=538320) (h:=561728) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_9))))
+      (Bands.join
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=35108) (t:=36571) (u:=16)
+      (by decide) (l:=561728) (h:=585136) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_10))
+      (Bands.prune (j:=0) (k:=0) (s:=36571) (t:=38034) (u:=16)
+      (by decide) (l:=585136) (h:=608544) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_11)))
+      (Bands.join
+      (Bands.prune (j:=0) (k:=0) (s:=38034) (t:=39497) (u:=16)
+      (by decide) (l:=608544) (h:=631952) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_12))
+      (Bands.prune (j:=0) (k:=0) (s:=39497) (t:=40960) (u:=16)
+      (by decide) (l:=631952) (h:=655360) rfl rfl plus4Rate0x minus4Rate0x
+      (Fast6.endpoints reduced0 band0_13))))))
+
+theorem wide0 : Bands.Band plus4 minus4 fees4 0 327680 655360 :=
+  strip0
+
+end Erdos699.Peaks.Eight.FourPoint.Ord0162Rank23s5Floor
