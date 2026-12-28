@@ -848,6 +848,52 @@ example {n i j K : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
   Erdos699.stripped_choose_ge_seven hi hij hj hK hf
 
+-- Interpolation on the 36-point triangle. The two sharper rank tests
+-- remain implications. The two all_degrees theorems require no rank input.
+#print axioms Erdos699.JetCover.amplify_mvPolynomial
+#print axioms Erdos699.JetCover.degree_bound
+#print axioms Erdos699.JetCover.remove_line
+#print axioms Erdos699.JetCover.peel_bound
+#print axioms Erdos699.JetCover.Grid.simple_interpolation
+#print axioms Erdos699.JetCover.Grid.simple_all_degrees
+#print axioms Erdos699.JetCover.Grid.placements
+#print axioms Erdos699.JetCover.Grid.dimension_2015_1025
+#print axioms Erdos699.JetCover.Grid.dimension_5102
+#print axioms Erdos699.JetCover.Grid.ceilingA
+#print axioms Erdos699.JetCover.Grid.ceilingB
+#print axioms Erdos699.JetCover.Grid.test_2015_1025
+#print axioms Erdos699.JetCover.Grid.test_5102
+#print axioms Erdos699.JetCover.Grid.all_degrees_2015_1025
+#print axioms Erdos699.JetCover.Grid.all_degrees_5102
+
+#print axioms Erdos699.JetCover.Grid.witness_line
+#print axioms Erdos699.JetCover.Grid.optimum_2015_1025
+#print axioms Erdos699.JetCover.Grid.optimum_5102
+#print axioms Erdos699.JetCover.Grid.line_bound_2015_1025
+#print axioms Erdos699.JetCover.Grid.line_bound_5102
+#print axioms Erdos699.JetCover.Grid.no_exact_line_budget
+
+section
+open Erdos699.JetCover Erdos699.JetCover.Grid
+
+example (f : MvPolynomial (Fin 2) ℚ) (hf : f ≠ 0) (m : Fin 8 → ℕ)
+    (hm : ∀ i, f ∈ RingHom.ker (MvPolynomial.eval (points ℚ i)) ^ m (row i)) :
+    1000 * (∑ t : Fin 8, (![58,56,56,200,200,56,200,200] : Fin 8 → ℕ) t * m t)
+      ≤ 202552 * f.totalDegree :=
+  all_degrees_2015_1025 f hf m hm
+
+example (f : MvPolynomial (Fin 2) ℚ) (hf : f ≠ 0) (m : Fin 8 → ℕ)
+    (hm : ∀ i, f ∈ RingHom.ker (MvPolynomial.eval (points ℚ i)) ^ m (row i)) :
+    1000 * (∑ t : Fin 8, (![56,58,56,200,200,56,200,200] : Fin 8 → ℕ) t * m t)
+      ≤ 202248 * f.totalDegree :=
+  all_degrees_5102 f hf m hm
+
+example (k : ℕ) (hk : 0 < k) :
+    ¬LineBudget ℚ rowsA k (200 * k) ∧ ¬LineBudget ℚ rowsB k (200 * k) :=
+  no_exact_line_budget ℚ k hk
+
+end
+
 -- Joint uniqueness for 2015, 5102 and 1025. No bound on n or j is assumed.
 #print axioms Erdos699.Peaks.Eight.Ord2015.main_exact
 #print axioms Erdos699.Peaks.Eight.Ord5102.main_exact

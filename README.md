@@ -107,6 +107,12 @@ A separate argument groups rows by their exponent ranges. The [interval certific
 
 [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
 
+### What polynomial interpolation can prove
+
+The [finite interpolation test](Erdos699/JetDegree.lean) turns one simultaneous interpolation result into a bound for polynomials of every degree. On the 36 points $x,y\ge0$ with integer coordinates and $x+y<8$, [Lean proves](Erdos699/JetSimple.lean) that the sum of the orders of any nonzero polynomial in characteristic zero is at most eight times its degree.
+
+For the fixed depths $(0.72,0.71,0.72,0.72)$, the [optimal line bounds](Erdos699/JetOptimum.lean) are $68057/67200$ for 2015 and 1025, and $679547/672000$ for 5102. Lean checks both the thirteen lines attaining these coefficients and a lower bound for arbitrary finite line families with nonnegative rational weights in the stated model. Both coefficients exceed one. The [higher-order interpolation test](research/jet_cover/README.md) reaches one with two rank calculations outside Lean. This analysis does not remove a placement.
+
 ### Testing a row by its prime factors
 
 Write $\omega(x)$ for the number of **distinct** prime factors of $x$. If any admissible pair with $i\ge7$ fails on row $n$, then for every integer $0\le K<1{,}500{,}000$,
