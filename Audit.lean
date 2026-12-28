@@ -848,6 +848,59 @@ example {n i j K : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
   Erdos699.stripped_choose_ge_seven hi hij hj hK hf
 
+-- Joint uniqueness for 2015, 5102 and 1025. No bound on n or j is assumed.
+#print axioms Erdos699.Peaks.Eight.Ord2015.main_exact
+#print axioms Erdos699.Peaks.Eight.Ord5102.main_exact
+#print axioms Erdos699.Peaks.Eight.Ord1025.main_exact
+#print axioms Erdos699.Peaks.Eight.Ord5102.trim_exact
+#print axioms Erdos699.Peaks.Eight.Ord1025.trim_exact
+#print axioms Erdos699.Peaks.Eight.OrdThree.valid
+#print axioms Erdos699.Peaks.Eight.ShortSpan.Three.profile_of_failure
+#print axioms Erdos699.Peaks.Eight.ShortSpan.Three.growth
+#print axioms Erdos699.Peaks.Eight.ShortSpan.span_lt_of_envelope
+#print axioms Erdos699.Peaks.Eight.ShortSpan.Three.triple_budget
+#print axioms Erdos699.Peaks.Eight.ShortSpan.Three.exclude_block
+#print axioms Erdos699.Peaks.Eight.ShortSpan.Three.unique
+#print axioms Erdos699.CyclicEight.high_height
+#print axioms Erdos699.CyclicEight.high_prime_residues
+#print axioms Erdos699.CyclicEight.high_residues
+#print axioms Erdos699.CyclicEight.three_residues_unique
+#print axioms Erdos699.CyclicEight.three_residues_count
+#print axioms Erdos699.CyclicEight.two_of_three
+#print axioms Erdos699.CyclicEight.three_short_ge_seven
+#print axioms Erdos699.CyclicEight.five_residues_count
+#print axioms Erdos699.CyclicEight.tables65_check
+#print axioms Erdos699.CyclicEight.cover65
+#print axioms Erdos699.CyclicEight.rows_in_block65_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count65_ge_seven
+
+example {s : Finset ℕ}
+    (hr : ∀ n ∈ s, n % 9261000 = 8419626 ∨ n % 9261000 = 5303125 ∨ n % 9261000 = 1377)
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 1 :=
+  Erdos699.CyclicEight.three_residues_count hr hbad
+
+set_option exponentiation.threshold 1000000000 in
+example {n i j : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hr : n % 9261000 = 8419626 ∨ n % 9261000 = 5303125 ∨ n % 9261000 = 1377)
+    (hl : n < 2^500000000) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.CyclicEight.three_short_ge_seven hi hij hj hr hl
+
+example {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1500000)
+    (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 65 :=
+  Erdos699.CyclicEight.rows_in_block65_ge_seven hk hk' hbox hbad
+
+example {s : Finset ℕ} (t : ℕ)
+    (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ ((93*t+57)/58) * 63 + 2 :=
+  Erdos699.CyclicEight.scaled_count65_ge_seven t hbad
+
 -- The two progressions share one bound, with no cutoff on the row or column.
 #print axioms Erdos699.CyclicEight.pair_bounds
 #print axioms Erdos699.CyclicEight.order0216_large

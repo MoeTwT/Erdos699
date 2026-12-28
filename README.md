@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **5,854** exceptional rows overall. At most **67** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightProfileCount5854.lean) · [Joint restriction](Erdos699/EightTwoCount.lean) |
+| $i=8$ | At most **5,854** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightProfileCount5854.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -80,10 +80,28 @@ The resulting [table of 68 classes](Erdos699/EightTable68.lean) is a necessary c
 
 Suppose two such rows satisfy $n<m$. If their placements agree, the [shared prime powers](Erdos699/EightShortGap.lean) imply $n^{2719}\le m^{1000}$. If the placements differ, the positions for 2 and 5 still agree, giving [$n^{1474}\le m^{1000}$](Erdos699/EightShortCrossGrowth.lean). Interpolation [rules out $m\ge n^7$](Erdos699/EightShortBand.lean). For smaller $m$, eight explicit polynomials cover [nine intervals for matching placements](Erdos699/EightShortLink.lean) and [eleven for different placements](Erdos699/EightShortCross.lean). In every interval, divisibility forces a positive integer to exceed its upper bound.
 
-Thus [one of two fixed lists of 67 classes](Erdos699/EightTwoCount.lean) covers all exceptional rows for $i\ge7$. The proof does not determine which list works. Both placements remain in the explicit 68-class table. Two further consequences hold for the same indices.
+The [two possible 67-class covers](Erdos699/EightTwoCount.lean) follow by dropping one member of this pair. A second group gives a further reduction.
 
-- Every block of $210^k$ consecutive rows contains at most **67** exceptional rows for $3\le k\le1{,}500{,}000$.
-- Below $2^{100000000\cdot 2^t}$ there are at most $66\lceil 93t/58\rceil+1$ exceptional rows for each natural number $t$.
+### A joint bound for `2015`, `5102` and `1025`
+
+**At most one exceptional row for $i\ge7$ can belong to the following three classes combined.** In particular, [at least two of the three classes satisfy the conjecture throughout](Erdos699/EightThreeClasses.lean). The proof permits different second indices and arbitrarily large rows.
+
+| Placement | Residue of $n$ modulo $9{,}261{,}000$ |
+|---|---|
+| `2015` | $8{,}419{,}626$ |
+| `5102` | $5{,}303{,}125$ |
+| `1025` | $1{,}377$ |
+
+The [height bound](Erdos699/Eight025Height.lean) applies to all three classes and to `0216`. An exceptional row in any of them must satisfy $n\ge2^{500000000}$. Its four residues [remain unchanged](Erdos699/Eight025Powers.lean) when the exponent 3 on each prime is replaced by a common integer $k$ with $3\le k\le92{,}900{,}000$.
+
+Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lower estimate](Erdos699/EightThreeGrowth.lean) gives $n^{1900}\le m^{1000}$, with $1900$ replaced by $2719$ when the placements agree. A [variable-degree interpolation argument](Erdos699/EightThreeSpan.lean) gives $m<n^{10}$. The [uniqueness proof](Erdos699/EightTripleUnique.lean) rules out the remaining range using 59 intervals for the nine ordered pairs of placements. Each interval covers all rows in its range of logarithmic ratios.
+
+### Combining the two groups
+
+The five classes together can contain at most two exceptional rows. Keep one class from each group and the 63 classes outside both. [One of these six 65-class lists](Erdos699/EightThreeCount.lean) works for every exceptional row with $i\ge7$. The argument does not identify which list works, so the explicit table still contains all 68 candidates.
+
+- Every block of $210^k$ consecutive rows contains at most **65** exceptional rows for $3\le k\le1{,}500{,}000$.
+- Below $2^{100000000\cdot 2^t}$ there are at most $63\lceil 93t/58\rceil+2$ exceptional rows for each natural number $t$.
 
 A separate argument groups rows by their exponent ranges. The [interval certificates](Erdos699/EightProfileBoxRows.lean) eliminate 109 of 463 groups. Summing the bounds for the remaining 354 groups gives [at most 5,854 exceptional rows for all $i\ge7$ combined](Erdos699/EightProfileCount5854.lean). This bound counts each row once. It gives neither a last possible row nor a proof that the count is zero.
 

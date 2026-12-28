@@ -24,6 +24,7 @@ public import Erdos699.EightOrders71
 public import Erdos699.EightOrders68
 public import Erdos699.EightStrippedSubsets
 public import Erdos699.EightTwoCount
+public import Erdos699.EightThreeCount
 public import Erdos699.EightProfileCount5854
 public import Erdos699.EightOrders69
 public import Erdos699.EightProfileCount7420
