@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **5,854** exceptional rows, with **68** possible residue classes | [Row count](Erdos699/EightProfileCount5854.lean) · [Cover](Erdos699/EightOrders68.lean) |
+| $i=8$ | At most **5,854** exceptional rows overall. At most **67** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightProfileCount5854.lean) · [Joint restriction](Erdos699/EightTwoCount.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -69,9 +69,37 @@ The resulting [table of 68 classes](Erdos699/EightTable68.lean) is a necessary c
 - $n\bmod25=6$
 - $n\bmod45=1$
 
+### A joint bound for `0612` and `0216`
+
+**At most one distinct row in the union of these two classes can be exceptional for any $i\ge7$.** The [uniqueness theorem](Erdos699/EightOrdTwo.lean) allows different second indices in the two rows. It places no upper bound on either row.
+
+| Placement | Residue of $n$ modulo $9{,}261{,}000$ |
+|---|---|
+| `0612` | $143{,}376$ |
+| `0216` | $6{,}376{,}376$ |
+
+Suppose two such rows satisfy $n<m$. If their placements agree, the [shared prime powers](Erdos699/EightShortGap.lean) imply $n^{2719}\le m^{1000}$. If the placements differ, the positions for 2 and 5 still agree, giving [$n^{1474}\le m^{1000}$](Erdos699/EightShortCrossGrowth.lean). Interpolation [rules out $m\ge n^7$](Erdos699/EightShortBand.lean). For smaller $m$, eight explicit polynomials cover [nine intervals for matching placements](Erdos699/EightShortLink.lean) and [eleven for different placements](Erdos699/EightShortCross.lean). In every interval, divisibility forces a positive integer to exceed its upper bound.
+
+Thus [one of two fixed lists of 67 classes](Erdos699/EightTwoCount.lean) covers all exceptional rows for $i\ge7$. The proof does not determine which list works. Both placements remain in the explicit 68-class table. Two further consequences hold for the same indices.
+
+- Every block of $210^k$ consecutive rows contains at most **67** exceptional rows for $3\le k\le1{,}500{,}000$.
+- Below $2^{100000000\cdot 2^t}$ there are at most $66\lceil 93t/58\rceil+1$ exceptional rows for each natural number $t$.
+
 A separate argument groups rows by their exponent ranges. The [interval certificates](Erdos699/EightProfileBoxRows.lean) eliminate 109 of 463 groups. Summing the bounds for the remaining 354 groups gives [at most 5,854 exceptional rows for all $i\ge7$ combined](Erdos699/EightProfileCount5854.lean). This bound counts each row once. It gives neither a last possible row nor a proof that the count is zero.
 
 [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
+
+### Testing a row by its prime factors
+
+Write $\omega(x)$ for the number of **distinct** prime factors of $x$. If any admissible pair with $i\ge7$ fails on row $n$, then for every integer $0\le K<1{,}500{,}000$,
+
+$$
+\omega\left(\frac{\binom n8}{\gcd(\binom n8,210^K)}\right)\ge16.
+$$
+
+At $K=0$ this requires [at least 16 distinct primes in the eighth coefficient](Erdos699/EightStrippedSubsets.lean). A separate result requires [at least 12 primes larger than 7](Erdos699/EightTwelveFactors.lean). There is also a test on a single integer. If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, [the row satisfies the conjecture for every admissible $i\ge7$](Erdos699/EightStripped.lean).
+
+The [review of the six JSP-000569 search results](research/RepositoryReview.md#jsp-000569-与-erdős-699) compares the relevant hypotheses. The prime window in [PR #5094](https://github.com/TheJustinSunPrize/awards/pull/5094) also suggests a [prime-power criterion for all indices](Erdos699/PrimePowerWindow.lean). If $j<p^{b+1}$ and $n\bmod p^e<i$ for a prime $p$ and natural numbers $b<e$, both coefficients are divisible by $p^{e-b}$. This gives the required witness whenever $p\ge i$, even if $p\le j$.
 
 ### Other open columns
 
@@ -81,6 +109,8 @@ A separate argument groups rows by their exponent ranges. The [interval certific
 | $4$ | $32$ or $81$ divides $n$ | [Row powers](Erdos699/RowPowers.lean) |
 | $5$ | $16$ or $27$ divides $n$ | [Row powers](Erdos699/RowPowers.lean) |
 | $6$ | At least one of $8,27,25$ divides $n$ | [Row powers](Erdos699/RowSixPowers.lean) · [Method](research/SixMethod.md) |
+
+[MartiniRows.lean](Erdos699/MartiniRows.lean) derives the three additional row families from [Martini’s v0.6.1](https://github.com/rolottr/erdos-699-binomial-gcd/blob/v0.6.1/Solution.lean#L332-L349) using the existing results for $i=3$ and $i=4$. The [independent review](https://erdosproblemaday.com/submission/3xfdgf) concerns special cases. The full columns remain open here.
 
 ## Verification
 

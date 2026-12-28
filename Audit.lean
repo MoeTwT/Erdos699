@@ -291,6 +291,26 @@ example : ∀ n j : ℕ, 9 < j → j ≤ n/2 →
     (n-5 ∣ (n-j).choose 6 ∧ (n-5)*(n-7) ∣ (n-j).choose 8) :=
   @Erdos699.nine_transfer_at
 
+-- The three full-row families in Martini, UniformGap (v0.6.1).
+#print axioms Erdos699.MartiniRows.i4_half_prime_power_row
+#print axioms Erdos699.MartiniRows.i4_three_prime_power_row
+#print axioms Erdos699.MartiniRows.even_multiple_prime_power_row
+
+example : ∀ n j p e t : ℕ, p.Prime → 5 ≤ p → 0 < e → t < 4 →
+    n = 2*p^e+t → 5 ≤ j → j ≤ n/2 →
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  Erdos699.MartiniRows.i4_half_prime_power_row
+
+example : ∀ n j p e t : ℕ, p.Prime → 5 ≤ p → 0 < e → t < 4 →
+    n = 3*p^e+t → 5 ≤ j → j ≤ n/2 →
+    ∃ q : ℕ, q.Prime ∧ 4 ≤ q ∧ q ∣ Nat.gcd (n.choose 4) (n.choose j) :=
+  Erdos699.MartiniRows.i4_three_prime_power_row
+
+example : ∀ n j C p e : ℕ, 4 ∣ C → p.Prime → 5 ≤ p → 0 < e → 4*C ≤ p^e →
+    n = C*p^e → 4 ≤ j → j ≤ n/2 →
+    ∃ q : ℕ, q.Prime ∧ 3 ≤ q ∧ q ∣ Nat.gcd (n.choose 3) (n.choose j) :=
+  Erdos699.MartiniRows.even_multiple_prime_power_row
+
 -- Compare with the two row thresholds in Martini, RowFamilies (v0.5.0).
 example {n j c p e : ℕ} (hc : 1 ≤ c) (hp : p.Prime) (hn : n = 2*c*p^e+2)
     (hx : 48*c^2 ≤ p^e) (hj : 4 ≤ j) (hj2 : j ≤ n/2) :
@@ -794,6 +814,78 @@ example {s : Finset ℕ}
       ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
     s.card ≤ 5854 :=
   Erdos699.Peaks.Eight.ProfileSpeed.Refined.count_ge_seven hbad
+
+-- Prime powers in the upper window, and prime counts at the eight positions.
+#print axioms Erdos699.common_prime_power_band
+#print axioms Erdos699.common_prime_power_window
+#print axioms Erdos699.Peaks.Eight.stripped_two_extended
+#print axioms Erdos699.Peaks.Eight.stripped_coprime
+#print axioms Erdos699.Peaks.Eight.stripped_support_sum
+#print axioms Erdos699.Peaks.Eight.stripped_subset
+#print axioms Erdos699.Peaks.Eight.stripped_common_multiple
+#print axioms Erdos699.Peaks.Eight.stripped_choose_sixteen
+#print axioms Erdos699.Peaks.Eight.sixteen_prime_factors
+#print axioms Erdos699.stripped_few_ge_seven
+#print axioms Erdos699.stripped_prime_power_ge_seven
+#print axioms Erdos699.stripped_subset_ge_seven
+#print axioms Erdos699.stripped_range_ge_seven
+#print axioms Erdos699.stripped_choose_ge_seven
+#print axioms Erdos699.fewer_than_sixteen_ge_seven
+
+example {n i j p b e : ℕ} (hp : p.Prime) (hij : i ≤ j) (hj : j ≤ n)
+    (hcut : j < p ^ (b + 1)) (hw : n % p ^ e < i) :
+    p ^ (e - b) ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.common_prime_power_band hp hij hj hcut hw
+
+example {n i j t p e : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (ht : t < 8) (hp : p.Prime) (hd : n-t ∣ 210^1499999*p^e) :
+    ∃ q : ℕ, q.Prime ∧ i ≤ q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.stripped_prime_power_ge_seven hi hij hj ht hp hd
+
+example {n i j K : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
+    (hK : K < 1500000)
+    (hf : (n.choose 8 / Nat.gcd (n.choose 8) (210^K)).primeFactors.card < 16) :
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  Erdos699.stripped_choose_ge_seven hi hij hj hK hf
+
+-- The two progressions share one bound, with no cutoff on the row or column.
+#print axioms Erdos699.CyclicEight.pair_bounds
+#print axioms Erdos699.CyclicEight.order0216_large
+#print axioms Erdos699.CyclicEight.orders_unique
+#print axioms Erdos699.CyclicEight.two_residues_unique
+#print axioms Erdos699.CyclicEight.two_residues_count
+#print axioms Erdos699.CyclicEight.pair_tables_check
+#print axioms Erdos699.CyclicEight.cover67_pair
+#print axioms Erdos699.CyclicEight.rows_in_block67_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count_pair_ge_seven
+#print axioms Erdos699.Peaks.Eight.ShortSpan.exclude_large_span
+#print axioms Erdos699.Peaks.Eight.ShortSpan.band_budget
+#print axioms Erdos699.Peaks.Eight.ShortSpan.exclude_band
+#print axioms Erdos699.Peaks.Eight.ShortSpan.span_lt_seven
+#print axioms Erdos699.Peaks.Eight.ShortSpan.low_budget
+#print axioms Erdos699.Peaks.Eight.ShortSpan.unique_row
+#print axioms Erdos699.Peaks.Eight.ShortSpan.cross_growth
+#print axioms Erdos699.Peaks.Eight.ShortSpan.unique_pair
+
+example {s : Finset ℕ}
+    (hr : ∀ n ∈ s, n % 9261000 = 143376 ∨ n % 9261000 = 6376376)
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 1 :=
+  Erdos699.CyclicEight.two_residues_count hr hbad
+
+example {s : Finset ℕ} {a k : ℕ} (hk : 3 ≤ k) (hk' : k ≤ 1500000)
+    (hbox : ∀ n ∈ s, a ≤ n ∧ n < a + 210^k)
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 67 :=
+  Erdos699.CyclicEight.rows_in_block67_ge_seven hk hk' hbox hbad
+
+example {s : Finset ℕ} (t : ℕ)
+    (hbad : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ ((93*t+57)/58) * 66 + 1 :=
+  Erdos699.CyclicEight.scaled_count_pair_ge_seven t hbad
 
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap

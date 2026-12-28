@@ -22,6 +22,8 @@ public import Erdos699.EightOrder2071
 public import Erdos699.EightOrders72
 public import Erdos699.EightOrders71
 public import Erdos699.EightOrders68
+public import Erdos699.EightStrippedSubsets
+public import Erdos699.EightTwoCount
 public import Erdos699.EightProfileCount5854
 public import Erdos699.EightOrders69
 public import Erdos699.EightProfileCount7420
@@ -44,5 +46,7 @@ public import Erdos699.IndexBound
 public import Erdos699.NineLargeHeight
 public import Erdos699.NineResidues
 public import Erdos699.NineTransfers
+public import Erdos699.PrimePowerWindow
 public import Erdos699.QuarticRows
+public import Erdos699.MartiniRows
 public import Erdos699.Reduction

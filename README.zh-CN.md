@@ -32,7 +32,11 @@
 
 **[0162 已排除](Erdos699/EightOrd0162.lean)。** 这覆盖 $n\equiv2\,256\,256\pmod{9\,261\,000}$ 的所有行。由[剩余排列的共同限制](Erdos699/EightOrders68.lean)，只要 $n\bmod125\ge6$、$n\bmod25=6$ 或 $n\bmod45=1$ 有一项成立，所有合法的 $i\ge7$ 都满足原命题。见[两组插值界如何配合](research/EightMethod.md#排除-0162)。
 
-**第八列还剩 68 种候选排列。** 若 $n$ 模 $9\,261\,000$ 的余数不在[这 68 种排列对应的余数](research/EightMethod.md#剩余的-68-种排列)中，则所有合法的 $i\ge7$ 都成立。每种排列的四个位置均小于 7，第三位小于 6，位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 68 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，[至多有 $68\lceil93t/58\rceil$ 个反例行](Erdos699/EightOrders68.lean)。若 $8,27,125,343$ 都不整除 $n-2$，每段连续 $210^k$ 行中的反例行至多有 4 个。若还满足 $8\mid n$，则不存在反例。详见[证明过程和剩余问题](research/EightMethod.md)。
+**第八列的 68 种候选排列中，至多 67 种能出现反例。** [0612 和 0216 的联合计数](Erdos699/EightOrdTwo.lean)表明，在 $n$ 模 $9\,261\,000$ 的余数为 $143\,376$ 或 $6\,376\,376$ 的全部行中，所有 $i\ge7$ 的反例合计至多占一行。即使两行取不同的 $j$，结论仍成立。两类中至少有一类可以完全排除，目前还不能指定是哪一类，所以[明确的候选表](research/EightMethod.md#剩余的-68-种排列)仍保留两项。
+
+[两份 67 项表中至少有一份覆盖所有反例行](Erdos699/EightTwoCount.lean)。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 67 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，至多有 $66\lceil93t/58\rceil+1$ 个反例行。详见[联合计数的证明](research/EightMethod.md#0612-和-0216-合计至多一行)。
+
+每种排列的四个位置均小于 7，第三位小于 6，位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。若 $8,27,125,343$ 都不整除 $n-2$，每段连续 $210^k$ 行中的反例行至多有 4 个。若还满足 $8\mid n$，则不存在反例。详见[证明过程和剩余问题](research/EightMethod.md)。
 
 **若 $n-7$ 至多含一个大于 7 的不同素因子，则所有合法的 $i\ge7$ 成立。** 这个[固定位置的结论](Erdos699/EightLastPrimes.lean)包括 $n-7$ 为任意素数幂的情形，允许任意次幂的 $2,3,5,7$ 作为附加因子。
 
@@ -44,6 +48,10 @@
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
 * $n,n-1,\ldots,n-7$ 中[至少一个数的所有素因子都小于 8](Erdos699/EightIntervalFactors.lean)。
 * $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ [含有的不同大素因子少于 12 个](Erdos699/EightTwelveFactors.lean)。这里大素因子指至少为 11 的素因子。
+* 对某个 $0\le K<1\,500\,000$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 16 个](Erdos699/EightStrippedSubsets.lean)。取 $K=0$ 就是直接数 $\binom n8$ 的不同素因子。
+* 对某个 $0\le t<8$、素数 $p$ 和自然数 $e$，[$n-t\mid210^{1499999}p^e$](Erdos699/EightStripped.lean)。
+
+[六条 JSP-000569 搜索结果的核查](research/RepositoryReview.md#jsp-000569-与-erdős-699)还引出了[适用于所有下标的素数幂判据](Erdos699/PrimePowerWindow.lean)。若 $p$ 为素数，$0\le b<e$，$j<p^{b+1}$ 且 $n\bmod p^e<i$，则两个系数都有因子 $p^{e-b}$。只要 $p\ge i$ 即可用作原题的见证，即使 $p\le j$ 也成立。
 
 对所有 $8<j\le n/2$，[80 次插值](Erdos699/EightPoly80.lean)给出 $n^{168}\le2^{1905}\gcd(\binom n8,\binom nj)^{68}$。任何反例都必须满足[四种进位及位置条件](Erdos699/EightReduction.lean)。
 
@@ -373,6 +381,8 @@ $$
 * 若 $p\mid A$，长度为 $i$ 的连续整数中至多有一个 $p$ 的倍数。于是 $p\nmid\binom{n-k}{i-k}$，且 $v_p(W)=v_p(A)$。通过二项式系数乘法恒等式，$X$ 的两个因子各自至少含有 $p^{v_p(A)}$。
 
 所以 $WA$ 中由 $p>i$ 组成的部分整除 $X$。其余每个素数对 $W,A$ 分别贡献至多 $n$，消去 $W$ 即得估计。取 $k=\lfloor i/2\rfloor$，结合切比雪夫素数计数上界可得随 $i$ 增大的反例必须有 $n/i$ 有界。弱素数定理保证此时充分大的 $n$ 在 $(n-i,n]$ 内有素数，产生矛盾。
+
+[Martini v0.6.1 的三个新增行族](Erdos699/MartiniRows.lean)均可由本库已有的三阶或四阶定理推出。[对照记录](research/RepositoryReview.md#martini-v061-的三个行族)列出每条命题的条件和对应引理。
 
 ## 尚未完整形式化的研究笔记
 
