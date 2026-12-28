@@ -848,6 +848,67 @@ example {n i j K : ℕ} (hi : 7 ≤ i) (hij : i < j) (hj : j ≤ n/2)
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j) :=
   Erdos699.stripped_choose_ge_seven hi hij hj hK hf
 
+-- Bounds valid for arbitrary finite families, with no upper cutoff on n.
+#print axioms Erdos699.OrderTransfer.redistribute
+#print axioms Erdos699.Peaks.Eight.Transfer.four_orders
+#print axioms Erdos699.Peaks.Eight.Transfer.recover2061
+#print axioms Erdos699.Peaks.Eight.Transfer.orders
+#print axioms Erdos699.Peaks.Eight.Transfer.upper
+#print axioms Erdos699.Peaks.Eight.Transfer.cost_spec
+#print axioms Erdos699.Peaks.Eight.Transfer.total_cost
+#print axioms Erdos699.Peaks.Eight.Transfer.count_ge_seven
+#print axioms Erdos699.Peaks.Eight.Layers.triple237_of_failure
+#print axioms Erdos699.Peaks.Eight.Layers.overlap
+#print axioms Erdos699.Peaks.Eight.Layers.same_growth
+#print axioms Erdos699.Peaks.Eight.Layers.scaled_count
+#print axioms Erdos699.Peaks.Eight.Layers.Potential.growth
+#print axioms Erdos699.Peaks.Eight.Layers.Potential.weighted_chain
+#print axioms Erdos699.Peaks.Eight.Layers.Potential.scaled_count
+
+example {s : Finset ℕ}
+    (h : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 4746 :=
+  Erdos699.Peaks.Eight.Transfer.count_ge_seven h
+
+set_option exponentiation.threshold 1000000000 in
+example {s : Finset ℕ} (t : ℕ)
+    (h : ∀ n ∈ s, n < 2^(100000000 * 2^t) ∧ ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ ((137*t+107)/100) * 63 + 2 :=
+  Erdos699.Peaks.Eight.Layers.Potential.scaled_count t h
+
+-- The shifts and column thresholds in these statements are part of the tests.
+#print axioms Erdos699.Peaks.Triangle.rowProd_factorization
+#print axioms Erdos699.Peaks.Triangle.triangle_dvd
+#print axioms Erdos699.Peaks.Triangle.triangle_bound
+#print axioms Erdos699.Peaks.Triangle.displaced_dvd
+#print axioms Erdos699.Peaks.Triangle.p40_bound
+#print axioms Erdos699.Peaks.Triangle.p40_lower
+#print axioms Erdos699.Peaks.Triangle.p40_shift_bound
+#print axioms Erdos699.Row.Adjacent.joint_dvd
+#print axioms Erdos699.Row.Adjacent.quartic
+#print axioms Erdos699.Row.Adjacent.three_dvd
+#print axioms Erdos699.Row.Adjacent.three_offsets
+#print axioms Erdos699.Row.Adjacent.cofactor
+#print axioms Erdos699.Row.Adjacent.lift_three
+#print axioms Erdos699.Row.Adjacent.six_threes
+#print axioms Erdos699.Row.Adjacent.four_lift
+#print axioms Erdos699.Row.Adjacent.five_lift
+#print axioms Erdos699.Row.Adjacent.six_lift
+#print axioms Erdos699.Row.Adjacent.four_crt
+#print axioms Erdos699.Row.Adjacent.five_six_crt
+
+example {n j : ℕ} (hij : 4 < j) (hj : j ≤ n / 2) (hn : 12 ∣ n)
+    (h : ¬∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    n % (2^162 * 729) = 3 * 2^162 :=
+  Erdos699.Row.Adjacent.four_crt hij hj h hn
+
+example {n i j : ℕ} (hi : i = 5 ∨ i = 6) (hij : i < j) (hj : j ≤ n / 2) (hn : 60 ∣ n)
+    (h : ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    n % (5 * 2^139 * 729) = 15 * 2^139 ∨ (i = 6 ∧ 25 ∣ n) :=
+  Erdos699.Row.Adjacent.five_six_crt hi hij hj h hn
+
 -- Interpolation on the 36-point triangle. The two sharper rank tests
 -- remain implications. The two all_degrees theorems require no rank input.
 #print axioms Erdos699.JetCover.amplify_mvPolynomial

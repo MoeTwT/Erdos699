@@ -40,6 +40,7 @@ public import Erdos699.EightResidualCount
 public import Erdos699.EightRowFactors
 public import Erdos699.EightSignedPeaks
 public import Erdos699.EightSquareMiddle
+public import Erdos699.EightTransferCount
 public import Erdos699.EightTwelveFactors
 public import Erdos699.EightUniform
 public import Erdos699.Eighth
@@ -54,3 +55,5 @@ public import Erdos699.PrimePowerWindow
 public import Erdos699.QuarticRows
 public import Erdos699.MartiniRows
 public import Erdos699.Reduction
+public import Erdos699.RowAdjacentLift
+public import Erdos699.TriangleEight

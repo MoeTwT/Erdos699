@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **5,854** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightProfileCount5854.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
+| $i=8$ | At most **4,746** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightTransferCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -40,6 +40,18 @@ j+1<\lfloor n/2\rfloor,\qquad n\le j^2,
 $$
 
 and either $3j+2<n$ or $n+i+1<3j$. There is no general upper bound on $n$ in this reduction.
+
+### Restrictions from three consecutive offsets
+
+For $i\ge3$, write $qj=an$ with $q>0$. When $4\mid n$ and every prime up to $i$ divides $n$, a counterexample must satisfy [$16(n-1)^3\le q^4$](Erdos699/RowAdjacent.lean). Keeping the third offset gives [stronger congruences](Erdos699/RowAdjacentLift.lean) for three of the open columns.
+
+| Smaller index | Rows considered | Necessary condition for a counterexample |
+|---|---|---|
+| $4$ | $12\mid n$ | $2^{162}\mid n$ and $729\mid n-3$ |
+| $5$ | $60\mid n$ | $2^{139}\mid n$ and $729\mid n-3$ |
+| $6$ | $60\mid n$ | $729\mid n-3$ and at least one of $2^{139}\mid n$ or $25\mid n$ |
+
+The conditions apply to arbitrarily large rows in the indicated families. The [derivation](research/TransferMethods.md) explains how the finite tables of exponents enter the proof.
 
 ### Density across all columns
 
@@ -101,11 +113,11 @@ Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lo
 The five classes together can contain at most two exceptional rows. Keep one class from each group and the 63 classes outside both. [One of these six 65-class lists](Erdos699/EightThreeCount.lean) works for every exceptional row with $i\ge7$. The argument does not identify which list works, so the explicit table still contains all 68 candidates.
 
 - Every block of $210^k$ consecutive rows contains at most **65** exceptional rows for $3\le k\le1{,}500{,}000$.
-- Below $2^{100000000\cdot 2^t}$ there are at most $63\lceil 93t/58\rceil+2$ exceptional rows for each natural number $t$.
+- Below $2^{100000000\cdot 2^t}$ the [weighted chain bound](Erdos699/LayerPotential.lean) gives at most $63\lceil(137t+8)/100\rceil+2$ exceptional rows. For example, at $t=10$ the bound falls from 1,073 to 884. At $t=0$ the initial range theorem gives zero.
 
-A separate argument groups rows by their exponent ranges. The [interval certificates](Erdos699/EightProfileBoxRows.lean) eliminate 109 of 463 groups. Summing the bounds for the remaining 354 groups gives [at most 5,854 exceptional rows for all $i\ge7$ combined](Erdos699/EightProfileCount5854.lean). This bound counts each row once. It gives neither a last possible row nor a proof that the count is zero.
+A separate argument gives an absolute bound. The [interval certificates](Erdos699/EightProfileBoxRows.lean) leave 354 groups of exponent ranges. Earlier work used the same upper bound on the span of every group and obtained [5,854 rows](Erdos699/EightProfileCount5854.lean). A [general redistribution lemma](Erdos699/OrderTransfer.lean) lets each group use its own bound. Summing gives [at most 4,746 distinct exceptional rows for all $i\ge7$ combined](Erdos699/EightTransferCount.lean). The proof does not locate the last possible row.
 
-[Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
+[How the four methods work](research/TransferMethods.md) · [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
 
 ### What polynomial interpolation can prove
 

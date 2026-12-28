@@ -743,6 +743,20 @@ $$
 
 当下端点超过上端点时，该中心不可能来自反例。Lean 检查了 491 次端点更新，排除了先前 463 个中心中的 109 个。[剩下 354 个中心的行数上界之和](../Erdos699/EightProfileRefined.lean)为 $5854$。这些不等式并不要求四个位置恰好是 0162。因此，[全部 $i\ge7$ 的反例行合计至多 5,854 个](../Erdos699/EightProfileCount5854.lean)，不需要按剩余排列分别相加。
 
+### 按组重新分配插值阶数
+
+沿用 354 个中心，令 $L$ 为[每组四个下指数的共同下界](../Erdos699/EightTransferCount.lean)。将下文用于 2061 的方法推广成[任意有限集上的阶数分配定理](../Erdos699/OrderTransfer.lean)。用它重新推导 2061 的旧估计时，条件数从 $4h+4$ 降到 $4h+3$，同时把目标从 $2380000h$ 提高到 $2380291h$。这里使用的是当时已有的指数范围和重合量，见 [recover2061](../Erdos699/EightTransferGap.lean)。
+
+对同组的任意两个反例行 $n<m$，现在有 $m<n^{B(L)}$，其中
+
+$$
+B(L)=\max\left(116,1+\left\lfloor
+\frac{5013000}{12600+\lfloor120584L/10^6\rfloor}
+\right\rfloor\right).
+$$
+
+把这个[跨度界](../Erdos699/EightTransferGap.lean)和每组原有的增长率合并。Lean 在 [total_cost](../Erdos699/EightTransferCells.lean) 中核验 354 项之和，在 [count_ge_seven](../Erdos699/EightTransferCount.lean) 中证明任意有限个互异反例行的总数至多 **4,746**。原有的 68 种排列与网格都保持不变。详见[四种方法的推导](TransferMethods.md)。
+
 ### 只用行距和重叠对 2061 和 2071 计数
 
 这一节记录行距方法能给出的中间上界。下文分别用行列式和插值排除了这两种排列。
@@ -1245,7 +1259,7 @@ $$
 \#\{n<2^{100000000\cdot2^t}:n\text{ 为反例行}\}\le63\left\lceil\frac{93t}{58}\right\rceil+2.
 $$
 
-以上结论没有指出可以从 68 项显式表中删除哪三项。全局的 5854 行上界仍然适用。
+以上结论没有指出可以从 68 项显式表中删除哪三项。[带权行距](../Erdos699/LayerPotential.lean)把上式改进为 $63\lceil(137t+8)/100\rceil+2$，其中 $t=0$ 时直接使用初始范围证明。对所有行号还可同时使用上文的 4,746 行上界。
 
 ## 仅用插值法的限制
 
