@@ -634,6 +634,76 @@ example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
     ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
   @Erdos699.CyclicEight.short_classes_ge_seven
 
+-- The 0413 exclusion, the new residue table, and the profile count.
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.minor_two
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.minor_five
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.ranked_minor25
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.denominator_price25
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.price_lower25
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.prices_of_ranks
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.ranks0413
+#print axioms Erdos699.Peaks.Eight.Hk.Next25.Rounded.remainingPrices
+#print axioms Erdos699.Peaks.Eight.Hk.pairRank_of_floor
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25aFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25bFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25cFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25dFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25eFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank25fFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank23gFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank27eFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank27fFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank23hFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.FourPoint.Next25Rank27gFloor.uniform_rank
+#print axioms Erdos699.Peaks.Eight.Ord0413.upper_at
+#print axioms Erdos699.Peaks.Eight.Ord0413.impossible
+#print axioms Erdos699.CyclicEight.order0413
+#print axioms Erdos699.CyclicEight.progression0413
+#print axioms Erdos699.CyclicEight.cover69
+#print axioms Erdos699.CyclicEight.placements69_nodup
+#print axioms Erdos699.CyclicEight.outside_row_classes69_ge_seven
+#print axioms Erdos699.CyclicEight.rows_in_block69_ge_seven
+#print axioms Erdos699.CyclicEight.scaled_count69_ge_seven
+#print axioms Erdos699.CyclicEight.no_cube_rows69_ge_seven
+#print axioms Erdos699.CyclicEight.short31_ge_seven
+#print axioms Erdos699.CyclicEight.multiple_eight_no_exception
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.separation
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.centers_card
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.total
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.table_of_failure
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.count
+#print axioms Erdos699.Peaks.Eight.ProfileSpeed.count_ge_seven
+
+example : ∀ n j : ℕ, 8 < j → j ≤ n/2 →
+    Erdos699.Peaks.Eight.residues n 3 = ⟨0,4,1,3⟩ →
+    ∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 8) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.order0413
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 → n % 9261000 = 5217376 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.progression0413
+
+example : Erdos699.CyclicEight.placements69.length = 69 ∧
+    Erdos699.CyclicEight.placements69.Nodup ∧ 5217376 ∉ Erdos699.CyclicEight.rowClasses69 :=
+  ⟨Erdos699.CyclicEight.placements69_length, Erdos699.CyclicEight.placements69_nodup,
+    Erdos699.CyclicEight.rowClasses69_check.2.2.1⟩
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    (n % 63 = 31 ∨ n % 105 = 31) →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.short31_ge_seven
+
+example : ∀ n i j : ℕ, 7 ≤ i → i < j → j ≤ n/2 →
+    8 ∣ n → ¬27 ∣ n-2 → ¬125 ∣ n-2 → ¬343 ∣ n-2 →
+    ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
+  @Erdos699.CyclicEight.multiple_eight_no_exception
+
+example {s : Finset ℕ}
+    (hbad : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 7420 :=
+  Erdos699.Peaks.Eight.ProfileSpeed.count_ge_seven hbad
+
 -- Check separate placements and the bound independent of the placement.
 #print axioms Erdos699.Peaks.Eight.mixed_abs_gap
 #print axioms Erdos699.Peaks.Eight.Affine.product_le

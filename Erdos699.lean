@@ -21,6 +21,8 @@ public import Erdos699.EightOrder2061
 public import Erdos699.EightOrder2071
 public import Erdos699.EightOrders72
 public import Erdos699.EightOrders71
+public import Erdos699.EightOrders69
+public import Erdos699.EightProfileCount7420
 public import Erdos699.EightOrders70
 public import Erdos699.EightOrders73
 public import Erdos699.EightLastPrimes
