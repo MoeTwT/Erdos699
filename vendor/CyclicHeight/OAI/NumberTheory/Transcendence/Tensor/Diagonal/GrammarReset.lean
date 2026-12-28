@@ -308,7 +308,7 @@ end Reset
 end
 
 /-- Reset a well-bounded kit into a cut-ready deck. -/
-theorem reset [Finite D] [HasPanelCert] {U : Kit b D} (h : Well U K w Z n)
+theorem reset [Finite D] (hPanel : HasPanelCert) {U : Kit b D} (h : Well U K w Z n)
     (hw : 4 ≤ w) (hb : b ≤ n) {e : ℕ} (sep : SepScheme n rate K)
     (hsep : Nat.card sep.alphabet ≤ (n+2)^e)
     (hc : overhead K e n Z (Nat.card D) ≤ 2^w) :
@@ -650,3 +650,5 @@ theorem Well.tiny_trim {b : ℕ} {U : Kit b D} (h : Well U K w Z n)
   charge r d := (h.charge r d).trans (by exact_mod_cast hz)
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

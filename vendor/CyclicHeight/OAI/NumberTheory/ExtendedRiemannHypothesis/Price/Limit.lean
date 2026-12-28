@@ -199,7 +199,7 @@ theorem price_limit [Nonempty S] {u : Ultrafilter I} (m : Model u φ)
     have he : ∀ᶠ i in u,
         (P i).val L (φ i ∘ T) ∈ Set.Icc ⊥ (b + ↑(W s * Real.log (Nat.card X))) := by
       filter_upwards [tr.all T] with i hi
-      exact ⟨bot_le, (P i).val_le_of_entry_le (Finset.insert_nonempty ..) (by simp [s])
+      exact ⟨bot_le, (P i).val_le_of_entry_le (Finset.insert_nonempty ..) (by simp)
         fun x => hb ⟨x, congrArg logBot (hi x).symm⟩⟩
     exact (isCompact_Icc.ultrafilter_le_nhds (u.map _) (le_principal_iff.mpr he)).imp fun _ h => h.2
   obtain ⟨i₀, _⟩ := (u : Filter I).eventually_true.exists
@@ -226,3 +226,5 @@ theorem cold_limit {u : Ultrafilter I} (m : Model u φ) (P : ∀ i, ColdPrice (F
 
 end Model
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Price
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

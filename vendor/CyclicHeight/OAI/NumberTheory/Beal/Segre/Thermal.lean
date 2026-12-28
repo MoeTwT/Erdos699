@@ -169,7 +169,7 @@ private lemma loss (ht : 0 ≤ t) :
   refine (nsmul_le_nsmul_right hd _).trans ?_
   rw [← map_nsmul, nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat]
 
-public lemma thermal [Bose] [SegreTheory] [CharP F v.resPrime.val]
+public lemma thermal [CharP F v.resPrime.val]
     (hk : 0 < κ) (ht : 0 ≤ t) :
     Asymptotic.const Z.U (t * g.ω * log (Nat.card F) *
         (2*n * (1 - 10*g.η) - √(2*(n:ℝ)))) ≤
@@ -194,3 +194,5 @@ public lemma thermal [Bose] [SegreTheory] [CharP F v.resPrime.val]
   linear_combination hpos
 
 end OAI.NumberTheory.Beal.Segre
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

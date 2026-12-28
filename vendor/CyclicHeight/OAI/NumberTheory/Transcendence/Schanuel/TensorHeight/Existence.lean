@@ -20,6 +20,8 @@ theorem HeightObstruction.of_estimates : TensorPrice.Laws → Cube.Amplification
   intro laws cube K _ _
   obtain ⟨H, metric, square, v, tight, conic, eq⟩ := cube K K.subtype
   exact ⟨v, tight, conic, height_of_fence K H v eq (fence_plane H
-    (fun f => fence_square H metric square f))⟩
+    (fun f => fence_square laws H metric square f))⟩
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

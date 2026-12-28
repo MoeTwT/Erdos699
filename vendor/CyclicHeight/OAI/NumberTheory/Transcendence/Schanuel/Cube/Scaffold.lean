@@ -48,7 +48,7 @@ private lemma minimal {D : Set (Price K S)} (h : IsCompact D) (hne : D.Nonempty)
 lemma compact_plane [Geometry K] : IsCompact {p : Price K Plane | p.d = dist} :=
   Geodesic.proper.isCompact_preimage (isCompact_singleton (x := dist))
 
-lemma base [Laws] [NumberField K] [Geometry K] : ∃ H : Price K Plane, Base H :=
+lemma base (hLaws : Laws) [NumberField K] [Geometry K] : ∃ H : Price K Plane, Base H :=
   let ⟨H, h, m⟩ := minimal compact_plane (Laws.plane K)
   ⟨H, h, m⟩
 
@@ -67,13 +67,14 @@ private lemma zoom_d {p : Price K Plane} (h : p.d = dist) {t : ℝ} (ht : 0 < t)
     inv_mul_cancel_left₀ ht.ne']
 
 section
-variable [Laws] [Geometry K] {p : Price K Plane}
+variable (hLaws : Laws) [Geometry K] {p : Price K Plane}
+include hLaws
 
 private lemma convex (h : p.d = dist) (f g : S → Plane)
     {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) (x) :
     p.pull (fun i => (1-t) • f i + t • g i) x ≤
       (1-t) * p.pull f x + t * p.pull g x := by
-  refine Geodesic.joint p f g _ ht (fun i => ?_) x
+  refine Geodesic.joint hLaws p f g _ ht (fun i => ?_) x
   rw [h, ← AffineMap.lineMap_apply_module]
   constructor
   · rw [dist_left_lineMap, Real.norm_of_nonneg ht.1]
@@ -82,7 +83,7 @@ private lemma convex (h : p.d = dist) (f g : S → Plane)
 private lemma zoom_le (h : p.d = dist) {t : ℝ} (ht : 0 < t) (hle : t ≤ 1)
     (x) : zoom p ht x ≤ p x := by
   rw [zoom, Price.scale_apply, inv_mul_le_iff₀ ht]
-  have g := convex h (fun _ => 0) id ⟨ht.le, hle⟩ x
+  have g := convex hLaws h (fun _ => 0) id ⟨ht.le, hle⟩ x
   rw [Geodesic.pull_id, show p.pull (fun _ => 0) x = 0 from Laws.colocate ..] at g
   simpa only [mul_zero, smul_zero, zero_add, id_eq] using g
 
@@ -103,12 +104,12 @@ private lemma homogeneous (h : ∀ {t : ℝ} (ht : 0 < t), t ≤ 1 → zoom p ht
   exact (inv_mul_eq_iff_eq_mul₀ ht.ne').mp g.symm
 
 lemma Base.homog (h : Base p) : Homog p :=
-  homogeneous fun ht hle => h.minimal _ (zoom_d h.dist ht) (zoom_le h.dist ht hle)
+  homogeneous hLaws fun ht hle => h.minimal _ (zoom_d h.dist ht) (zoom_le hLaws h.dist ht hle)
 
 lemma Homog.add (h : Homog p) (hd : p.d = dist)
     (f g : S → Plane) (x) :
     p.pull (fun i => f i + g i) x ≤ p.pull f x + p.pull g x := by
-  have a := convex hd f g (t := 1/2) (by constructor <;> norm_num) x
+  have a := convex hLaws hd f g (t := 1/2) (by constructor <;> norm_num) x
   have b := h.place (t := 1/2) (by norm_num) (fun i => f i + g i) x
   simp_rw [smul_add] at b
   rw [show (1:ℝ)-1/2 = 1/2 by norm_num, b] at a
@@ -124,10 +125,10 @@ private lemma base_edge (e : K →+* ℂ) (a b : S) :
   show (fun i => e (wire _ K i)) = _
   ext; simp [wire]
 
-private lemma extends_homog [Laws] (p : Price K Plane) (hd : p.d = dist)
+private lemma extends_homog (hLaws : Laws) (p : Price K Plane) (hd : p.d = dist)
     (h : Homog p) (e : K →+* ℂ) :
     ∃ q : Price ℂ Plane, q.d = dist ∧ Homog q ∧ ∀ x, q (Obj.base e x) = p x := by
-  have := Geodesic.geometry (RingHom.id ℂ)
+  have := Geodesic.geometry hLaws (RingHom.id ℂ)
   let D := {q : Price ℂ Plane | ∀ x, q (Obj.base e x) = p x}
   have dist' (q) (hq : q ∈ D) : q.d = dist := by
     rw [← hd]
@@ -140,21 +141,21 @@ private lemma extends_homog [Laws] (p : Price K Plane) (hd : p.d = dist)
     (fun q hq => dist' q hq)
   obtain ⟨q, hq, m⟩ := minimal cmp (Laws.lift e p)
   have dq := dist' q hq
-  refine ⟨q, dq, homogeneous ?_, hq⟩
+  refine ⟨q, dq, homogeneous hLaws ?_, hq⟩
   intro t ht le
-  refine m _ ?_ (zoom_le dq ht le)
+  refine m _ ?_ (zoom_le hLaws dq ht le)
   intro x
   rw [zoom, Price.scale_apply, inv_mul_eq_iff_eq_mul₀ ht.ne',
     Price.pull_apply, Obj.map_base, hq]
   exact h _ ht.le _
 
-lemma Base.profile [Laws] {p : Price K Plane} (h : Base p) (e : K →+* ℂ) :
+lemma Base.profile (hLaws : Laws) {p : Price K Plane} (h : Base p) (e : K →+* ℂ) :
     ∃ v : Flat.Profile, v.Tight ∧ PeriodRelations.Score.Conic v ∧
       ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (T : X → K),
         v.ρ L (e ∘ T) = p.ρ (Raw.of L T).obj := by
-  have := Geodesic.geometry e
-  obtain ⟨q, hd, hom, ext⟩ := extends_homog p h.dist h.homog e
-  have cx := Geodesic.geometry (RingHom.id ℂ)
+  have := Geodesic.geometry hLaws e
+  obtain ⟨q, hd, hom, ext⟩ := extends_homog hLaws p h.dist (h.homog hLaws) e
+  have cx := Geodesic.geometry hLaws (RingHom.id ℂ)
   obtain ⟨v, hv⟩ := Laws.profile q
   have log {X} [Finite X] [Nonempty X] (L : Layout Plane X) T :
       v.log L T = q (Raw.of L T).obj := by
@@ -171,7 +172,7 @@ lemma Base.profile [Laws] {p : Price K Plane} (h : Base p) (e : K →+* ℂ) :
     exact g
   · intro S X _ _ L T f g a b ha hb
     rw [log, log, log]
-    have z := hom.add hd (fun i => a • f i) (fun i => b • g i) (Raw.of L T).obj
+    have z := hom.add hLaws hd (fun i => a • f i) (fun i => b • g i) (Raw.of L T).obj
     rw [hom.place ha, hom.place hb] at z
     exact z
   · intro X _ _ L T
@@ -451,29 +452,29 @@ lemma expense_le (q : Price K (Sites ι r b))
   gcongr with c
   exact h c
 
-lemma pins_le [Laws] (q : Price K (Sites ι r b)) (c) :
+lemma pins_le (hLaws : Laws) (q : Price K (Sites ι r b)) (c) :
     (q.pull Sum.inl).width (pins c) ≤ q.width (span b c) := by
   rw [Price.width_pull]
   apply Laws.width_mono
   rintro _ ⟨z, rfl⟩
   exact ⟨.inl z, rfl⟩
 
-lemma expense_ge [Laws] (q : Price K (Sites ι r b)) :
+lemma expense_ge (hLaws : Laws) (q : Price K (Sites ι r b)) :
     J ι r b * baseline (q.pull Sum.inl) ≤ q (scaffold K ι r b).obj := by
   rw [expense, baseline]
   gcongr with c
-  exact pins_le q c
+  exact pins_le hLaws q c
 
-lemma width_gap [Laws] (q : Price K (Sites ι r b)) {g : ℝ}
+lemma width_gap (hLaws : Laws) (q : Price K (Sites ι r b)) {g : ℝ}
     (h : q (scaffold K ι r b).obj ≤ J ι r b * (baseline (q.pull Sum.inl) + g)) (c) :
     q.width (span b c) - (q.pull Sum.inl).width (pins c) ≤ r.h ^ 2 * g := by
   rw [expense, mul_le_mul_iff_right₀ (Nat.cast_pos.mpr (J_pos ..)), ← sub_le_iff_le_add',
     baseline, ← mul_sub, ← sum_sub_distrib] at h
   rw [← r.inv_side, le_inv_mul_iff₀ (Nat.cast_pos.mpr r.side_pos)]
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (by positivity)) h
-  exact single_le_sum (fun i _ => sub_nonneg.mpr (pins_le q i)) (mem_univ c)
+  exact single_le_sum (fun i _ => sub_nonneg.mpr (pins_le hLaws q i)) (mem_univ c)
 
-lemma rough [Laws] [Nonempty ι] {B' : Type}
+lemma rough (hLaws : Laws) [Nonempty ι] {B' : Type}
     (f : Boundary ι r → B') (p : Price K B') :
     ∃ q' : Price K (B' ⊕ Hidden ι r b), q'.pull Sum.inl = p ∧
       let q := q'.pull (Sum.map f id)
@@ -516,11 +517,11 @@ structure Near (p : Price K (Boundary ι r)) : Prop where
   estimate : |baseline p - baseline (c.ref r)| ≤ 1/8
   remote (W) : W ∈ c.L → r.h * p.pull (far r) W ≤ c.price W + c.η
 
-lemma ref_remote [Laws] [Geometry K] (r) (W) :
+lemma ref_remote (hLaws : Laws) [Geometry K] (r) (W) :
     r.h * (c.ref r).pull (far r) W = c.price W := by
   rw [ref, ← Price.pull_comp]
   have e : refPos r c.v ∘ far r = fun i => (r.n:ℝ) • c.v i := rfl
-  rw [e, c.base.homog.place r.pos_real.le, ← mul_assoc, mul_comm r.h,
+  rw [e, (c.base.homog hLaws).place r.pos_real.le, ← mul_assoc, mul_comm r.h,
     r.n_mul_h, one_mul, price]
 
 private lemma eventually_abs {A : Type*} [TopologicalSpace A] (x : A) {f : A → ℝ}
@@ -528,7 +529,7 @@ private lemma eventually_abs {A : Type*} [TopologicalSpace A] (x : A) {f : A →
     ∀ᶠ y in 𝓝 x, |f y - f x| ≤ ε :=
   (hf.tendsto x).eventually (Metric.closedBall_mem_nhds _ hε)
 
-lemma nhds [Laws] [Geometry K] (r) : ∀ᶠ p in 𝓝 (c.ref r), c.Near p := by
+lemma nhds (hLaws : Laws) [Geometry K] (r) : ∀ᶠ p in 𝓝 (c.ref r), c.Near p := by
   have hp : ∀ᶠ p in 𝓝 (c.ref r), ∀ i j,
       |p.d i j - dist (refPos r c.v i) (refPos r c.v j)| ≤ r.h ^ 3 := by
     refine eventually_all.mpr fun i => eventually_all.mpr fun j => ?_
@@ -538,17 +539,17 @@ lemma nhds [Laws] [Geometry K] (r) : ∀ᶠ p in 𝓝 (c.ref r), c.Near p := by
     refine (eventually_all_finset _).mpr fun W _ => ?_
     have cont : Continuous (fun p : Price K (Boundary ι r) => r.h * p.pull (far r) W) :=
       continuous_const.mul (Price.continuous_eval _)
-    exact (cont.tendsto _).eventually (ge_mem_nhds (by rw [c.ref_remote]; exact lt_add_of_pos_right _ c.pos))
+    exact (cont.tendsto _).eventually (ge_mem_nhds (by rw [c.ref_remote hLaws]; exact lt_add_of_pos_right _ c.pos))
   filter_upwards [hp, eventually_abs (c.ref r) continuous_baseline (ε := 1/8) (by norm_num), h]
     with p hp' hb h'
   exact ⟨hp', hb, h'⟩
 
-abbrev outline [Laws] [Geometry K] (r : Batch) : Outline c.H where
+abbrev outline (hLaws : Laws) [Geometry K] (r : Batch) : Outline c.H where
   B := Boundary ι r
   b := refPos r c.v
   unit := ⟨_, _, ref_unit ..⟩
   U := {p | c.Near p}
-  nhds := c.nhds r
+  nhds := c.nhds hLaws r
   β := baseline (c.ref r)
   nonneg := baseline_nonneg _
   C := budget ι r
@@ -564,7 +565,7 @@ lemma allowance_nonneg : 0 ≤ c.allowance := by
 
 variable {c}
 
-lemma Near.pins_bound [Laws] {p : Price K (Boundary ι r)} (h : c.Near p) (i) :
+lemma Near.pins_bound (hLaws : Laws) {p : Price K (Boundary ι r)} (h : c.Near p) (i) :
     p.width (pins i) ≤ r.h^2 * (Fintype.card (Corner ι) * (extent c.v + 1)) := by
   refine (Laws.width_star p _ (anchor r i.val)).trans ?_
   calc
@@ -576,14 +577,14 @@ lemma Near.pins_bound [Laws] {p : Price K (Boundary ι r)} (h : c.Near p) (i) :
         (pow_le_pow_of_le_one r.hpos.le r.h_le (by decide : 2 ≤ 3))
     _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul]; ring
 
-lemma Near.close [Laws] {q : Price K (Sites ι r b)} (h : c.Near (q.pull Sum.inl))
+lemma Near.close (hLaws : Laws) {q : Price K (Sites ι r b)} (h : c.Near (q.pull Sum.inl))
     (low : q (scaffold K ι r b).obj ≤
       J ι r b * (baseline (q.pull Sum.inl) + c.price c.T)) (x : Hidden ι r b) :
     q.d (.inr x) (.inl (mark r b x.val)) ≤ r.h^2 * c.allowance := by
   let i : Cell ι r := ⟨_, cell_box b.pos x.2⟩
   have w : q.width (span b i) ≤ r.h^2 * c.allowance := by
     rw [allowance, mul_add]
-    exact (sub_le_iff_le_add'.mp (width_gap q low i)).trans (add_le_add (h.pins_bound _) le_rfl)
+    exact (sub_le_iff_le_add'.mp (width_gap hLaws q low i)).trans (add_le_add (h.pins_bound hLaws _) le_rfl)
   change q.d _ (.inl (anchor r i.val)) ≤ _
   rw [← pins_zero]
   exact (Laws.d_width q (span b i) (.inr ⟨x, rfl⟩) (.inl boxZero)).trans w
@@ -616,7 +617,8 @@ lemma tile_fill [Nonempty ι] (p : Price K X)
 
 open CAT
 
-variable [Laws] [Geometry K] [MetricSpace X] [Space X] {p : Price K X}
+variable (hLaws : Laws) [Geometry K] [MetricSpace X] [Space X] {p : Price K X}
+include hLaws
 
 lemma Smooth.sum (e : p.d = dist) {l m n : ℕ} {f g : Mesh ι X}
     (h : Smooth l f g) (hm : m+l ≤ n) (T) :
@@ -639,11 +641,11 @@ lemma Smooth.sum (e : p.d = dist) {l m n : ℕ} {f g : Mesh ι X}
           (add_lt_add_of_lt_of_le (mem_grid.mp hx i) (mem_box.mp hy i)).trans_le hm
   · intro u v hu hv
     refine (sum_le_sum (fun x _ =>
-      Geodesic.chord p e (stencil u x) (stencil v x) halfTime T)).trans ?_
+      Geodesic.chord hLaws p e (stencil u x) (stencil v x) halfTime T)).trans ?_
     rw [sum_add_distrib, ← mul_sum, ← mul_sum, coe_halfTime]
     linarith only [hu, hv]
 
-omit [Laws] [Geometry K] [MetricSpace X] [Space X] in
+omit hLaws [Geometry K] [MetricSpace X] [Space X] in
 lemma boundary_fill (b) (A : Boundary ι r → X) (g : Mesh ι X) :
     (p.pull (fill b A g)).pull Sum.inl = p.pull A :=
   (Price.pull_comp ..).symm
@@ -673,8 +675,10 @@ lemma Smooth.expense (e : p.d = dist) {A : Boundary ι r → X} {g}
       | inl i => exact (chord_same (A i) halfTime).symm
       | inr => rfl
     rw [eq]
-    refine (Geodesic.chord p e ..).trans ?_
+    refine (Geodesic.chord hLaws p e ..).trans ?_
     rw [coe_halfTime]
     linarith only [hu, hv]
 
 end OAI.NumberTheory.Transcendence.Schanuel.Cube
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

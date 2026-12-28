@@ -510,7 +510,7 @@ def Price.logPrice [Finite S] (p : Price ℂ S) : LogPrice S where
     · gcongr; exact le_max_left _ _
     · gcongr; exact le_max_right _ _
 
-lemma Price.complex_laws [PriceGeometry] (p : Price ℂ S) : WireLaws p.d := by
+lemma Price.complex_laws (hGeo : PriceGeometry) (p : Price ℂ S) : WireLaws p.d := by
   have h {J : Type} [Finite J] [Nonempty J] (f : J → S) : WireLaws (Distance.pull p.d f) := by
     rw [show Distance.pull p.d f = (p.pull f).d from funext
       (fun _ => funext (fun _ => (p.d_pull ..).symm))]
@@ -526,3 +526,5 @@ lemma Price.complex_laws [PriceGeometry] (p : Price ℂ S) : WireLaws p.d := by
   }
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -10,7 +10,7 @@ module
 
 public import OAI.NumberTheory.Beal.Segre.Laws
 public import OAI.NumberTheory.Beal.WindowPrice.System
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.Degree.DegreeBound
 import OAI.NumberTheory.Beal.Segre.Thermal
 import OAI.NumberTheory.Beal.Segre.Read
@@ -124,7 +124,7 @@ variable {K}
 
 /-- Finite-field Segre saturation for any lab whose bill agrees with
 the system's cold bill on pure tap tests. -/
-public theorem saturated [Profiles] [Bose] [SegreTheory] (P : WindowPrice.System K)
+public theorem saturated (P : WindowPrice.System K)
     {v : FinPlace K} {κ : ℝ} (Z : ScaledModel v κ)
     (h : Z.testPrice.SameTaps P.C) : Saturated Z.series := by
   intro g n F _ _ t ht
@@ -138,3 +138,5 @@ public theorem saturated [Profiles] [Bose] [SegreTheory] (P : WindowPrice.System
   exact thermal L g n F one_pos ht
 
 end OAI.NumberTheory.Beal.Segre
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

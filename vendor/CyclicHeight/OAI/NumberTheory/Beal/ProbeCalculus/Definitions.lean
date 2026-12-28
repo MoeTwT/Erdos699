@@ -22,7 +22,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
-attribute [local instance] Cone.costs
 
 variable {ι : Type} {u : Ultrafilter ι}
 
@@ -211,3 +210,5 @@ def Interp (t : ℝ) (R₀ R₁ Rm : Read L A) : Prop :=
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

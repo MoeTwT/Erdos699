@@ -303,7 +303,7 @@ end Strict
 
 /-! ### The family for metric geometry -/
 
-lemma IsPrice.wireLaws [PriceGeometry] (hv : IsPrice Tx v) : WireLaws (distOf v) := by
+lemma IsPrice.wireLaws (hGeo : PriceGeometry) (hv : IsPrice Tx v) : WireLaws (distOf v) := by
   cases m with
   | strict => exact PriceGeometry.laws (logPrice hv)
   | mod =>
@@ -338,7 +338,8 @@ lemma closed_distOf (P : (Traj S m → ℝ) → Prop) (hP : IsClosed {v|P v}) :
   exact ⟨v, hv, hp, eq⟩
 
 section Geometry
-variable [PriceGeometry]
+variable (hGeo : PriceGeometry)
+include hGeo
 
 lemma IsPrice.insert (hv : IsPrice Tx v) (a b : S) {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) :
     ∃ w, IsPrice Tx w ∧ (∀ x, w (Traj.map some x) = v x) ∧
@@ -355,11 +356,11 @@ lemma IsPrice.insert (hv : IsPrice Tx v) (a b : S) {t : ℝ} (ht : t ∈ Set.Icc
     exact le_rfl
   have l := hd (some a) none
   have r := hd none (some b)
-  simp only [Option.getD_some, Option.getD_none, hv.wireLaws.self, mul_zero,
+  simp only [Option.getD_some, Option.getD_none, (hv.wireLaws hGeo).self, mul_zero,
     add_zero, zero_add] at l r
   have he' : distOf v a b = distOf w (some a) (some b) := congrFun (congrFun eq.symm a) b
   rw [he'] at l r
-  have tri := hw.wireLaws.triangle (some a) none (some b)
+  have tri := (hw.wireLaws hGeo).triangle (some a) none (some b)
   constructor <;> linarith only [l, r, tri]
 
 def wireFamily (m : Mode) : Family where
@@ -375,13 +376,13 @@ def wireFamily (m : Mode) : Family where
     exact ⟨_, hv.scale hs.le, rfl⟩
   insert := by
     rintro _ _ _ _ ⟨v, hv, rfl⟩ a b _ ht
-    obtain ⟨w, hw, _, he, hb⟩ := hv.insert a b ht
+    obtain ⟨w, hw, _, he, hb⟩ := hv.insert hGeo a b ht
     exact ⟨_, ⟨w, hw, rfl⟩, he, hb⟩
   laws := by
     rintro _ _ _ _ ⟨v, hv, rfl⟩
-    exact hv.wireLaws
+    exact hv.wireLaws hGeo
 
-def pin (v : Traj S m → ℝ) : Constraint (wireFamily m) S where
+def pin (v : Traj S m → ℝ) : Constraint (wireFamily hGeo m) S where
   holds f d := ∃ w, IsPrice Tx w ∧ (∀ x, w (Traj.map f x) = v x) ∧ distOf w = d
   closed f := closed_distOf (fun w => ∀ x, w (Traj.map f x) = v x) (by
     rw [Set.ofPred_forall]
@@ -394,18 +395,19 @@ def pin (v : Traj S m → ℝ) : Constraint (wireFamily m) S where
     exact ⟨_, hw.comap f, (fun x => by rw [Traj.map_map, he]), distOf_pull f⟩
   insert := by
     rintro _ _ _ _ _ ⟨w, hw, he, rfl⟩ a b _ ht
-    obtain ⟨w', hw', he', hr, hb⟩ := hw.insert a b ht
+    obtain ⟨w', hw', he', hr, hb⟩ := hw.insert hGeo a b ht
     exact ⟨_, ⟨w', hw', (fun x => by rw [← Traj.map_map, he', he]), rfl⟩, hr, hb⟩
 
-variable [MetricResults]
+variable (hMetric : MetricResults)
+include hMetric
 
 lemma IsPrice.extend_plane (hv : IsPrice Tx v) [Fintype S'] [Nonempty S']
     (f : S → S') (hf : Function.Injective f) (p : S' → Plane)
     {s : ℝ} (hs : 0 ≤ s) (hd : ∀ a b, distOf v a b ≤ s * dist (p (f a)) (p (f b))) :
     ∃ w, IsPrice Tx w ∧ (∀ x, w (Traj.map f x) = v x) ∧
       ∀ a b, distOf w a b ≤ s * dist (p a) (p b) := by
-  have h : (pin v).holds id (distOf v) := ⟨v, hv, (fun x => by rw [Traj.map_id]), rfl⟩
-  obtain ⟨_, ⟨w, hw, he, rfl⟩, _, hg⟩ := MetricResults.extend _ (pin v) h f hf p hs hd
+  have h : (pin hGeo v).holds id (distOf v) := ⟨v, hv, (fun x => by rw [Traj.map_id]), rfl⟩
+  obtain ⟨_, ⟨w, hw, he, rfl⟩, _, hg⟩ := MetricResults.extend _ (pin hGeo v) h f hf p hs hd
   exact ⟨w, hw, he, hg⟩
 
 end Geometry
@@ -448,7 +450,8 @@ lemma finite_sites (A : Set Plane) (h : A.Finite) :
   exact ⟨D, (h.insert 0).fintype, inferInstance, q, r, Subtype.val_injective,
     fun x hx => congrArg q (hr ⟨x, Set.mem_insert_of_mem _ hx⟩)⟩
 
-variable [PriceGeometry] [MetricResults] {w : Traj S .strict → ℝ} {p : S → Plane}
+variable (hGeo : PriceGeometry) (hMetric : MetricResults) {w : Traj S .strict → ℝ} {p : S → Plane}
+include hGeo hMetric
 variable {s : ℝ} (hw : IsPrice Tx w) (hp : Function.Injective p) (hs : 0 ≤ s)
   (hd : ∀ a b, distOf w a b ≤ s * dist (p a) (p b))
 include hw hp hs hd
@@ -464,7 +467,7 @@ lemma IsPrice.val_supply (hT : T ≠ 0) (h : Supply (L.map p) T c) :
   have hf (x) : q (f x) = p x := hr _ (.inr ⟨_, rfl⟩)
   have hi : Function.Injective f :=
     fun _ _ g => hp (by rw [← hf, ← hf, g])
-  obtain ⟨u, hu, he, hg⟩ := hw.extend_plane f hi q hs (by simp_rw [hf]; exact hd)
+  obtain ⟨u, hu, he, hg⟩ := hw.extend_plane hGeo hMetric f hi q hs (by simp_rw [hf]; exact hd)
   have hx : Tx (ray .strict ((Raw.of L _ hT).map f).obj)
       (ray .strict ((Raw.wires W).map r).obj) := by
     apply Tx.ray_res (Obj.allowed_strict _) (Obj.allowed_strict _)
@@ -487,7 +490,7 @@ theorem IsPrice.val_tp (hT : T ≠ 0) (h : TP (L.map p) T c) :
     have hne : ∑ i, U i ≠ 0 := he ▸ ((Raw.of L _ hT).power n).ne_zero
     rw [← mul_le_mul_iff_left₀ (Nat.cast_pos (α := ℝ) |>.mpr hn), mul_comm,
       ← hw.val_pow L hT, he, add_mul, mul_assoc, mul_assoc]
-    refine hw.sum_val (L.pow n) U hne hc (fun i hi => hw.val_supply hp hs hd hi ?_)
+    refine hw.sum_val (L.pow n) U hne hc (fun i hi => hw.val_supply hGeo hMetric hp hs hd hi ?_)
     rw [Layout.pow, Layout.map_pi]
     exact hU i
   refine le_of_amortized (s + charge w) (fun k hk => ?_)
@@ -496,3 +499,5 @@ theorem IsPrice.val_tp (hT : T ≠ 0) (h : TP (L.map p) T c) :
   exact le_of_eq (by field_simp; ring)
 
 end OAI.NumberTheory.Transcendence.Tensor.Tropical
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

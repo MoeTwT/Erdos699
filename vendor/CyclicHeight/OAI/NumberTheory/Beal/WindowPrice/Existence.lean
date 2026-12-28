@@ -13,7 +13,7 @@ import OAI.NumberTheory.Beal.ProbeCalculus.Partition
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
 public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.Residue
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
@@ -97,7 +97,7 @@ private def grow : Tap K (A.prod (Env.atom T (ModO K a.m))) :=
       rw [a.typed e.1, e.2 (s.right_le.trans hi)],
     a.m⟩
 
-variable [Profiles] [Finite X] [Nonempty X]
+variable [Finite X] [Nonempty X]
 
 private theorem grow_cost [NeZero a.m]
     {v : FinPlace K} {κ} {b : TestPrice K} (hb : b.At v κ) (t : Test K A) (h : ℝ) :
@@ -150,7 +150,7 @@ end Pull
 
 section Steps
 
-variable [Profiles] [Finite X] [Nonempty X] (F : Frame K)
+variable [Finite X] [Nonempty X] (F : Frame K)
 
 private lemma ok_grow (t : Test K A) (a : Tap K A) (h : ℝ) [NeZero a.m]
     {J' T : Sector} (s : J'.Bisect a.cut.J T) (hi : J' ≤ a.cut.I)
@@ -237,7 +237,7 @@ private lemma fuel_pull (t : Test K A)
   induction t using Test.induct2 <;> simp_all [fuel_run, weight]
 
 /-- It suffices to check literal tests. -/
-public lemma Frame.reduce [Profiles] (F : Frame K)
+public lemma Frame.reduce (F : Frame K)
     (h : ∀ {X : Type} [Finite X] [Nonempty X] {A : Env X}
       (t : Test K A), t.Literal → F.OK t) :
     Nonempty (System K) := by
@@ -405,7 +405,7 @@ lemma scaled (g : ℝ) :
 lemma cost₀ : P.cost L 0 = L.testPrice.cost t := by
   simpa only [solo_scale_one, Test.scale_one] using h.scaled L 1
 
-lemma discount_le [Profiles] {d : ℝ} (hd : 0 ≤ d) :
+lemma discount_le {d : ℝ} (hd : 0 ≤ d) :
     P.cost L (P.discount d) ≤ L.testPrice.cost (t.discount d) := by
   rw [solo_cost]
   suffices le : (P.read L (P.discount d) ()).cost ≤
@@ -688,9 +688,6 @@ private lemma warm_grid (v : FinPlace K) (hk : 0 < κ) :
   simp only [eq, Mean.sum, Mean.mul]
   rfl
 
-variable [pr : Profiles]
-include pr
-
 private lemma discount_grid (hk : 0 < κ) :
     (P.grid g n).cost (Z.coldLab v₀) ((P.grid g n).discount κ) ≤
       ∑ s : Mux.WindowProtocol D n, (P.factor g s).val *
@@ -714,7 +711,7 @@ private lemma gap_grid (V : Finset (FinPlace K)) (hc : t.Covered V) (hk : 0 < κ
 
 end
 
-private lemma final_gap [Profiles]
+private lemma final_gap
     (V : Finset (FinPlace K)) (hc : t.Covered V) (hk : 0 < κ) :
     factorMean (gap Z v₀ t V hk) ≤ κ * t.fee := by
   classical
@@ -723,7 +720,7 @@ private lemma final_gap [Profiles]
     gap_grid Z v₀ P h m g n V hc hk
 
 omit m in
-private theorem literal [Profiles] (ht : t.Literal) : (frame Z v₀).OK t := by
+private theorem literal (ht : t.Literal) : (frame Z v₀).OK t := by
   obtain ⟨D, _, P, m⟩ := Mux.exists_match t ht
   exact ok Z v₀ t (same Z v₀ P h m) (hom Z v₀ P h m)
     (fun hp v _ hk => dom Z v₀ P h m hp v hk)
@@ -731,7 +728,7 @@ private theorem literal [Profiles] (ht : t.Literal) : (frame Z v₀).OK t := by
 
 end Pool
 
-public theorem exists_system_of_sheet [Profiles]
+public theorem exists_system_of_sheet
     (v₀ : FinPlace K) (h : Z.WindowProtocol) : Nonempty (System K) :=
   (Pool.frame Z v₀).reduce fun _ => Pool.literal Z v₀ h
 
@@ -744,7 +741,6 @@ namespace OAI.NumberTheory.Beal.WindowPrice
 open OAI.NumberTheory.Transcendence.Arith
 
 public theorem from_inputs
-    [Cone.Costs] [Degree.PenaltyTheory] [UnivBose] [Profiles]
     (g : Gauss.Existence) (h : SensorFormula)
     (K : Type) [Field K] [NumberField K] :
     Nonempty (System K) := by
@@ -755,3 +751,5 @@ public theorem from_inputs
   exact exists_system_of_sheet Z v.val (Z.sheet hs h)
 
 end OAI.NumberTheory.Beal.WindowPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

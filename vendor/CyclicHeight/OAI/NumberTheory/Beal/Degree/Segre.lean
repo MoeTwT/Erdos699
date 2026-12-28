@@ -153,7 +153,7 @@ namespace OAI.NumberTheory.Beal.Degree
 
 open Segre Cone Filter
 
-theorem segreTheory [Costs] : SegreTheory where
+@[instance] theorem segreTheory : SegreTheory where
   bound {B} _ _ {p} {Ω} u L b rate {J} _ _ {K} S d h s a e M hs hes he ha ex bonus := by
     let T : Trial B p Ω (Inputs K) J := ⟨u,L,b,rate,S,d,h,fun _ => s,fun _ => hs,fun _ => a,ex⟩
     let g (ω : Ω) (j : J) (k : Inputs K → ℕ) := e j / b ω * segreCount k
@@ -173,3 +173,5 @@ theorem segreTheory [Costs] : SegreTheory where
       mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (hes j) hb.le) hsum
 
 end OAI.NumberTheory.Beal.Degree
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

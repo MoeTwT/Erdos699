@@ -3,7 +3,7 @@ module
 public import OAI.NumberTheory.Beal.Profile.Rules
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Asymptotic.Iteration
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Bose.SeedBasic
 public import OAI.NumberTheory.Beal.Cone.Environment
@@ -37,7 +37,7 @@ namespace OAI.NumberTheory.Beal.ScaledModel
 open OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Profile Asymptotic Filter Topology
 
 variable {K : Type} [Field K] [NumberField K] {v : FinPlace K} {κ : ℝ}
-    (L : ScaledModel v κ) [Bose]
+    (L : ScaledModel v κ)
 
 variable {b : L.I → ℝ} (hb : ∃ g > 0, ∀ i, L.b i = g * b i)
 
@@ -78,3 +78,5 @@ theorem win_seed (I : Sector)
     (L.lab i).bose.ask_seed I h (b i) σ (div_pos hs (L.b_pos i))
 
 end OAI.NumberTheory.Beal.ScaledModel
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

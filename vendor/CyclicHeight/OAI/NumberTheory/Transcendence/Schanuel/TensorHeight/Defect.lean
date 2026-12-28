@@ -97,7 +97,8 @@ lemma AtMost.pi {n : ℕ} {v : Fin n → X → K} {b : Fin n → ℝ}
   rw [Raw.pi_obj]
   exact prod h
 
-variable [Laws]
+variable (hLaws : Laws)
+include hLaws
 
 lemma AtMost.sum (hg : L.supp ⊆ Set.range g)
     {v : Y → X → K} (h : ∀ i, AtMost p (Raw.of L (v i)).obj b) :
@@ -114,7 +115,7 @@ lemma AtMost.sum (hg : L.supp ⊆ Set.range g)
     exact (p.nonneg _).trans (h i hi)
   · exact h j e
 
-omit [Laws] in
+omit hLaws in
 private lemma tally [DecidableEq Y] {n : ℕ} (f : Fin n → Y) (j : Y → ℤ) :
     ∑ i, j (f i) = ∑ y, ((wordType f y).val : ℤ) * j y := by
   rw [← Fintype.sum_fiberwise f]
@@ -124,7 +125,7 @@ private lemma tally [DecidableEq Y] {n : ℕ} (f : Fin n → Y) (j : Y → ℤ) 
     ← Finset.sum_const]
   exact Finset.sum_congr rfl fun i _ => congrArg j i.property
 
-omit [Laws] in
+omit hLaws in
 private lemma fiber_le {n : ℕ} (a : Bool → Fin (n+1)) :
     bits {f // wordType f = a} ≤ n := by
   rcases isEmpty_or_nonempty {f // wordType f = a} with he | ⟨⟨f, rfl⟩⟩
@@ -173,7 +174,7 @@ theorem PowerBound.binary [NumberField K]
       simpa only [Finset.sum_sub_distrib, ← Finset.mul_sum, wt_eq f,
         Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
         mul_sub] using AtMost.pi (fun i => (e (f.val i)).2 k)
-    have est := AtMost.sum ((L.supp_pow n).trans hg) each hn
+    have est := AtMost.sum hLaws ((L.supp_pow n).trans hg) each hn
     linarith only [est, mul_le_mul_of_nonneg_left low ((P.price k).width_nonneg g)]
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
@@ -209,7 +210,8 @@ structure PriceDefect (p : Price K S) where
     PowerBound P (Obj.map f tile) (-1)
       (fun i => scale i * (p tile - 20) + 2 * err i)
 
-variable [Laws] [Finite S] {p : Price K S} {L : Layout S X} {v : X → K}
+variable (hLaws : Laws) [Finite S] {p : Price K S} {L : Layout S X} {v : X → K}
+include hLaws
 
 private lemma discount_binary (hn : (Raw.of L v).obj ≠ 0)
     (hv : IntegralEntries v) {u : LocalIndex K → ℝ} (hu : tax u ≤ -1)
@@ -228,7 +230,7 @@ private lemma discount_binary (hn : (Raw.of L v).obj ≠ 0)
   have supp : (L.map f).supp ⊆ Set.range f := by
     rw [Layout.supp_map]
     exact Set.image_subset_range _ _
-  refine PowerBound.binary hv supp hu (fun t => ⟨w t, j t, eq t, fun i =>
+  refine PowerBound.binary hLaws hv supp hu (fun t => ⟨w t, j t, eq t, fun i =>
     ⟨(h t i).1, fun k live => ?_⟩⟩)
   have width : (P.price k).width f ≤ scale k * p.width id + err k := by
     refine ((P.price k).width_pull f id).symm.le.trans ?_
@@ -253,7 +255,7 @@ private lemma cost_other (e : X → K)
   calc
     _ = p (Raw.of L (v + -(v-e))).obj := by rw [← sub_eq_add_neg, sub_sub_cancel]
     _ ≤ _ := by
-      refine (p.add_le L _ _ id (by simp)).trans
+      refine (p.add_le hLaws L _ _ id (by simp)).trans
         (add_le_add_left (max_le le_rfl ((p.res rel).trans ?_)) _)
       by_cases n : (Raw.of L (v-e)).obj = 0
       · rw [n, p.zero]; exact p.nonneg _
@@ -270,14 +272,14 @@ def FiniteObstruction (K S : Type) [Field K] [NumberField K] (p : Price K S) : P
         AtMost p (Raw.of (L.pow n) (tpow v n - e)).obj
           (n * (p (Raw.of L v).obj - δ))
 
-omit [Laws] in
+omit hLaws in
 lemma eventually_large {c : ℝ} (hc : 0 < c) (a : ℝ) :
     ∀ᶠ n : ℕ in atTop, a ≤ n * c := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually
     (eventually_ge_atTop (a / c))] with _ hn
   exact (div_le_iff₀ hc).mp hn
 
-omit [Laws] in
+omit hLaws in
 private theorem fits_shift (hv : IntegralEntries v) (a : LocalIndex K → ℝ) :
     ∃ C : ℕ, (0:ℝ) < C ∧ ∀ t, LocalBound t v (a t + C) := by
   obtain ⟨b, hb⟩ := hv.fits
@@ -308,7 +310,7 @@ theorem fence_of_no_discount (ng : PriceDefect p → False) : FiniteObstruction 
     linarith only [taxroom]
   apply ng
   apply Classical.choice
-  refine discount_binary live (hv.pow n) hu hr.le ?_
+  refine discount_binary hLaws live (hv.pow n) hu hr.le ?_
   intro t
   obtain ⟨e, he, low⟩ := choose t
   refine ⟨(fun i => if i then tpow v n - e else e),
@@ -324,7 +326,7 @@ theorem fence_of_no_discount (ng : PriceDefect p → False) : FiniteObstruction 
       refine low.mono ?_
       rw [block, p.pow]
       exact mul_le_mul_of_nonneg_left (sub_le_self _ hd.le) (Nat.cast_nonneg _)
-    exact (cost_other e weak).trans (by linarith only [hM])
+    exact (cost_other hLaws e weak).trans (by linarith only [hM])
   | true =>
     simp only [↓reduceIte, Int.cast_mul, Int.cast_natCast]
     refine ⟨?_, low.mono ?_⟩
@@ -338,3 +340,5 @@ theorem fence_of_no_discount (ng : PriceDefect p → False) : FiniteObstruction 
       linarith only [room]
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -61,7 +61,7 @@ private lemma val_tpow_eq (n : ℕ) (hp : H.val L T = ↑h) :
 
 private lemma arch_tpow_le (n : ℕ) {w : InfinitePlace K} {a : ℝ} (ha : archEu w T ≤ exp a) :
     archEu w (tpow T n) ≤ exp (n * a) := by
-  rw [archEu_tpow, exp_nat_mul]
+  rw [archEu_tpow, exp_natCast_mul]
   exact pow_le_pow_left₀ (archEu_nonneg ..) ha _
 
 -- Threshold condition used in both amplifications, so that
@@ -271,3 +271,5 @@ public theorem archOnly_height (ho : ArchOnly H) : H.height := by
   exact hr'.const_mul n
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

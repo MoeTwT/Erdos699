@@ -3,7 +3,7 @@ module
 public import OAI.NumberTheory.Beal.Segre.Mesh
 public import OAI.NumberTheory.Beal.Segre.Read
 public import OAI.NumberTheory.Beal.Profile.Laws
-public import OAI.NumberTheory.Beal.Degree.DegreeBound
+public import OAI.NumberTheory.Beal.Degree.Segre
 import OAI.NumberTheory.Beal.Segre.Bonus
 import OAI.NumberTheory.Beal.Profile.Hinge
 public import OAI.NumberTheory.Beal.Angle
@@ -75,7 +75,7 @@ private lemma read_sup {J : Type} {x : ∀ z, X z → Z.R z}
     rw [Finset.sup'_cons hs, Finset.sup_cons, ← ih, ← Probe.read_sup hx, win_sup (hf j) hg]
     rfl
 
-private lemma realizes_roof [Bose] {s : M.J → ℝ} (hs : ∀ j, 0 < s j)
+private lemma realizes_roof {s : M.J → ℝ} (hs : ∀ j, 0 < s j)
     (x : ∀ z, X z → Z.B) (y : ∀ z, X z → Z.R z)
     (hx : ∀ z, (A z).Typed I (x z))
     (hy : ∀ z w, x z w ∈ (Z.lab z.1).S z.2 ∧ Z.red z (x z w) = y z w) :
@@ -92,8 +92,6 @@ private lemma realizes_roof [Bose] {s : M.J → ℝ} (hs : ∀ j, 0 < s j)
       (.of_forall fun z => ⟨hx z, fun w => (hy z w).1⟩)
 
 end roof
-
-variable [Bose]
 
 private lemma oneCost_eq (I : Sector) {s : M.J → ℝ} (hs : ∀ j, 0 < s j) :
     oneCost Z.u Z.lab Z.b I 0 (fun j => up (M.h j)) s =
@@ -127,7 +125,6 @@ private lemma exposed [DecidableEq M.J] (I : Sector) :
       win_len_sub h₁ h₂ hi, Shape.card_id, Nat.cast_one, one_mul]
   exact (congrArg₂ (· - ·) (oneCost_eq Z M I hs) (oneCost_eq Z M I M.spos)).trans he
 
-omit [Bose] in
 private lemma batch {ι : Type} {u : Ultrafilter ι} {L : Series u}
     {X : ι → Type} [∀ z, Finite (X z)] [∀ z, Nonempty (X z)] {A : ∀ z, Env (X z)}
     {J D : Type} [Fintype J] [Fintype D] (a : J → Plane)
@@ -167,7 +164,7 @@ private lemma realizes_trial :
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ => (Leg.atSite_add _ _ _).symm
 
-lemma trial_lower [SegreTheory] :
+lemma trial_lower :
     Asymptotic.const Z.U ((2*(n:ℝ) - √(2*(n:ℝ)))/2 * (g.ω * M.gain)) ≤
       (M.trial Z g n).cost - (fresh Z g n M.G).cost := by
   classical
@@ -180,3 +177,5 @@ lemma trial_lower [SegreTheory] :
 
 end Mesh
 end OAI.NumberTheory.Beal.Segre
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

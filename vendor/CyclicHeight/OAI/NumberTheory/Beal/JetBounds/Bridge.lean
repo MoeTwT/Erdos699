@@ -16,7 +16,7 @@ public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.JetBounds.Lower
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileClosure
 public import OAI.NumberTheory.Beal.Profile.Radial
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.Residue
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
@@ -329,8 +329,6 @@ theorem floor (hx : L.RealizesProfile W c f (τ⁻¹ • x)) : W.At 0 x := by
   rw [← smul_inv_smul τ x]
   exact hx.floor.map fun _ x => τ • x
 
-variable [Profiles]
-
 theorem of_realizesProfile (hm : m ≤ b.shifts) (hx : L.RealizesProfile W c f (τ⁻¹ • x)) (hw : Window 0 f)
     (le : ∀ r, 0 < r → g r ≤ f (freq v κ m * r)) :
     W.Supplies c (T.jet c.J (m,emb v τ) 1 g) (T.push W x) := by
@@ -352,3 +350,5 @@ theorem realizesProfile (hm : m ≤ b.shifts) (ht : W.Typed c.I x) (hf : W.At 0 
 
 end Ready
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -42,7 +42,7 @@ variable {A B K ν X : Type} [Field A] [Field B] [Field K] [NumberField K]
 def Trial.stage (a : Arena A B) (R : Rows X) (r : ℝ) (p : PriceAt B) (w : ν → ℝ) :=
   ((T.body a p w).backed R r).ord - r * R.base
 
-variable [Costs] [Nonempty X]
+variable [Nonempty X]
 
 theorem Trial.tendsto_stage (a : Arena A B) {R : Rows X} (hR : T.env = R.env)
     (p : PriceAt B) (w : ν → ℝ) :
@@ -102,3 +102,5 @@ theorem tendsto_stage {R : Rows X} (hR : T.env = R.env) (w : ν → ℝ) (v t) :
 
 end Core
 end OAI.NumberTheory.Beal.Gauss
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

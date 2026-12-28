@@ -85,8 +85,6 @@ theorem Has.congr (hx : W.Has P x) (h : ∀ᶠ i in u, x i = x' i) :
   rw [has_iff] at hx ⊢
   exact ⟨hx.1.congr h, hx.2.congr h⟩
 
-variable [Costs]
-
 theorem has_const (W : World L) (P : Probe L I X) (f : ∀ i, X i) :
     W.Has P (fun i _ => f i) :=
   has_iff.mpr ⟨typed_const .., supplies_const ..⟩
@@ -117,7 +115,7 @@ theorem has_sum {κ : Type*} {x : κ → W.Val X} {d : Finset κ}
 
 end World
 
-theorem Probe.mk_le_mk [Costs] {P Q : Raw L X} :
+theorem Probe.mk_le_mk {P Q : Raw L X} :
     Probe.mk I P ≤ Probe.mk I Q ↔
       ∀ (C : ι → Type) [∀ i, Finite (C i)] [∀ i, Nonempty (C i)]
         (Γ : Ctx L C) (x : ∀ i, C i → X i),
@@ -131,3 +129,5 @@ theorem Probe.mk_le_mk [Costs] {P Q : Raw L X} :
     exact ⟨hx,hx.1,(hx.2.and hq.2).mono fun _ hc => h _ _ _ hc.1 hc.2⟩
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

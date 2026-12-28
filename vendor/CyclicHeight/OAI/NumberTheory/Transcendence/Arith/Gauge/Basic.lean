@@ -472,12 +472,12 @@ theorem height_sup_nonneg [Laws P] [Finite ι] (x : ι → K) :
 
 theorem isGauge_repr [Finite ι] (v : P) (b : Basis ι K V) :
     IsGauge v (fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (isGauge_sup v).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 theorem good_repr [Laws P] [Finite ι] (b : Basis ι K V) :
     Good (fun v : P => fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (good_sup (P := P)).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 theorem IsSeminorm.le_of_basis [Finite ι] {g : V → ℝ} (hg : IsSeminorm v g)
@@ -532,3 +532,5 @@ theorem Good.bound_map [Laws P] [FiniteDimensional K V]
     fun v => ((hh.seminorm v).comp f).compare_basis (hg.seminorm v) b (he v) (hf v)⟩
 
 end OAI.NumberTheory.Transcendence.Arith.Gauge
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

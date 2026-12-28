@@ -23,7 +23,7 @@ public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 public import OAI.NumberTheory.Beal.JetBounds.Lower
 public import OAI.NumberTheory.Beal.JetBounds.MarkerReadings
 public import OAI.NumberTheory.Beal.Packet
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
@@ -333,7 +333,7 @@ end
 theorem stable (i : OAI.NumberTheory.Beal.Slot K) (t : ℝ) : (probe T C c i t).Stable :=
   (T.stable_jet _ _ _ _).pull T.literal
 
-def pack [Profiles] (C : Chart b κ B H) (c : Cut) (h : Ready T)
+def pack (C : Chart b κ B H) (c : Cut) (h : Ready T)
     (hu : v.abv (discr K) = 1) : L.SweepPack c B H where
   N := v.resPrime.val ^ b.n
   jet i t := (probe T C c i t).raw
@@ -352,7 +352,7 @@ end Sweep
 variable {K : Type} [Field K] [NumberField K]
 variable {v : FinPlace K} {κ : ℝ}
 
-theorem sweep [Profiles] (lower : Lower K) (L : ScaledModel v κ) (hk : 0 < κ)
+theorem sweep (lower : Lower K) (L : ScaledModel v κ) (hk : 0 < κ)
     (hu : v.abv (discr K) = 1)
     (c : Cut) (B : Band) (simple : B.hi ≤ v.resPrime.val * B.lo)
     (H : ℝ) (pos : 0 < H) :
@@ -504,7 +504,7 @@ theorem supply_probe (fit : Fits H t u) (ht : W.Typed a.all x) (hf : W.At 0 x)
 
 /-! ## Gate supply -/
 
-theorem supply [Profiles] {l r : ℝ} (c : 𝓞 K)
+theorem supply {l r : ℝ} (c : 𝓞 K)
     (hx : L.RealizesProfile W (.full a.left) ((a.leaf D).up 0 l) (τ⁻¹ • x))
     (hy : L.RealizesProfile W (.full a.right) ((a.leaf D).up 0 r) (τ⁻¹ • y))
     (fit : Fits H t u) (hl : 0 ≤ l) (hr : 0 ≤ r)
@@ -561,7 +561,7 @@ theorem cap_joint (t u : Gal(K/ℚ) → ℝ) (fit : ∀ τ ∈ s, Fits H (t τ) 
   · exact Finset.sup_le fun τ h => (cool_le ..).trans
       ((S.mixed_le τ (fit τ h)).trans (T.jet_le ..))
 
-def pack [Profiles] (S : Taper T a D H N) : L.TaperPack a D H N where
+def pack (S : Taper T a D H N) : L.TaperPack a D H N where
   jet τ t u := (S.probe τ t u).raw
   ceil τ _ _ hu h ht := S.ceil_probe τ ⟨hu, h, ht⟩
   stable τ _ _ c hu h ht := by
@@ -576,7 +576,7 @@ def pack [Profiles] (S : Taper T a D H N) : L.TaperPack a D H N where
 
 end Taper
 
-theorem taper [Profiles] (lower : Lower K) (L : ScaledModel v κ) (hk : 0 < κ)
+theorem taper (lower : Lower K) (L : ScaledModel v κ) (hk : 0 < κ)
     (hu : v.abv (discr K) = 1)
     (a : Angle) (D : Band) (simple : D.hi ≤ v.resPrime.val * D.lo)
     (H : ℝ) (pos : 0 < H) (low : H * D.hi ≤ κ * Real.log v.resPrime.val)
@@ -587,3 +587,5 @@ theorem taper [Profiles] (lower : Lower K) (L : ScaledModel v κ) (hk : 0 < κ)
   exact ⟨Taper.pack (T := T) ⟨h, ⟨hk, simple, pos.le, room⟩, low, dvd, hu⟩⟩
 
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

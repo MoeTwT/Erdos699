@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-! # Casts from `ℕ` to `ℝ` and order on `ℝ`, as named lemmas for proof-producing tactics -/
 
@@ -18,3 +18,5 @@ theorem eqGe (a b : ℝ) (h : a = b) : b ≤ a := h.ge
 theorem antisymm (a b : ℝ) (h : a ≤ b) (g : b ≤ a) : a = b := le_antisymm h g
 
 end OAI.Algebra.RealCast
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

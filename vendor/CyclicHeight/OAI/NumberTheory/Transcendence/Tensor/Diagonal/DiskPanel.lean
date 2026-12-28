@@ -197,7 +197,8 @@ theorem card : Nat.card (alphabet N S b) ≤ (M+b+2)^1000 := by
     (Nat.pow_le_pow_left (Nat.mul_le_mul hM (Nat.mul_le_mul hM hb)) 4)
     (Nat.mul_le_mul hS hS))).trans
   simp only [← pow_add, ← pow_mul]
-  exact Nat.pow_le_pow_right (by omega) (by decide)
+  set_option exponentiation.threshold 1000 in
+    exact Nat.pow_le_pow_right (by omega) (by decide)
 
 variable [NeZero b]
 
@@ -297,7 +298,9 @@ def cert : PanelCert M b where
 
 end PanelChecker
 
-public theorem HasPanelCert.assemblyStep [HasNames] : HasPanelCert :=
+public theorem HasPanelCert.assemblyStep (hNames : HasNames) : HasPanelCert :=
   ⟨fun M _ _ => ⟨PanelChecker.cert (HasNames.names M).some (HasNames.sums M 5).some⟩⟩
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -22,14 +22,12 @@ open scoped Topology ENNReal
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 variable {a b h k s t : ℝ} {c : B} {f g : ℝ → ℝ}
-variable [Bose]
 
 namespace H
 
 def transferred (k : ℝ) (f g : ℝ → ℝ) (r : ℝ) :=
   min (f r) (g r + k / r)
 
-omit [Bose] in
 lemma radial_transferred (hk : 0 ≤ k) (hf : Radial a f) (hg : Radial a g) :
     Radial a (transferred k f g) :=
   hf.of_le (hf.measurable.min (hg.measurable.add (measurable_const.div measurable_id')))
@@ -106,3 +104,5 @@ lemma eventual_transfer_lines (hc : Score L c k) (hs : 0 < s) (ht : 0 < t + k) {
       (fun b => (he b).symm ▸ radial_line ht)
 
 end OAI.NumberTheory.Beal.LocalModel
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

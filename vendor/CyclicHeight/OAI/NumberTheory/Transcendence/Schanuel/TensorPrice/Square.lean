@@ -248,7 +248,7 @@ def gap (n : ℕ) (V : Submodule ℂ (I n → ℂ)) :=
       ∀ i, |(Yn n i : ℝ) - z i / (↑((2:ℤ)^(22*n)) : ℝ) - ↑((2:ℤ)^(400*n)) * d i| ≤
         (Fintype.card (I n) : ℝ)^2 / 2^(13*n)
 
-lemma far [RobustPrice] : ∀ᶠ n in atTop, ∀ V, GoodSpace n V → gap n V := by
+lemma far (hRobust : RobustPrice) : ∀ᶠ n in atTop, ∀ V, GoodSpace n V → gap n V := by
   filter_upwards [RobustPrice.obstruction target (u := 22) (v := 400) (g := 1) (h := 18)
     (by norm_num) (by norm_num) (by norm_num)] with n h
   rintro V good ⟨z,d,mem,close⟩
@@ -271,13 +271,13 @@ lemma far [RobustPrice] : ∀ᶠ n in atTop, ∀ V, GoodSpace n V → gap n V :=
         div_le_div_iff₀ (by positivity) (by positivity), one_mul, ← pow_add,
         show 4*n + 4*n*2 + n = 13*n by omega]
 
-lemma needle [Arith.TransferLaws] (hn : 0 < n)
+lemma needle (hTransfer : Arith.TransferLaws) (hn : 0 < n)
     (V : Submodule ℂ (I n → ℂ)) (h : gap n V) :
     ∃ f : I n → ℚ, (∀ i, ShortEntry (413*n) (f i)) ∧
       ∑ i, f i * (diagonal.power n).val i ≠ 0 ∧
       ∀ w : I n → ℚ, (∀ i, ShortEntry (4*n) (w i)) → (fun i => (w i : ℂ)) ∈ V →
         ∑ i, f i * w i = 0 := by
-  obtain ⟨f,b,ne,ann⟩ := Dual.mesh_separate V (Yn n) (2^(22*n)) (2^(400*n))
+  obtain ⟨f,b,ne,ann⟩ := Dual.mesh_separate hTransfer V (Yn n) (2^(22*n)) (2^(400*n))
     (by positivity) (by positivity) (2^(13*n)) (2^(4*n)) (by positivity)
     (by rw [cardI, ← pow_add, ← pow_add]; push_cast
         exact pow_lt_pow_right₀ (by norm_num) (by omega)) h
@@ -300,11 +300,11 @@ lemma needle [Arith.TransferLaws] (hn : 0 < n)
     apply (Rat.castHom qbar).injective
     simpa [dotProduct] using p
 
-lemma nonTree [Arith.TransferLaws] [RobustPrice] :
+lemma nonTree (hTransfer : Arith.TransferLaws) (hRobust : RobustPrice) :
     ∃ p : Price ℚ S, NonTree p.d := by
   by_contra! h
   obtain ⟨D,-,sub,bought⟩ := (buy h).mask live receives 413 (by norm_num) (1/8) (by norm_num)
-  obtain ⟨n,hn,gaps,tk⟩ := ((eventually_gt_atTop 0).and (far.and bought)).exists
+  obtain ⟨n,hn,gaps,tk⟩ := ((eventually_gt_atTop 0).and ((far hRobust).and bought)).exists
   rw [one_mul, zero_add] at tk
   obtain ⟨W,card,mem,test⟩ := tk (I n) (diagonal.power n).lay (diagonal.power n).val
     (diagonal.power_obj n)
@@ -327,27 +327,27 @@ lemma nonTree [Arith.TransferLaws] [RobustPrice] :
       · rw [bits_subsingleton]; positivity
       · rwa [bits_le_iff, Fintype.card_coe]
     linarith
-  obtain ⟨f,t,ne,ann⟩ := needle hn V (gaps _ good)
+  obtain ⟨f,t,ne,ann⟩ := needle hTransfer hn V (gaps _ good)
   exact ne (test f t fun w m => ann w (hm _ m).1
     (Submodule.subset_span (Set.mem_range_self (⟨w,m⟩ : W))))
 
 end Square
 
-lemma plane [Arith.TransferLaws] [RobustPrice] [PriceGeometry] (K : Type) [Field K] [CharZero K] :
+lemma plane (hTransfer : Arith.TransferLaws) (hRobust : RobustPrice) (hGeo : PriceGeometry) (K : Type) [Field K] [CharZero K] :
     ∃ q : Price K Plane, q.d = dist := by
-  obtain ⟨p,h⟩ := Square.nonTree
-  have : Cube.Geodesic.Geometry ℚ := ⟨wirelaws (Rat.castHom ℂ), Price.compact, stretch⟩
+  obtain ⟨p,h⟩ := Square.nonTree hTransfer hRobust
+  have : Cube.Geodesic.Geometry ℚ := ⟨wirelaws hGeo (Rat.castHom ℂ), Price.compact, stretch⟩
   obtain ⟨u,e⟩ := Cube.Geodesic.plane p h
   obtain ⟨q,g⟩ := extend_field (Rat.castHom K) u
   exact ⟨q, (extended_d _ u q g).trans e⟩
 
-public theorem of_estimates [Arith.TransferLaws] [RobustPrice] [PriceGeometry] :
+public theorem of_estimates (hTransfer : Arith.TransferLaws) (hRobust : RobustPrice) (hGeo : PriceGeometry) :
     Laws where
   splice := splice
   compare := AsymptoticOrder.of_prices
-  wirelaws := wirelaws
+  wirelaws := wirelaws hGeo
   stretch := stretch
-  plane K := plane K
+  plane K := plane hTransfer hRobust hGeo K
   compact := Price.compact
   lift := extend_field
   profile := profile
@@ -360,3 +360,5 @@ public theorem of_estimates [Arith.TransferLaws] [RobustPrice] [PriceGeometry] :
   move := Price.move
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

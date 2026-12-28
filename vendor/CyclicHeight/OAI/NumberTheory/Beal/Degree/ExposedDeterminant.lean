@@ -304,7 +304,7 @@ theorem lcd_mat (d : J → I → ℕ) (g : J → (I → ℕ) → ℝ) (j : J) :
   rw [Finset.expect_sum_comm]
   simp [sp, expect_gain]
 
-variable [Finite X] [Nonempty X] [Fintype J] [Costs] [CharZero L.K]
+variable [Finite X] [Nonempty X] [Fintype J] [CharZero L.K]
 variable {C : Scene L X I J} {s : I → J → ℝ} {d : J → I → ℕ}
 
 def loss (n : ℕ) (d : I → ℕ) (a t w : ℝ) : ℝ :=
@@ -422,7 +422,7 @@ def cost (M : J → Leg L.lab (I → L.R k)) : ℝ :=
 
 open Filter Topology
 
-theorem tendsto [Costs] (M : J → Leg L.lab (I → L.R k)) :
+theorem tendsto (M : J → Leg L.lab (I → L.R k)) :
     Tendsto (fun r => ((scene L k S d h r).body M).ord - r * (rows L k S).base)
       atTop (𝓝 (cost L k S d h M)) := by
   have hF : (front L k d h M).Sep := (sep_tap _).add_right _
@@ -434,7 +434,7 @@ theorem tendsto [Costs] (M : J → Leg L.lab (I → L.R k)) :
 def oneBody (s : J → ℝ) : Body L.lab (L.R k) :=
   tap L.lab d id + ∑ j, (Leg.power L.lab (L.lab.scl (s j) • L.lift k)).atSite (h j)
 
-theorem cost_raw [Costs] (s : I → J → ℝ) (hs : 0 ≤ s) :
+theorem cost_raw (s : I → J → ℝ) (hs : 0 ≤ s) :
     cost L k S d h ((scene L k S d h r).raw s) =
       ∑ i, (oneBody L k d h (s i)).cost (Env.atom (S i) _) := by
   have hb (i) : (oneBody L k d h (s i)).Sep := (sep_tap _).add_right _
@@ -464,7 +464,7 @@ open Filter Topology Cone Real
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {Ω I J : Type} [Fintype I] [Fintype J]
 
-theorem cost_plain [Costs] (u : Ultrafilter Ω) (L : Ω → LocalModel B p) (b : Ω → ℝ)
+theorem cost_plain (u : Ultrafilter Ω) (L : Ω → LocalModel B p) (b : Ω → ℝ)
     (rate : Rate u L b)
     (S : I → Sector) (d : Plane) (h : J → Plane)
     (s : I → J → ℝ) (hs : 0 ≤ s) :
@@ -559,8 +559,6 @@ abbrev cost (M : Legs J I T.L) := multiCost T.u T.L T.S T.d T.h M
 
 def diff (M : Legs J I T.L) (z : Sample B Ω) :=
   ((T.scene z).body (M z.1)).ord - ((T.scene z).body (T.raw z.1)).ord
-
-variable [Costs]
 
 theorem diff_outer (M : Legs J I T.L) :
     Asymptotic.outer _ rear (T.cost M - T.cost T.raw) = Asymptotic.mk T.full (T.diff M) := by
@@ -657,7 +655,7 @@ abbrev logp (z : Sample B Ω) := log ((T.L z.1.1).av p.val)
 def loss (r : Sample B Ω → Report I J) (j : J) (z : Sample B Ω) :=
   Scene.loss (r z).n ((r z).D j) (T.cut z) √(T.zoom z) (T.logp z)
 
-omit [Fintype I] [Costs] in
+omit [Fintype I] in
 private theorem squeeze :
     Tendsto (fun z => √(T.zoom z) * T.logp z) T.full (𝓝 0) := by
   obtain ⟨C,hC⟩ := T.rate.2
@@ -695,13 +693,12 @@ theorem Valid.loss (hr : T.Valid r) (j : J) :
   rw [← eq]
   ring
 
-omit [Costs] in
 theorem wire : Tendsto (fun z => Scene.budget I T.d T.h (T.zoom z)) T.full (𝓝 0) := by
   simpa [Scene.budget] using tendsto_finsetSum Finset.univ
     (fun j _ => tendsto_finsetSum (Finset.univ (α := I)) (fun _ _ =>
       (boseCost_tendsto_atTop (dist T.d (T.h j))).comp T.large))
 
-omit [Costs] [Fintype I] in
+omit [Fintype I] in
 private theorem eventually_ok : ∀ᶠ z in T.full,
     let L := T.L z.1.1
     L.threshold z.1.2 ≤ exp (-T.zoom z) ∧
@@ -761,3 +758,5 @@ theorem gain [DecidableEq I]
 
 end Trial
 end OAI.NumberTheory.Beal.Degree
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

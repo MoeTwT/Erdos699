@@ -7,7 +7,7 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.WindowPrice.Local
@@ -40,9 +40,6 @@ theorem cost_congr {t t' : Test K A}
   transfer_price hb
   intro L
   exact L.testPrice_congr (h L)
-
-variable [pr : Profiles]
-include pr
 
 theorem cost_le {t t' : Test K A}
     (h : ∀ L : ScaledModel v κ, t.read L ≤ t'.read L) :
@@ -104,3 +101,5 @@ end TestPrice.At
 
 end WindowPrice
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

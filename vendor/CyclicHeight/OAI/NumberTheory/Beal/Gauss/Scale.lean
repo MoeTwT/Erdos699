@@ -61,7 +61,7 @@ variable [Finite X]
 theorem view (V : View Plane X) : MatchBody (Body.view p.lab V) (Body.view q.lab V) :=
   ⟨_,Body.view_gen _ _,Body.view_gen _ _⟩
 
-variable [Costs] {g : ℝ} {hg : 0 < g}
+variable {g : ℝ} {hg : 0 < g}
 
 theorem ord_scale {b : Body (p.scale hg).lab X} {c : Body p.lab X}
     (h : MatchBody b c) : b.ord = g⁻¹ * (c.map (g • ·)).ord := by
@@ -86,7 +86,7 @@ theorem cost_scale [Nonempty X] {b : Body (p.scale hg).lab X} {c : Body p.lab X}
 
 end MatchBody
 
-variable [Costs] [Finite X] [Nonempty X]
+variable [Finite X] [Nonempty X]
 
 theorem Trial.price_scale [Finite ν]
     (T : Trial A ν X) (a : Arena A B) (p : PriceAt B) (w : ν → ℝ)
@@ -102,3 +102,5 @@ theorem Trial.price_scale [Finite ν]
   rfl
 
 end OAI.NumberTheory.Beal.Gauss
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

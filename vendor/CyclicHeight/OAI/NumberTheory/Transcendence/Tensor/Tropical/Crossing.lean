@@ -70,7 +70,7 @@ lemma boundary_of_mem {w x} (h : x ∈ sides.traj.atN w) :
   · rw [Basket.pack, Fintype.prod_bool, mul_comm]
     exact congrArg₂ (· * ·) pair_pow pair_pow
 
-lemma tx [PriceGeometry]
+lemma tx (hGeo : PriceGeometry)
     (h : ∀ v : Traj S .mod → ℝ, IsPrice Tx v → ¬ NonTree (distOf v)) :
     Tx (ray .mod (cross 1).obj) sides.traj := by
   refine (stable_ray pair_allowed).compare sides.stable (fun v hv => ?_)
@@ -78,7 +78,7 @@ lemma tx [PriceGeometry]
       max (distOf v 0 1 + distOf v 2 3) (distOf v 0 3 + distOf v 2 1) :=
     le_of_not_gt fun g => h v hv ⟨_, _, _, _, g⟩
   rw [pair_price hv]
-  rw [hv.wireLaws.comm 2 1, add_comm (distOf v 0 3),
+  rw [(hv.wireLaws hGeo).comm 2 1, add_comm (distOf v 0 3),
     ← pair_price hv 0 1, ← pair_price hv 1 2] at hx
   have g (i) := sides.price_letter_le hv i
   have he (i) : sides.weight i = 1 := rfl
@@ -241,18 +241,20 @@ lemma crossingRule (htx : Tx (ray .mod (cross 1).obj) sides.traj) : CrossingRule
   · rw [← Fintype.sum_prod_type', ← e.symm.sum_comp]
     rfl
 
-lemma nonTree [PriceGeometry] [NoCrossing] :
-    ∃ d : Distance S, (wireFamily .mod).good d ∧ NonTree d := by
+lemma nonTree (hGeo : PriceGeometry) (hNoCross : NoCrossing) :
+    ∃ d : Distance S, (wireFamily hGeo .mod).good d ∧ NonTree d := by
   by_contra! h
-  exact NoCrossing.impossible (crossingRule (tx (fun v hv => h _ ⟨v, hv, rfl⟩)))
+  exact NoCrossing.impossible (crossingRule (tx hGeo (fun v hv => h _ ⟨v, hv, rfl⟩)))
 
 end Square
 
 open WireGeometry Diagonal
 
-public theorem assemblyStepBlock [PriceGeometry] [MetricResults] [NoCrossing] :
+public theorem assemblyStepBlock (hGeo : PriceGeometry) (hMetric : MetricResults) (hNoCross : NoCrossing) :
     BlockObstruction := by
-  obtain ⟨d, hd, hnt⟩ := Square.nonTree
-  exact obstruction fun _ _ _ p => MetricResults.plane _ hd hnt p
+  obtain ⟨d, hd, hnt⟩ := Square.nonTree hGeo hNoCross
+  exact obstruction hGeo hMetric fun _ _ _ p => MetricResults.plane _ hd hnt p
 
 end OAI.NumberTheory.Transcendence.Tensor.Tropical
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

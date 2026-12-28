@@ -9,7 +9,7 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Gauss.System
 public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.WindowPrice.Read
@@ -41,8 +41,7 @@ private lemma Aff.mean_eq {f : TestPrice K → ℝ} (hf : Aff f) :
   | add _ _ h1 h2 => simp only [Mean.add, h1, h2]
   | const_mul _ _ h => simp only [Mean.mul, h]
 
-variable [pr : Profiles] [NumberField K] {v : FinPlace K} {κ : ℝ} {b}
-include pr
+variable [NumberField K] {v : FinPlace K} {κ : ℝ} {b}
 
 lemma cost_bdd (h : ∀ i, (b i).At v κ)
     {X : Type} [Finite X] [Nonempty X] {A : Env X} (t : Test K A) :
@@ -87,11 +86,9 @@ def scaledWarm (v : FinPlace K) (hk : 0 < κ) (g : Factor) (z : Z.Z v κ) : Scal
 def thermal (v : FinPlace K) (hk : 0 < κ) (g : Factor) : TestPrice K :=
   TestPrice.mean (Z.mean v κ) fun z => (scaledWarm Z v hk g z).testPrice
 
-lemma thermal_at [Profiles] (v : FinPlace K) (hk : 0 < κ) (g : Factor) :
+lemma thermal_at (v : FinPlace K) (hk : 0 < κ) (g : Factor) :
     (thermal Z v hk g).At v κ :=
   TestPrice.mean_at _ fun _ => ScaledModel.testPrice_at _
-
-variable [pr : Profiles]
 
 def frame : Frame K where
   C := TestPrice.mean factorMean fun g => (frozen Z v₀ g).testPrice
@@ -108,8 +105,6 @@ variable {X : Type} [Finite X] [Nonempty X] {A : Env X} (t : Test K A)
 def gap (s : Finset (FinPlace K)) (hk : 0 < κ) (g : Factor) : ℝ :=
   ∑ v ∈ s, v.place.weight * ((frozen Z v₀ g).testPrice.cost t - (thermal Z v hk g).cost t)
     - ((frozen Z v₀ g).testPrice.cost (t.discount κ) - (frozen Z v₀ g).testPrice.cost t)
-
-include pr
 
 lemma gap_bdd (s : Finset (FinPlace K)) (hk : 0 < κ) :
     Bdd (gap Z v₀ t s hk) :=
@@ -156,3 +151,5 @@ lemma ok
 
 end Pool
 end OAI.NumberTheory.Beal.WindowPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

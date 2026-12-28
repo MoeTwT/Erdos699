@@ -10,7 +10,7 @@ public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.Sensor.Multiplexing
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
-public import OAI.NumberTheory.Beal.Bose.Gauss
+public import OAI.NumberTheory.Beal.Bose.Universality
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Degree.DegreeBound
 import OAI.NumberTheory.Beal.WindowProtocol.Transmit
@@ -109,7 +109,7 @@ private lemma net (e : K →+* F) (L : ScaledModel v κ) (a : Arena F L.B)
   simpa only [sub_sub_sub_cancel_right, ↓reduceIte, Bool.false_eq_true, sub_zero]
     using (ht true L b hb a he ha).diff (ht false L b hb a he ha)
 
-private lemma covary [Costs] (e : K →+* F) (L : ScaledModel v κ) (a : Arena F L.B)
+private lemma covary (e : K →+* F) (L : ScaledModel v κ) (a : Arena F L.B)
     (he : a.emb.comp e = L.emb) (ha : ∀ k, a.Generic (L.lab k).toPriceAt)
     (δ : D → ℝ) {g : ℝ} (hg : 0 < g) :
     P.cost (L.scale g hg) δ = g⁻¹ * (P.scale g g⁻¹ (inv_pos.mpr hg)).cost L δ := by
@@ -158,8 +158,6 @@ private lemma ice₀ (v : FinPlace K) (δ : D → ℝ) :
       (P.cost (Z.coldLab v) δ) := by
   simpa [Mux.correction] using ice Z P hf hs v δ 0
 
-variable [UnivBose]
-
 omit hf [Finite X] [Nonempty X] in
 private lemma bench_warm (v₀ : FinPlace K) (hk : 0 < κ) (z : Z.Z v κ) (T : ℝ) :
     bench Z P v₀ T = P.baseline 1 T (Z.thermalLab hk z) (fun k => Z.b k) := by
@@ -197,8 +195,6 @@ private lemma dominance (v₀ : FinPlace K) (hd : ∀ i, (P.win i).d = 1)
   exact ht.le (ice₀ Z P hf hs v₀ δ)
     (fun T => sub_le_sub (P.warm_le _ _ _ _ _ hs hk z T) le_rfl)
 
-variable [Costs] [Degree.PenaltyTheory]
-
 private theorem page : Z.Page P where
   dom v₀ hd _ _ hk := dominance Z P hf hs v₀ hd hk
   hom := homogeneous Z P hf hs
@@ -231,3 +227,5 @@ public theorem sheet (hs : S.Valid) (hf : SensorFormula) : Z.WindowProtocol :=
   fun P => page Z P hf hs
 
 end OAI.NumberTheory.Beal.Gauss.Zoom
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Sensor.Formula
 public import OAI.NumberTheory.Beal.Sensor.Listening
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.WindowPrice.Local
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Band
@@ -80,8 +80,6 @@ private theorem eventually_list (b : TapList X) :
     rw [TapList.read_add]
     exact sup_le (h₁ L) (h₂ L)
 
-variable [Profiles]
-
 private theorem eventually_slot (i : D) (j : Fin N) :
     ∀ᶠ t in atTop, ∀ L : ScaledModel v κ, P.slot L δ i j ≤ Read.tap (up t) (fun _ => id) := by
   obtain ⟨a, ha⟩ :=
@@ -94,7 +92,7 @@ private theorem eventually_slot (i : D) (j : Fin N) :
   rw [Band.lid_of_mem _ _ _ _ hr] at ha
   exact (le_max_right ..).trans ha
 
-variable [Fintype D] [Costs]
+variable [Fintype D]
 
 theorem read_bounded (s : J) :
     ∃ M, ∀ L : ScaledModel v κ, (P.read L δ s).cost ≤ const L.U M := by
@@ -213,8 +211,6 @@ theorem at_sIn (hx : W.Sees R.pageBase x) (i : D) (j : Fin N) :
   have h := ((R.sees_pageBase.mp hx (P.page i j)).assigns.zero.map (R.sig i))
   rw [shift_at, sub_neg_eq_add, zero_add, at_slot] at h
   exact h
-
-variable [Profiles]
 
 def channel (_R : S.Run T L) (lower : Bool) (i : D) (j : Fin N) : ℝ → ℝ :=
   (S.port T i).channel (S.curve T i (P.core i)) lower j
@@ -361,8 +357,6 @@ theorem apart_block (hx : W.Sees R.noiseBase x) (i : D)
   · rw [up_zero]
     exact hx.assigns.zero.map (fun k y => R.noiseCoeff i j b k * R.noise k (y ⟨i,j,b⟩))
 
-variable [Profiles]
-
 /-- All noise terms through the cap are automatic. -/
 theorem auto_cap (hx : W.Sees R.noiseBase x) (i : D) (a : P.Piece i) :
     W.Has (L.view (focus P i a) .id 0 (R.cap i a)) (R.nMix W x i) := by
@@ -466,8 +460,6 @@ theorem sees_transcript (f : ∀ i, P.Piece i → ℝ → ℝ) :
   simp only [send, sees_finset_sup, sees_read (R.mix_typed _), he, h.assigns,
     Finset.mem_univ, forall_true_left, true_and]
 
-variable [Profiles]
-
 /-- Sending through the cap costs at most the upper pages plus noise base. -/
 theorem cap_upper :
     R.transcript R.cap ≤ (R.pages false).prod R.noiseBase := by
@@ -531,7 +523,7 @@ theorem len_win [L.WindowLaws] (I : Sector) (hf : Radial 0 f) :
   simpa only [up_zero, Probe.cap_zero, sub_zero, LocalModel.μShape_id, toll] using
     L.win_cap_μ (I := I) (S := .id) hf
 
-theorem toll_sub [Bose] (I : Sector) (hf : Radial 0 f) (hg : Radial 0 g) :
+theorem toll_sub (I : Sector) (hf : Radial 0 f) (hg : Radial 0 g) :
     toll L I f - toll L I g = toll L I (fun r => f r - g r) := by
   rw [toll, toll, ← mk_sub, toll]
   exact congrArg _ (funext fun _ =>
@@ -539,7 +531,7 @@ theorem toll_sub [Bose] (I : Sector) (hf : Radial 0 f) (hg : Radial 0 g) :
 
 section Curve
 
-variable [Bose] {N : ℕ} {c : Curve N}
+variable {N : ℕ} {c : Curve N}
 
 theorem toll_resid [L.WindowLaws] (p : Cut) (hc : c.Valid) :
     (L.view p .id 0 c.full).defect (L.view p .id 0 c.cap) = toll L p.J c.resid := by
@@ -613,7 +605,7 @@ def excess (_R : S.Run T L) :=
   ∑ i, ∑ a : P.Piece i, toll L a.val (S.curve T i a).resid
 
 /-- Net noise capacity: full less extra. -/
-theorem space_sub [Bose] : R.space R.winMode - R.space R.extraMode = R.excess := by
+theorem space_sub : R.space R.winMode - R.space R.extraMode = R.excess := by
   rw [space, space, ← Finset.sum_sub_distrib]
   unfold Noise
   rw [Fintype.sum_sigma]
@@ -621,8 +613,6 @@ theorem space_sub [Bose] : R.space R.winMode - R.space R.extraMode = R.excess :=
   rw [Fintype.sum_prod_type, Finset.sum_comm]
   exact Finset.sum_congr rfl fun a _ =>
     toll_savings (c := S.curve T i a) L a.val (R.ok.curve i a)
-
-variable [Profiles]
 
 theorem noises_ub {f : P.Noise → ℝ → ℝ} (hf : ∀ u, Radial 0 (f u)) :
     (R.noises f).UB R.noiseBase (R.space f) := by
@@ -636,8 +626,6 @@ theorem noises_ub {f : P.Noise → ℝ → ℝ} (hf : ∀ u, Radial 0 (f u)) :
   rw [Probe.read_tap (R.noise_typed u), Read.tap_zero,
     Probe.defect_tap_right (L.tap_le_win_zero hr), Probe.cap_zero, len_win _ _ hr] at h
   exact h
-
-variable [Bose]
 
 omit [Fintype D] in
 private theorem fill (u : P.Noise) :
@@ -725,8 +713,6 @@ private theorem sum_price_le (lower : Bool) {f g : D → Fin N → ℝ → ℝ}
 def pageBill (_R : S.Run T L) :=
   ∑ s, const L.U (A.drift (up (S.raiseBy T s)))
 
-variable [Costs] [Profiles]
-
 private theorem sum_target :
     ∑ s, (R.pageRead S.target s).cost = const L.U R.protocol := by
   simp only [R.at_target, protocol]
@@ -777,7 +763,7 @@ variable {K : Type} [Field K] [NumberField K] {X : Type} {A : Env X}
 variable [Fintype J] [Fintype D] [Finite X] [Nonempty X]
 
 omit [Finite X] [Nonempty X] in
-theorem outer_backing [Costs] :
+theorem outer_backing :
     outer L.u (LocalModel.U L.B) R.backing = R.pageBill + R.noiseBase.cost + R.excess := by
   rw [backing, outer_mk, mk_add, mk_add,
     pageBill, noiseBase, Read.pi_cost, excess]
@@ -786,8 +772,6 @@ theorem outer_backing [Costs] :
     Read.cost_tap_drift (R.level_nonneg _), mk_sum]
   rfl
 
-variable [Profiles]
-
 /-- Cost of padding with complementary profiles. -/
 theorem padding :
     R.padded.cost ≤ (R.transcript R.full).cost + R.space R.extraMode := by
@@ -795,8 +779,6 @@ theorem padding :
     (le_trans (b := R.base) le_sup_right le_sup_left)
   exact ((((R.noises_ub R.radial_extra).comap (.of_forall fun _ => Env.local_snd)).sup_left
     (R.transcript R.full)).mono le_rfl (sup_le le_rfl hb)).cost
-
-variable [Bose]
 
 /-- The part above the noise cap costs at most the residual capacities. -/
 theorem residual_ub :
@@ -817,11 +799,10 @@ theorem cost_lower :
   rw [← space_sub, ← add_sub_assoc, sub_le_iff_le_add]
   exact h
 
-omit [Profiles] [Bose] in
 private theorem subBacking {G : Type} [AddCommGroup G] (p b e a z : G) :
     p + b + e - (a + b + e) - z = p - a - z := by abel
 
-theorem bracket_of_cost [Costs]
+theorem bracket_of_cost
     (h : (R.transcript R.full).cost = outer L.u (LocalModel.U L.B) R.raw) : R.Bracket := by
   constructor
   · rw [← outer_le (v := LocalModel.U L.B), map_neg, map_sub, map_sub,
@@ -836,3 +817,5 @@ theorem bracket_of_cost [Costs]
     exact (abs_le.mp (R.pages_cost false)).2
 
 end OAI.NumberTheory.Beal.WindowPrice.Mux.Schedule.Run
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

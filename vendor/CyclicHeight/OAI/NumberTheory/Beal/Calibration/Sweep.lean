@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Calibration.SweepDefinitions
 public import OAI.NumberTheory.Beal.WindowPrice.System
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 import OAI.NumberTheory.Beal.Calibration.SweepTag
 import OAI.NumberTheory.Beal.Calibration.SweepNoise
@@ -17,10 +17,12 @@ namespace OAI.NumberTheory.Beal.Calibration
 open Filter
 
 theorem sweepUpper (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
-    [Profiles] [JetAPI K] (S : WindowPrice.System K) :
+    [JetAPI K] (S : WindowPrice.System K) :
     ∀ᶠ g in atTop, SweepUpper K g S.C.cost :=
   SweepData.sweepUpper_of_estimates S
     (SweepData.noiseEstimate K (ProbeCalculus.SectorTap.sweep_entropy K))
     (.of_forall (SweepData.tagEstimate K))
 
 end OAI.NumberTheory.Beal.Calibration
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

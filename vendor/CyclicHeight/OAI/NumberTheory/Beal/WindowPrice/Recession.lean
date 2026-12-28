@@ -7,7 +7,7 @@ public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.WindowPrice.CostReduction
@@ -106,7 +106,7 @@ theorem Test.Mix.interp [L.WindowLaws] (h : Test.Mix (1-s) s x y z)
   | add _ _ hx hy => simpa using hx.sup hy
 
 namespace TestPrice.At
-variable [Profiles] {b : TestPrice K} (hb : b.At v κ)
+variable {b : TestPrice K} (hb : b.At v κ)
 include hb
 
 theorem mix (hs : s ∈ Set.Icc (0 : ℝ) 1) (h : Test.Mix (1-s) s x y z) :
@@ -146,7 +146,7 @@ theorem Test.read_scale_zero (L : ScaledModel v 0) [L.WindowLaws] (x : Test K A)
 
 namespace System
 
-variable [Profiles] (P : System K)
+variable (P : System K)
 
 theorem C_scale_nonneg (ha : 0 ≤ a) (x : Test K A) :
     P.C.cost (x.scale a) = a * P.C.cost x := by
@@ -274,7 +274,7 @@ theorem C_strip (P : System K) (x : Test K A) :
     P.C.cost x.strip = P.C.cost x :=
   P.C_transfer.cost_congr (fun _ => x.read_strip _)
 
-variable [Profiles] (P : System K) (v : FinPlace K) (hκ : 0 < κ)
+variable (P : System K) (v : FinPlace K) (hκ : 0 < κ)
 include hκ
 
 theorem dom_premium (x : Test K A) :
@@ -331,3 +331,5 @@ theorem recession_add {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) {t : Test K A} 
 end System
 end WindowPrice
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

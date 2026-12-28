@@ -87,9 +87,9 @@ theorem sum_host {F : Host s} (h : Works slab F) (x : s.Input) :
     Scale.query, h]
   rfl
 
-theorem near [SparseGenus] {F : Host s} (h : Works slab F) (x : s.Input) :
+theorem near (hSparse : SparseGenus) {F : Host s} (h : Works slab F) (x : s.Input) :
     Near (1/4) (F.val x) ((bus c).loom.val x) := by
-  rw [sum_host h x, (bus c).loom_val (bounded c) (bus c).correct,
+  rw [sum_host h x, (bus c).loom_val (bounded c) ((bus c).correct hSparse),
     show (1/4 : ℝ) = err 2 by norm_num [err]]
   exact Near.sum_budget
     (fun a _ => c.near _ (total s) (s.query x a) _ (s.shift_nonpos a.1))
@@ -119,7 +119,7 @@ theorem host_slab {F : Host s} (h : F.Fast) :
   rw [hv, finsum_eq_sum_of_fintype]
   exact ask_sum F u
 
-public theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
+public theorem final (hSparse : SparseGenus) (hMeso : HasMeso) : CompressionImpliesPhaseA := by
   intro compress
   obtain ⟨T,h⟩ := compress p z 100 le_rfl
   use T
@@ -127,9 +127,11 @@ public theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
   obtain ⟨a,small_a,ha⟩ := host_slab hf
   obtain ⟨c⟩ : Nonempty (Comp a) :=
     h s hs _ (fun _ => arity_pos s) (fun _ => small_a)
-  obtain ⟨A,sa,fa,v⟩ := Loom.exists_soup ((small c).fast) ((bus c).regular (bus c).correct)
-  exact ⟨A,sa,fa,fun x => by rw [v]; exact near c ha x⟩
+  obtain ⟨A,sa,fa,v⟩ := Loom.exists_soup hMeso ((small c).fast) ((bus c).regular ((bus c).correct hSparse))
+  exact ⟨A,sa,fa,fun x => by rw [v]; exact near c hSparse ha x⟩
 
 end PhaseA
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

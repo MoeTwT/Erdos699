@@ -61,7 +61,7 @@ private theorem kraft_range [Finite X] [Nonempty X] (f : X → Y) (s : Finset Y)
   rw [Set.ncard_coe_finset] at h
   exact_mod_cast h
 
-private theorem move_tap_le [Costs] {K : PriceModel} [Finite X] [Nonempty X]
+private theorem move_tap_le {K : PriceModel} [Finite X] [Nonempty X]
     {d : Body K X} (hd : d.Sep) {A : Env X} {f : X → Y} (hf : A.Typed I f)
     (a b : Plane) (c : Y → ℝ)
     (hc : ∀ s : Finset Y, (s : Set Y) ⊆ Set.range f → ∑ y ∈ s, Real.exp (-c y) ≤ 1) :
@@ -81,7 +81,6 @@ end
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S T R' S' : Read L A} {d e : Asymptotic u}
 variable {x : ∀ i, D i → X i}
-variable [Costs]
 
 namespace Read
 
@@ -153,3 +152,5 @@ theorem tap_bound (a b : Plane) {f : ∀ i, X i → Y i}
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

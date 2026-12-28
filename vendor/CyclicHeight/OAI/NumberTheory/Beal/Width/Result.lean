@@ -2,7 +2,7 @@ module
 public import OAI.NumberTheory.Beal.Width.Laws
 public import OAI.NumberTheory.Beal.WindowPrice.System
 public import OAI.NumberTheory.Beal.Segre.Laws
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.Width.Step
 import OAI.NumberTheory.Beal.Width.Reduction
 import OAI.NumberTheory.Beal.Packet.Sees
@@ -85,7 +85,7 @@ variable {q : ℕ} {A : Type} [Fintype A]
 
 /-! ### Reserve and pricing -/
 
-theorem reserve [Profiles] (C : WindowPrice.System K)
+theorem reserve (C : WindowPrice.System K)
     (P : Packet K q A) (base : Test K P.env)
     (B : Matrix A A (𝓞 K)) (h : A → ℝ) (H : ℝ) (hh : ∀ a, h a ≤ H)
     (m : ℕ) (hm : m ≠ 0) :
@@ -110,7 +110,7 @@ theorem reserve [Profiles] (C : WindowPrice.System K)
   obtain ⟨hx, hp⟩ := P.sees_taps.mp hx
   exact P.sees_taps.mpr ⟨hx, fun a i => (hp a i).dvd (dvd_zero _)⟩
 
-theorem pricing [Profiles] (C : WindowPrice.System K)
+theorem pricing (C : WindowPrice.System K)
     (sat : ∀ L : ScaledModel C.v₀ 0, L.testPrice.SameTaps C.C → Segre.Saturated L.series) :
     Pricing C.C.cost where
   launch P t ht := by
@@ -171,7 +171,7 @@ theorem taps [DecidableEq J] (B : Matrix A A (𝓞 K)) (h : A → ℝ) (m : ℕ)
     Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
   rfl
 
-theorem price [Profiles] (C : WindowPrice.System K)
+theorem price (C : WindowPrice.System K)
     {t : Test K P.env} {s : ∀ j, Test K (P.slice j).env}
     (e : t.pull (iso P).local = ∑ j, (s j).pull (proj P j)) :
     C.C.cost t = ∑ j, C.C.cost (s j) := by
@@ -181,7 +181,7 @@ theorem price [Profiles] (C : WindowPrice.System K)
 end Slices
 
 /-- Width API from Segre saturation in matching cold labs. -/
-public theorem of_saturated [Profiles] (C : WindowPrice.System K)
+public theorem of_saturated (C : WindowPrice.System K)
     (sat : ∀ L : ScaledModel C.v₀ 0, L.testPrice.SameTaps C.C → Segre.Saturated L.series) :
     API C.C.cost where
   slice_reserve P s top B h H m := by
@@ -192,3 +192,5 @@ public theorem of_saturated [Profiles] (C : WindowPrice.System K)
   eventual := (pricing C sat).eventual
 
 end OAI.NumberTheory.Beal.Width
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

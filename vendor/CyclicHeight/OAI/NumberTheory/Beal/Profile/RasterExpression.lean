@@ -3,7 +3,7 @@ module
 public import OAI.NumberTheory.Beal.Profile.Raster
 public import OAI.NumberTheory.Beal.ProbeCalculus.Partition
 public import OAI.NumberTheory.Beal.Asymptotic
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
@@ -184,7 +184,6 @@ end
 /-! ### Shape measure -/
 
 section
-variable [Bose]
 
 instance : Spectrum (L.μShape I S b) where
   positive := Measure.ae_sum_iff.mpr fun _ =>
@@ -200,8 +199,8 @@ lemma μ_mono (h : J ≤ I) : L.μ J b ≤ L.μ I b := by
   | split v _ _ ih =>
     apply ih.trans
     rcases v with v | v <;> rw [L.bose.μ_split v]
-    · intro s; rw [Measure.add_apply]; exact le_self_add
-    · intro s; rw [Measure.add_apply]; exact le_add_self
+    · intro s; rw [add_apply]; exact le_self_add
+    · intro s; rw [add_apply]; exact le_add_self
 
 lemma μShape_mono (h : J ≤ I) : L.μShape J S b ≤ L.μShape I S b := by
   let := Fintype.ofFinite S.D
@@ -220,7 +219,6 @@ lemma up_le (hh : a ≤ h) : ∀ r ∈ I, temp r (up a) ≤ temp r (up h) := by
 local notation "Q" => q L I S
 
 section
-variable [Bose]
 
 lemma tap_le_q (hs : 0 ≤ s) : Probe.tap (up a) ≤ Q a b s :=
   L.bose.tap_le_query hs
@@ -366,7 +364,7 @@ lemma pull_sc_sup_tap (hh : a ≤ h) (P : L.Screen I S) (c : B) :
   exact (Probe.pull_mono _ (Probe.tap_mono (up_le hh))).trans
     ((Probe.pull_tap _ _).le.trans (Probe.tap_le_pull ..))
 
-lemma pull_q [Bose] (hc : Score L c k) (hs : 0 ≤ s) :
+lemma pull_q (hc : Score L c k) (hs : 0 ≤ s) :
     (Q a b s).pull (up a) (sc L S c) = Q a b (s + k) :=
   L.bose.pull_query_scale hs hc.mem hc.av
 
@@ -478,8 +476,6 @@ lemma lipschitz (hf : Span a f P) : ∀ᶠ s in atTop, Monotone (fun u => f u + 
     filter_upwards [x, y] with s x y
     simpa only [Pi.inf_apply, ← min_add_add_right] using x.min y
 
-variable [Bose]
-
 lemma tap_le (hf : Span a f P) : Probe.tap (up a) ≤ P := by
   induction hf with
   | atom hs => exact tap_le_q hs.le
@@ -492,7 +488,6 @@ lemma res (hf : Span a f P) (h : J ≤ I) : Span a f (P.res J) := by
   | hi _ _ x y => rw [Probe.res_sup _ _ h]; exact hi x y
   | lo _ _ x y => rw [Probe.res_inf _ _ h]; exact lo x y
 
-omit [Bose] in
 lemma adjust (hf : Span a f P) (h : ∀ r, f r = g r) : Span a g P :=
   funext h ▸ hf
 
@@ -532,7 +527,8 @@ lemma majorant (hf : Span a f P) (hh : a ≤ h) {u : ℝ} (hu : f u ≤ h) :
           ring
         have H := L.bose.query_interp (I := I) (S := S) (a := up h)
           (c := up h) (d := up (h + s * u)) le_rfl hs.le hfrac
-        rw [← up_mul, ← up_mul, ← up_add, he, mul_zero, zero_add, div_mul_cancel₀ _ hs.ne'] at H
+        rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, he, mul_zero, zero_add,
+          div_mul_cancel₀ _ hs.ne'] at H
         exact H
       _ ≤ _ := by rw [q_eq_tap le_rfl le_rfl]; exact sup_le (tap_le_q hs.le) le_rfl
 
@@ -541,7 +537,6 @@ lemma le_tap (hf : Span a f P) (hh : a ≤ h) (hu : f 0 ≤ h) :
   obtain ⟨s, hs, hs'⟩ := ((eventually_ge_atTop 0).and (hf.majorant hh hu)).exists
   rwa [mul_zero, add_zero, q_eq_tap hs le_rfl] at hs'
 
-omit [Bose] in
 lemma layer_mono {X Y : L.Screen I S} (h : P ≤ R) (hxy : X ≤ Y) :
     P.defect X - P.defect Y ≤ R.defect X - R.defect Y := by
   have e : ∀ Z, R.defect (P ⊔ Z) = R.defect Z - P.defect Z := by
@@ -553,7 +548,6 @@ lemma layer_mono {X Y : L.Screen I S} (h : P ≤ R) (hxy : X ≤ Y) :
   linear_combination (norm := abel_nf) he
   exact le_rfl
 
-omit [Bose] in
 lemma layer_pt {u r δ : ℝ} (hf : Antitone f) (hu : f u = h) (hs : 0 ≤ s) (hd : 0 ≤ δ) :
     max (line h (h + s * u) s r - h) 0 - max (line h (h + s * u) s r - (h + δ)) 0 ≤
       max (clip b f r - (h - δ)) 0 - max (clip b f r - h) 0 := by
@@ -655,7 +649,6 @@ lemma pull_le (hf : Span a f P) (hh : a ≤ h) (hc : Score L c k) :
     exact ⟨_, (lo hx hy).adjust (fun _ => min_sub_sub_right ..), le_inf
       ((Probe.pull_mono _ inf_le_left).trans hx') ((Probe.pull_mono _ inf_le_right).trans hy')⟩
 
-omit [Bose] in
 /-- Comparing with a steep line through a crossing point.
 At frequencies at or to the left of the crossing (in
 inverse-frequency coordinates), both curves lie above the floor
@@ -734,8 +727,6 @@ lemma inf (hf : Rep a f P) (hg : Rep a g R) :
   obtain ⟨_, hj, hj'⟩ := hg
   exact ⟨_, .lo he hj, fun r hr => by rw [clip_lo, Pi.inf_apply, Pi.inf_apply, he' r hr, hj' r hr]⟩
 
-variable [Bose]
-
 lemma defect (hf : Rep a f P) (hg : Rep a g R) :
     P.defect R = C (cost ν f g) := by
   obtain ⟨_, he, he'⟩ := hf
@@ -770,3 +761,5 @@ lemma raise (hf : Rep a f P) (hh : a ≤ h) :
 
 end Rep
 end OAI.NumberTheory.Beal.LocalModel.G
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

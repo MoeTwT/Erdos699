@@ -25,7 +25,7 @@ class SparseGenus : Prop where
   sparse {V : Type} [Finite V] {G : Map V} {k : ℕ} :
     G.Limited k → G.Sparse k
 
-theorem Map.Panel.sparse [SparseGenus] {V : Type} [Finite V] {G : Map V}
+theorem Map.Panel.sparse (hSparse : SparseGenus) {V : Type} [Finite V] {G : Map V}
     {b : ℕ} {terminal : V → Option (Fin b)} (h : G.Panel terminal) :
     G.Sparse 0 :=
   SparseGenus.sparse h.limited
@@ -53,3 +53,5 @@ class HasPanelCert : Prop where
   scheme (M b : ℕ) [NeZero b] : Nonempty (PanelCert M b)
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

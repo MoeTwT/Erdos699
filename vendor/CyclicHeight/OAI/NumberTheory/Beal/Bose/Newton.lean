@@ -77,7 +77,7 @@ theorem lower {d s t : ℝ} (hd : 0 < d) (hs : 0 < s) (hm : 0 < m)
     ← div_le_one (exp_pos _)]
   apply slow (m := m)
   intro n
-  rw [div_pow, expansion, div_le_iff₀ (pow_pos (exp_pos _) _), ← exp_nat_mul]
+  rw [div_pow, expansion, div_le_iff₀ (pow_pos (exp_pos _) _), ← exp_natCast_mul]
   calc
     _ ≤ ∑ _ : Fin (n*m+1), exp (n * (t / d)) := by
       refine Finset.sum_le_sum fun D _ => ?_
@@ -106,7 +106,7 @@ open Cone Finset Real
 variable {L : PriceModel} {X D : Type} {M : Leg L X}
 variable {s : ℝ}
 
-private theorem rescue_of_spikes [Costs] [Finite X] (c : Plane)
+private theorem rescue_of_spikes [Finite X] (c : Plane)
     (h : ∀ w : X, ∃ g ∈ M.space, L.av (g w) = exp (-s) ∧ ∀ v ≠ w, g v = 0) :
     (Body.tap L c id).FrameLE (M.atSite c) s := by
   choose g hg hnorm hzero using h
@@ -142,7 +142,7 @@ private theorem spike (hM : M.Closed) (w : X) [Fintype D]
     ∃ g ∈ M.space, L.av (g w) = exp (-(Fintype.card D * s)) ∧ ∀ v ≠ w, g v = 0 := by
   refine ⟨∏ d, u • t d, hM.subring.prod_mem (fun d _ => ht d), ?_, ?_⟩
   · rw [Finset.prod_apply, map_prod]
-    simp [hnorm, hu, ← exp_nat_mul]
+    simp [hnorm, hu, ← exp_natCast_mul]
   · intro v hv
     obtain ⟨d, hd⟩ := hk v hv
     rw [Finset.prod_apply]
@@ -159,8 +159,6 @@ private theorem int_mul (hs : 0 ≤ s) (hu : L.av u = exp (-s))
     {z : L.K} (hz : L.av z ≤ 1) : L.av (u*z) ≤ 1 := by
   rw [map_mul, hu]
   exact (mul_le_of_le_one_left (L.av.nonneg _) (by simpa using hs)).trans hz
-
-variable [Costs]
 
 private theorem rescue_label_id [Finite X] (c : Plane)
     (hs : 0 ≤ s) (hu : L.av u = exp (-s)) {x : X → L.K}
@@ -225,3 +223,5 @@ theorem rescue_slice (c : Plane)
     exact ⟨⟨i, ⟨_, hi⟩⟩, sub_self _⟩
 
 end OAI.NumberTheory.Beal.BoseSlice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

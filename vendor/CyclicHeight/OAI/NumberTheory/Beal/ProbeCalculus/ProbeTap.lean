@@ -93,8 +93,6 @@ theorem World.Typed.send (hx : W.Typed I x) (f : ∀ i, X i →+ Y i) :
     W.Typed I (W.send f x) :=
   hx.map _
 
-variable [Costs]
-
 namespace World
 
 section
@@ -199,7 +197,7 @@ variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 def Probe.patch (P : Probe L I X) (Q : Probe L J X) : Probe L J X :=
   P.tr Q (fun _ => .id _)
 
-variable [Costs] {P Q : Probe L I X}
+variable {P Q : Probe L I X}
 
 namespace World
 
@@ -343,8 +341,6 @@ theorem port_tr (h : I ≤ J) :
     simp only [Body.comap_add, Body.comap_comap]
     rfl
 
-variable [Costs]
-
 theorem len_ask (I : Sector) :
     (P.ask Q f).len I = P.len I + (P.port I).inc Q (fun i z => f i z.1) := by
   rw [len, len, Ctx.inc, ← (port_ask P Q f I).price, seed_ask, seed_price_prod]
@@ -360,8 +356,6 @@ end Raw
 
 def Probe.cap (P : Probe L I X) (a : Plane) : Asymptotic u :=
   P.len - (Probe.tap a : Probe L I X).len
-
-variable [Costs]
 
 namespace Probe
 
@@ -435,8 +429,6 @@ theorem naked_iso (I : Sector) (h : Valid L b) :
 
 end Raw
 
-variable [Costs]
-
 namespace Probe
 section
 variable {b : ∀ i, Body (L.lab i) (X i)}
@@ -452,7 +444,6 @@ theorem len_ofBody (I : Sector) (h : Valid L b) :
     Raw.seed_price_ofBody, sub_zero]
   rfl
 
-omit [Costs] in
 theorem res_ofBody (h : Valid L b) (hji : J ≤ I) :
     (ofBody L I b).res J = ofBody L J b := by
   rw [← mk_ofBody h, ← mk_res _ hji, mk_ofBody]
@@ -468,7 +459,6 @@ abbrev tapPort (L : Series u) (I : Sector) (X : ι → Type)
     [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)] (s : ι → Plane) : Ctx L X :=
   Raw.naked I (valid_tap s)
 
-omit [Costs] in
 theorem ofBody_tap (s : ι → Plane) :
     ofBody L I (fun i => Body.tap _ (s i) (id : X i → X i)) = tapSeq s :=
   (mk_ofBody (valid_tap s)).symm
@@ -558,3 +548,5 @@ theorem assigns_shiftSeq_iff (hx : W.Assigns A x) :
 end World
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

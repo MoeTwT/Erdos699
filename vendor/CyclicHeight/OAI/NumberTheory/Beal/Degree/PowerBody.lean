@@ -40,7 +40,7 @@ theorem slide_power_scl {s₀ s₁ sm t : ℝ} {a₀ a₁ am : Plane}
   ring
 
 /-- Sending powers, frame form. -/
-theorem wire_power [Costs] {v : X → Y} {s : ℝ}
+theorem wire_power {v : X → Y} {s : ℝ}
     (hv : ∀ x y, v x = v y → f x = f y)
     (hs : 0 < s) (hf : ∀ x, L.av (f x) ≤ exp (-s)) (a p : Plane) :
     (tap L a v + (Leg.power L f).atSite p).FrameLE (tap L a v)
@@ -56,7 +56,7 @@ theorem wire_power [Costs] {v : X → Y} {s : ℝ}
   · intro x y e i
     simp only [Pi.pow_apply, hv x y e]
   · intro i x
-    rw [Pi.pow_apply, map_pow, ← mul_neg, exp_nat_mul]
+    rw [Pi.pow_apply, map_pow, ← mul_neg, exp_natCast_mul]
     exact pow_le_pow_left₀ (L.av.nonneg _) (hf x) _
   · simpa only [← Fin.sum_univ_eq_sum_range] using geom_le_boseCost
       (d := dist a p) dist_nonneg hs (Nat.card X)
@@ -88,7 +88,7 @@ theorem frameLE_pay_sum {I : Type*} (S : Finset I) (b : Body L X)
     (b + ∑ i ∈ S, f i).FrameLE b (∑ i ∈ S, e i) := by
   simpa using frameLE_context_sum S b (f := f) (e := e) (g := fun _ => 0)
     (fun i hi => (add_zero b).symm ▸ h i hi)
-variable [Costs] {a b c d : Body L X} {e : ℝ}
+variable {a b c d : Body L X} {e : ℝ}
 
 theorem FrameLE.sandwich (h : b.FrameLE c e) (hab : a ≤ b) (hcd : c ≤ d) :
     a.FrameLE d e := by
@@ -97,3 +97,5 @@ theorem FrameLE.sandwich (h : b.FrameLE c e) (hab : a ≤ b) (hcd : c ≤ d) :
 end
 
 end OAI.NumberTheory.Beal.Cone.Body
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

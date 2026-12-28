@@ -18,7 +18,8 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open Graded
 
 namespace Separator.Fast
-variable [Numeric]
+variable (hNum : Numeric)
+include hNum
 
 theorem cheap {M Q t : ℕ} (b : Budget)
     (room : 4*M+1 ≤ 2 ^ b.fuel 0)
@@ -27,7 +28,7 @@ theorem cheap {M Q t : ℕ} (b : Budget)
     (alphabet M t).Fast b.w k ∧
     (Codec.fin M).Easy b.w (alphabet M t).src k key ∧
     Diagonal.Test b.w (input M t).env.src k (Separator.Test Q) := by
-  have abc := recognize room time
+  have abc := recognize hNum room time
   refine ⟨abc.fast.mono ((b.mono (by decide)).trans fuel), ?_, ?_⟩
   · exact (Codec.Easy.id (alphabet M t)).fst.apply (Fin.last t)
   · let src := (input M t).env.src
@@ -38,7 +39,7 @@ theorem cheap {M Q t : ℕ} (b : Budget)
     have short := ((Numeric.fin b 4 four).mono (by decide : 1 ≤ 9)).fast.len_le
     have info : Info ⟨b, src⟩ 9 (input M t) id :=
       ⟨⟨len, easy.self⟩, fun i => ⟨len, (easy.nbr i).fst⟩, fun i => ⟨short, (easy.nbr i).snd⟩⟩
-    exact (test info room' (Nat.le_of_lt time)).test.mono fuel
+    exact (test hNum info room' (Nat.le_of_lt time)).test.mono fuel
 
 variable (s : Scale)
 
@@ -53,7 +54,7 @@ def budget : Budget where
     exact (show 4096 ≤ s.B base by diag_bound s).trans (s.B_mono this)
   pow n := by rw [pow_succ (32:ℕ), ←s.B_mul, mul_assoc]
 
-omit [Numeric] in
+omit hNum in
 theorem fuel_low : (budget s).fuel 0 = s.B base := by
   change s.B (base * 32^0) = _
   rw [pow_zero, mul_one]
@@ -71,10 +72,12 @@ theorem meso : Nonempty (MesoScheme s) := by
   have room : 4*s.mesoNames+1 ≤ 2 ^ (budget s).fuel 0 := by rw [fuel_low]; diag_bound s
   have room' : 1024 * Q s ≤ 2 ^ (budget s).fuel 0 := by rw [fuel_low]; diag_bound s
   have time : 4096 * depth s + 1 ≤ (budget s).fuel 0 := by rw [fuel_low]; diag_bound s
-  obtain ⟨fast, key, test⟩ := cheap _ room room' time _ fuel
+  obtain ⟨fast, key, test⟩ := cheap hNum _ room room' time _ fuel
   exact ⟨⟨scheme s.mesoNames _ _ ha hb hK, alphabet _ _, fast, key, test⟩⟩
 
 end Separator.Fast
 
-public theorem HasMeso.assemblyStep [Numeric] : HasMeso := ⟨Separator.Fast.meso⟩
+public theorem HasMeso.assemblyStep (hNum : Numeric) : HasMeso := ⟨Separator.Fast.meso hNum⟩
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

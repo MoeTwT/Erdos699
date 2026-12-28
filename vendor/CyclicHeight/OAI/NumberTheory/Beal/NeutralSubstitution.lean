@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Rule
 public import OAI.NumberTheory.Beal.PrimeEstimate.ErrorTerm
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.NeutralSubstitution.Gap
 import OAI.NumberTheory.Beal.NeutralSubstitution.Balance
 public import OAI.NumberTheory.Beal.Band
@@ -55,7 +55,7 @@ private lemma remove_error (c : ℝ) {x y : ℝ} (hc : 0 < c)
   le_of_forall_pos_le_add fun _ ha => by
     simpa [div_mul_cancel₀ _ hc.ne'] using h _ (div_pos ha hc)
 
-theorem rule [IsGalois ℚ K] [Profiles] [JetAPI K]
+theorem rule [IsGalois ℚ K] [JetAPI K]
     (hpnt : PrimeEstimate.Result) (P : System K) (s : Input K) : Rule P s := by
   intro X J _ _ _ A Y T hY hT κ hk δ hδ hs S H hS hSH
   have ht (j) := (s.band.width_pos.trans_le (hY.1 j)).le
@@ -95,3 +95,5 @@ theorem rule [IsGalois ℚ K] [Profiles] [JetAPI K]
       (fun i hi => ⟨(r.hits v i hi).1.1, (r.hits v i hi).2⟩)
 
 end OAI.NumberTheory.Beal.NeutralSubstitution
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

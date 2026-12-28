@@ -12,7 +12,7 @@ public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Radial
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileClosure
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
@@ -231,7 +231,7 @@ lemma extract {L : ScaledModel v 0} [L.WindowLaws] {W : World L.series} {x : W.V
     L.RealizesProfile W Y.cut (((a.D i).scale κ hk).up 0 (Y.t j)) (σ • signal Y x j k) :=
   realizesProfile_of_basis rfl (a.χ i) (fun l => (sees_star Y a hd hk hx.assigns).mp hx i l j σ) k
 
-variable [Profiles] (P : System K) (T : Test K A)
+variable (P : System K) (T : Test K A)
 
 lemma discount (hT : T.Pure) :
     P.C.cost ((T + Y.star a hd hk).discount κ) ≤ P.C.cost (T + Y.taps d) := by
@@ -335,7 +335,7 @@ private lemma tap_induction (Q : Test K A → Prop) (h0 : Q 0)
   simp only [Signals.taps, sub_zero]
   exact Finset.sum_induction _ _ ha h0 fun j _ => Finset.sum_induction _ _ ha h0 fun k _ => ht j k
 
-variable [Profiles] [IsGalois ℚ K] [JetAPI K]
+variable [IsGalois ℚ K] [JetAPI K]
   (s S) (P : System K)
 
 private lemma total (ht : ∀ j, 0 ≤ Y.t j) :

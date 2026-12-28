@@ -26,8 +26,6 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
 open G
 
-variable [Bose]
-
 lemma interp_layer {D : Cut} {a b m : ℝ} {f g h : ℝ → ℝ} {t : ℝ}
     (hf : Radial a f) (hg : Radial b g) (hh : Radial m h)
     (hle : ∀ r, 0 < r → h r ≤ (1 - t) * f r + t * g r)
@@ -100,3 +98,5 @@ lemma interp_layer {D : Cut} {a b m : ℝ} {f g h : ℝ → ℝ} {t : ℝ}
   rwa [layer_defect hh hj, Asymptotic.const_le]
 
 end OAI.NumberTheory.Beal.LocalModel
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

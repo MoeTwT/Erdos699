@@ -198,7 +198,7 @@ theorem of_injective (hi : Function.Injective x) (hc : Fintype.card I = finrank 
   have : Nontrivial R := τ.domain_nontrivial
   let b := (Module.finBasis R A).reindex (Fintype.equivFinOfCardEq hc).symm
   rw [iff_isUnit_det b, ← Matrix.isUnit_iff_isUnit_det,
-    ← Matrix.linearIndependent_rows_iff_isUnit]
+    ← Matrix.linearIndependent_row_iff_isUnit]
   exact (linearIndependent b).comp x hi
 
 theorem bijective (h : IsSplitting x) : Function.Bijective x := by

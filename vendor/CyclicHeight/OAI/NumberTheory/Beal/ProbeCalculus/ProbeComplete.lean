@@ -48,7 +48,6 @@ theorem diagonal (hu : ∃ n : ι → ℕ, Tendsto n u atTop)
   have hq : q i (m i) := Nat.findGreatest_spec hni hi
   exact hq ⟨j,hj⟩
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -103,3 +102,5 @@ theorem exists_limit (hu : ∃ n : ι → ℕ, Tendsto n u atTop)
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

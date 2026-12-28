@@ -573,7 +573,7 @@ variable [Fintype J]
 def body (M : J → Leg L X) : Body L X :=
   C.base + ∑ j, (M j).atSite (C.h j)
 
-theorem ord_copies [Costs] [Nonempty X] (n : ℕ) (M : J → Leg L X) :
+theorem ord_copies [Nonempty X] (n : ℕ) (M : J → Leg L X) :
     (Cone.Proof.power C.base n + ∑ j, (copiesLeg (M j) n).atSite (C.h j)).ord =
       n * (C.body M).ord := by
   have h : (C.body M).Sep := C.sep_base.add_right _
@@ -633,7 +633,7 @@ private theorem gen_raw {D : Type} (n : ℕ) (j : J) (e : D → ℕ)
 
 variable [Fintype J] [Nonempty X]
 
-theorem block_le [Costs] (hs : 0 ≤ s) (d : J → I → ℕ) (n : ℕ) :
+theorem block_le (hs : 0 ≤ s) (d : J → I → ℕ) (n : ℕ) :
     (C.stage n).val (block s d (C.data n)) ≤ ↑(n * (C.body (C.raw s)).ord) := by
   rw [← C.ord_copies]
   apply (C.stage n).val_le_ord _ (C.stage_gen n) (C.copies_sep n)
@@ -659,7 +659,7 @@ private theorem choose_n (w : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
   simp [Nat.card_eq_fintype_card, log_pow, ← mul_assoc]
   simpa only [← mul_div_assoc] using h
 
-theorem good [Costs] (hs : 0 ≤ s) {ε : ℝ} (hε : 0 < ε) :
+theorem good (hs : 0 ≤ s) {ε : ℝ} (hε : 0 < ε) :
     ∃ n : ℕ, 0 < n ∧ ∃ d, C.Good s ε n d := by
   classical
   let T : Finset Plane := insert 0
@@ -701,7 +701,7 @@ theorem good [Costs] (hs : 0 ≤ s) {ε : ℝ} (hε : 0 < ε) :
 variable {C}
 
 /-- The block degrees per copy give approximate negative subgradients in score. -/
-theorem Good.perturb [Costs] [NeZero n] {d : J → I → ℕ} {ε : ℝ} {t : I → J → ℝ}
+theorem Good.perturb [NeZero n] {d : J → I → ℕ} {ε : ℝ} {t : I → J → ℝ}
     (h : C.Good s ε n d) (ht : 0 ≤ t) :
     (C.body (C.raw s)).ord - ε +
       ∑ j, ∑ i, ((d j i:ℝ)/n) * (s i j - t i j) ≤ (C.body (C.raw t)).ord := by
@@ -799,7 +799,7 @@ theorem load_net [Fintype I] (M : Leg L X) (z : I → X → L.K)
   have h : L.av (L.scl (net s g j k)) =
       L.av (L.scl (-g j k) * ∏ i, L.scl (s i j) ^ k i) := by
     simp [net, sub_eq_add_neg, neg_add_rev, ← Finset.sum_neg_distrib, exp_add, exp_sum,
-      ← exp_nat_mul]
+      ← exp_natCast_mul]
   exact ⟨L.shrink h.ge, L.shrink h.le⟩
 
 theorem tap_pi (L : PriceModel) {Y : I → Type} [Fintype I] [∀ i, Finite (Y i)] (d : Plane) :
@@ -862,7 +862,7 @@ variable [Fintype J]
 def budget (I : Type) [Fintype I] (d : Plane) (h : J → Plane) (q : ℝ) : ℝ :=
   ∑ j, ∑ _ : I, boseCost (dist d (h j)) q
 
-variable [Costs] [Nonempty X]
+variable [Nonempty X]
 
 theorem Near.plus_bound (hw : C.Near q w) (hq : 0 < q) (M : J → Leg L X) :
     (Cone.Proof.power C.base n + ∑ j, (C.plus (M j) w).atSite (C.h j)).ord ≤

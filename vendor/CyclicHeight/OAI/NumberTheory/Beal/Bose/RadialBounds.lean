@@ -193,7 +193,7 @@ end
 
 /-! ## Query and tap -/
 
-variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes} [Costs]
+variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {s : ℝ} {I : Sector} {S : Shape} {a b c d : Plane}
 
 theorem realizes_test (hs : 0 ≤ s) :
@@ -298,9 +298,7 @@ theorem score_mul {u v : B} (hu : L.av u = exp (-s)) (hv : L.av v = exp (-t)) :
 
 theorem score_pow {u : B} (hu : L.av u = exp (-s)) (m : ℕ) :
     L.av (u ^ m) = exp (-(m*s)) := by
-  rw [map_pow, hu, ← mul_neg, exp_nat_mul]
-
-variable [Costs]
+  rw [map_pow, hu, ← mul_neg, exp_natCast_mul]
 
 section
 variable {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
@@ -369,7 +367,6 @@ private theorem has_coord_zero {W : World L.series} {x} (hs : 0 ≤ s) :
 
 section
 
-omit [Costs]
 variable {ι : Type} {u : Ultrafilter ι} {K : Series u}
 variable {X Y : ι → Type}
 
@@ -434,7 +431,7 @@ open Cone ProbeCalculus Profile Filter
 
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 
-variable [Costs] {L : LocalModel B p} {I : Sector} {S T V : Shape} {a c d : Plane}
+variable {L : LocalModel B p} {I : Sector} {S T V : Shape} {a c d : Plane}
 variable {s s' t : ℝ}
 
 section Pull
@@ -522,7 +519,6 @@ theorem has_query_bilin {W : World L.series} {x y}
 variable {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {A : ∀ i, Env (X i)} {f : ∀ i, X i → L.R i}
 
-omit [Costs] in
 theorem select_id {i : ι B} (x : L.R i) :
     (select Shape.id x).val = L.lift i x := coord_select Shape.id x ()
 
@@ -532,7 +528,6 @@ theorem realizes_ask_lift (hs : 0 ≤ s) (hf : ∀ᶠ i in U B, (A i).Typed I (f
   (realizes_select (S := Shape.id) hs (av_scl L s) hf).congr
     (.of_forall fun _ => by rw [weighted_id]; simp_rw [select_id])
 
-omit [Costs] in
 theorem mix_nonneg (hs : 0 ≤ s) (hs' : 0 ≤ s') (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     0 ≤ (1-t)*s + t*s' :=
   add_nonneg (mul_nonneg (sub_nonneg.mpr ht.2) hs) (mul_nonneg ht.1 hs')
@@ -633,7 +628,7 @@ abbrev request (I : Sector) (f : ∀ i, X i → L.R i) (h s : ℝ) : Test L.seri
 @[expose] def testPrice (I : Sector) (f : ∀ i, X i → L.R i) (h s : ℝ) : ℝ :=
   Asymptotic.st (request L I f h s).cost
 
-variable [Costs] {h s : ℝ}
+variable {h s : ℝ}
 
 section
 
@@ -800,7 +795,6 @@ theorem request_ub_of_range {g : ∀ i, X i → L.R i}
     ← len_pull _ _ _ _ hs, ← Probe.cap_zero, ← Probe.defect_tap_right (Probe.tap_le_pull ..)]
   exact Probe.read_ub_bot etype _
 
-omit [Costs] in
 theorem cost_tap {Y : Type} [Finite Y] [Nonempty Y] (hh : 0 ≤ h) :
     (Read.tap (up h) (fun _ => id) : Test L.series I (fun _ => Y)).cost =
       Asymptotic.const (U B) (I.mass*h*Real.log (Nat.card Y)) := by
@@ -808,3 +802,5 @@ theorem cost_tap {Y : Type} [Finite Y] [Nonempty Y] (hh : 0 ≤ h) :
   simp [hh, Asymptotic.mk_const]
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

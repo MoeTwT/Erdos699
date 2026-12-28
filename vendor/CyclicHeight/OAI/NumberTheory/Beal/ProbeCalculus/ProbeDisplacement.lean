@@ -35,7 +35,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -127,7 +126,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -272,7 +270,6 @@ def defectAt (I : Sector) (P Q : Raw L X) (i : ι) : ℝ :=
   (P.entry i).defect I (Q.entry i)
 
 end Raw
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -348,3 +345,5 @@ theorem shift_mono (P : Probe L I X) (h : ∀ r ∈ I, temp r a ≤ temp r b) :
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

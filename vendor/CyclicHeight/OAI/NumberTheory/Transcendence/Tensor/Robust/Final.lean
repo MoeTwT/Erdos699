@@ -439,7 +439,8 @@ private theorem target_ind {Y : X → ℂ} {w : ℝ}
     ind (Y x ≠ 0) = Y x := by
   rcases hY.zero_or_one x with e|e <;> simp [e]
 
-variable [BlockObstruction]
+variable (hBlock : BlockObstruction)
+include hBlock
 
 /-- For nonnegative error prices and any finite table shape,
 a ready expansion cannot have a strict saving.
@@ -499,7 +500,7 @@ theorem forbid_tile_table (I J : Type) [Fintype I] [Fintype J]
       (mul_le_mul_of_nonneg_left (add_le_add hi le_rfl) (by positivity))) le_rfl).trans
     linear_combination ((n : ℝ) * (Fintype.card a.H : ℝ)) * he
 
-omit [BlockObstruction] in
+omit hBlock in
 private theorem slope {g h u v : ℝ}
     (hg : 0 < g) (hh : 0 ≤ h) (hu : 0 ≤ u) (hgap : u * h < v * g) :
     ∃ α β : ℝ, 0 < α ∧ 0 ≤ β ∧ g = α + β * u ∧ h = β * v - α := by
@@ -528,7 +529,7 @@ theorem not_ready_of_discount [Fintype X]
         (L.pow n) (fun x => tpow Y n x ≠ 0) (fun x y => ∀ i, r (x i) (y i)) := by
   obtain ⟨a, b, ha, hb, hlow, hhigh⟩ := slope hg hh (by positivity) hgap
   filter_upwards [eventually_ge_atTop 8,
-    forbid_tile_table Bool (Option Bool) h hr ha.le hb
+    forbid_tile_table hBlock Bool (Option Bool) h hr ha.le hb
       (show 0 < a / 4 by positivity)] with n hn hno
   intro Z D hZ hD hdZ hdD hready
   apply hno _ hready
@@ -547,7 +548,7 @@ theorem robustPrice (ha : HasAmplifiers)
     RobustPrice := by
   constructor
   intro X _ L Y w hY u v g h hg hh hgap
-  filter_upwards [not_ready_of_discount hY (tp hY) (ha hY)
+  filter_upwards [not_ready_of_discount hBlock hY (tp hY) (ha hY)
     (fun _ _ hx hy => .inr ⟨hx, hy⟩) hg hh hgap] with n hno
   rintro ⟨Z, D, hZ, hD, hdZ, hdD, herr⟩
   refine hno Z D hZ hD ?_ ?_ (Table.Controlled.ready ?_)
@@ -986,7 +987,9 @@ theorem hasAmplifiers : HasAmplifiers :=
   Book.sufficient Book.amplifies
 
 /-- The robust label obstruction follows from the block wire obstruction. -/
-theorem RobustPrice.assemblyStep [BlockObstruction] : RobustPrice := by
-  exact Robust.robustPrice hasAmplifiers IsTarget.tp
+theorem RobustPrice.assemblyStep (hBlock : BlockObstruction) : RobustPrice := by
+  exact Robust.robustPrice hBlock hasAmplifiers IsTarget.tp
 
 end OAI.NumberTheory.Transcendence.Tensor
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

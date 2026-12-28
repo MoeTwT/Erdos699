@@ -128,7 +128,7 @@ end Ctx
 namespace Read
 open Ctx
 
-variable [Costs] {r : Rig L X B}
+variable {r : Rig L X B}
 
 theorem models_basic {b : ∀ i, Body (L.lab i) (X i)} :
     R.Models (.basic b) ↔ R.Realizes b := by
@@ -190,13 +190,12 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
-abbrev ProbeRequest.shift [Costs] (p : ProbeRequest L X) (s : ι → Plane) : ProbeRequest L X :=
+abbrev ProbeRequest.shift (p : ProbeRequest L X) (s : ι → Plane) : ProbeRequest L X :=
   ⟨_, p.P.shift s, p.f⟩
 
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
 variable {R S T R' S' : Read L A} {d e : Asymptotic u}
 variable {x : ∀ i, D i → X i}
-variable [Costs]
 
 /-- Raise the ticket and at the same time raise the letter. -/
 def Read.raise (R : Read L A) (t : ℝ) : Read L A :=
@@ -271,7 +270,7 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
-theorem Ctx.price_slide [Costs] {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
+theorem Ctx.price_slide {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
     {Γ₀ Γ₁ Γm : Ctx L D} (e₀ : Γ₀.A = Γm.A) (e₁ : Γ₁.A = Γm.A)
     (h : ∀ᶠ i in u, Body.Slide t (Γ₀.b i) (Γ₁.b i) (Γm.b i)) :
     Γm.price ≤ (1 - t) • Γ₀.price + t • Γ₁.price := by
@@ -283,7 +282,7 @@ theorem Ctx.price_slide [Costs] {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1)
 private theorem mix_eq (t : ℝ) (x : Asymptotic u) :
     (1 - t) • x + t • x = x := by rw [← add_smul, sub_add_cancel, one_smul]
 
-theorem Ctx.price_shift_mix [Costs] (Γ : Ctx L D)
+theorem Ctx.price_shift_mix (Γ : Ctx L D)
     {t : ℝ} (h : c = (1-t) • a + t • b) :
     (Γ.shift (fun _ => c)).price =
       (1-t) • (Γ.shift (fun _ => a)).price + t • (Γ.shift (fun _ => b)).price := by
@@ -317,7 +316,7 @@ def Interp (t : ℝ) (R₀ R₁ Rm : Read L A) : Prop :=
       S₀.UB R₀ (Asymptotic.const u ε) ∧ S₁.UB R₁ (Asymptotic.const u ε) ∧
       Rm.UB Sm (Asymptotic.const u ε)
 
-variable [Costs] {x : ∀ i, D i → X i}
+variable {x : ∀ i, D i → X i}
 
 theorem Blend.eval (h : Blend t R₀ R₁ Rm) (ht : t ∈ Set.Icc (0:ℝ) 1)
     (hx : Γ.Assigns A x) :
@@ -402,7 +401,6 @@ theorem interp_finset_sup {κ : Type*} {d : Finset κ} {R₀ R₁ Rm : κ → Re
     simp only [Finset.sup_insert]
     exact (h j (by simp)).sup (ih fun k hk => h k (by simp [hk]))
 
-omit [Costs] in
 theorem interp_of_approx (h : ∀ ε : ℝ, 0 < ε →
     ∃ S₀ S₁ Sm : Read L A, Interp t S₀ S₁ Sm ∧
       S₀.UB R₀ (Asymptotic.const u ε) ∧ S₁.UB R₁ (Asymptotic.const u ε) ∧
@@ -444,3 +442,5 @@ theorem interp_ticket_shift (p : ProbeRequest L X) (h : c = (1 - t) • a + t �
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

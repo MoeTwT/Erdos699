@@ -31,7 +31,7 @@ Decoupling. If a mixed body `r(x,y)` becomes `b(x)` upon tapping
 `y` at some height, the joint price with `c(y)` dominates the
 sum of prices of `b` and `c`.
 -/
-theorem decouple [Costs] [Nonempty X] [Nonempty Y] (A : Env X) (B : Env Y)
+theorem decouple [Nonempty X] [Nonempty Y] (A : Env X) (B : Env Y)
     {b : Body L X} (hb : b.Sep) {c : Body L Y} (hc : c.Sep)
     {r : Body L (X × Y)} (hr : r.Encodes fst) (h : ℝ)
     (eq : r + tap L (up h) snd = b.comap fst + tap L (up h) snd) :
@@ -93,7 +93,7 @@ private theorem latch {z y : X → L.K} (hz : Integral z) (hy : Integral y)
 /-- Transfer from model `y` to target `z`. The translate `y-z` must be
 realized up to high precision by a permutation of `y` (depending on `z`).
 The model penalty-price drop covers the target price drop, up to an error wire. -/
-theorem transfer [Costs] [Nonempty X] [Nonempty Y]
+theorem transfer [Nonempty X] [Nonempty Y]
     (A : Env X) (S : Sector) {c : Body L X} (hc : c.Sep)
     {z : X → L.K} (hz : ∀ x, L.av (z x) ≤ 1) (ht : A.Typed S z)
     {y : Y → L.K} (hy : ∀ x, L.av (y x) ≤ 1)
@@ -157,3 +157,5 @@ theorem transfer [Costs] [Nonempty X] [Nonempty Y]
   exact Leg.power_add_le (fun u => (err_small u).trans (by simpa using hb.le)) (fun _ => hy _)
 
 end OAI.NumberTheory.Beal.Degree.Penalty
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

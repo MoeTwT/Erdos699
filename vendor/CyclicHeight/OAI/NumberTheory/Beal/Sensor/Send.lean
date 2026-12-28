@@ -35,7 +35,7 @@ public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Degree.Power
 public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
 public import OAI.NumberTheory.Beal.Profile.Definitions
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Beal.Sensor.Formula
 
@@ -308,7 +308,6 @@ variable {K : Type} [Field K] [NumberField K] {X : Type} {A : Env X}
   (R : S.Run T L)
 
 variable [Fintype J] [Fintype D] [Finite X] [Nonempty X]
-variable [Profiles]
 
 theorem send_full (i : D) :
     R.send i (R.full i) =
@@ -320,8 +319,6 @@ theorem send_full (i : D) :
 
 def signalBody (i : D) (k : L.ι) : Body (L.series.lab k) (R.Data k) :=
   (Leg.power (L.series.lab k) (R.sensed i k.1)).atSite (up (height S.h T))
-
-variable [Bose]
 
 theorem realizes_send (i : D) :
     (R.send i (R.full i)).Realizes (R.signalBody i) := by
@@ -345,3 +342,5 @@ theorem cost_full :
   exact ((R.hardware k.1).cost_eq_power _ _ _ (fun i => R.sensed_integral i k.1)).symm
 
 end OAI.NumberTheory.Beal.WindowPrice.Mux.Schedule.Run
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

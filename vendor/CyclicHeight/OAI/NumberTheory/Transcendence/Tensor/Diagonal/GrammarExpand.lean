@@ -736,9 +736,9 @@ variable {p} {G : CostGate D} {A : U.Catalog (Extended D)}
     (h : p.Correct w Z n G A)
 include h
 
-theorem size [HasOpenLift] {x : Fin b → Bool} (c : A.output.Cfg x) :
+theorem size (hLift : HasOpenLift) {x : Fin b → Bool} (c : A.output.Cfg x) :
     c.rows.card ≤ 12 * n := by
-  obtain ⟨P⟩ := exhibit (A.back c)
+  obtain ⟨P⟩ := exhibit hLift (A.back c)
   obtain ⟨j,hj⟩ := A.surj P c rfl
   calc
     _ = ∑ i, (A.alt (P.d i) (j i)).size :=
@@ -837,9 +837,9 @@ theorem charge_bound (hz : p.buffer w ≤ Z) (d : U.Desc) (i : A.J d) (f : Exten
     omega
   · exact (abs_add_le ..).trans (add_le_add (h.desc_cost ..) (he.trans (by omega)))
 
-theorem well [HasOpenLift] (hw : 12*p.K ≤ w) (hz : p.buffer w ≤ Z) :
+theorem well (hLift : HasOpenLift) (hw : 12*p.K ≤ w) (hz : p.buffer w ≤ Z) :
     Well A.output.full p.K (4096*w) ((p.K+2)*Z) (12*n) where
-  size c := by simpa using h.size (A.output.proj.cfg c)
+  size c := by simpa using h.size hLift (A.output.proj.cfg c)
   heat r := (h.alt r.1.1.1 r.1.1.2).heat r.1.2
   charge r f := by
     change |A.output.charge ⟨r.1.1,r.1.2⟩ f| ≤ _
@@ -952,3 +952,5 @@ theorem joint_shrink (m k t m' : I → ℕ) (d : ℤ) (e : I → ℤ)
 end Params
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

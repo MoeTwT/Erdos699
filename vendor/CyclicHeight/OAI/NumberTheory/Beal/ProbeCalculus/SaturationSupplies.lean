@@ -51,8 +51,6 @@ theorem isIso_shearEquiv {U V : Type} [AddCommGroup V]
     fun _ _ _ e => ⟨e.1, hB.add (hf e.1) e.2⟩,
     fun _ _ _ e => ⟨e.1, hB.add (hB.neg (hf e.1)) e.2⟩⟩
 
-variable [Costs]
-
 namespace Ctx
 
 /-- A valid body is free once present. -/
@@ -237,7 +235,6 @@ theorem ray_bound {F : (ι → ℝ) → Asymptotic u}
 
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
-variable [Costs]
 
 theorem Ctx.price_mid (Γ₀ Γ₁ Γm : Ctx L C)
     (e₀ : Γ₀.A = Γm.A) (e₁ : Γ₁.A = Γm.A)
@@ -249,7 +246,6 @@ theorem Ctx.price_mid (Γ₀ Γ₁ Γm : Ctx L C)
   have k := Costs.cost_slide (Γm.A i) hi ⟨by norm_num, by norm_num⟩ h₀ h₁ hm
   linarith
 
-omit [Costs] in
 theorem slide_mid_shift {K : PriceModel} {X : Type} (b : Body K X) (s : Plane) :
     Body.Slide (1/2) b (b.shift (s+s)) (b.shift s) := by
   simpa [← two_smul ℝ, smul_smul] using (Body.Slide.refl (t := 1/2) b).shift 0 (s+s)
@@ -263,7 +259,6 @@ theorem Ctx.price_shift_double (Γ : Ctx L C) (s : ι → Plane) :
 
 /-! ### Saturation high up -/
 
-omit [Costs] in
 theorem exists_bound_temp (I : Sector) (S : Finset Plane) :
     ∃ t, ∀ r ∈ I, ∀ a ∈ S, temp r a ≤ t := by
   obtain ⟨t,ht⟩ := (isCompact_Icc (a := I.lo) (b := I.hi)).bddAbove_image
@@ -436,8 +431,6 @@ def pi {κ : Type} [Fintype κ] {C : κ → ι → Type}
 
 end Ctx
 
-variable [Costs]
-
 theorem Ctx.price_pi {κ : Type} [Fintype κ] {C : κ → ι → Type}
     [∀ j i, Finite (C j i)] [∀ j i, Nonempty (C j i)]
     (Γ : ∀ j, Ctx L (C j)) : (Ctx.pi Γ).price = ∑ j, (Γ j).price := by
@@ -601,7 +594,7 @@ theorem free_comap {f : ∀ i, Y i → X i} :
   simp only [Body.comap_comap, Function.comp_def]
   exact ⟨fun h => ⟨h.1, h.1.map f, h.2⟩, fun h => ⟨h.1,h.2.2⟩⟩
 
-theorem free_sum [Costs] {κ : Type} [Fintype κ]
+theorem free_sum {κ : Type} [Fintype κ]
     {b : κ → ∀ i, Body (L.lab i) (X i)} :
     W.Free (fun i => ∑ j, b j i) x ↔ W.Adm x ∧ ∀ j, W.Free (b j) x := by
   unfold Free
@@ -618,8 +611,6 @@ theorem Supplies.congr (h : W.Supplies P x) (he : ∀ᶠ i in u, x i = x' i) :
     W.Supplies P x' :=
   ⟨h.1.congr he, h.2.mono fun _ hc => hc.congr (he.mono fun i hi => by
     unfold Chart.eval; rw [hi])⟩
-
-variable [Costs]
 
 theorem supplies_const (W : World L) (P : Raw L X) (x : ∀ i, X i) :
     W.Supplies P (fun i _ => x i) :=
@@ -699,3 +690,5 @@ theorem supplies_pi {κ : Type} [Fintype κ] {X : κ → ι → Type}
 
 end World
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

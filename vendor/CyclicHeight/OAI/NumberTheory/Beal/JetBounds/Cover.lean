@@ -18,7 +18,7 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Radial
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 public import OAI.NumberTheory.Beal.ScaledModel.Series
@@ -141,8 +141,6 @@ theorem jet_twist (hu : v.abv (discr K) = 1) (hs : 1 ≤ b.shifts)
 
 end Frame
 
-variable [Profiles]
-
 omit [IsGalois ℚ K] in
 theorem Ready.realizesProfile_iff (h : Ready T) {m : ℕ} (hm : m ≤ b.shifts) (τ : Gal(K/ℚ))
     (hf : Window 0 f) {g : Strip b} (eq : ∀ r, 0 < r → g r = f (freq v κ m * r)) :
@@ -234,7 +232,7 @@ variable {T : Frame L.series P b} {x y : W.Val (fun _ => 𝓞 K)}
 
 variable {c : Cut} {I : Sector}
 
-variable [IsGalois ℚ K] [Profiles]
+variable [IsGalois ℚ K]
 
 /-- All conjugates, at an iterated shift. -/
 theorem realizesProfile_iter (lower : Lower K) (hk : 0 < κ) (hu : v.abv (discr K) = 1)

@@ -105,7 +105,7 @@ private theorem dual_basis (e : OrthonormalBasis ι ℝ E) (b : Basis ι ℝ E) 
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Basis.toMatrix_apply,
       e.coe_toBasis_repr_apply, e.repr_apply_apply, real_inner_comm (c i)]
     rw [e.sum_inner_mul_inner, h]
-    simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+    simp [Matrix.one_apply, Finsupp.single_apply]
   rw [← abs_mul, Basis.det_apply, Basis.det_apply, ← Matrix.det_transpose,
     ← Matrix.det_mul, hd, Matrix.det_one, abs_one]
 
@@ -611,3 +611,5 @@ theorem TransferLaws.assemblyStep : TransferLaws where
   torus := TransferProof.torus
 
 end OAI.NumberTheory.Transcendence.Arith
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

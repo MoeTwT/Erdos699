@@ -341,10 +341,12 @@ lemma extend_field (p : Price K S) :
   exact ⟨q,fun x => hq x.finite_supp.toFinset x (by simp)⟩
 
 /-- Transfer complex wire rigidity back to the arithmetic field. -/
-lemma wirelaws [WireGeometry.PriceGeometry] (f : K →+* ℂ) (p : Price K S) :
+lemma wirelaws (hGeo : WireGeometry.PriceGeometry) (f : K →+* ℂ) (p : Price K S) :
     WireGeometry.WireLaws p.d := by
   obtain ⟨q,hq⟩ := extend_field f p
   rw [← extended_d f p q hq]
-  exact q.complex_laws
+  exact q.complex_laws hGeo
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

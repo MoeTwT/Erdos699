@@ -211,7 +211,7 @@ def mesh (S T : Submodule ℂ (I → ℂ)) (D Q : ℤ) : AddSubgroup (I → ℝ)
 /-- Separator against atoms of house at most `B`.
 `H` is the dual search radius. Restricted variant.
 -/
-public theorem mesh_separate_restricted [Arith.TransferLaws]
+public theorem mesh_separate_restricted (hTransfer : Arith.TransferLaws)
     (S T : Submodule ℂ (I → ℂ)) (sub : S ≤ T) (Y : I → ℝ)
     (D Q : ℤ) (hD : 0 < D) (hQ : 0 < Q)
     (H B : ℝ) (hH : 0 < H)
@@ -275,7 +275,7 @@ public theorem mesh_separate_restricted [Arith.TransferLaws]
 /-- Separator against atoms of house at most `B`.
 `H` is the dual search radius.
 -/
-public theorem mesh_separate [Arith.TransferLaws]
+public theorem mesh_separate (hTransfer : Arith.TransferLaws)
     (S : Submodule ℂ (I → ℂ)) (Y : I → ℤ)
     (D Q : ℤ) (hD : 0 < D) (hQ : 0 < Q)
     (H B : ℝ) (hH : 0 < H)
@@ -288,7 +288,7 @@ public theorem mesh_separate [Arith.TransferLaws]
         (∀ σ : qbar →+* ℂ, σ ∘ x ∈ S) →
         (fun i => (f i : qbar)) ⬝ᵥ x = 0 := by
   classical
-  obtain ⟨f, g, hsmall, hnon, dot, ann⟩ := mesh_separate_restricted S ⊤ le_top
+  obtain ⟨f, g, hsmall, hnon, dot, ann⟩ := mesh_separate_restricted hTransfer S ⊤ le_top
     (fun i => (Y i : ℝ)) D Q hD hQ H B hH hgap (by
       rintro ⟨z, d, hz, -, he⟩; exact hfar ⟨z, d, hz, he⟩)
   refine ⟨f, ?_, ?_, ann⟩
@@ -300,3 +300,5 @@ public theorem mesh_separate [Arith.TransferLaws]
     exact_mod_cast hnon
 
 end OAI.NumberTheory.Transcendence.Tensor.Dual
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

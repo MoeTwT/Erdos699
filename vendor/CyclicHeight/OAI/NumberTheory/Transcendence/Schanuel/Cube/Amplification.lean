@@ -23,8 +23,8 @@ structure Ready (c : Challenge K ι) (A : ℝ) (r : Batch) : Prop where
   core :
     c.price c.T - 3/4 ≤ (1 - r.h) ^ Fintype.card ι * (c.price c.T - 1/2)
 
-lemma prep [Laws] (c : Challenge K ι) : ∃ A r, Ready c A r := by
-  choose m nn move using fun W : Obj K ι => obj_motion W
+lemma prep (hLaws : Laws) (c : Challenge K ι) : ∃ A r, Ready c A r := by
+  choose m nn move using fun W : Obj K ι => obj_motion hLaws W
   let A := max (∑ W ∈ c.L, m W) (c.price c.T / c.η^2)
   let fee h := Frame.billBound c.v (tol c.v c.allowance h) * A
   let floor h := ((1:ℝ)-h) ^ Fintype.card ι * (c.price c.T - 1/2)
@@ -45,7 +45,8 @@ lemma prep [Laws] (c : Challenge K ι) : ∃ A r, Ready c A r := by
   · rw [← div_le_iff₀' (pow_pos c.pos _)]
     exact le_max_right ..
 
-variable [Laws] [Geometry K] {c : Challenge K ι} {A : ℝ} {r b : Batch}
+variable (hLaws : Laws) [Geometry K] {c : Challenge K ι} {A : ℝ} {r b : Batch}
+include hLaws
 
 /-- Microscopic prices on a regularized stencil, with small mean error. -/
 lemma Ready.frame (ok : Ready c A r)
@@ -69,7 +70,7 @@ lemma Ready.frame (ok : Ready c A r)
   let g := D.y x
   -- Price upper bounds for the chord positions.
   have up W (hW : W ∈ c.L) : q.pull g W ≤ c.price W + c.η := by
-    have t := Geodesic.chord p e (fun _ => D.g x) D.F (Frame.time r b) W
+    have t := Geodesic.chord hLaws p e (fun _ => D.g x) D.F (Frame.time r b) W
     rw [show p.pull (fun _ => D.g x) W = 0 from Laws.colocate .., mul_zero, zero_add] at t
     refine (mul_le_mul_of_nonneg_left t (show (0:ℝ) ≤ N r b by positivity)).trans ?_
     rw [← mul_assoc, Frame.n_mul_time, hF, Price.pull_comp]
@@ -99,13 +100,13 @@ lemma Ready.frame (ok : Ready c A r)
 
 variable [Nonempty ι]
 
-omit [Laws] in
+omit hLaws in
 lemma tiles_real (r b : Batch) :
     (#(grid ι (N r b)):ℝ) = N r b * (J ι r b:ℝ) := by
   rw [← Fintype.card_coe]
   exact_mod_cast tiles (ι := ι) r b
 
-omit [Laws] in
+omit hLaws in
 lemma core_real (r b : Batch) :
     (#(grid ι (Cube.core r b)):ℝ) =
       N r b * (J ι r b:ℝ) * (1-r.h)^Fintype.card ι := by
@@ -117,7 +118,7 @@ lemma hull (q : Price K (Sites ι r b)) :
     ∃ (X : Type) (_ : MetricSpace X) (_ : Space X) (p : Price K X)
       (a : Boundary ι r → X) (f : Mesh ι X),
       p.d = dist ∧ p.pull (fill b a f) = q := by
-  obtain ⟨X, _, _, p, t, e, h⟩ := Geodesic.realize q
+  obtain ⟨X, _, _, p, t, e, h⟩ := Geodesic.realize hLaws q
   let a := t ∘ Sum.inl
   let f x := t (.inr (clip _ x))
   refine ⟨X, inferInstance, inferInstance, p, a, f, e, ?_⟩
@@ -137,16 +138,16 @@ lemma Ready.tile_bound (ok : Ready c A r) (q : Price K (Sites ι r b))
       J ι r b * (baseline (q.pull Sum.inl) + c.price c.T)) :
     J ι r b * (c.price c.T - 3/4) ≤
       ∑ x : Tile ι r b, q ((device K ι r b).place x c.T) := by
-  obtain ⟨X, _, _, p, a, f, e, rfl⟩ := hull q
+  obtain ⟨X, _, _, p, a, f, e, rfl⟩ := hull hLaws q
   have near : c.Near (p.pull a) := by rwa [boundary_fill] at h
   have close : ∀ x ∈ box ι (N r b),
       dist (f x) (a (mark r b x)) ≤ r.h^2 * c.allowance := by
     intro x hx
-    have t := h.close cheap (⟨x, hx⟩ : Hidden ι r b)
+    have t := h.close hLaws cheap (⟨x, hx⟩ : Hidden ι r b)
     rw [Price.d_pull, e] at t
     exact t
   obtain ⟨D, hm, hF, smooth⟩ := (near.net e).lower c.allowance_nonneg close
-  obtain ⟨err, _, avg, good⟩ := ok.frame e near D hF
+  obtain ⟨err, _, avg, good⟩ := ok.frame hLaws e near D hF
   let price x := p.pull (stencil D.g x) c.T
   have lo : c.price c.T - 1/2 ≤ N r b * 𝔼 x ∈ grid ι D.m, price x := by
     have hl := expect_le_expect (s := grid ι D.m) (fun x _ => (good x).1)
@@ -160,7 +161,7 @@ lemma Ready.tile_bound (ok : Ready c A r) (q : Price K (Sites ι r b))
       rw [← card_mul_expect, hm, core_real]
       ring
     _ ≤ ∑ x ∈ grid ι (N r b), p.pull (stencil f x) c.T :=
-      smooth.sum e (by rw [hm, core_L]) c.T
+      smooth.sum hLaws e (by rw [hm, core_L]) c.T
     _ = _ := by
       rw [← sum_attach]
       exact sum_congr rfl fun x _ => (tile_fill p a f x c.T).symm
@@ -172,28 +173,28 @@ lemma Ready.lower (ok : Ready c A r) (q : Price K (Sites ι r b))
   have est := (abs_le.mp h.estimate).1
   rcases le_total (q (scaffold K ι r b).obj)
       (J ι r b * (baseline (q.pull Sum.inl) + c.price c.T)) with cheap|expensive
-  · refine le_trans ?_ (add_le_add (expense_ge q) (ok.tile_bound q h cheap))
+  · refine le_trans ?_ (add_le_add (expense_ge hLaws q) (ok.tile_bound hLaws q h cheap))
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left (by linarith only [est]) (by positivity)
   · refine le_add_of_le_of_nonneg (le_trans ?_ expensive) (sum_nonneg fun _ _ => q.nonneg _)
     exact mul_le_mul_of_nonneg_left (by linarith only [est]) (by positivity)
 
 lemma Ready.good (ok : Ready c A r) (b) :
-    Good (c.outline r) c.v c.T c.L (device K ι r b) where
+    Good (c.outline hLaws r) c.v c.T c.L (device K ι r b) where
   sparse := sparse ..
-  rough f p := rough f p
-  lower := ok.lower
+  rough f p := rough hLaws f p
+  lower := ok.lower hLaws
   upper := by
     intro B' _ (f : Boundary ι r → B') q (h : c.Near (q.pull f))
     have : Nonempty B' := ⟨f (anchor r 0)⟩
-    obtain ⟨X, _, _, p, k, e, rfl⟩ := Geodesic.realize q
+    obtain ⟨X, _, _, p, k, e, rfl⟩ := Geodesic.realize hLaws q
     rw [← Price.pull_comp] at h
     obtain ⟨D, hm, hF, smooth⟩ := (h.net e).upper b c.allowance_nonneg
-    obtain ⟨err, nn, avg, good⟩ := ok.frame e h D hF
+    obtain ⟨err, nn, avg, good⟩ := ok.frame hLaws e h D hF
     refine ⟨p.pull (Sum.elim k fun x => D.g x.val), (Price.pull_comp ..).symm, ?_⟩
     rw [← Price.pull_comp, Sum.elim_comp_map]
     refine ⟨?_, fun x : Tile ι r b => err x.val, fun x => nn _, ?_, fun x W hW => ?_⟩
-    · refine (smooth.expense e).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+    · refine (smooth.expense hLaws e).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
       change _ ≤ baseline (c.ref r) + 1
       linarith only [(abs_le.mp h.estimate).2]
     · refine le_trans (sum_attach (grid ι (N r b)) err).le ?_
@@ -203,18 +204,20 @@ lemma Ready.good (ok : Ready c A r) (b) :
     · exact (tile_fill p (k ∘ f) D.g x W).symm ▸ (good x.val).2 W hW
 
 lemma wins (c : Challenge K ι) : c.Won := by
-  obtain ⟨_, r, ok⟩ := prep c
-  refine ⟨c.outline r, fun t => ?_⟩
+  obtain ⟨_, r, ok⟩ := prep hLaws c
+  refine ⟨c.outline hLaws r, fun t => ?_⟩
   obtain ⟨b, hb⟩ := Batch.exists_ge t
-  exact ⟨device K ι r b, hb.trans (n_le_N ..), ok.good b⟩
+  exact ⟨device K ι r b, hb.trans (n_le_N ..), ok.good hLaws b⟩
 
 end Challenge
 
 /-- Assembly step: cube amplifier. -/
-public theorem of_estimates [Laws] : Amplification := by
+public theorem of_estimates (hLaws : Laws) : Amplification := by
   intro K _ _ e
-  have := Geodesic.geometry e
-  obtain ⟨H, h⟩ := base (K := K)
-  exact ⟨H, h.dist, reduction Challenge.wins h, h.profile e⟩
+  have := Geodesic.geometry hLaws e
+  obtain ⟨H, h⟩ := base hLaws (K := K)
+  exact ⟨H, h.dist, reduction (fun c => Challenge.wins hLaws c) h, h.profile hLaws e⟩
 
 end OAI.NumberTheory.Transcendence.Schanuel.Cube
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

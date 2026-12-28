@@ -51,10 +51,10 @@ def ofBody (L : Series u) (I : Sector) {X : ι → Type}
     (b : ∀ i, Body (L.lab i) (X i)) : Probe L I X :=
   if h : Valid L b then mk I (Raw.ofBody h) else tap 0
 
-def shiftSeq [Costs] (P : Probe L I X) (s : ι → Plane) : Probe L I X :=
+def shiftSeq (P : Probe L I X) (s : ι → Plane) : Probe L I X :=
   mk I (P.rep.shift s)
 
-def shift [Costs] (P : Probe L I X) (a : Plane) : Probe L I X :=
+def shift (P : Probe L I X) (a : Plane) : Probe L I X :=
   P.shiftSeq (fun _ => a)
 
 theorem mk_tap (s : ι → Plane) : mk I (Raw.tap s) = (tapSeq s : Probe L I X) := rfl
@@ -82,8 +82,6 @@ theorem Probe.mk_res (P : Raw L X) (h : J ≤ I) :
 theorem World.shiftSeq_surjective (s : ι → Plane) :
     Function.Surjective (fun W : World L => W.shiftSeq s) :=
   fun W => ⟨W.shiftSeq (-s), by simp [shiftSeq_shiftSeq]⟩
-
-variable [Costs]
 
 namespace World
 
@@ -138,3 +136,5 @@ theorem mk_pi {κ : Type} [Fintype κ] {X : κ → ι → Type}
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

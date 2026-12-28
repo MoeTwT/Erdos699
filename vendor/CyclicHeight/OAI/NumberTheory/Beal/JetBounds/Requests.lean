@@ -15,7 +15,7 @@ public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Radial
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 public import OAI.NumberTheory.Beal.ScaledModel.Series
@@ -117,7 +117,7 @@ end Strip
 
 namespace Ready
 
-variable [Profiles] (h : Ready T)
+variable (h : Ready T)
 variable {m : ℕ} {τ : Gal(K/ℚ)} {g : Strip b}
 
 include h
@@ -170,3 +170,5 @@ theorem feeds (hm : m ≤ b.shifts) {c : Cut} {s : OAI.NumberTheory.Beal.Slot K}
 
 end Ready
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

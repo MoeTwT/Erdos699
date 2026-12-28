@@ -18,7 +18,7 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Definitions
 public import OAI.NumberTheory.Beal.Profile.Laws
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Beal.Residue
 public import OAI.NumberTheory.Beal.ScaledModel
@@ -80,7 +80,7 @@ private lemma sees_tile {W : World L.series} {x : W.Val (fun _ => ModO K n)}
     Win.slope_one (w := Win.marker _ _ _) rfl, Band.lid_zero]
   rfl
 
-private lemma tile_lower [Profiles] [IsGalois ℚ K] [JetAPI K]
+private lemma tile_lower [IsGalois ℚ K] [JetAPI K]
     (P : System K) (ht : 0 ≤ t)
     (hu : v.abv (discr K) = 1) (hc : Covers v.resPrime D)
     [NeZero v.resPrime.val] :
@@ -144,7 +144,7 @@ private lemma decouple [L.WindowLaws] (hf : A.Typed c.I f) (hw : HasWindows c L 
       (hs.sub hy).congr (.of_forall fun j => funext fun ω => by simp)⟩
 
 /-- Adding a tap is cheap under window coverage. -/
-lemma increment [Profiles] [IsGalois ℚ K] [JetAPI K]
+lemma increment [IsGalois ℚ K] [JetAPI K]
     (P : System K) (hf : A.Typed c.I f) (ht : 0 ≤ t) {ε : ℝ} (hε : 0 < ε) :
     ∃ R : ℝ, ∀ {v : FinPlace K}, v.abv (discr K) = 1 → R ≤ log v.resPrime.val →
       ∀ {ι : Type} [Fintype ι] {D : ι → Band}, Covers v.resPrime D →

@@ -1,7 +1,7 @@
 module
 public import OAI.NumberTheory.Beal.Profile.Rules
 public import OAI.NumberTheory.Beal.Asymptotic.Iteration
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
@@ -28,7 +28,7 @@ namespace OAI.NumberTheory.Beal.ScaledModel
 open OAI.NumberTheory.Transcendence.Arith Cone ProbeCalculus Profile Filter MeasureTheory
 
 variable {K : Type} [Field K] [NumberField K] {v : FinPlace K} {κ : ℝ}
-variable {Z : ScaledModel v κ} [WindowLaws Z] [Bose]
+variable {Z : ScaledModel v κ} [WindowLaws Z]
 
 variable {I : Sector} {t s : ℝ}
 
@@ -57,3 +57,5 @@ lemma realizes_hinge (hs : 0 < s)
     exact congrArg _ (hx.1 h)
 
 end OAI.NumberTheory.Beal.ScaledModel
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

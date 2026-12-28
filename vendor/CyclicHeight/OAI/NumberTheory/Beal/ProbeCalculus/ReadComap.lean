@@ -97,8 +97,6 @@ theorem Read.ext (h : ∀ (W : World L) (x : W.Val X), W.Assigns A x →
   exact propext ⟨fun hx => (h W x hx.assigns).mp hx,
     fun hx => (h W x hx.assigns).mpr hx⟩
 
-variable [Costs]
-
 theorem World.sees_join :
     W.Sees (Read.mk A (p.join q)) x ↔
       W.Sees (Read.mk A p) x ∧ W.Sees (Read.mk A q) x := by
@@ -201,7 +199,7 @@ theorem Ctx.request_ext (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i �
     Γ.Ext (Γ.request p x) (fun _ => Prod.fst) :=
   att_ext ..
 
-theorem Ctx.fills_request [Costs] (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :
+theorem Ctx.fills_request (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :
     (Γ.request p x).Fills p (fun i z => x i z.1) :=
   supplies_att ..
 
@@ -212,8 +210,6 @@ variable {x : ∀ i, D i → X i}
 /-- Evaluation. Canonical only on assignments. -/
 def Ctx.eval (Γ : Ctx L D) (R : Read L A) (x : ∀ i, D i → X i) : Asymptotic u :=
   Γ.charge R.rep x
-
-variable [Costs]
 
 theorem Read.mk_le_iff :
     mk A p ≤ mk A q ↔
@@ -326,8 +322,6 @@ namespace Ctx
   b i := Body.tap (L.lab i) 0 id
   sep := Eventually.of_forall fun _ => Body.sep_tap _
 
-variable [Costs]
-
 theorem price_base (L : Series u) (A : ∀ i, Env (X i)) :
     (base L A).price = 0 := by
   simp [price, Costs.cost_tap_zero, Asymptotic.mk_const]
@@ -348,8 +342,6 @@ def UB (R S : Read L A) (d : Asymptotic u) : Prop :=
   ∀ ⦃D : ι → Type⦄ [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
     ⦃Γ : Ctx L D⦄ ⦃x : ∀ i, D i → X i⦄,
     Γ.Assigns A x → Γ.eval R x ≤ Γ.eval S x + d
-
-variable [Costs]
 
 def Bound (R S : Read L A) (d : Asymptotic u) : Prop :=
   ∀ T, (R ⊔ T).cost ≤ (S ⊔ T).cost + d
@@ -381,7 +373,6 @@ theorem ub_zero (h : R ≤ S) : R.UB S 0 :=
 
 theorem ub_refl (R : Read L A) : R.UB R 0 := ub_zero le_rfl
 
-omit [Costs] in
 theorem UB.trans (h : R.UB S d) (k : S.UB T e) : R.UB T (d+e) := by
   intro D _ _ Γ x hx
   rw [add_comm d, ← add_assoc]
@@ -391,7 +382,6 @@ theorem UB.mono (h : R.UB S d) (hr : R' ≤ R) (hs : S ≤ S') :
     R'.UB S' d := by
   simpa using (ub_zero hr).trans (h.trans (ub_zero hs))
 
-omit [Costs] in
 theorem UB.weaken (h : R.UB S d) (hd : d ≤ e) : R.UB S e :=
   fun _ _ _ _ _ hx => (h hx).trans (add_le_add le_rfl hd)
 
@@ -410,7 +400,6 @@ theorem UB.sup (h : R.UB S d) (k : R'.UB S' e) :
     (R ⊔ R').UB (S ⊔ S') (d+e) :=
   (h.sup_right _).trans (k.sup_left _)
 
-omit [Costs] in
 theorem ub_of_approx (h : ∀ ε : ℝ, 0 < ε → R.UB S (d + Asymptotic.const u ε)) :
     R.UB S d := by
   intro D _ _ Γ x hx
@@ -499,7 +488,7 @@ variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
 variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
 variable {Γ : Ctx L D} {Δ : Ctx L H}
 
-theorem Ctx.Assigns.map [Costs] {x : ∀ i, D i → X i} (hx : Γ.Assigns A x)
+theorem Ctx.Assigns.map {x : ∀ i, D i → X i} (hx : Γ.Assigns A x)
     {f : ∀ i, X i → Y i} (hf : ∀ᶠ i in u, (A i).Local (B i) (f i)) :
     Γ.Assigns B (fun i z => f i (x i z)) := by
   refine ⟨?_, hx.2.map f⟩
@@ -521,8 +510,6 @@ variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 
 @[no_expose] def Read.comap (R : Read L A) (f : ∀ i, Y i → X i) : Read L B :=
   mk B (R.rep.comap f)
-
-variable [Costs]
 
 namespace World
 
@@ -607,3 +594,5 @@ theorem cost_comap {f : ∀ i, Y i ≃ X i}
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

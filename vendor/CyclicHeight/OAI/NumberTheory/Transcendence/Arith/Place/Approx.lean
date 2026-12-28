@@ -261,7 +261,7 @@ lemma radius_span_algebraMap (z : 𝓞 K) :
   · simp
   have hz' : algebraMap (𝓞 K) K z ≠ 0 := by simpa
   rw [radius_eq v (spanSingleton_ne_zero_iff.mpr hz'), ← coeIdeal_span_singleton,
-    count_coe K v (by simpa), abv_eq_val, HeightOneSpectrum.valuation_of_algebraMap,
+    count_coeIdeal K v (by simpa), abv_eq_val, HeightOneSpectrum.valuation_of_algebraMap,
     v.intValuation_if_neg hz, valToReal_exp]
 
 @[simp] lemma radius_span (x : K) :
@@ -271,7 +271,7 @@ lemma radius_span_algebraMap (z : 𝓞 K) :
   rw [div_eq_iff hb'] at e
   apply mul_right_cancel₀ (v.abv.pos hb').ne'
   rw [← map_mul v.abv, ← radius_span_algebraMap v b, ← map_mul,
-    spanSingleton_mul_spanSingleton, ← e, radius_span_algebraMap]
+    ← map_mul (spanSingleton (𝓞 K)⁰), ← e, radius_span_algebraMap]
 
 lemma eventually_radius (hI : I ≠ 0) :
     ∀ᶠ v : FinPlace K in cofinite, v.radius I = 1 := by
@@ -488,7 +488,7 @@ lemma deg_eq_mul_finrank (i : K →+* L) (h : w.comap i = v) :
   | inf z =>
     let v := inf (z.comap i)
     let := mapAlgebra (v := v) (w := inf z) i rfl
-    letI : Algebra ℝ v.Completion := inferInstance
+    let : Algebra ℝ v.Completion := inferInstance
     have : IsScalarTower ℝ v.Completion (inf z).Completion :=
       IsScalarTower.of_algebraMap_eq (fun y =>
         (map_commutes_real (z' := z) (z := z.comap i) i rfl y).symm)
@@ -536,3 +536,5 @@ lemma mapAlgebra_tower [Algebra K L] [Algebra K w.Completion]
 end Place
 
 end OAI.NumberTheory.Transcendence.Arith
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

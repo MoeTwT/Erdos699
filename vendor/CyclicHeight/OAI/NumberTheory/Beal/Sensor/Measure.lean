@@ -1,6 +1,6 @@
 module
 
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Profile.Radial
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.LocalModel
@@ -16,7 +16,7 @@ namespace OAI.NumberTheory.Beal.Sensor
 
 open Profile MeasureTheory Cone
 
-variable [Bose] {B : Type} [Field B] [CharZero B] {p : Nat.Primes} (L : LocalModel B p)
+variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes} (L : LocalModel B p)
   (I : Sector) (b : ℝ)
 
 theorem μ_ae_pos : ∀ᵐ r ∂(L.μ I b), 0 < r :=
@@ -27,3 +27,5 @@ theorem integral_ready {f : ℝ → ℝ} (hf : Radial 0 f) :
   simpa using hf.integrable (μ_ae_pos L I b) (fun _ => L.bose.μ_Ici_lt_top I b)
 
 end OAI.NumberTheory.Beal.Sensor
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

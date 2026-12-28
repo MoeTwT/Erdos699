@@ -18,7 +18,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
-attribute [local instance] Cone.costs
 
 variable {ι κ : Type} (u : Ultrafilter ι) {v : Ultrafilter κ}
 
@@ -128,3 +127,5 @@ theorem realizes_pack {b : ∀ i j, Body ((L i).lab j) (X i j)}
 
 end Read
 end OAI.NumberTheory.Beal.ProbeCalculus
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

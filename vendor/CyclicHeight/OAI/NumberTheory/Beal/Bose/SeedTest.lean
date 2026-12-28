@@ -178,7 +178,7 @@ public theorem branches {m : ℕ} (hm : 0 < m) (h : L.av m = 1) :
       Pairwise (fun i j => L.av (x i - x j) = 1) := by
   obtain ⟨emb⟩ := L.hasQbar
   have : NeZero m := ⟨hm.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) m
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) m
   let x (i : Fin m) := emb (ζ ^ i.val)
   have hx (i : Fin m) : x i ^ m = 1 := by
     rw [← map_pow, pow_right_comm, hζ.pow_eq_one, one_pow, map_one]
@@ -345,7 +345,7 @@ open Cone ProbeCalculus Profile Filter
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 
 open Real Topology
-variable [Costs] (L : LocalModel B p) {h s : ℝ}
+variable (L : LocalModel B p) {h s : ℝ}
 variable {G : ι B → Type} [∀ i, Finite (G i)] [∀ i, AddCommGroup (G i)]
 variable {m : ℕ}
 
@@ -384,7 +384,6 @@ end Lower
 
 open Seed
 
-omit [Costs] in
 theorem eventually_sep {x : Fin m → B} (hx : ∀ j, x j ∈ L.O)
     (hsep : Pairwise fun j k => L.av (x j - x k) = 1) :
     ∀ᶠ i in U B, Pairwise fun j k =>
@@ -392,7 +391,6 @@ theorem eventually_sep {x : Fin m → B} (hx : ∀ j, x j ∈ L.O)
   (eventually_all.mpr (fun j => L.eventually_mem_S (hx j))).mono fun _ hi j k h =>
     L.sep_lift_red (hi j) (hi k) (hsep h)
 
-omit [Costs] in
 theorem tends_tail (p : Nat.Primes) (d : ℝ) (hs : 0 < s) :
     Tendsto (fun n => boseCost d (q p n * s)) atTop (𝓝 0) :=
   (boseCost_tendsto_atTop d).comp
@@ -407,7 +405,6 @@ theorem pot_lower (I : Sector) (hh : 0 < h) (hs : 0 < s) :
     (.of_forall fun _ _ => ⟨_, rfl⟩)
     (eventually_sep L (L.teich_mem emb n) (L.teich_sep emb n)) (NeZero.pos _) hh hs
 
-omit [Costs] in
 private theorem tends_lower (hh : 0 < h) (hs : 0 < s) :
     Tendsto (fun I : Sector => boseCost (I.mass*h) s) atTop (𝓝 (boseCost h s)) :=
   tendsto_boseCost (by simpa using tends_mass.mul_const h) tendsto_const_nhds hh hs
@@ -514,8 +511,6 @@ theorem request_add (f g : ∀ i, X i → L.R i) :
   rw [World.sees_sup, World.sees_read etype, World.sees_read etype, World.sees_read etype]
   exact fun hx => ⟨hx.1.1, hx.1.2.add hx.2.2⟩
 
-variable [Costs]
-
 theorem request_mul (f g : ∀ i, X i → L.R i) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     request L I (fun i z => f i z * g i z) h (s+t) ≤ request L I f h s ⊔ request L I g h t := by
   refine Read.le_iff.mpr fun W x => ?_
@@ -562,8 +557,6 @@ theorem request_scale (f : ∀ i, X i → L.R i) {u : B} (hu : u ∈ L.O)
   rfl
 
 section
-
-omit [Costs]
 
 omit [Field B] [CharZero B] [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
   [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)] in
@@ -653,7 +646,7 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 
 open Real Topology Seed
 
-variable [Costs] (L : LocalModel B p) (I : Sector) {h s : ℝ}
+variable (L : LocalModel B p) (I : Sector) {h s : ℝ}
 variable {A : Type} [Field A] [CharZero A] [IsAlgClosed A]
 variable (emb : A →+* B) (n : ℕ)
 
@@ -699,7 +692,6 @@ theorem teich_bound (hh : 0 < h) (hs : 0 < s) :
 
 section Bit
 
-omit [Costs]
 variable {m : ℕ} [NeZero m]
 
 private def bit (z : Fin m) : Bool := decide (z = 0)
@@ -779,7 +771,6 @@ theorem slot_bound (hh : 0 < h) (hs : 0 < s) :
   rwa [sup_bot_eq, cost_request _ _ _ _ hs, cost_request _ _ _ _ hs, ← map_add,
     Asymptotic.const_le] at hb
 
-omit [Costs] in
 theorem tends_bitFee : Tendsto bitFee atTop (𝓝 0) := by
   have ht : Tendsto (fun x : ℝ => (log x + 1) / x) atTop (𝓝 0) := by
     simpa only [add_div, zero_add, id] using isLittleO_log_id_atTop.tendsto_div_nhds_zero.add
@@ -831,7 +822,7 @@ theorem inv_finOrder {x : A} (hx : IsOfFinOrder x) : IsOfFinOrder x⁻¹ := by
 abbrev seedLabel (b : ℝ) (i : ι B) (x : Seed b) : L.R i :=
   L.red i (emb (Seed.value A x))
 
-private theorem seed_slot [Costs] (hp : p.val < cutoff b) (h : ℝ) (hs : 0 < s) :
+private theorem seed_slot (hp : p.val < cutoff b) (h : ℝ) (hs : 0 < s) :
     testPrice L I (slotLabel L emb (cutoff b)) h s ≤ testPrice L I (seedLabel L emb b) h s := by
   classical
   let j : Index b := ⟨p, hp⟩
@@ -858,7 +849,7 @@ private theorem seed_slot [Costs] (hp : p.val < cutoff b) (h : ℝ) (hs : 0 < s)
   rw [seedLabel, slotLabel, ← L.red_mul hv hu, ← map_mul, he z, mul_assoc,
     mul_inv_cancel₀ (hr z.2).isUnit.ne_zero, mul_one]
 
-theorem seed_bound [Costs] (h b : ℝ) (hs : 0 < s) :
+theorem seed_bound (h b : ℝ) (hs : 0 < s) :
     L.pot I h s ≤ testPrice L I (seedLabel L emb b) h s + Seed.loss p h b s := by
   unfold Seed.loss
   split
@@ -873,7 +864,7 @@ theorem seed_bound [Costs] (h b : ℝ) (hs : 0 < s) :
   next =>
     exact (pot_le _ _ _ hs).trans (le_add_of_nonneg_left (testPrice_nonneg _ _ _ _ hs))
 
-theorem ask_seed [Costs] (h b : ℝ) (hs : 0 < s) :
+theorem ask_seed (h b : ℝ) (hs : 0 < s) :
     (L.ask I 0 (up h) s).cap 0 ≤
       (request L I (seedLabel L emb b) h s).cost +
         Asymptotic.const (U B) (Seed.loss p h b s) := by
@@ -909,3 +900,5 @@ theorem tends_seed_loss {Z : Type} {z : Filter Z} (p : Nat.Primes) (h : ℝ)
   rfl
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

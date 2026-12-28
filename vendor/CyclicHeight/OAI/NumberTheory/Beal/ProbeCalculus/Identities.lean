@@ -18,7 +18,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter
-attribute [local instance] Cone.costs
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable {X Y : ι → Type} {I : Sector} {x : W.Val X}
@@ -44,3 +43,5 @@ theorem interp_of_slide
 
 end Read
 end OAI.NumberTheory.Beal.ProbeCalculus
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

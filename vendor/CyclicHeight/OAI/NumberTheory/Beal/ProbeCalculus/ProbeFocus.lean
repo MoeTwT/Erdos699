@@ -59,8 +59,6 @@ theorem res_tapSeq (s : ι → Plane) (h : J ≤ I) :
 theorem res_tap (a : Plane) (h : J ≤ I) :
     (tap a : Probe L I X).res J = tap a := res_tapSeq _ h
 
-variable [Costs]
-
 theorem defect_res_le (P Q : Probe L I X) (h : J ≤ I) :
     (P.res J).defect (Q.res J) ≤ P.defect Q := by
   obtain ⟨P,rfl⟩ := mk_surjective P
@@ -158,7 +156,6 @@ private theorem separator_point (h : I.Split J K) (p q M ε : ℝ) (hε : 0 < ε
   exact mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _)
     (sub_nonpos.mpr (hr.2.trans h.2.1.le))
 
-variable [Costs]
 variable {P Q : Probe L I X}
 
 /-- A translation making a probe lower (on J) while nearly dominating
@@ -308,7 +305,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -487,7 +483,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -526,7 +521,6 @@ theorem res_patch_bisect (P : Probe L J X) (Q : Probe L I X) (h : I.Bisect J K) 
   rw [len_bisect _ h, len_bisect Q h, add_sub_cancel_left, add_comm] at e
   exact add_right_cancel e
 
-omit [Costs] in
 theorem res_surjective (h : J ≤ I) :
     Function.Surjective (fun P : Probe L I X => P.res J) :=
   fun P => ⟨mk I P.rep, (mk_res _ h).symm.trans (mk_rep P)⟩
@@ -587,7 +581,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -717,3 +710,5 @@ theorem shift_mask (a b c : Plane) (h : J ≤ I) :
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

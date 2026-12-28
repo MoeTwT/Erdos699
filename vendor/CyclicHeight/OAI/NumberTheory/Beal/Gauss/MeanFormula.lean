@@ -274,8 +274,8 @@ private theorem slice {b : Box H a} {v t} (h : b.Covers i v t) :
     rw [Set.ofPred_forall]
     exact isClosed_iInter fun _ => isClosed_eq (b.continuous_av _) continuous_const
   refine ⟨⟨S,b.lab ∘ Subtype.val, fun s => b.good _, fun s => b.upper _,
-    fun _ => (b.continuous_av _).comp continuous_subtype_val,
-    fun _ _ => (b.continuous_price _ _).comp continuous_subtype_val⟩, ?_, fun s => s.property⟩
+    fun _ => (b.continuous_av _).comp continuous_subtypeVal,
+    fun _ _ => (b.continuous_price _ _).comp continuous_subtypeVal⟩, ?_, fun s => s.property⟩
   intro p
   obtain ⟨s,ha,hq⟩ := h p
   exact ⟨⟨s,fun x => (ha (i x)).trans (p.av_map x)⟩,ha,hq⟩
@@ -440,3 +440,5 @@ public theorem core_of_prices [CharZero B] (pf : H.ProductFormula) (he : Extendi
     exact (hm _ ht).2 ⟨X,L,T,hn,hi,m,h⟩ V
 
 end OAI.NumberTheory.Beal.Gauss
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

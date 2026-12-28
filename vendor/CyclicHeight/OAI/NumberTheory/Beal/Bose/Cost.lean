@@ -77,7 +77,7 @@ theorem boseCost_sub_nat (hd : 0 ≤ d) (hs : 0 < s) {n : ℕ} (hn : 0 < n) :
   · simp [← h]
   have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
   have hpow (i : ℕ) : exp (-((i : ℝ) * s) / d) = exp (-s / d) ^ i := by
-    rw [← exp_nat_mul, ← mul_div_assoc, mul_neg]
+    rw [← exp_natCast_mul, ← mul_div_assoc, mul_neg]
   simp_rw [hpow]
   rw [geom_sum_eq (aux h hs).ne, ← neg_div_neg_eq, neg_sub, neg_sub, ← hpow,
       boseCost_of_nonneg hd, boseCost_of_nonneg hd]
@@ -105,3 +105,5 @@ theorem boseCost_sub_nat_le (hd : 0 ≤ d) (hs : 0 < s) {n : ℕ} (hn : 0 < n) :
 
 end
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

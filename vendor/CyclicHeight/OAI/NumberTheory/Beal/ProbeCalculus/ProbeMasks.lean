@@ -27,8 +27,6 @@ variable {x x' : W.Val X} {y : W.Val Y}
 variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 
-variable [Costs]
-
 namespace World
 open Probe
 
@@ -86,3 +84,5 @@ theorem has_mask_pi {κ : Type} [Finite κ] {X : κ → ι → Type}
 
 end World
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

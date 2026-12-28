@@ -24,7 +24,7 @@ public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 import OAI.NumberTheory.Beal.JetBounds.MarkerReadings
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.Packet.Bounds
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cut
@@ -219,7 +219,7 @@ private theorem marker_bound [L.WindowLaws] (hs : s.Valid g) :
     Read.ub_finset_sup fun _ _ => s.P.read_marker_ub L _ _ hs.base_le_top
 
 theorem tagEstimate (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
-    [Profiles] [JetAPI K] (g : Rate) : TagEstimate K g := by
+    [JetAPI K] (g : Rate) : TagEstimate K g := by
   intro q A J _ _ _ s hs v hp hu κ hk L
   obtain ⟨r⟩ := JetAPI.sweep L hk hu s.P.angle.cut (span g) (span_simple hp)
     (g.r 12000) (g.r_pos _)
@@ -227,3 +227,5 @@ theorem tagEstimate (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
 
 end SweepData
 end OAI.NumberTheory.Beal.Calibration
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

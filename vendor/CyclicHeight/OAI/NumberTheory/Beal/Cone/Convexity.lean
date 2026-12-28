@@ -1,5 +1,4 @@
 module
-public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Price
@@ -29,6 +28,12 @@ theorem antitone_of_convex_bdd {f : ℝ → ℝ} (hf : ConvexOn ℝ Set.univ f)
     exact (hf.slope_mono_adjacent trivial trivial h hyz).trans <|
       div_le_div_of_nonneg_right (sub_le_sub_right hz _) (sub_nonneg.mpr hyz.le)
   rwa [div_le_iff₀ (sub_pos.mpr h), zero_mul, sub_nonpos] at hq
+
+theorem Body.FrameLE.stage {L : PriceModel} {X : Type} {b c : Body L X}
+    [Finite X] [Nonempty X] {d : ℝ} (h : b.FrameLE c d) (R : Rows X) (r : ℝ) :
+    (b.backed R r).ord ≤ (c.backed R r).ord + d := by
+  simpa only [comap_id, backed, add_comm (view L _)] using
+    h id _ (sep_view (R.backs_separates r))
 
 variable {X Y : Type} [Finite X]
 
@@ -70,9 +75,6 @@ theorem Body.stage_convex_of_slide (b : Body L X) (R : Rows X)
     (sep_backed ..) (sep_backed ..) (sep_backed ..)) _).trans ?_
   exact le_of_eq (by ring)
 
-theorem Costs.stage_antitone [Costs] [Nonempty X] {b : Body L X} (R : Rows X) (hb : b.Sep) :
-    Antitone (fun r => (b.backed R r).ord - r * R.base) :=
-  antitone_of_convex_bdd (b.stage_convex_of_slide R Costs.ord_slide)
-    (Costs.tendsto_cost R hb).isBoundedUnder_le
-
 end OAI.NumberTheory.Beal.Cone
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

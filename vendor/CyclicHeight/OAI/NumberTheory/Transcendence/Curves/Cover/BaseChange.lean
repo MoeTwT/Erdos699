@@ -239,7 +239,7 @@ theorem of_basis (b : Basis ι R A) (c : Basis ι S B)
   have hu (a : A) : u (1 ⊗ₜ[R] a) = f a := (tensor R S A).lift_apply _ _ comm a
   have e : u.toLinearMap = ((b.baseChange S).equiv c (Equiv.refl _)).toLinearMap := by
     refine (b.baseChange S).ext fun i => ?_
-    rw [LinearEquiv.coe_coe, Basis.equiv_apply, Basis.baseChange_apply]
+    rw [LinearEquiv.coe_toLinearMap, Basis.equiv_apply, Basis.baseChange_apply]
     exact (hu _).trans (hc _)
   have bij : Function.Bijective u := by
     change Function.Bijective u.toLinearMap
@@ -646,3 +646,5 @@ theorem finite_etale_extension : Algebra.Etale k K := by
 end Restrict
 
 end OAI.NumberTheory.Transcendence.Curves.Cover
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

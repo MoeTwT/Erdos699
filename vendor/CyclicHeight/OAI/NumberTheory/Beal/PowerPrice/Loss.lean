@@ -23,7 +23,7 @@ public import OAI.NumberTheory.Beal.Asymptotic
 import OAI.NumberTheory.Beal.Gauss.Calm
 public import OAI.NumberTheory.Beal.ScaledModel.Rate
 import OAI.NumberTheory.Beal.Gauss.LocalModel
-public import OAI.NumberTheory.Beal.Degree.DegreeBound
+public import OAI.NumberTheory.Beal.Degree.Penalty
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
@@ -445,7 +445,7 @@ lemma bid_eq :
     R.bid a p w = R.cost p a.emb (vars X a w) :=
   R.price_eq ha w (fun _ => rfl)
 
-lemma price_le [Costs] {f : S → ℕ → ℝ} (hf : ∀ s, f s 0 = 0)
+lemma price_le {f : S → ℕ → ℝ} (hf : ∀ s, f s 0 = 0)
     (hm : ∀ s, Monotone (f s)) :
     R.trial.price a p (extend X w f) ≤ R.bid a p w := by
   rw [R.bid_eq ha, R.price_eq ha w hf]
@@ -480,7 +480,7 @@ def debit (P : System e) (V : Finset (FinPlace K)) (t : ℝ)
     (w : ∀ s, ι s → ℝ) (f : S → ℕ → ℝ) :=
   ∑ v ∈ V, v.place.weight * P.mean v t (P.loss R.trial (extend X w f))
 
-lemma debit_transfer [Costs] (h : P.Valid) (V : Finset (FinPlace K))
+lemma debit_transfer (h : P.Valid) (V : Finset (FinPlace K))
     {t : ℝ} (ht : 0 < t) (w : ∀ s, ι s → ℝ)
     {f : S → ℕ → ℝ} (hf : ∀ s, f s 0 = 0) (hm : ∀ s, Monotone (f s)) :
     R.debit P V t w 0 ≤
@@ -510,7 +510,7 @@ private lemma estimate {ι' : Type} [Fintype ι'] [Nonempty ι']
     (mul_le_mul_of_nonneg_left hM (div_nonneg hk.le hb.le)).trans_eq (by field_simp)
   linear_combination ht + hpf + ub
 
-lemma empirical [Costs] [Fintype X] [Nonempty X] (h : P.Valid)
+lemma empirical [Fintype X] [Nonempty X] (h : P.Valid)
     (V : Finset (FinPlace K)) (Q : ∀ s, ι s → ℝ) (α : ℝ)
     {ρ : (K →+* ℂ) → ∀ s, ι s → ℝ} (hR : R.RMS e ρ)
     {m : S → ℝ} (hm : ∀ s, 0 < m s) {κ b q : ℝ} (hk : 0 < κ) (hb : 0 < b) (hq : 0 ≤ q) :
@@ -652,7 +652,7 @@ private lemma dim_vanish
   simp only [div_eq_mul_inv]
   ac_rfl
 
-theorem pf [Costs] (h : P.Valid) {m : S → ℝ} (hm : ∀ s, 0 < m s)
+theorem pf (h : P.Valid) {m : S → ℝ} (hm : ∀ s, 0 < m s)
     (hp : Payable Z R Q m)
     (hX : Tendsto (fun n => Real.log (Nat.card (X n)) / n) atTop (𝓝 0))
     {ρ : (K →+* ℂ) → ∀ s, ι s → ℝ} (hR : ∀ n, (R n).RMS e ρ)
@@ -752,8 +752,6 @@ private lemma restore (h : ∀ t, t ≠ s → b t = a t)
 
 end Rig
 
-variable [PenaltyTheory]
-
 private lemma loss [CharZero B] {p : Nat.Primes} {Ω : Type} (U : Ultrafilter Ω)
     (L : Ω → LocalModel B p) (b : Ω → ℝ) (hb : ∀ j, 0 < b j) (hr : Rate U L b)
     {X : Ω → Type} [∀ j, Finite (X j)] [∀ j, Nonempty (X j)] (R : ∀ j, Rig A (X j) ι)
@@ -805,7 +803,6 @@ variable {e : K →+* A} {P : System e} (Z : Zoom P)
 variable {X : ℕ → Type} (R : ∀ n, Rig A (X n) ι) [∀ n, Finite (X n)] [∀ n, Nonempty (X n)]
 variable (Q : ∀ s, ι s → ℝ)
 
-omit [PenaltyTheory] in
 private lemma price_charge (v : FinPlace K) (h : P.Valid) (f : ℕ → S → ℕ → ℝ)
     (hf : ∀ n s, f n s 0 = 0) :
     (mk Z.U fun j => P.coldPrice (R (Z.b j)).trial
@@ -838,3 +835,5 @@ public theorem payable [CharZero A] [IsAlgClosed A] (v : FinPlace K) (h : P.Vali
   exact div_lt_div_of_pos_right (hQ ..) (Z.b_pos_real j)
 
 end OAI.NumberTheory.Beal.PowerPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

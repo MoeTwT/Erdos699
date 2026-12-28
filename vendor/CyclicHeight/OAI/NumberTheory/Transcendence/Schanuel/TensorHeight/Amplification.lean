@@ -133,7 +133,8 @@ lemma unscale {t : ℝ} (ht : 0 < t) (h : BoundaryBound U γ R D C Y (p.scale t 
     refine ⟨(mul_le_mul_iff_right₀ ht).mp d, (mul_le_mul_iff_right₀ ht).mp ?_⟩
     rwa [mul_add, mul_left_comm t R]
 
-variable [Laws]
+variable (hLaws : Laws)
+include hLaws
 
 lemma all {w : ℝ} (hw : 0 < w) (h : ∀ q : Price K S, q.width id = w → BoundaryBound U γ R D C Y q)
     (p : Price K S) : BoundaryBound U γ R D C Y p := by
@@ -152,7 +153,7 @@ lemma all {w : ℝ} (hw : 0 < w) (h : ∀ q : Price K S, q.width id = w → Boun
 
 end BoundaryBound
 
-private lemma compact_slice [Laws] (w : ℝ) :
+private lemma compact_slice (hLaws : Laws) (w : ℝ) :
     IsCompact {p : Price K S | p.width id = w} :=
   (Laws.compact (fun _ _ => w)).of_isClosed_subset
     (isClosed_eq width_cont continuous_const)
@@ -170,7 +171,7 @@ private lemma seed_coupon (p : Price K S) {γ : ℝ} (hg : 0 ≤ γ)
   exact ⟨lt_add_one _, by linarith only [Nat.floor_le hg],
     by linarith only [Nat.lt_floor_add_one γ]⟩
 
-theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
+theorem coupons (hLaws : Laws) (p : Price K S) {a b : S} (one : p.d a b = 1)
     {U : Set (Price K S)} (mem : U ∈ 𝓝 p)
     {γ : ℝ} (hg : 0 ≤ γ) (R : ℝ) :
     ∃ D C Y : Menu K S, p.pay Y < p.pay D ∧ ∀ q, BoundaryBound U γ R D C Y q := by
@@ -185,9 +186,9 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
       max (q.pay d - q.pay c) (q.pay c + R*q.width id - q.pay y)) :=
     ((pc d).sub (pc c)).max (((pc c).add (continuous_const.mul width_cont)).sub (pc y))
   obtain ⟨x, z, eq, mono, big⟩ := penalty p ruler (by rwa [ruler_pay])
-    ((compact_slice (p.width id)).diff opn)
+    ((compact_slice hLaws (p.width id)).diff opn)
     (fun _ h => by rw [ruler_pay, ruler_pay]; exact h.1) (fun h => h.2 pin) cont
-  refine ⟨d*x*x, c*x*z, y*z*z, ?_, BoundaryBound.all pos fun q norm => (em (q ∈ N)).elim
+  refine ⟨d*x*x, c*x*z, y*z*z, ?_, BoundaryBound.all hLaws pos fun q norm => (em (q ∈ N)).elim
     (fun h => (sub h).elim fun mem ⟨low, high⟩ =>
       .inl ⟨1, zero_lt_one, by rwa [(Price.ext fun _ => by simp : q.scale 1 _ = q)], ?_, ?_⟩)
     fun h => .inr ((max_le_iff.mp (big q ⟨norm,h⟩)).imp (fun low => ?_) fun high => ?_)⟩
@@ -613,7 +614,7 @@ add hidden sites and choose extensions and slopes.
 
 We ask that all powers of the requested menu be finite; this is
 automatic if the menu is finite. -/
-theorem engine [Laws] [Finite S] [Nonempty S]
+theorem engine (hLaws : Laws) [Finite S] [Nonempty S]
     (x : Obj K S) (V : Set (Obj K S)) (b : Price K S → ℝ)
     (live : Live V) (finite : ∀ n : ℕ, (V^n).Finite)
     (budget : ∀ i, ∃ y ∈ V, b i ≤ i y)
@@ -634,7 +635,7 @@ theorem engine [Laws] [Finite S] [Nonempty S]
   have room : a + ε/2 + c + 2 * bits r.X ≤ 0 := by unfold a; linarith only
   obtain ⟨B, fb, cheap, upgrade⟩ := redeem fa hb (r.map f) hc he room
   refine ⟨J, hj, B.pre f, Alpha.finite_pre fb hg, fun m y hy _ => ?_, ?_⟩
-  · refine buy_of_prices _ _ (finite m) (live.pow m) (fun i => ?_)
+  · refine buy_of_prices hLaws _ _ (finite m) (live.pow m) (fun i => ?_)
     obtain ⟨z, hz, low⟩ := budget i
     have hi : i y ≤ m * b i :=
       (congrArg (fun q : Price K S => q y) (ext i)).symm.trans_le
@@ -728,12 +729,13 @@ lemma spectator (h : Finance D Y) (s : Menu K S) :
   apply credit s
   simpa only [Finance, Price.pay_mul, add_sub_cancel_left] using h
 
-variable [Laws]
+variable (hLaws : Laws)
+include hLaws
 
 lemma buy [Finite S] [Nonempty S] (h : Finance D Y)
     {x z : Obj K S} (hx : x ∈ D) (rel : x.Res z) :
     AsymptoticSpan z Y := by
-  apply engine z Y (fun p => p.pay Y) Y.live (Menu.finite_pow Y.finite)
+  apply engine hLaws z Y (fun p => p.pay Y) Y.live (Menu.finite_pow Y.finite)
   · intro p
     obtain ⟨y, hy, _, eq⟩ := p.pay_achieve Y
     exact ⟨y, hy, eq.le⟩
@@ -741,7 +743,7 @@ lemma buy [Finite S] [Nonempty S] (h : Finance D Y)
     obtain ⟨J, hj, T, ft, i, hi, P, ext, U, fund, low⟩ := h a
     have : Nonempty T := Nonempty.map i inferInstance
     refine ⟨J, hj, T, ft, i, hi, P, ext, U, fund,
-      buy_of_prices _ _ U.finite U.live (fun q => ?_)⟩
+      buy_of_prices hLaws _ _ U.finite U.live (fun q => ?_)⟩
     obtain ⟨y, hy, _, eq⟩ := q.pay_achieve U
     refine ⟨y, hy, le_trans ?_ ((low q).trans eq.le)⟩
     rw [q.pow, ← q.pull_apply]
@@ -759,7 +761,7 @@ lemma tx (h : ∀ {T} [Finite T] [Nonempty T] (f : S → T),
   · rw [hz]
     exact AsymptoticSpan.zero _
   have hs := left_ne_zero_of_mul (rel.ne hz)
-  exact (((h f).pow pos).spectator (Menu.single s hs)).buy
+  exact (((h f).pow pos).spectator (Menu.single s hs)).buy hLaws
     (Menu.mul_mem (Menu.mem_single hs |>.mpr rfl) hx) rel
 
 end Finance
@@ -938,20 +940,22 @@ private lemma grid_finance (sale : PriceDefect (H.pull s))
     exact lower h sale.live (q'.pull F) (off _)
 
 /-- The fence on all finite arrangements from a square price. -/
-theorem fence_square [Laws] (H : Price K Plane) (metric : H.d = dist)
+theorem fence_square (hLaws : Laws) (H : Price K Plane) (metric : H.d = dist)
     (sq : Square H) [Finite S] [Nonempty S] (s : S → Plane) :
     FiniteObstruction K S (H.pull s) := by
-  apply fence_of_no_discount
+  apply fence_of_no_discount hLaws
   intro sale
   obtain ⟨w, supply⟩ := sq s sale.tile sale.tests
   obtain ⟨a, b, unit⟩ := w.unit
   have one : (H.pull w.b).d a b = 1 := by rw [H.d_pull, metric, unit]
-  obtain ⟨D, C, Y, gap, off⟩ := coupons _ one w.nhds
+  obtain ⟨D, C, Y, gap, off⟩ := coupons hLaws _ one w.nhds
     (add_nonneg w.nonneg ((H.pull s).nonneg sale.tile)) w.C
   apply gap.not_ge
   apply Price.pay_tx
-  apply Finance.tx
+  apply Finance.tx hLaws
   intro T _ _ f
   exact grid_finance sale supply off f
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -28,7 +28,7 @@ variable {K A ν X : Type} [Field K] [NumberField K] [Field A]
     {i : K →+* A} {S : System i} [Fintype X] [Nonempty X] {T : Trial A ν X}
 
 section
-variable [Costs] (hs : Core S) [Finite ν]
+variable (hs : Core S) [Finite ν]
   {J : Type} [Fintype J] [Nonempty J]
   {sign : J → ν → Bool} {d : Params K ν} {M : (K →+* ℂ) → ℝ}
 
@@ -92,8 +92,6 @@ private theorem uniform (i : K →+* A) (T : Trial A ν X) :
   rw [← norm_prod, ← map_prod]
   exact (hB (x,k) σ z (by simpa using hz)).trans (Real.exp_le_exp.mpr (hc ⟨_,rfl⟩))
 
-variable [Costs]
-
 private theorem bound [Finite ν] (hs : Core S) (T : Trial A ν X) (v : FinPlace K) :
     ∃ C, ∀ w t, 0 < t → S.mean v t (S.loss T w) ≤ t * C := by
   obtain ⟨c,hc⟩ := uniform i T
@@ -119,9 +117,11 @@ private theorem valid (hs : Core S) : S.Valid where
 
 end
 
-public theorem existence [Costs] : Existence := by
+public theorem existence : Existence := by
   intro K A _ _ _ _ _ _ i
   obtain ⟨S,hs⟩ := exists_core i
   exact ⟨S, valid hs⟩
 
 end OAI.NumberTheory.Beal.Gauss
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -600,7 +600,7 @@ structure Transition (c d : Chart L) where
     (P : Raw L X) (x : ∀ i, c.C i → X i) :
     d.ctx.Supplies P (fun i t => x i (f i t)) ↔ c.ctx.Supplies P x
 
-theorem transition [Costs] (h : c ≤ d) : Nonempty (Transition c d) := by
+theorem transition (h : c ≤ d) : Nonempty (Transition c d) := by
   change Relation.ReflTransGen Step c d at h
   induction h with
   | refl => exact ⟨fun _ => id, fun _ _ => rfl, Ctx.ext_refl _, fun _ _ => Iff.rfl⟩
@@ -625,8 +625,6 @@ theorem Transition.eval_lift (g : Transition c d) (x : ∀ i, c.C i → X i) :
 theorem Transition.ext_ctx (g : Transition c d) (W : World L) :
     (W.ctx c).Ext (W.ctx d) g.f :=
   g.ext.shift _
-
-variable [Costs]
 
 theorem lift_adm (hc : W.root ≤ c) (x : ∀ i, c.C i → X i) :
     W.Adm (c.lift x) := by
@@ -694,7 +692,6 @@ theorem lift_supplies (hc : W.root ≤ c) :
 
 end
 
-omit [Costs] in
 theorem ctx_ofCtx (Γ : Ctx L C) :
     (ofCtx Γ).ctx (ofCtx Γ).root = Γ :=
   Γ.shift_zero
@@ -785,8 +782,6 @@ theorem Assigns.typed (hx : W.Assigns A x) {f : ∀ i, X i → Y i}
 theorem assigns_atom :
     W.Assigns (fun i => Env.atom I (X i)) x ↔ W.Typed I x ∧ W.At 0 x := by
   rw [assigns_iff, local_atom]
-
-variable [Costs]
 
 theorem AtSeq.cool (hx : W.AtSeq s x)
     (h : ∀ᶠ i in u, ∀ r, temp r (t i) ≤ temp r (s i)) :
@@ -900,7 +895,6 @@ theorem assigns_shift :
   change (_ ∧ (W.shiftSeq s).AtSeq 0 x) ↔ _
   rw [shiftSeq_atSeq, zero_sub]
 
-omit [Costs] in
 theorem Typed.finite (h : W.Typed I x) : ∀ᶠ i in u, (Set.range (x i)).Finite := by
   obtain ⟨c,hc⟩ := h.1.exists
   refine hc.mono fun i hi => (Set.finite_range (c.eval x i)).subset ?_
@@ -914,3 +908,5 @@ theorem Adm.exists_at (h : W.Adm x) : ∃ t : ι → ℝ, W.AtSeq (fun i => up (
 
 end World
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -1,7 +1,7 @@
 module
 
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.Jets.PrismConstruction
 import OAI.NumberTheory.Beal.Jets.Lower
 import OAI.NumberTheory.Beal.JetBounds.Taper
@@ -25,7 +25,7 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 namespace OAI.NumberTheory.Beal.Jets
 
-public theorem jets [Profiles] (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] :
+public theorem jets (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] :
     JetAPI K := by
   have h := lower K (prisms K)
   exact {
@@ -39,3 +39,5 @@ public theorem jets [Profiles] (K : Type) [Field K] [NumberField K] [IsGalois �
   }
 
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

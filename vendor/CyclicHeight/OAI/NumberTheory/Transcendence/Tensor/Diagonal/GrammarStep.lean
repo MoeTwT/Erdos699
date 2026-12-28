@@ -80,18 +80,18 @@ theorem sum_cost : ∑ s, (desc P s).cost = bill c := by
   rw [Fintype.sum_sigma]
   exact Finset.sum_congr rfl fun i _ => (P i).cost
 
-theorem arity [SparseGenus] : p.rate * ∑ s, (desc P s).k ≤ volume p.q c := by
+theorem arity (hSparse : SparseGenus) : p.rate * ∑ s, (desc P s).k ≤ volume p.q c := by
   rw [Fintype.sum_sigma, Finset.mul_sum]
-  exact (Finset.sum_le_sum fun i _ => (P i).bound).trans (size_le_volume p.qpos c)
+  exact (Finset.sum_le_sum fun i _ => (P i).bound hSparse).trans (size_le_volume p.qpos c)
 
-theorem data_count [SparseGenus] (hv : volume p.q c ≤ N) :
+theorem data_count (hSparse : SparseGenus) (hv : volume p.q c ≤ N) :
     Fintype.card (Data P w) ≤ 2^(2 * p.bits w * N) := by
   rw [Fintype.card_pi]
   refine (Finset.prod_le_prod (fun i _ => (P i).data_card (p.bits w))).trans ?_
   rw [Finset.prod_pow_eq_pow_sum, ← Finset.mul_sum]
   apply Nat.pow_le_pow_right (by decide)
   apply Nat.mul_le_mul_left
-  have h := (Nat.le_mul_of_pos_left _ p.rate_pos).trans ((arity P).trans hv)
+  have h := (Nat.le_mul_of_pos_left _ p.rate_pos).trans ((arity P hSparse).trans hv)
   rwa [Fintype.sum_sigma] at h
 
 theorem volume_next (z : Choices A P) :
@@ -135,7 +135,7 @@ theorem weight_next (z : Choices A P) :
 
 include P in
 /-- Numerical value over an entire fiber. -/
-theorem fiber [SparseGenus] (hw : 0 < w) (hg : GateOK G S)
+theorem fiber (hSparse : SparseGenus) (hw : 0 < w) (hg : GateOK G S)
     (ha : G.Accept j (bill c)) (hv : volume p.q c ≤ N) :
     Near (err (4 * patchBits w * N))
       (G.coeff j (bill c) * ((∏ i, (L i).weight (c i) : ℤ) : ℝ))
@@ -154,11 +154,11 @@ theorem fiber [SparseGenus] (hw : 0 < w) (hg : GateOK G S)
     (fun y s => (desc P s).value ((y s.1).get s.2))
     (fun y s t => (alt A P s t).value ((y s.1).get s.2))
     hw hg (by rwa [sum_cost]) (by rwa [sum_mass])
-    ((parts_le P).trans hv) (data_count P hv)
+    ((parts_le P).trans hv) (data_count P hSparse hv)
     (fun s => (h s.1).factor_count _) (fun _ s => (h s.1).factor_old ..)
     (fun _ s t => (h s.1).factor_alt ..) (fun _ s => (h s.1).exact_expansion ..)
 
-theorem bound_next [SparseGenus] (hw : 0 < w)
+theorem bound_next (hSparse : SparseGenus) (hw : 0 < w)
     (ht : 4*p.a*p.K * ∑ i, b i ≤ N) (z : Choices A P)
     (ha : (p.gate w N G).Accept j (bill (nextTuple A P z))) :
     p.a * volume p.q (nextTuple A P z) ≤ N ∧
@@ -171,30 +171,32 @@ theorem bound_next [SparseGenus] (hw : 0 < w)
     (fun s => (desc P s).terms)
     (fun s => (alt A P s (z s)).mass p.q)
     (G.exponent j (bill c)) (fun s => (alt A P s (z s)).e)
-    hw ((parts_le P).trans hv) (by rwa [sum_mass]) ((arity P).trans hv)
+    hw ((parts_le P).trans hv) (by rwa [sum_mass]) ((arity P hSparse).trans hv)
     (by rwa [sum_terms]) hclip
     (fun s => ((h s.1).alt _ (z s)).lower)
     (fun s => ((h s.1).alt _ (z s)).shrink)
 
-variable [HasOpenLift]
+variable (hLift : HasOpenLift)
+include hLift
 
 theorem descend (u : Fiber A c)
     (ha : (p.gate w N G).Accept j (bill (fun i => (u i).1))) :
     G.Accept j (bill c) ∧ volume p.q c ≤ N := by
-  let P (i : I) := Classical.choice (exhibit (c i))
+  let P (i : I) := Classical.choice (exhibit hLift (c i))
   obtain ⟨z,rfl⟩ := (equiv A P).surjective u
   obtain ⟨ho,hv,-⟩ := (accept_next P h z).mp ha
   exact ⟨ho,hv⟩
 
-variable [SparseGenus]
+variable (hSparse : SparseGenus)
+include hSparse
 
 theorem bounds (hw : 0 < w) (ht : 4*p.a*p.K * ∑ i, b i ≤ N)
     (u : Fiber A c) (ha : (p.gate w N G).Accept j (bill (fun i => (u i).1))) :
     p.a * volume p.q (fun i => (u i).1) ≤ N ∧
       -(p.depth w N : ℤ) ≤ (p.gate w N G).exponent j (bill (fun i => (u i).1)) := by
-  let P (i : I) := Classical.choice (exhibit (c i))
+  let P (i : I) := Classical.choice (exhibit hLift (c i))
   obtain ⟨z,rfl⟩ := (equiv A P).surjective u
-  exact bound_next P h hw ht z ha
+  exact bound_next P h hSparse hw ht z ha
 
 theorem budgeted (hw : 0 < w) (ht : 4*p.a*p.K * ∑ i, b i ≤ N) {N' : ℕ}
     (hf : N ≤ p.a * N') (hd : p.depth w N ≤ S) :
@@ -205,11 +207,11 @@ theorem budgeted (hw : 0 < w) (ht : 4*p.a*p.K * ∑ i, b i ≤ N) {N' : ℕ}
   rw [← volume_proj pr, ← bill_proj pr]
   intro ha
   let c i := (A i).back ((pr i).cfg (u i))
-  obtain ⟨hv,he⟩ := bounds h hw ht (c := c)
+  obtain ⟨hv,he⟩ := bounds h hLift hSparse hw ht (c := c)
     (fun i => ⟨(pr i).cfg (u i),rfl⟩) ha
   exact ⟨Nat.le_of_mul_le_mul_left (hv.trans hf) p.apos, le_trans (by omega) he⟩
 
-omit h [HasOpenLift] [SparseGenus] in
+omit h hLift hSparse in
 private theorem sum_near {X : Type} [Fintype X] {f g : X → ℝ}
     {n m k : ℕ} (B : Finset X) (hf : ∀ x, x ∉ B → f x = 0)
     (hg : ∀ x, x ∉ B → g x = 0)
@@ -245,11 +247,11 @@ theorem near {P : ℤ → Prop}
     unfold CostGate.coeff
     split
     · rename_i ha
-      exact False.elim (hc ((hB c).mpr (descend h u ha)))
+      exact False.elim (hc ((hB c).mpr (descend h hLift u ha)))
     · rw [zero_mul]
   · intro c hc
     obtain ⟨ha,hv⟩ := (hB c).mp hc
-    exact fiber (fun i => Classical.choice (exhibit (c i))) h hw hg ha hv
+    exact fiber (fun i => Classical.choice (exhibit hLift (c i))) h hSparse hw hg ha hv
   · exact Ready.count (fun i => (h i).ready) p.qpos p.kpos hw ht B
       (fun c hc => ((hB c).mp hc).2)
   · rw [← add_mul]
@@ -437,7 +439,7 @@ theorem start (hb : ∀ x, 0 < b x) (hs : ∀ x, (S x).Small (s.B m) (s.B t)) :
     · exact Init.budgeted _ _ _
         ((Nat.mul_le_mul_right _ ha).trans π.quota_start) (by simp)
 
-theorem advance [HasPanelCert] [HasOpenLift] [SparseGenus]
+theorem advance (hPanel : HasPanelCert) (hLift : HasOpenLift) (hSparse : SparseGenus)
     {r : ℕ} (hr : r < s.T) (u : p.Stage m z t s S r)
     (hb : ∀ x, b x ≤ area m s r)
     (sep : SepScheme (area m s r) p.rate p.K)
@@ -446,7 +448,7 @@ theorem advance [HasPanelCert] [HasOpenLift] [SparseGenus]
   have hw := π.basic_width r
   have hk := p.kpos
   choose L ref ready using fun x =>
-    reset (u.well x) (by omega) (hb x) sep hsep (π.labels_ok hr.le u.dim_le)
+    reset hPanel (u.well x) (by omega) (hb x) sep hsep (π.labels_ok hr.le u.dim_le)
   choose A h using fun x => p.catalog (ready x) (π.patch _ (start_width _ _ _)) u.G
   let := Fintype.ofFinite u.D
   refine ⟨{
@@ -457,7 +459,7 @@ theorem advance [HasPanelCert] [HasOpenLift] [SparseGenus]
     U := fun x => (A x).output.full
     well := fun y => ?_
     invariant := fun {I} _ a ha x j hj => ?_ }⟩
-  · simpa [width, cap, area, pow_succ', mul_assoc] using (h y).well hw (π.buffer_le_cap hr.le)
+  · simpa [width, cap, area, pow_succ', mul_assoc] using (h y).well hLift hw (π.buffer_le_cap hr.le)
   obtain ⟨hn, hb⟩ := u.invariant a ha x j hj
   have ht : 4 * p.a * p.K * ∑ i, b (a i) ≤ p.quota z s r :=
     (Nat.mul_le_mul_left _ ha).trans (π.terminals_le_quota r)
@@ -466,10 +468,10 @@ theorem advance [HasPanelCert] [HasOpenLift] [SparseGenus]
   have refines x := Classical.choice (ref x)
   rw [← Kit.Refines.value (fun i => refines (a i))] at hn
   have drop := π.quota_drop hr
-  refine ⟨hn.trans_budget (Step.near (fun i => h (a i)) (by omega) ht' u.ok
+  refine ⟨hn.trans_budget (Step.near (fun i => h (a i)) hLift hSparse (by omega) ht' u.ok
     (hb.of_proj fun i => (refines (a i)).toProj)) drop (by omega), ?_⟩
   rw [ite_eq_right (by omega)]
-  exact Step.budgeted (fun i => h (a i)) (by omega) ht (p.quota_step _ _ hr).le (π.depth_ok hr.le)
+  exact Step.budgeted (fun i => h (a i)) hLift hSparse (by omega) ht (p.quota_step _ _ hr).le (π.depth_ok hr.le)
 
 theorem finish (u : p.Stage m z t s S s.T) :
     Nonempty (Compression s z t S) := by
@@ -495,7 +497,7 @@ theorem finish (u : p.Stage m z t s S s.T) :
     obtain ⟨hv,hd⟩ := hb.of_proj (fun i => (u.U (a i)).trimRefines.toProj) c h
     exact ⟨(size_le_volume p.qpos c).trans hv, hd, u.ok.nonpos h⟩
 
-theorem compress [HasPanelCert] [HasOpenLift] [SparseGenus]
+theorem compress (hPanel : HasPanelCert) (hLift : HasOpenLift) (hSparse : SparseGenus)
     (sep : ∀ n, ∃ s : SepScheme n p.rate p.K, Nat.card s.alphabet ≤ (n+2)^e)
     (hb : ∀ x, 0 < b x) (hs : ∀ x, (S x).Small (s.B m) (s.B t)) :
     Nonempty (Compression s z t S) := by
@@ -507,7 +509,7 @@ theorem compress [HasPanelCert] [HasOpenLift] [SparseGenus]
   | succ r ih =>
     obtain ⟨u⟩ := ih (by omega)
     obtain ⟨sp,hsp⟩ := sep (area m s r)
-    refine π.advance hr u ?_ sp hsp
+    refine π.advance hPanel hLift hSparse hr u ?_ sp hsp
     intro x
     calc
       b x ≤ Nat.card (S x).V := by
@@ -592,7 +594,8 @@ theorem below (h : d ≤ 1000) : s.T^d < s.B 1 :=
     (Nat.pow_le_pow_right s.T_pos (h.trans
       ((show 10^3 ≤ horizon by
         unfold horizon
-        exact Nat.pow_le_pow_right (by decide) (by decide)).trans s.far_large)))
+        set_option exponentiation.threshold 5000 in
+          exact Nat.pow_le_pow_right (by decide) (by decide)).trans s.far_large)))
     s.T_small
 
 theorem close (hx : Cost d x) (h : d ≤ 1000) :
@@ -689,13 +692,15 @@ end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 
 theorem PatchImpliesCompression.assemblyStep
-    [HasPanelCert] [HasOpenLift] [SparseGenus] [HasSeparator] :
+    (hPanel : HasPanelCert) (hLift : HasOpenLift) (hSparse : SparseGenus) (hSep : HasSeparator) :
     PatchImpliesCompression := by
   intro patch m z t _
   obtain ⟨K,e,hK,sep⟩ := HasSeparator.scheme (12 * 2^(m+1))
   obtain ⟨M, -, exp⟩ := patch K
   let p : Grammar.Params := ⟨2^(m+1), K, M, Nat.pow_pos (by decide), hK⟩
   obtain ⟨T,hT⟩ := p.plan m z t e rfl (exp p.L p.H p.ML (p.ML.trans_le p.LH))
-  exact ⟨T, fun s hs _ _ _ => (hT s hs).compress sep⟩
+  exact ⟨T, fun s hs _ _ _ => (hT s hs).compress hPanel hLift hSparse sep⟩
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

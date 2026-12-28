@@ -30,7 +30,7 @@ theorem frob_spec [IsGalois ℚ K] : ∀ x : 𝓞 K,
       apply RingOfIntegers.coe_injective
       exact (algebraMap_galRestrict_apply ℤ g b).trans
         (congrArg (fun z : 𝓞 K => (z : K)) (hb g))⟩
-  letI : SMulCommClass Gal(K/ℚ) ℤ (𝓞 K) :=
+  let : SMulCommClass Gal(K/ℚ) ℤ (𝓞 K) :=
     ⟨fun g m x => (DistribSMul.toAddMonoidHom (𝓞 K) g).map_zsmul m x⟩
   obtain ⟨σ,hσ⟩ := IsArithFrobAt.exists_of_isInvariant ℤ Gal(K/ℚ) v.asIdeal
   suffices ∃ σ : Gal(K/ℚ), ∀ x : 𝓞 K, v.abv (σ x - (x : K) ^ v.resPrime.val) < 1 from

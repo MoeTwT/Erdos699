@@ -241,7 +241,8 @@ class Numeric : Prop where
   eq {σ : Type} {S : Source σ} {n : ℕ} {x y : σ → ℕ} (h : Amount S n x) (g : Amount S n y) :
     Query S (n+1) (fun s => x s = y s)
 
-variable [Numeric]
+variable (hNum : Numeric)
+include hNum
 
 theorem Access.val {k} {x : σ → Fin k} (h : Access S n (Codec.fin k) x) :
     Amount S n (fun s => (x s).val) :=
@@ -273,3 +274,5 @@ theorem eq (h : Amount S n x) (g : Amount S m y) :
 end Amount
 end Graded
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

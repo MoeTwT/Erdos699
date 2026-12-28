@@ -1,7 +1,7 @@
 module
 
 public import OAI.NumberTheory.Beal.SpectralBound.Comparison
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Rule
 import OAI.NumberTheory.Beal.JetBounds.MarkerReadings
 import OAI.NumberTheory.Beal.WindowPrice.Recession
@@ -76,7 +76,7 @@ private theorem supply (hr : Ready z S m H) (v : FinPlace K) :
     s.L (s.slot τ) k * (S.signals z.t).y j (x i w) k)]
   exact hs.sub (.exact ht)
 
-variable [IsGalois ℚ K] [JetAPI K] [Profiles]
+variable [IsGalois ℚ K] [JetAPI K]
 
 private theorem record [Nonempty A] (P : System K)
     (hz : Prepared z) (hr : Ready z S m H)
@@ -124,3 +124,5 @@ public theorem source (P : System K) (s : Input K) (rule : NeutralSubstitution.R
   exact ⟨z, fun S m H hr => ⟨_, record P hz hr rule⟩⟩
 
 end OAI.NumberTheory.Beal.SpectralBound
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

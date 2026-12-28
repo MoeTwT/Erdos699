@@ -109,8 +109,6 @@ theorem tape_gen : ((T.body a p w).backed R r).Gen
   rw [Body.backed, body, add_right_comm, ← Body.view_sup]
   exact (Body.view_gen _ _).add (T.gears_gen ..)
 
-variable [Costs]
-
 theorem tape_ord :
     ((T.body a p w).backed R r).ord =
     poly a p (T.tape R r).lay (T.tape R r).total w := by
@@ -126,3 +124,5 @@ theorem batchTape_ord (s : Finset (Fin n → X)) :
     (funext fun _ => Fam.total_batch_map T.gears (a.eval w) s _)
 
 end OAI.NumberTheory.Beal.Gauss.Trial
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

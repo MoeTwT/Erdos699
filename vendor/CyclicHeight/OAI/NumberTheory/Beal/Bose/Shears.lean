@@ -254,7 +254,7 @@ private theorem tends_fee (L : LocalModel B p) (S : Shape) (a c : Plane) :
   simpa only [mul_zero, Function.comp_apply] using ((boseCost_tendsto_atTop (dist a c)).comp
     (tendsto_neg_atBot_atTop.comp (tendsto_log_nhdsGT_zero.comp h))).const_mul (Nat.card S.D : ℝ)
 
-private theorem cheap_of_zero [Costs] (hu : L.av u ≤ 1)
+private theorem cheap_of_zero (hu : L.av u ≤ 1)
     {x : E → S.X (L.S i)} (h : ∀ e, S.map (L.π i) (x e) = 0)
     {v : E → F} (hx : ∀ e e', v e = v e' → x e = x e') (a c : Plane) :
     (Body.tap L.lab a v + (weighted S u x).atSite c).FrameLE
@@ -273,7 +273,7 @@ private theorem cheap_of_zero [Costs] (hu : L.av u ≤ 1)
   rw [obs, map_mul]
   exact (mul_le_of_le_one_left (L.av.nonneg _) (L.int.pow_mem hu _)).trans hd
 
-private theorem change_lift [Costs] (hu : L.av u ≤ 1)
+private theorem change_lift (hu : L.av u ≤ 1)
     {x y : E → S.X (L.S i)} (h : ∀ e, S.map (L.π i) (x e) = S.map (L.π i) (y e))
     {v : E → F} (hx : ∀ e e', v e = v e' → x e = x e')
     (hy : ∀ e e', v e = v e' → y e = y e') (a c : Plane) :
@@ -299,7 +299,7 @@ theorem queryBody_le_taps :
   rw [queryBody, queryLeg_eq, ← Leg.tap_atSite c]
   exact add_le_add le_rfl (Leg.atSite_mono (le_tap ..) _)
 
-private theorem good [Costs] (hs : 0 ≤ s) {ε : ℝ} (he : fee L S a c i ≤ ε) :
+private theorem good (hs : 0 ≤ s) {ε : ℝ} (he : fee L S a c i ≤ ε) :
     Good (L.queryBody S a c s i) ε where
   sep := (Body.sep_tap a).add_right _
   taps := by
@@ -334,8 +334,6 @@ private theorem good [Costs] (hs : 0 ≤ s) {ε : ℝ} (he : fee L S a c i ≤ �
         (Leg.le_add_left ..) (weighted_add_le S (int_scl L hs) _ _)
 
 end
-
-variable [Costs]
 
 theorem valid_query (hs : 0 ≤ s) : Valid L.series (L.queryBody S a c s) := by
   intro ε he
@@ -405,13 +403,11 @@ noncomputable def approxStage (L : LocalModel B p) (i : ι B) (x : B) : L.S i :=
   classical
   exact if h : x ∈ L.S i then ⟨x, h⟩ else 0
 
-omit [Costs] in
 theorem approxStage_val {y : B} (hy : y ∈ L.S i) :
     (approxStage L i y).val = y := by
   unfold approxStage
   rw [dite_eq_left hy]
 
-omit [Costs] in
 theorem π_approxStage {y : B} (hy : y ∈ L.S i) :
     L.π i (approxStage L i y) = L.red i y := by
   rw [← red_coe, approxStage_val hy]
@@ -441,3 +437,5 @@ theorem realizes_read_ask {x : ∀ i, X i → B}
   exact realizes_tap_sup_read_ask hx hu hs
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

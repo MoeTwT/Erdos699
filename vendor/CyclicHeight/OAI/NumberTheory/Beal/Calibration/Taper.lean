@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Calibration.TaperDefinitions
 public import OAI.NumberTheory.Beal.WindowPrice.System
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 import OAI.NumberTheory.Beal.Calibration.TaperThermal
 import OAI.NumberTheory.Beal.Calibration.Fee
@@ -33,7 +33,7 @@ namespace OAI.NumberTheory.Beal.Calibration
 open NumberField Filter OAI.NumberTheory.Transcendence.Arith Spectral WindowPrice
 open scoped BigOperators
 
-variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [Profiles] [JetAPI K]
+variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [JetAPI K]
   (O : WindowPrice.System K)
 
 namespace Taper
@@ -107,3 +107,5 @@ theorem taper (s : Input K) : Taper s O.C.cost := by
   linear_combination est + err
 
 end OAI.NumberTheory.Beal.Calibration
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

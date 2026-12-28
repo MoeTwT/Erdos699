@@ -49,8 +49,6 @@ def pack (P : ∀ i, Probe (L i) I (X i)) :
     Probe (Series.pack u L) I (fun z => X z.1 z.2) :=
   mk I (Raw.pack u (fun i => (P i).rep))
 
-variable [Costs]
-
 theorem defect_pack_raw (I : Sector) (P Q : ∀ i, Raw (L i) (X i)) :
     (mk I (Raw.pack u P)).defect (mk I (Raw.pack u Q)) =
       Asymptotic.pack u v (fun i => (mk I (P i)).defect (mk I (Q i))) := by
@@ -225,7 +223,7 @@ theorem Slices.run (h : Γ.Slices Δ) (r : ∀ i, Rig (L i) (X i) (B i))
 
 omit [∀ i j, Finite (X i j)] [∀ i j, Nonempty (X i j)] in
 /-- Assignments split after a free addition. -/
-theorem Assigns.slices_exists [Costs]
+theorem Assigns.slices_exists
     (hx : Γ.Assigns (fun z => A z.1 z.2) x) :
     ∃ (b : ∀ z, Body ((Series.pack u L).lab z) (D z))
       (Δ : ∀ i, Ctx (L i) (fun j => D (i,j))),
@@ -266,8 +264,6 @@ variable (R S : ∀ i, Read (L i) (A i))
 @[no_expose] def pack (R : ∀ i, Read (L i) (A i)) :
     Read (Series.pack u L) (fun z => A z.1 z.2) :=
   mk _ (ProbeRequest.pack u (fun i => (R i).rep))
-
-variable [Costs]
 
 section
 variable {u R S}
@@ -444,8 +440,6 @@ theorem Probe.read_mk (p : Raw L Y) {f : ∀ i, X i → Y i}
 
 end
 
-variable [Costs]
-
 namespace Probe
 open World
 
@@ -495,7 +489,6 @@ theorem read_tap (a : Plane) :
     ((tap a : Probe L I Y).read f : Read L A) = Read.tap a f :=
   read_tapSeq hf _
 
-omit [Costs] in
 theorem read_congr {g : ∀ i, X i → Y i} (h : ∀ᶠ i in u, f i = g i)
     (P : Probe L I Y) :
     (P.read f : Read L A) = P.read g := by
@@ -575,3 +568,5 @@ theorem pack_read [∀ i j, Finite (Y i j)] [∀ i j, AddCommGroup (Y i j)]
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

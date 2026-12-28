@@ -1,4 +1,11 @@
 module
+import OAI.NumberTheory.Beal.Cone.Entropy
+import OAI.NumberTheory.Beal.Cone.Slide
+import OAI.NumberTheory.Beal.Cone.Limit
+import OAI.NumberTheory.Beal.Cone.Ordinary
+import OAI.NumberTheory.Beal.Cone.Projection
+import OAI.NumberTheory.Beal.Cone.Back
+public import OAI.NumberTheory.Beal.Cone.Convexity
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
@@ -134,7 +141,39 @@ class Costs : Prop where
       ∀ w ∈ s, ∀ f : X → ℝ, (∀ x, 0 ≤ f x) →
         ∑ i, f (w i) ≤ n * (1+ε) * ((∑ x, f x) / Nat.card X)
 
-variable [Costs]
+/-- Laws of cone prices. -/
+theorem costs : Costs where
+  ord_eq := Proof.ord_eq
+  ord_shift := Proof.ord_shift
+  ord_pi := Proof.ord_pi
+  ord_mono := Proof.ord_mono
+  tendsto_cost := Proof.tendsto_cost
+  cost_shift := Proof.cost_shift
+  drift L _ _ _ R := Proof.drift L R
+  drift_mix := Proof.drift_mix
+  cost_tap_zero L _ _ _ A := Proof.cost_tap_zero L A
+  cost_iso := Proof.cost_iso
+  cost_prod := Proof.cost_prod
+  cost_pi := Proof.cost_pi
+  cost_atom := Proof.cost_atom
+  cost_taps_le := Proof.cost_taps_le
+  cost_taps_eq := Proof.cost_taps_eq
+  free_low := Proof.free_low
+  cost_slide := Proof.cost_slide
+  ord_slide h ht _ _ _ := Proof.slide_ord h ht
+  wire hg v hv s hs _ _ hne := Proof.wire hg v hv s hs hne
+  leg_discount := Proof.leg_discount
+  ord_batch_le := Proof.ord_batch_le
+  concentration := Proof.concentration
+
+attribute [instance] costs
+
+theorem Costs.stage_antitone {X : Type} [Finite X] {L : PriceModel}
+    [Nonempty X] {b : Body L X} (R : Rows X) (hb : b.Sep) :
+    Antitone (fun r => (b.backed R r).ord - r * R.base) :=
+  antitone_of_convex_bdd (b.stage_convex_of_slide R Costs.ord_slide)
+    (Costs.tendsto_cost R hb).isBoundedUnder_le
+
 variable {L : PriceModel} {X Y : Type} {b c : Body L X}
 
 theorem Body.frameLE_of_le (h : b ≤ c) : b.FrameLE c 0 := by
@@ -150,12 +189,6 @@ theorem Body.FrameLE.shift {d : ℝ} (h : b.FrameLE c d) (a : Plane) :
   simpa using k
 
 variable [Finite X] [Nonempty X]
-
-omit [Costs] in
-theorem Body.FrameLE.stage {d : ℝ} (h : b.FrameLE c d) (R : Rows X) (r : ℝ) :
-    (b.backed R r).ord ≤ (c.backed R r).ord + d := by
-  simpa only [comap_id, backed, add_comm (view L _)] using
-    h id _ (sep_view (R.backs_separates r))
 
 theorem Body.FrameLE.cost {d : ℝ} (h : b.FrameLE c d) (A : Env X)
     (hb : b.Sep) (hc : c.Sep) : b.cost A ≤ c.cost A + d := by
@@ -175,3 +208,5 @@ theorem Costs.drift_tap (L : PriceModel) (A : Env X) (a : Plane) :
   simpa [cost_tap_zero] using cost_shift A (sep_tap (L := L) 0) a
 
 end OAI.NumberTheory.Beal.Cone
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

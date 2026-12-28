@@ -163,7 +163,7 @@ private lemma fresh_double (g : Angle) (M : Mesh) :
   simp_rw [sub_zero, G2, integral_const_mul]
   exact Asymptotic.mk_const_mul 2 _
 
-private lemma compare [Bose] [SegreTheory] (h : M.Fits g D t) :
+private lemma compare (h : M.Fits g D t) :
     Asymptotic.const Z.U (mainTerm n * (g.ω * M.gain)) ≤
       (outputs g n (window Z g D t)).cost := by
   have hu := (trial_interp Z n h).cost half_mem
@@ -175,7 +175,7 @@ private lemma compare [Bose] [SegreTheory] (h : M.Fits g D t) :
 
 end Mesh
 
-public lemma compare [Bose] [SegreTheory] (ht : 0 ≤ t) :
+public lemma compare (ht : 0 ≤ t) :
     Asymptotic.const Z.U (mainTerm n * (g.ω * (D.len * t))) ≤
       (outputs g n (window Z g D t)).cost := by
   apply Asymptotic.le_of_forall_le_add_const
@@ -193,3 +193,5 @@ public lemma compare [Bose] [SegreTheory] (ht : 0 ≤ t) :
   exact (Asymptotic.const_le.mpr ((le_of_lt hf).trans hm)).trans (Mesh.compare Z n hfit)
 
 end OAI.NumberTheory.Beal.Segre
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

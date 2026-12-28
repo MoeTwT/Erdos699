@@ -16,9 +16,14 @@ namespace OAI.NumberTheory.Beal
 
 open LocalModel.BoseImpl
 
-theorem bose [Cone.Costs] : Bose where
+@[instance] theorem bose : Bose where
   laws := boseLaws
   tends_μ L I hb _ hf := tends_μ I L hb hf
   tends_seed_loss := tends_seed_loss
 
+theorem LocalModel.bose {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
+    (L : LocalModel B p) : L.BoseLaws := Bose.laws L
+
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

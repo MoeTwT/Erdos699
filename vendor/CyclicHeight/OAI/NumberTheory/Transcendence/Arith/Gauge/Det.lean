@@ -63,7 +63,7 @@ theorem det_evalMatrix_mul (b : Basis ι K V) (f : ι → V →ₗ[K] L) (x : ι
   rfl
 
 private theorem log_factorial_le (n : ℕ) : log n.factorial ≤ n * log n := by
-  rw [log_le_iff_le_exp (by exact_mod_cast n.factorial_pos), exp_nat_mul]
+  rw [log_le_iff_le_exp (by exact_mod_cast n.factorial_pos), exp_natCast_mul]
   exact le_trans (by exact_mod_cast n.factorial_le_pow : (n.factorial : ℝ) ≤ (n : ℝ) ^ n)
     (pow_le_pow_left₀ (by positivity) (le_exp_log _) _)
 
@@ -384,3 +384,5 @@ theorem exists_exchange (b a : Basis ι K V) {x : V} (hx : x ≠ 0) :
 end IsGauge
 
 end OAI.NumberTheory.Transcendence.Arith.Gauge
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

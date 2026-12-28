@@ -264,7 +264,7 @@ lemma isInducing_val : IsInducing (fun p : Price K S => (p : Obj K S → ℝ)) :
   ⟨rfl⟩
 
 lemma continuous_val : Continuous (fun p : Price K S => (p : Obj K S → ℝ)) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 lemma continuous_eval (x) : Continuous (fun p : Price K S => p x) :=
   (continuous_apply x).comp continuous_val
@@ -416,7 +416,8 @@ class Laws : Prop where
 
 /-! ### High-level API -/
 
-variable [Laws]
+variable (hLaws : Laws)
+include hLaws
 
 lemma buy_of_prices [Finite S] [Nonempty S] (x : Obj K S)
     (V : Set (Obj K S)) (hV : V.Finite) (hl : Live V)
@@ -439,10 +440,10 @@ namespace Price
 
 variable (p : Price K S)
 
-omit [Laws] in
+omit hLaws in
 lemma d_nonneg (a b) : 0 ≤ p.d a b := p.nonneg _
 
-omit [Laws] in
+omit hLaws in
 lemma width_nonneg [Finite I] (g : I → S) : 0 ≤ p.width g := p.nonneg _
 
 lemma add_le [Finite X] (L : Layout S X) (t u : X → K)
@@ -466,3 +467,5 @@ lemma obj_motion [Fintype S] (x : Obj K S) :
   exact ⟨bits r.X, bits_nonneg _, fun p => Laws.move _ r _ (by simp)⟩
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

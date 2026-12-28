@@ -84,8 +84,6 @@ structure Cert (a : ℝ) (f : ℝ → ℝ) (P : L.Screen I S) : Prop where
   test : ∃ h s c k, 0 < s ∧ Score L c k ∧ 0 < k ∧
     ∀ᶠ b in atBot, Test a f P h s c k b
 
-variable [Bose]
-
 /-- At the low floor, the zero-score query has the same effect
 on the interval length as the tap at `a`. Approximate the former
 from below by small positive scores. -/
@@ -481,8 +479,6 @@ lemma radial_tent (hs : 0 < s) : Radial a (line a b s ⊓ line a h (-s)) := by
   · exact fun _ _ => le_min (le_max_left ..) (le_max_left ..)
   · exact fun _ _ => min_le_left ..
 
-variable [Bose]
-
 /-- Tent functions in inverse-frequency coordinates. -/
 lemma cert_tent (hs : 0 < s) :
     ∃ P : L.Screen I S, Cert a (line a b s ⊓ line a h (-s)) P := by
@@ -499,7 +495,6 @@ lemma cert_tent (hs : 0 < s) :
     exact ⟨_, ((Rep.atom hk').sup (.atom (add_pos hs hk'))).inf
       ((Rep.atom hk').sup (.atom (show 0 < -s + k by linarith)))⟩
 
-omit [Bose] in
 lemma local_tent (hf : Radial a f) (hf' : LowerSemicontinuous f)
     {r : ℝ} (hr : 0 < r) (ha : a < t) (ht : t < f r) :
     ∃ j, (∃ b h s, 0 < s ∧ j = line a b s ⊓ line a h (-s)) ∧
@@ -577,11 +572,8 @@ structure Completion (a : ℝ) (f : ℝ → ℝ) (P : L.Screen I S) : Prop where
   step (ε : ℝ) (hε : 0 < ε) :
     ∃ g R, Cert a g R ∧ cost ν f g ≤ ε ∧ cost ν g f ≤ ε ∧ R.Close P (C ε)
 
-variable [Bose]
-
 namespace Completion
 
-omit [Bose] in
 lemma of_cert (hf : Cert a f P) : Completion a f P := by
   refine ⟨hf.radial, fun ε hε => ⟨_, _, hf, ?_⟩⟩
   simp [Probe.Close, hε.le]
@@ -712,7 +704,6 @@ abbrev layer (L : LocalModel B p) (D : Cut) (S : Shape) (a : ℝ) (f : ℝ → �
   (L.raster D.J S a f).focus D.I (up a)
 
 variable {a b k s t : ℝ} {f g : ℝ → ℝ} {c : B} {D : Cut}
-variable [Bose]
 
 local notation "P" => L.raster I S
 local notation "ν" => L.μShape I S 1
@@ -748,7 +739,6 @@ lemma raster_mono_ae (hf : Radial a f) (hg : Radial b g)
   filter_upwards [h, Spectrum.positive] with r h hr
   exact max_eq_right (sub_nonpos.mpr (max_le (hg.le hr) h))
 
-omit [Bose] in
 lemma floor_le (hf : Radial a f) (hg : Radial b g) (h : ∀ r, 0 < r → f r ≤ g r) :
     a ≤ b := by
   obtain ⟨r, e, hr⟩ := (hg.near.and self_mem_nhdsWithin).exists

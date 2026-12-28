@@ -258,8 +258,8 @@ theorem Step.centers (h : Step G p Q f) (hp : G.Part p) {m}
       200 * ((Q * G.cross p + Nat.card V) + m * k) := by
   let a (ij : I × I) := if f ij.1 = ij.1 ∧ f ij.2 = ij.2 then 1024 * Q * wt G p ij.1 ij.2 else 0
   have ha (ij) : a ij ≤ m :=
-    if e : f ij.1 = ij.1 ∧ f ij.2 = ij.2 then (if_pos e).trans_le
-      ((h.light ij.1 ij.2 e.1 e.2).trans (hm ij.1)) else (if_neg e).trans_le (Nat.zero_le _)
+    if e : f ij.1 = ij.1 ∧ f ij.2 = ij.2 then (ite_eq_left e).trans_le
+      ((h.light ij.1 ij.2 e.1 e.2).trans (hm ij.1)) else (ite_eq_right e).trans_le (Nat.zero_le _)
   rw [show (∑ i, ∑ j, if f i = i ∧ f j = j then 1024 * Q * wt G p i j else 0) =
       ∑ ij, a ij from (Fintype.sum_prod_type a).symm, layer m _ ha]
   have hb (t) : (univ.filter fun ij => t < a ij).card ≤
@@ -384,7 +384,7 @@ theorem iterates (G : Map V) (n : V → I) (hn : Function.Injective n)
     rw [e, ←add_assoc (4096 * (Q * G.cross (p t)))]
     exact hf.progress (good t ht.le).1.part (reach t ht.le) hk
   have hc : G.cross (p 0) ≤ Nat.card V * 4 :=
-    (Nat.card_le_card_of_injective _ Subtype.val_injective).trans_eq (by simp [Nat.card_prod])
+    (Nat.card_le_card_of_injective _ Subtype.val_injective).trans_eq (by simp)
   have := Nat.le_of_mul_le_mul_left ((decay (fun t => Q * G.cross (p t)) _ b raw).trans
     ((Nat.mul_le_mul_left Q hc).trans ((by ac_rfl : Q * (Nat.card V * 4) = 4 * Q * Nat.card V)
       ▸ Nat.mul_le_mul_right _ hb))) (Nat.two_pow_pos b)
@@ -393,3 +393,5 @@ theorem iterates (G : Map V) (n : V → I) (hn : Function.Injective n)
 
 end Separator
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

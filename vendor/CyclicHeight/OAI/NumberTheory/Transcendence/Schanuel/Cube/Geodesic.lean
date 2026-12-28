@@ -26,7 +26,7 @@ class Geometry (K : Type) [Field K] : Prop where
     ∃ q : Price K T, q.pull i = p ∧
       ∀ x, q x ≤ (1-t) * p (Obj.map f x) + t * p (Obj.map g x)
 
-lemma geometry [Laws] (e : K →+* ℂ) : Geometry K where
+lemma geometry (hLaws : Laws) (e : K →+* ℂ) : Geometry K where
   wirelaws := Laws.wirelaws e
   compact := Laws.compact
   stretch := Laws.stretch
@@ -246,7 +246,8 @@ private lemma terms [Finite S] [Nonempty S] (p : Price K S) :
     exact ⟨_, ⟨fun x y => (q.d_pull f x y).le.trans (hq ..), he⟩, mem_iInter₂.mpr req⟩
   exact ⟨r, hr, mem_iInter.mp h⟩
 
-variable [Laws]
+variable (hLaws : Laws)
+include hLaws
 
 omit [Geometry K] in
 private lemma pull_le (p : Price K T) (f g : S → T) (h : ∀ i, p.d (f i) (g i) = 0)
@@ -256,7 +257,7 @@ private lemma pull_le (p : Price K T) (f g : S → T) (h : ∀ i, p.d (f i) (g i
 
 lemma pull_eq (p : Price K T) (f g : S → T) (h : ∀ i, p.d (f i) (g i) = 0) :
     p.pull f = p.pull g :=
-  Price.ext fun x => (pull_le p f g h x).antisymm (pull_le _ _ _
+  Price.ext fun x => (pull_le hLaws p f g h x).antisymm (pull_le hLaws _ _ _
     (fun i => ((Geometry.wirelaws p).comm ..).trans (h i)) _)
 
 /-- Geodesic hull for a finite price. No completeness asserted. -/
@@ -277,7 +278,7 @@ theorem realize [Finite S] [Nonempty S] (p : Price K S) :
     refine ⟨π (join (g x) (g y) t), req (join (g x) (g y) t)⟩
   refine ⟨X, inferInstance, sp, q.pull g, π ∘ leaf, e, ?_⟩
   rw [← Price.pull_comp, ← he]
-  apply pull_eq
+  apply pull_eq hLaws
   intro i; rw [iso, Function.comp_apply, hg]; exact dist_self _
 
 /-! ### Joint convexity of price -/
@@ -290,7 +291,7 @@ private lemma joint_finite [Finite S] [Finite T] [Nonempty T]
     (fun _ => rfl) (fun _ => rfl) ht
   have laws := Geometry.wirelaws q
   have eq : q.pull (Sum.inl ∘ c) = q.pull Sum.inr := by
-    apply pull_eq
+    apply pull_eq hLaws
     intro i
     have bet : Between q.d (.inl (a i)) (.inl (b i)) (.inl (c i)) t := by
       simpa only [Between, Price.d_pull] using hb i
@@ -311,7 +312,7 @@ theorem joint (p : Price K T) (a b c : S → T) {t : ℝ} (ht : t ∈ Icc (0:ℝ
     exact le_of_eq (by ring)
   obtain ⟨A, _, _, e, y, rfl⟩ := finite_source x
   let f := Sum.elim (a ∘ e) (Sum.elim (b ∘ e) (c ∘ e))
-  have h := joint_finite (p.pull f) Sum.inl (Sum.inr ∘ Sum.inl) (Sum.inr ∘ Sum.inr)
+  have h := joint_finite hLaws (p.pull f) Sum.inl (Sum.inr ∘ Sum.inl) (Sum.inr ∘ Sum.inr)
     ht (fun i => by simp only [Between, Price.d_pull]; exact hb (e i)) y
   simp only [Price.pull_apply, Obj.map_map] at h ⊢
   exact h
@@ -320,8 +321,10 @@ theorem chord [MetricSpace T] [CAT.Space T] (p : Price K T) (e : p.d = dist)
     (a b : S → T) (t : I) (x : Obj K S) :
     p.pull (fun i => CAT.chord (a i) (b i) t) x ≤
       (1-(t:ℝ))*p.pull a x + t*p.pull b x := by
-  refine joint p a b _ t.2 (fun i => ?_) x
+  refine joint hLaws p a b _ t.2 (fun i => ?_) x
   rw [e]
   exact ⟨(dist_comm ..).trans (CAT.dist_chord_left ..), CAT.dist_chord_right ..⟩
 
 end OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

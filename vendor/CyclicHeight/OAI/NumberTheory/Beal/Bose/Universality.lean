@@ -58,7 +58,7 @@ def trial (I : Sector) (b h : ℝ) : Trial A Unit (Seed b) where
   unit _ := ⟨⟨0, Nat.card_pos⟩, fun _ => pow_zero _⟩
   integral _ _ x := pow_mem (mul_mem (intPoly_X ()) (intPoly_C (Seed.value_integral A x))) _
 
-variable [Costs] {s : ℝ}
+variable {s : ℝ}
 
 theorem trial_bounds (L : LocalModel B p) {P : PriceAt B} (e : L.toPriceAt = P)
     {a : Arena A B} (ha : a.Generic P) (I : Sector) (b h : ℝ) (hs : 0 < s) :
@@ -176,10 +176,12 @@ end OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
-public theorem universality [Cone.Costs] : UnivBose where
+@[instance] public theorem universality : UnivBose where
   μ_eq := by
     intro _ _ _ _ _ _ _ _ S hv v _ _ _ ht ht' z z' _ _ L L' e e'
     obtain ⟨Q⟩ := Gauss.exists_zoom S
     rw [μ_eq_limit Q v hv ht z L e, μ_eq_limit Q v hv ht' z' L' e']
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

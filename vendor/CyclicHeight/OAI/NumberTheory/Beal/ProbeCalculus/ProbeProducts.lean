@@ -46,7 +46,6 @@ theorem port_pi {κ : Type} [Fintype κ] {X : κ → ι → Type}
 
 end Raw
 
-variable [Costs]
 variable {P Q R : Probe L I X}
 namespace Probe
 
@@ -63,3 +62,5 @@ theorem len_pi {κ : Type} [Fintype κ] {X : κ → ι → Type}
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

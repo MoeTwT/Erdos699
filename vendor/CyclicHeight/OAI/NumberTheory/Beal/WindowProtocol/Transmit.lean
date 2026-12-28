@@ -384,7 +384,7 @@ def bid (b : L.I → ℝ) (T : ℝ) : Asymptotic L.u :=
   Asymptotic.mk L.u fun i => (P.rig e h T live (b i)).bid a (L.lab i).toPriceAt
     (PowerPrice.wt (P.score h T δ β) (L.b i))
 
-lemma bid_scale [Costs] {g : ℝ} (hg : 0 < g) (b : L.I → ℝ) (T : ℝ) :
+lemma bid_scale {g : ℝ} (hg : 0 < g) (b : L.I → ℝ) (T : ℝ) :
     P.bid h δ β live e (L.scale g hg) (a.scale g) b T =
       g⁻¹ • (P.scale g g⁻¹ (inv_pos.mpr hg)).bid (g*h) δ β live e L a b T := by
   unfold bid PowerPrice.Rig.bid
@@ -455,7 +455,6 @@ variable {K X J D : Type} [Field K] [NumberField K] [Finite X] [Nonempty X]
 variable [Fintype J] [Fintype D] {A : Env X} {N : ℕ} (P : Mux K A J D N)
 variable {F : Type} [Field F] [CharZero F] [IsAlgClosed F]
 variable {e : K →+* F} {S : System e} (Z : Zoom S)
-variable [Degree.PenaltyTheory]
 
 private lemma eventually_payable (v : FinPlace K) (hs : S.Valid) :
     ∀ᶠ T in atTop, PowerPrice.Payable Z (fun n => P.rig e 1 T true n) (P.score 1 T 0 0) P.weight := by
@@ -464,8 +463,6 @@ private lemma eventually_payable (v : FinPlace K) (hs : S.Valid) :
     (fun _ => height_pos one_pos hT) (fun _ => rfl)
     (P.floorScore_pos one_pos hT) P.weight_pos (fun i => ?_) he
   exact mul_div_mul_left _ _ (height_pos one_pos hT).ne'
-
-variable [Costs]
 
 private lemma passage (v₀ : FinPlace K) (hs : S.Valid) {V : Finset (FinPlace K)}
     {κ : ℝ} (hk : 0 < κ) (α : ℝ) (g : ∀ v, Z.Z v κ → ℝ)
@@ -515,3 +512,5 @@ theorem transmit (v₀ : FinPlace K) (hs : S.Valid) {V : Finset (FinPlace K)} (h
       (fun v h => (hb v h).add (.const _)) hg _ (ha α)
 
 end OAI.NumberTheory.Beal.WindowPrice.Mux
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -444,7 +444,7 @@ private lemma u_apply {x : ℝ} (σ : ℝ) (hx : 0 ≤ x) :
   funext t
   simp only [ContinuousLinearMap.mul_apply', weight,indicator,mem_Ioi,mem_Ioo,sub_pos,
     ofReal_one,one_mul]
-  split_ifs with h₁ h₂ <;> try simp_all
+  split_ifs with h₁ h₂ <;> simp_all
   rw [mul_assoc,← exp_add]
   ring_nf
 
@@ -894,3 +894,5 @@ public theorem smooth_bound (h : Large L)
     _ ≤ _ := by rw [← Real.exp_add,Real.exp_le_exp]; linarith
 
 end OAI.NumberTheory.Beal.PrimeEstimate
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

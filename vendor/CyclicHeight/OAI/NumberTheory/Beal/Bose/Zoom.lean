@@ -35,7 +35,7 @@ variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 
 open Seed Real Topology
 
-variable [Costs] (L : LocalModel B p) (I : Sector) {m : ℕ} {h s : ℝ}
+variable (L : LocalModel B p) (I : Sector) {m : ℕ} {h s : ℝ}
 
 /-- Elementary branch fee: Vandermonde. -/
 private theorem testPrice_vandermonde [NeZero m] (hh : 0 < h) (hs : 0 < s)
@@ -111,7 +111,6 @@ theorem ratio_upper (hh : 0 < h) (hs : 0 < s) (hm : 0 < m) (ha : L.av m = 1) :
   rw [hd h₁, hd h₂, angular_mass h₁, angular_mass h₂]
   linarith [hlo J, hlo K]
 
-omit [Costs] in
 private theorem good_int (k : ℕ) : L.av ((p.val*k+1 : ℕ) : B) = 1 := by
   have hk : L.av (k : B) ≤ 1 := L.av_le_one (natCast_mem L.O _)
   rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, L.ultra.add_eq_right_of_lt (AbsoluteValue.map_neg _), map_one]
@@ -134,7 +133,6 @@ private theorem corr_mul_up (hh : 0 < h) (hs : 0 < s)
   rw [log_mul (by positivity) hs.ne']
   linarith [ratio_lower L I hh hs hm ha]
 
-omit [Costs] in
 private theorem bounds (a t : ℝ) (ha : 0 < a) (hat : a ≤ t) :
     let k := ⌊(t/a - 1) / p.val⌋₊
     let m := p.val*k + 1
@@ -222,7 +220,7 @@ theorem zoom_sum (h : Radial F) {ι : Type*} {G : ι → ℝ → ℝ}
     exact (HasDerivAt.fun_sum fun i _ => ((hg i).diff x).hasDerivAt).deriv
   have em : (cdf F).measure = ∑ i ∈ s, (cdf (G i)).measure := by
     refine Measure.ext_of_Ioc _ _ (fun x y hxy => ?_)
-    simp_rw [Measure.finsetSum_apply, h.Ioc_eq, fun i => (hg i).Ioc_eq]
+    simp_rw [sum_apply, h.Ioc_eq, fun i => (hg i).Ioc_eq]
     rw [ed, ed, ← Finset.sum_sub_distrib]
     exact ENNReal.ofReal_sum_of_nonneg fun i _ => sub_nonneg.mpr ((hg i).mono_deriv hxy.le)
   unfold zoom
@@ -364,7 +362,7 @@ theorem ν_le (h : Radial F) (hb : 0 < b) : ν F b ≤ volume := by
   have e : volume = ν F b + G.measure := by
     refine Measure.ext_of_Ioc _ _ fun x y hxy => ?_
     have k := h.mono_deriv (mul_le_mul_of_nonneg_left (exp_le_exp.mpr hxy.le) hb.le)
-    rw [volume_Ioc, Measure.add_apply, h.ν_Ioc hb, G.measure_Ioc,
+    rw [volume_Ioc, add_apply, h.ν_Ioc hb, G.measure_Ioc,
       ← ENNReal.ofReal_add (sub_nonneg.mpr k) (sub_nonneg.mpr (G.mono hxy.le))]
     congr 1
     change y - x = _ + (g y - g x)
@@ -372,7 +370,7 @@ theorem ν_le (h : Radial F) (hb : 0 < b) : ν F b ≤ volume := by
     ring
   rw [e]
   intro s
-  rw [Measure.add_apply]
+  rw [add_apply]
   exact le_self_add
 
 theorem negExp_me : MeasurableEmbedding (fun x => exp (-x)) :=
@@ -407,7 +405,7 @@ open scoped Topology
 
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 
-variable [Costs] (L : LocalModel B p) (I : Sector)
+variable (L : LocalModel B p) (I : Sector)
 
 private def F (x : ℝ) := L.pot I x 1
 
@@ -425,7 +423,6 @@ private theorem regular : Radial (F L I) := by
   simp only [smul_eq_mul]
   linarith [pot_curvature L I x y one_pos ⟨hb, by linarith⟩]
 
-omit [Costs] in
 private theorem μ_eq : L.μ I = BoseDist.zoom (F L I) := L.μ_def I
 
 theorem boseLaws : L.BoseLaws where
@@ -510,11 +507,11 @@ private theorem tends_log (hb : Tendsto b l atTop) {f : ℝ → ℝ} (hf : Integ
   have pos := hb.eventually (eventually_gt_atTop 0)
   refine weak_of_Ioc (pos.mono fun i hi => (regular (M i) I).ν_le hi) ?_ ?_ hf
   · intro s
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact mul_le_of_le_one_left bot_le
       (by simpa [c] using ENNReal.ofReal_le_ofReal I.mass_le_one)
   · intro x y hxy
-    rw [Measure.real, Measure.smul_apply, smul_eq_mul, volume_Ioc, ENNReal.toReal_mul, hc,
+    rw [Measure.real, smul_apply, smul_eq_mul, volume_Ioc, ENNReal.toReal_mul, hc,
       ENNReal.toReal_ofReal (sub_nonneg.mpr hxy.le)]
     have h := (tends_d I M hb y).sub (tends_d I M hb x)
     rw [← mul_sub, add_sub_add_right_eq_sub] at h
@@ -533,3 +530,5 @@ theorem tends_μ (hb : Tendsto b l atTop) {f : ℝ → ℝ} (hf : Integrable f l
   rfl
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

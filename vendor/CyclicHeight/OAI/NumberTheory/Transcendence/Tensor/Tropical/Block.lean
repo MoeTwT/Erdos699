@@ -50,18 +50,20 @@ lemma budget_price {v} (hv : IsPrice Tx v)
   change distOf v a b ≤ dist (p a) (p b) / P * P
   rw [div_mul_cancel₀ _ hP.ne', hd]
 
-variable [Nonempty S] [PriceGeometry]
+variable [Nonempty S] (hGeo : PriceGeometry)
+include hGeo
 
 lemma dist_le_budget {w : Traj S .strict → ℝ} (hw : IsPrice Tx w) (a b : S) :
     distOf w a b ≤
       w (budget hp hP).asStrict.traj / P * dist (p a) (p b) := by
   by_cases e : a = b
   · subst b
-    rw [hw.wireLaws.self, dist_self, mul_zero]
+    rw [(hw.wireLaws hGeo).self, dist_self, mul_zero]
   rw [div_mul_eq_mul_div, mul_comm, ← div_mul_eq_mul_div]
   exact (budget hp hP).asStrict.price_letter_le hw ⟨⟨a, b⟩, e⟩
 
-variable [MetricResults]
+variable (hMetric : MetricResults)
+include hMetric
 
 lemma budget_tx {I : Type} [Fintype I] (b : Basket S .strict I)
     (h : ∀ i, ∃ (r : Raw S) (c : ℝ), r.obj = b.letter i ∧
@@ -72,14 +74,14 @@ lemma budget_tx {I : Type} [Fintype I] (b : Basket S .strict I)
   refine b.price_le hw (hw.nonneg tx_compatible _) (fun i => ?_)
   obtain ⟨r, c, he, ht, hc⟩ := h i
   rw [← he, ← valOf_raw (w := w)]
-  refine (hw.val_tp hp (div_nonneg (hw.nonneg tx_compatible _) hP.le)
-    (dist_le_budget hp hP hw) r.ne_zero ht).trans ?_
+  refine (hw.val_tp hGeo hMetric hp (div_nonneg (hw.nonneg tx_compatible _) hP.le)
+    (dist_le_budget hp hP hGeo hw) r.ne_zero ht).trans ?_
   rw [div_mul_eq_mul_div, mul_comm, ← div_mul_eq_mul_div]
   exact mul_le_mul_of_nonneg_right hc (hw.nonneg tx_compatible _)
 
 include hp in
 lemma nonneg_of_tp {r : Raw S} {c : ℝ} (h : TP (r.lay.map p) r.val c) : 0 ≤ c := by
-  have g := isPrice_zero.val_tp hp zero_le_one (fun _ _ => by
+  have g := isPrice_zero.val_tp hGeo hMetric hp zero_le_one (fun _ _ => by
     rw [one_mul]; exact dist_nonneg) r.ne_zero h
   rw [one_mul, valOf_raw] at g
   exact g
@@ -146,13 +148,14 @@ lemma letter_tp (i) :
   rw [Layout.map_pi, layout_target]
   exact D.tp i
 
-variable [Fintype S] [Nonempty S] [PriceGeometry] [MetricResults]
+variable [Fintype S] [Nonempty S] (hGeo : PriceGeometry) (hMetric : MetricResults)
+include hGeo hMetric
 
 include M in
 lemma price_nonneg (i : D.I) (hi : D.z i ≠ 0) : 0 ≤ D.price i :=
-  nonneg_of_tp M.inj (letter_tp M D ⟨i, hi⟩)
+  nonneg_of_tp M.inj hGeo hMetric (letter_tp M D ⟨i, hi⟩)
 
-omit [PriceGeometry] [MetricResults] in
+omit hGeo hMetric in
 lemma norm_one_sub (n : ℕ) (hn : 0 < n) (d : ℤ) :
     ((2:ℝ) ^ n)⁻¹ < ‖1 - (2:ℂ) ^ n * d‖ := by
   have h : 2 ≤ (2:ℝ) ^ n := le_self_pow₀ (by norm_num) (by omega)
@@ -185,7 +188,7 @@ lemma delta_le (hq : 0 < q) : δ ≤ W.cost := by
   have g := hJ f hf
   rw [Fintype.sum_unique, Nat.cast_one, mul_one] at g
   exact sub_nonneg.mp (nonneg_of_mul_nonneg_left
-    ((price_nonneg M D _ (fun he => hz (congrFun he _))).trans g)
+    ((price_nonneg M D hGeo hMetric _ (fun he => hz (congrFun he _))).trans g)
     (Nat.cast_pos.mpr Fintype.card_pos))
 
 variable (hδ : 0 < δ) (hP : 0 < W.cost - δ/2)
@@ -194,12 +197,12 @@ def alphabet : Basket S .strict {i // D.z i ≠ 0} where
   letter i := (letter M D i).obj
   allowed _ := Obj.allowed_strict _
   weight i := (D.price i + (Fintype.card D.H)* (δ/4)) / (W.cost-δ/2)
-  pos i := div_pos (add_pos_of_nonneg_of_pos (price_nonneg M D i i.property)
+  pos i := div_pos (add_pos_of_nonneg_of_pos (price_nonneg M D hGeo hMetric i i.property)
     (mul_pos (Nat.cast_pos.mpr Fintype.card_pos) (by positivity))) hP
 
 lemma alphabet_tx :
-    Tx (alphabet M D hδ hP).traj (budget M.inj hP).asStrict.traj := by
-  apply budget_tx
+    Tx (alphabet M D hGeo hMetric hδ hP).traj (budget M.inj hP).asStrict.traj := by
+  apply budget_tx (hGeo := hGeo) (hMetric := hMetric)
   intro i
   exact ⟨_, _, rfl, letter_tp M D i,
     div_le_div_of_nonneg_right (le_add_of_nonneg_right (by positivity)) hP.le⟩
@@ -208,7 +211,7 @@ lemma word_avail (n k : ℕ)
     (hsize : (W.cost-δ*3 / 4) * k * Fintype.card D.H ≤ n * (W.cost-δ/2))
     (f : Fin k → D.I)
     (hf : ∑ i, D.price (f i) ≤ (W.cost-δ) * k * Fintype.card D.H) :
-    Avail ((alphabet M D hδ hP).traj.atN n) ((block M D).lay.pow k) 0
+    Avail ((alphabet M D hGeo hMetric hδ hP).traj.atN n) ((block M D).lay.pow k) 0
       (tpi fun i => D.z (f i)) := by
   by_cases hz : ∀ i, D.z (f i) ≠ 0
   swap
@@ -222,8 +225,8 @@ lemma word_avail (n k : ℕ)
   let g (i) : {j // D.z j ≠ 0} := ⟨f i, hz i⟩
   refine ⟨Raw.pi (fun i => letter M D (g i)), ?_, Realizes.refl _ _⟩
   rw [Raw.pi_obj]
-  refine (alphabet M D hδ hP).menu_mono ?_
-    ((alphabet M D hδ hP).word_mem Finset.univ g)
+  refine (alphabet M D hGeo hMetric hδ hP).menu_mono ?_
+    ((alphabet M D hGeo hMetric hδ hP).word_mem Finset.univ g)
   simp only [alphabet, g, ← Finset.sum_div, div_le_iff₀ hP, Finset.sum_add_distrib,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   linarith only [hf, hsize]
@@ -232,7 +235,7 @@ lemma play (n k e : ℕ) (hn : n ≤ k * Fintype.card D.H)
     (hsize : (W.cost-δ*3 / 4) * k * Fintype.card D.H ≤ n * (W.cost-δ/2))
     (hc : Nat.card (Fin k → D.I) ≤ 2 ^ e) :
     Play .mod (q * n) e 0 ((ray .mod (target M).obj).atN n)
-      ((alphabet M D hδ hP).traj.atN n) := by
+      ((alphabet M D hGeo hMetric hδ hP).traj.atN n) := by
   have he : ((block M D).power k).obj = (target M).obj ^ (k * Fintype.card D.H) := by
     rw [Raw.power_obj, block, Raw.pi_obj, Finset.prod_const, Finset.card_univ, ← pow_mul,
       mul_comm]
@@ -241,7 +244,7 @@ lemma play (n k e : ℕ) (hn : n ≤ k * Fintype.card D.H)
   obtain ⟨J, hJ, h⟩ := D.expansion k
   refine ⟨J, inferInstance, (fun f => tpi fun i => D.z (f.val i)),
     (Nat.card_le_card_of_injective _ Subtype.val_injective).trans hc,
-    (fun f => word_avail M D hδ hP n k hsize f (hJ f f.property)), ?_⟩
+    (fun f => word_avail M D hGeo hMetric hδ hP n k hsize f (hJ f f.property)), ?_⟩
 
   intro x
   obtain ⟨z, hz⟩ := h x
@@ -250,7 +253,7 @@ lemma play (n k e : ℕ) (hn : n ≤ k * Fintype.card D.H)
     (Nat.mul_le_mul_left q hn)
 
 lemma run (d : ℕ) (hd : 0 < d) (he : η = (4 * d : ℝ)⁻¹) :
-    Run .mod q d (ray .mod (target M).obj).atN (alphabet M D hδ hP).traj.atN := by
+    Run .mod q d (ray .mod (target M).obj).atN (alphabet M D hGeo hMetric hδ hP).traj.atN := by
   let N := Fintype.card D.H
   have hN : 0 < N := Fintype.card_pos
   refine ⟨0, ?_⟩
@@ -266,7 +269,7 @@ lemma run (d : ℕ) (hd : 0 < d) (he : η = (4 * d : ℝ)⁻¹) :
     rw [add_mul, one_mul]
     exact Nat.add_le_add_right (Nat.div_mul_le_self ..) _
   rw [zero_mul]
-  apply play M D hδ hP n k _ hle
+  apply play M D hGeo hMetric hδ hP n k _ hle
 
   · have l : (n : ℝ) ≤ (k:ℝ) * N := by exact_mod_cast hle
     have g : (k:ℝ) * N ≤ n + (N:ℝ) := by exact_mod_cast hge
@@ -292,21 +295,21 @@ lemma tx (h : ∀ q η, 0 < η → Nonempty (BlockDiscount W δ q η)) :
   intro q d hd
   have hpos : 0 < d * 2 := by omega
   obtain ⟨E⟩ := h (q + 1) _ (by positivity : 0 < (4 * ((d * 2 : ℕ):ℝ))⁻¹)
-  exact (run M E hδ hP _ hpos rfl).compose (alphabet M E hδ hP).traj.bound
-    (fun q => (alphabet_tx M E hδ hP q _ hpos).of_strict)
+  exact (run M E hGeo hMetric hδ hP _ hpos rfl).compose (alphabet M E hGeo hMetric hδ hP).traj.bound
+    (fun q => (alphabet_tx M E hGeo hMetric hδ hP q _ hpos).of_strict)
 
 end Discount
 
 open Discount
 
-theorem obstruction [PriceGeometry] [MetricResults]
+theorem obstruction (hGeo : PriceGeometry) (hMetric : MetricResults)
     (plane : ∀ (S : Type) [Fintype S] [Nonempty S] (p : S → Plane),
-      (wireFamily .mod).good (fun a b => dist (p a) (p b))) : BlockObstruction where
+      (wireFamily hGeo .mod).good (fun a b => dist (p a) (p b))) : BlockObstruction where
   forbid W δ hδ h := by
     obtain ⟨S, _, _, p, f, hp, hr⟩ := finite_sites _ (endpoints_finite W)
     let M : Model S W := ⟨p, hp, f, hr⟩
     obtain ⟨D⟩ := h 1 1 one_pos
-    have hP : 0 < W.cost-δ/2 := by linarith only [delta_le M D Nat.one_pos, hδ]
+    have hP : 0 < W.cost-δ/2 := by linarith only [delta_le M D hGeo hMetric Nat.one_pos, hδ]
     obtain ⟨v, hv, he⟩ := plane S M.p
     have hd a b : distOf v a b = dist (M.p a) (M.p b) := congrFun (congrFun he a) b
     have eq : v (ray .mod (target M).obj) = W.cost := by
@@ -314,8 +317,10 @@ theorem obstruction [PriceGeometry] [MetricResults]
       exact Finset.sum_congr rfl (fun i _ => by
         rw [hd, M.eq _ (src_mem W i), M.eq _ (dst_mem W i)])
 
-    have g := (hv.mono (tx M hδ hP h)).trans (budget_price M.inj hP hv hd)
+    have g := (hv.mono (tx M hGeo hMetric hδ hP h)).trans (budget_price M.inj hP hv hd)
     rw [eq] at g
     linarith only [g, hδ]
 
 end OAI.NumberTheory.Transcendence.Tensor.Tropical
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

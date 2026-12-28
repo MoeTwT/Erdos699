@@ -48,7 +48,7 @@ theorem slide_view (L : PriceModel) (V : View Plane X)
   simp only [View.map_join, view_join, View.map_copy]
   exact slide_sum _ fun _ _ => slide_tap ..
 
-variable {A B ν : Type} [Field A] [Field B] [Finite ν] [Costs] [Nonempty X]
+variable {A B ν : Type} [Field A] [Field B] [Finite ν] [Nonempty X]
 variable (T : Trial A ν X) (a : Arena A B) (p : PriceAt B) (w : ν → ℝ)
 
 theorem Trial.view_le_price :
@@ -76,3 +76,5 @@ theorem Trial.mirror :
   linarith only [h]
 
 end OAI.NumberTheory.Beal.Gauss
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -30,7 +30,7 @@ variable (v : InfinitePlace K)
 
 def equivMathlib :
     (Place.inf v).Completion ≃ₐ[K] v.Completion :=
-  AlgEquiv.ofCommutes ((Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm)
+  AlgEquiv.ofCommutes (Place.inf v).completionEquiv
     (fun _ => rfl)
 
 lemma isometry_equivMathlib : Isometry (equivMathlib v) :=

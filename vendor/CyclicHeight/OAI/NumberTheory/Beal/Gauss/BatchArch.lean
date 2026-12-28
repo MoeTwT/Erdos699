@@ -155,7 +155,7 @@ variable {A K ν X : Type} [Field A] [Field K] {T : Trial A ν X}
 private theorem dim_card (T : Trial A ν X) [∀ j, Fintype (T.idx j)] [DecidableEq T.S] :
     (Fintype.card (s × (Fin n → ∀ j, T.idx j)) : ℝ) ≤ Real.exp (n * T.dim) := by
   rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_pi, Fintype.card_fin,
-    dim, Real.exp_nat_mul, Real.exp_add, mul_pow, Real.exp_sum]
+    dim, Real.exp_natCast_mul, Real.exp_add, mul_pow, Real.exp_sum]
   simp_rw [Nat.card_eq_fintype_card]
   have h (j) : 0 < (Fintype.card (T.idx j) : ℝ) := by positivity
   rw [Real.exp_log (by positivity)]
@@ -225,3 +225,5 @@ theorem Arch.batch (R : Rows X) (r : ℝ) [Fintype (T.batchTape R r s).idx]
   exact le_of_eq (by ring)
 
 end OAI.NumberTheory.Beal.Gauss.Trial
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

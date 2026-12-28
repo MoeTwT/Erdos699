@@ -1,7 +1,7 @@
 module
 
 public import OAI.NumberTheory.Beal.Profile.ProductTransfer
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.LocalModel
@@ -98,8 +98,6 @@ def Ready (W : World L.series) (I : Sector) (S : Shape) (f : ℝ → ℝ)
     (d : D → Demand) (b r k : ℝ) (x : Val W S) : Prop :=
   ∀ j, (d j).eligible f r →
     0 < (d j).score + k ∧ W.Has (q L I S b (d j).height ((d j).score + k)) x
-
-variable [Bose]
 
 /-- To prove an additive property of a value satisfying profile `f`,
 it suffices to check on scaled values that are ready (before scaling)
@@ -343,7 +341,7 @@ open scoped Topology ENNReal
 
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
 variable {L : LocalModel B p} {I J : Sector} {S : Shape}
-variable [Bose] {T V : Shape} {D : Cut} {W : World L.series}
+variable {T V : Shape} {D : Cut} {W : World L.series}
 variable {a b u v t : ℝ} {f g h : ℝ → ℝ} {s : Set ℝ}
 
 abbrev scale (c : B) (x : Val W S) : Val W S := fun i w => sc L S c i (x i w)
@@ -496,3 +494,5 @@ theorem read_product_le (hf : Radial u f) (hg : Radial v g) (hh : Radial a h)
     exact (add_le_add n₁ n₂).trans_eq (add_halves _)
 
 end OAI.NumberTheory.Beal.LocalModel.H
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

@@ -31,7 +31,7 @@ public import OAI.NumberTheory.Beal.JetBounds.FullRank
 public import OAI.NumberTheory.Beal.JetBounds.Requests
 public import OAI.NumberTheory.Beal.Cut
 public import OAI.NumberTheory.Beal.Packet
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.SectorTap.Basic
@@ -717,7 +717,7 @@ theorem eventually_sized (F : Fold v.resPrime s.band) (hd : 0 ≤ d) (hu : 0 ≤
   filter_upwards [hs, hf] with b hs hf
   exact ⟨hs,hf⟩
 
-theorem by_marker [Profiles] (h : Ready T) (hd : 0 ≤ d) (hu : 0 ≤ U) (hs : Sized F b d U)
+theorem by_marker (h : Ready T) (hd : 0 ≤ d) (hu : 0 ≤ U) (hs : Sized F b d U)
     (hx : ∀ i, W.HasTapMod c d 0 (x i))
     (hf : ∀ τ, L.Feeds W c ⟨τ, s.band.scale κ h.pos⟩ (d+U) (x (.inl (s.slot τ)))) :
     Gets W c d (meet T F c.J A U) (reduceTuple _ W x) := by
@@ -766,7 +766,7 @@ variable {v : FinPlace K} {κ : ℝ} {L : ScaledModel v κ} {W : World L.series}
 variable {P : Prism v.resPrime K} {b : Budget v.resPrime}
 variable {T : Frame L.series P b} {x y : W.Val (fun _ => 𝓞 K)}
 
-variable [Profiles] {s : Spectral.Input K} {F : Fold v.resPrime s.band}
+variable {s : Spectral.Input K} {F : Fold v.resPrime s.band}
 
 theorem Ready.leafPack [IsGalois ℚ K] {g : Band → Strip b} {t : ℝ}
     (h : Ready T) (a : F.Active P 1 g t (1/2) (by norm_num)) (I : Sector) :
@@ -832,7 +832,7 @@ variable {v : FinPlace K} {κ : ℝ} {L : ScaledModel v κ} {W : World L.series}
 variable {P : Prism v.resPrime K} {b : Budget v.resPrime}
 variable {T : Frame L.series P b} {x y : W.Val (fun _ => 𝓞 K)}
 
-variable [Profiles] {s : Spectral.Input K}
+variable {s : Spectral.Input K}
 
 namespace FlagOverlap
 open ScaledModel (overlapCoords)
@@ -894,3 +894,5 @@ theorem flagOverlap [IsGalois ℚ K] (lower : Lower K)
   exact FlagOverlap.build ⟨hk, hr⟩ hA hu hd size he.le big dvd (price T _)
 
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

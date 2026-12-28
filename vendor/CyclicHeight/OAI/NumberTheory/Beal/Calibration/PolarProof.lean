@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Calibration.Polar
 public import OAI.NumberTheory.Beal.WindowPrice.System
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.WindowPrice.Standard
 import OAI.NumberTheory.Beal.Calibration.Primed
 import OAI.NumberTheory.Beal.Calibration.PolarRow
@@ -94,7 +94,7 @@ lemma polar_lab (s : Input K) (L : ScaledModel v κ) [L.WindowLaws] :
     L.const_testPrice, L.const_testPrice, L.const_testPrice, endpt, endpt, Test.read_add, path]
   exact aggregate (fun j => (r j).polar) _
 
-public theorem polar [Profiles] (s : Input K) (P : System K) :
+public theorem polar (s : Input K) (P : System K) :
     Polar s P.C := by
   intro q hq A _ _ S U t T m M H ht hU hH hM hm
   transfer_price P.C_transfer
@@ -102,3 +102,5 @@ public theorem polar [Profiles] (s : Input K) (P : System K) :
   exact polar_lab s L S U t T m M H ht hU hH hM hm
 
 end OAI.NumberTheory.Beal.Calibration
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

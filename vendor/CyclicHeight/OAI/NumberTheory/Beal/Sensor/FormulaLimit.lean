@@ -7,7 +7,7 @@ import OAI.NumberTheory.Beal.Sensor.Measure
 import OAI.NumberTheory.Beal.Sensor.Reduction
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Band
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.SeedBasic
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Price
@@ -153,7 +153,7 @@ theorem tends_adjustment :
   exact tendsto_finsetSum _ fun a _ =>
     ((S.path i a).tends_reduction (S.γ i)).const_mul a.val.mass
 
-variable {S} [Bose] {T : ℝ} {L : ScaledModel v κ}
+variable {S} {T : ℝ} {L : ScaledModel v κ}
 
 omit [Fintype D] in
 theorem OK.zoom_reduction (ho : S.OK T) (L : ScaledModel v κ) (i : D) (a : P.Piece i) :
@@ -206,7 +206,7 @@ theorem Run.final_bound [Finite X] [Nonempty X]
 
 end Schedule
 
-public theorem formula_limit [Bose]
+public theorem formula_limit
     [Fintype D] [Fintype J] [Finite X] [Nonempty X]
     (H : ∀ {v κ} {S : Schedule P v κ} {T L} (R : S.Run T L), R.Bracket) :
     P.Formula := by
@@ -223,3 +223,5 @@ public theorem formula_limit [Bose]
   exact R.final_bound (H R) he ha.le
 
 end OAI.NumberTheory.Beal.WindowPrice.Mux
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

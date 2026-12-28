@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.JetBounds.Lower
 public import OAI.NumberTheory.Beal.Jets.PrismLift
-public import OAI.NumberTheory.Beal.Profile.Rules
+public import OAI.NumberTheory.Beal.Profile.Existence
 import OAI.NumberTheory.Beal.Jets.Main
 import OAI.NumberTheory.ABC.Witt.Shape
 import OAI.NumberTheory.ABC.Witt.Vec
@@ -158,7 +158,7 @@ end Build
 
 /-- The lower jet theorem. The hypotheses are two other components:
 the profile laws, and the arithmetic prisms. -/
-public theorem lower [Profiles] (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
+public theorem lower (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
     (h : Prisms K) : Lower K := by
   intro v
   obtain ⟨P,hP⟩ := h v.resPrime
@@ -168,3 +168,5 @@ public theorem lower [Profiles] (K : Type) [Field K] [NumberField K] [IsGalois �
   exact ⟨_, realized hκ hC⟩
 
 end OAI.NumberTheory.Beal.Jets
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

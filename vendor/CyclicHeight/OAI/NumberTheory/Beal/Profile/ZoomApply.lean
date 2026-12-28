@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Profile.ProductTransfer
 public import OAI.NumberTheory.Beal.Asymptotic
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
@@ -69,7 +69,6 @@ structure Law (I : Sector) (d : ℝ) (φ : ∀ i, S.X (L.R i) →+ T.X (L.R i)) 
       ∀ᶠ i in U B, ∀ x, φ i (sc L S c' i x) = sc L T c i (φ i x)
 
 variable {φ}
-variable [Bose]
 
 namespace Law
 variable (law : Law I d φ)
@@ -172,7 +171,7 @@ lemma piece {g h : ℝ → ℝ} (hf : Radial a f) (hg : Radial a g) (hh : Radial
   rw [inf_comm, hd, sup_eq_left.mpr (Probe.tap_le_pull ..), inf_of_le_right hu] at he
   exact he.ge
 
-omit law [Bose] in
+omit law in
 lemma radial_piecewise {g : ℝ → ℝ} (hf : Radial a f) (hg : Radial a g)
     {s : Set ℝ} [DecidablePred (· ∈ s)] (hs : MeasurableSet s) :
     Radial a (s.piecewise f g) := by
@@ -235,12 +234,10 @@ end Law
 
 variable {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
 
-omit [Bose] in
 lemma score_pow {c : B} {k : ℝ} (hc : Score L c k) (n : ℕ) :
     Score L (c ^ n) (n * k) :=
-  ⟨L.O.pow_mem hc.mem _, by rw [map_pow, hc.av, ← Real.exp_nat_mul, mul_neg]⟩
+  ⟨L.O.pow_mem hc.mem _, by rw [map_pow, hc.av, ← Real.exp_natCast_mul, mul_neg]⟩
 
-omit [Bose] in
 private lemma rescale (m n s : ℝ) : s / (n / m) = m * (s / n) := by
   rw [div_div_eq_mul_div, mul_comm s, mul_div_assoc]
 
@@ -306,10 +303,9 @@ namespace OAI.NumberTheory.Beal.LocalModel.H
 open Cone Profile ProbeCalculus G Filter MeasureTheory OAI.NumberTheory.ABC.Witt
 
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
-variable {L : LocalModel B p} {I : Sector} {a d : ℝ} {f : ℝ → ℝ} [Bose]
+variable {L : LocalModel B p} {I : Sector} {a d : ℝ} {f : ℝ → ℝ}
 variable {Ω : World L.series}
 
-omit [Bose] in
 @[expose] def Low (a d : ℝ) (f : ℝ → ℝ) : Prop := ∀ r, 0 < r → r * (f r - a) ≤ d
 
 local notation "T" => (Probe.tap (up a) : L.Screen I Shape.id)
@@ -338,7 +334,6 @@ variable {m n : ℕ}
 
 local instance : Fact (Nat.Prime p) := ⟨p.prop⟩
 
-omit [Bose] in
 lemma μ_witt_succ :
     L.μShape I (W.shape p (n + 1)) 1 =
       L.μShape I (W.shape p n) 1 + L.μShape I .id (1 / ((p ^ n : ℕ) : ℝ)) := by
@@ -415,7 +410,6 @@ lemma has_raster_ghost (hf : Radial a f)
   simp only [Nat.cast_one, div_one] at h
   exact (World.has_pull.mp (hx.mono h)).2
 
-omit [Bose] in
 lemma score_p : Score L p.val (-Real.log (L.av p.val)) :=
   ⟨natCast_mem _ _, by rw [neg_neg, Real.exp_log L.av_p_pos]⟩
 
@@ -473,8 +467,6 @@ lemma view {D : Cut} :
 
 abbrev ν (i : Z.I) (I : Sector) (S : Shape) : Measure ℝ :=
   (Z.lab i).μShape I S (Z.b i)
-
-variable [Bose]
 
 lemma ae_ν (i : Z.I) {p : ℝ → Prop} (h : ∀ᵐ r ∂logHaar, p r) :
     ∀ᵐ r ∂ν Z i I S, p r :=
@@ -617,7 +609,7 @@ lemma pull (T : Shape) (g : ∀ j, T.X (Z.R j) →+ S.X (Z.R j)) :
       Probe.pack Z.u (fun i => (frame Z i I S a f).pull (up a) (fun j => g (i, j))) := by
   rw [win, Probe.pack_pull]
 
-variable [Bose] {T V : Shape} {m n : ℕ}
+variable {T V : Shape} {m n : ℕ}
 
 lemma win_pull_unary_le (hf : Radial a f) (g : Shape.Unary m n S T)
     (hm : 0 < m) (hn : 0 < n) :
@@ -753,8 +745,6 @@ lemma read_view (hx : ∀ᶠ j in Z.U, (A j).Typed D.I (x j)) :
         Read _ (fun j => A (i, j)))) := by
   rw [view, Read.pack_read _ (Z.eventually_iff.mp hx)]
 
-variable [Bose]
-
 lemma interp_view {m t : ℝ}
     (hf : Radial a f) (hg : Radial b g) (hh : Radial m h)
     (hle : ∀ r, 0 < r → h r ≤ (1 - t) * f r + t * g r)
@@ -832,3 +822,5 @@ lemma has_view_bilin_mixed
 end
 
 end OAI.NumberTheory.Beal.ScaledModel.Zooming
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

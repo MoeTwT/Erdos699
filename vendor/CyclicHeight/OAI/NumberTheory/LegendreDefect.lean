@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 
@@ -11,3 +11,5 @@ namespace OAI.NumberTheory
 noncomputable def legendreDefect (p j : ℕ) : ℝ := (j : ℝ) / ((p : ℝ) - 1) - padicValNat p j.factorial
 
 end OAI.NumberTheory
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

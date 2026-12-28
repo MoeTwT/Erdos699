@@ -140,7 +140,7 @@ instance : Finite L.Desc := (finite_card_soup (fun _ _ => Desc.ext) Desc.small).
 /-! ### Existence of decomposition -/
 
 /-- Realize a single part as a descriptor. -/
-theorem realize [HasOpenLift] {V : Type} [Finite V] {f : V → L.R}
+theorem realize (hLift : HasOpenLift) {V : Type} [Finite V] {f : V → L.R}
     (hv : L.Valid x (Multiset.tab f)) (i : L.Id)
     (hi : ∃ v, L.part (f v) = i) :
     ∃ d : L.Desc, d.rows = Multiset.tab (fun v : {v // L.part (f v) = i} => f v.1) := by
@@ -215,13 +215,13 @@ theorem realize [HasOpenLift] {V : Type} [Finite V] {f : V → L.R}
 /-- Flatten a multiset of descriptors. -/
 def flat (p : Multiset L.Desc) := p.bind Desc.rows
 
-theorem cover [HasOpenLift] (c : L.Cfg x) :
+theorem cover (hLift : HasOpenLift) (c : L.Cfg x) :
     ∃ p : Multiset L.Desc, flat p = c.rows := by
   obtain ⟨m,hv⟩ := c
   obtain ⟨V,_,f,rfl⟩ := Multiset.exists_tab m
   let pid (v : V) := L.part (f v)
   let I := Set.range pid
-  choose d hd using fun i : I => realize hv i i.2
+  choose d hd using fun i : I => realize hLift hv i i.2
   let e : ((i : I) × {v // pid v = i}) ≃ V := {
     toFun p := p.2.1
     invFun v := ⟨⟨pid v, v,rfl⟩,⟨v,rfl⟩⟩
@@ -361,8 +361,8 @@ structure Exhibit (L : CutDeck b D rate cap) (c : L.Cfg x) where
 
 attribute [instance] Exhibit.finite
 
-theorem exhibit [HasOpenLift] (c : L.Cfg x) : Nonempty (L.Exhibit c) := by
-  obtain ⟨p,hp⟩ := cover c
+theorem exhibit (hLift : HasOpenLift) (c : L.Cfg x) : Nonempty (L.Exhibit c) := by
+  obtain ⟨p,hp⟩ := cover hLift c
   obtain ⟨I,_,d,rfl⟩ := Multiset.exists_tab p
   obtain ⟨φ,hinv,hφ⟩ := (inBal_tab _).mp ((bal_flat d).mp (hp.symm ▸ c.valid.bal))
   exact ⟨⟨I,d,hp,φ,hinv,hφ⟩⟩
@@ -413,10 +413,10 @@ theorem mass (q : ℕ) : ∑ i, (P.d i).mass q = L.mass q c.rows := by
 theorem cost : ∑ i, (P.d i).cost = L.cost c.rows := by
   rw [← P.rows, flat, Knit.cost_bind, Multiset.map_tab, Multiset.sum_tab]
 
-theorem bound [SparseGenus] : rate * ∑ i, (P.d i).k ≤ c.rows.card := by
+theorem bound (hSparse : SparseGenus) : rate * ∑ i, (P.d i).k ≤ c.rows.card := by
   let pid := L.part ∘ present P.d
   have hcut := (L.guarantee (P.tab.symm ▸ c.valid) P.realized).2
-  have hb := hcut.bound 0 P.panel.sparse
+  have hb := hcut.bound 0 (P.panel.sparse hSparse)
   rw [mul_zero, add_zero] at hb
   rw [← P.tab, Multiset.card_tab]
   suffices (∑ i, (P.d i).k) = P.disk.cross pid by
@@ -720,3 +720,5 @@ end Catalog
 end CutDeck
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

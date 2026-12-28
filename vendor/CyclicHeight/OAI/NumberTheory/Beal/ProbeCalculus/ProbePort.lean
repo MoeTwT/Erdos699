@@ -43,7 +43,7 @@ theorem typed_port (P : Raw L X) (I : Sector) :
     (P.port I).Typed I (fun _ => Prod.fst) :=
   .of_forall fun _ => Env.local_atom.mp Env.local_fst
 
-theorem supplies_port [Costs] (P : Raw L X) (I : Sector) :
+theorem supplies_port (P : Raw L X) (I : Sector) :
     (P.port I).Supplies P (fun _ => Prod.fst) :=
   Ctx.Occurs.supplies ⟨fun _ => Prod.snd, .of_forall fun _ => Env.local_snd,
     Ctx.free_valid P.valid (.of_forall fun _ => ⟨0, by rw [zero_add]; exact (Body.comap_id _).symm⟩)⟩
@@ -77,7 +77,6 @@ theorem port_swap (P Q : Raw L X)
       Function.comp_def, portSwap, Equiv.coe_fn_mk, neg_add_cancel_left]
     exact add_right_comm ..
 
-variable [Costs]
 variable {Γ : Ctx L C} {x : ∀ i, C i → X i}
 
 theorem port_mixed (P : Raw L X) {Q : Raw L X}
@@ -117,8 +116,6 @@ namespace Probe
 @[no_expose] def len (P : Probe L I X) : Asymptotic u := P.rep.len I
 
 theorem len_def (P : Probe L I X) : P.len = P.rep.len I := by unfold len; rfl
-
-variable [Costs]
 
 theorem port_inc_eq_zero {P Q : Raw L X} :
     (Q.port I).inc P (fun _ => Prod.fst) = 0 ↔ mk I P ≤ mk I Q := by
@@ -163,3 +160,5 @@ theorem eq_of_len_le (h : P ≤ Q) (hl : Q.len ≤ P.len) : P = Q :=
 
 end Probe
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

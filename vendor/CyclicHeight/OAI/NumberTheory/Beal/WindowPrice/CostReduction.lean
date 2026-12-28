@@ -101,7 +101,7 @@ Works best for `L : ScaledModel v κ` and goals involving `L.testPrice` explicit
 No unfolding; recognizes standard notation for addition, subtraction,
 negation, multiplication, division, finset sum. Subexpressions without
 prices (or not recognized) will stay together under `Asymptotic.const`.
-Requires `[L.WindowLaws]` (e.g. from `[Profiles]`). -/
+Requires `[L.WindowLaws]` (supplied by `profiles` in `Profile.Existence`). -/
 elab "reduce_test_cost " l:term : tactic => withMainContext do
   let L ← instantiateMVars (← elabTermEnsuringType l none)
   if L.hasMVar then throwError "reduce_test_cost: lab not resolved"
@@ -122,3 +122,5 @@ elab "reduce_test_cost " l:term : tactic => withMainContext do
 
 end
 end OAI.NumberTheory.Beal.WindowPrice.Unbill
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

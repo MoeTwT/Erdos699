@@ -3,7 +3,6 @@ public import OAI.NumberTheory.Beal.Cone.Back
 import OAI.NumberTheory.Beal.Cone.Convexity
 import OAI.NumberTheory.Beal.Cone.Slide
 public import OAI.NumberTheory.Beal.Cone.AtSite
-import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Geometry
 public import OAI.NumberTheory.Beal.Cone.Ordinary
@@ -212,3 +211,5 @@ theorem cost_pi {ι : Type} [Fintype ι] {X : ι → Type}
     hbase,Finset.mul_sum]
 
 end OAI.NumberTheory.Beal.Cone.Proof
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

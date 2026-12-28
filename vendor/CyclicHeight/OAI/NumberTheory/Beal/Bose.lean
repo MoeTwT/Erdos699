@@ -153,6 +153,6 @@ class Bose : Prop where
       {c} (hc : 0 < c) (hs : ∀ᶠ i in z, c ≤ b i * s i) :
     Tendsto (fun i => Seed.loss p h (b i) (s i)) z (𝓝 0)
 
-theorem LocalModel.bose [Bose] (L : LocalModel B p) : L.BoseLaws := Bose.laws L
-
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

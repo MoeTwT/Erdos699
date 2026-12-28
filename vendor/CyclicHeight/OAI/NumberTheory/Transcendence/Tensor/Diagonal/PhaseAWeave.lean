@@ -303,7 +303,7 @@ theorem unique (H : Map (Sigma r.V)) (h : B.loom.Woven H r.f) : H = r.map := by
   rcases e with ⟨⟨q,w⟩,j⟩
   exact r.link_back p (d := (v,i)) q (d' := (w,j)) h
 
-theorem neat [SparseGenus] : B.loom.Neat r.map r.f where
+theorem neat (hSparse : SparseGenus) : B.loom.Neat r.map r.f where
   woven := r.woven
   inj := r.inj
   unique := r.unique
@@ -312,12 +312,14 @@ theorem neat [SparseGenus] : B.loom.Neat r.map r.f where
 
 end Run
 
-theorem correct [SparseGenus] (B : Bus s) : B.Correct where
+theorem correct (hSparse : SparseGenus) (B : Bus s) : B.Correct where
   neat x t := by
     obtain ⟨r⟩ := Run.exists_run t
-    exact ⟨_, _, _, _, r.tab_f, r.neat⟩
+    exact ⟨_, _, _, _, r.tab_f, r.neat hSparse⟩
   extract := extract
 
 end Bus
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

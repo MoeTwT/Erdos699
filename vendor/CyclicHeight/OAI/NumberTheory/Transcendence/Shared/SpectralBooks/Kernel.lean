@@ -256,7 +256,7 @@ private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
 private theorem coeff_toLaurent_neg (P : Polynomial ℤ) (n : ℕ) :
     P.toLaurent.coeff (.negSucc n) = 0 := by
   rw [LaurentPolynomial.coeff_toLaurent]
-  apply Finsupp.mapDomain_of_not_mem_image_support
+  apply Finsupp.mapDomain_of_notMem_image_support
   rintro ⟨a, _, ha⟩
   change (a:ℤ) = .negSucc n at ha
   omega
@@ -610,7 +610,7 @@ theorem coeff_clear_pow (Q : LaurentPolynomial ℤ) (L : ℕ) (s : ℤ) :
   | zero => simp
   | succ L ih =>
     rw [pow_succ', mul_assoc, sub_mul, one_mul, Function.iterate_succ_apply']
-    rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    rw [AddMonoidAlgebra.coeff_sub, sub_apply]
     simp only [kernelDifference, T, AddMonoidAlgebra.coeff_single_mul_apply, one_mul, ← ih]
     rw [show -(1 : ℤ) + s = s - 1 by omega]
 
@@ -835,3 +835,5 @@ end Fermion
 end
 
 end OAI.NumberTheory.Transcendence.Shared.SpectralBooks
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

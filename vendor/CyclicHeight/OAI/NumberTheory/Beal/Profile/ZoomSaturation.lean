@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.Beal.Profile.ZoomApply
 public import OAI.NumberTheory.Beal.Asymptotic
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Bose.Query
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.PriceModel
@@ -107,14 +107,13 @@ lemma Labels.margin (hl : Labels L q l) : ∃ k, Margin L q l k := by
     rw [pow_succ, pow_mul, ← sub_add_sub_cancel _ (X i x ^ q)]
     exact dvd_add h (dvd_trans ih (sub_dvd_pow_sub_pow ..))
 
-variable [Bose] {I : Sector} {k A D a b t : ℝ} {s : Set ℝ}
+variable {I : Sector} {k A D a b t : ℝ} {s : Set ℝ}
 
 @[expose] def Cover (q : ℕ) (s : Set ℝ) (A : ℝ) : Prop :=
   ∀ r, A ≤ r → ∃ n : ℕ, r / (q : ℝ) ^ n ∈ s
 
 local notation "P" => L.raster I Shape.id
 
-omit [Bose] in
 lemma radial (hs : IsBand s) : Radial a (rise a b s) :=
   (hs.window_rise a b).toRadial
 
@@ -175,7 +174,6 @@ lemma propagate
     rw [rise_of_mem _ _ hr] at ht
     exact ⟨n, ht.le.trans_eq (rise_of_mem _ _ (show r ∈ s' n from ⟨hr, hn⟩)).symm⟩
 
-omit [Bose] in
 lemma line_cost (μ : Measure ℝ) [Spectrum μ]
     (hab : a < b) (hA : 0 < A) (hD : 0 < D) :
     cost μ (line a b ((b - a) * A)) (rise a b (Icc A D)) ≤ μ.real (Ici D) * (b - a) := by
@@ -252,7 +250,6 @@ lemma step (hl : Labels L q l) (hq : ∃ m : ℕ, q = p.val ^ m) (hk : Margin L 
   rw [raster_defect (radial_line hr) (radial (isBand_Icc hA _)), Asymptotic.const_le]
   exact line_cost _ hab hA hD
 
-omit [Bose] in
 lemma tap_nonpos (ha : a ≤ 0) (r : R) : T(a) ≤ r := by
   rw [Read.le_iff]
   intro W x hx
@@ -337,7 +334,6 @@ lemma exists_covers (hs : IsBand s) (hq : (1 : ℝ) < q) (hc : Covers q s) :
   obtain ⟨n, _, hn⟩ := hn _ ⟨(div_le_iff₀' (Z.b_pos i)).mp hr, le_rfl⟩
   exact ⟨n, mem_preimage.mpr (by rwa [← mul_div_assoc])⟩
 
-variable [Bose]
 variable (hs : IsBand s) (hq : ∃ n : ℕ, 0 < n ∧ q = v.resPrime.val ^ n)
     (hc : Covers q s) (l : Z.I → F → Z.B)
     (hl : ∀ᶠ i in Z.u, Labels (Z.lab i) q (l i))
@@ -382,3 +378,5 @@ theorem at_of_win
   exact (hw ⟨⟨hy.of_factors hi, hz.of_factors hi⟩, hx⟩).2
 
 end OAI.NumberTheory.Beal.ScaledModel.Zooming
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

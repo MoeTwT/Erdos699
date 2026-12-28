@@ -1,7 +1,7 @@
 module
 
 public import OAI.NumberTheory.Beal.Cone.Costs
-public import OAI.NumberTheory.Beal.Bose
+public import OAI.NumberTheory.Beal.Bose.Existence
 public import OAI.NumberTheory.Beal.Degree.DegreeBound
 import OAI.NumberTheory.Beal.Bose.Shears
 import OAI.NumberTheory.Beal.Segre.Roof
@@ -39,9 +39,8 @@ open Filter Topology Profile MeasureTheory Cone Segre ProbeCalculus
 
 variable {B : Type} [Field B] [CharZero B] {p : Nat.Primes}
     {Ω : Type} (u : Ultrafilter Ω) (L : Ω → LocalModel B p) (b : Ω → ℝ)
-    (S : Sector) (d h : ℝ) [Costs]
+    (S : Sector) (d h : ℝ)
 
-omit [Costs] in
 private theorem query_leg (L : LocalModel B p) (s : ℝ) (i : LocalModel.ι B) :
     L.queryLeg .id s i =
       Leg.power L.lab ((L.lab.scl s) • L.lift i) := by
@@ -60,12 +59,10 @@ private theorem single_len (hb : Tendsto b u atTop) (s : Unit → ℝ) (hs : 0 <
     filter_upwards [hb.eventually (eventually_ge_atTop 0)] with ω hω
     rw [LocalModel.ask, LocalModel.query_def, Probe.len_ofBody _ (LocalModel.BoseImpl.valid_query (div_nonneg hs.le hω))]
 
-omit [Costs] in
 private theorem roof_eq (s : Unit → ℝ) (r : ℝ) :
     roof (fun _ => h) s r = max (h - s () / r) 0 := by
   simp [roof, max_comm]
 
-omit [Costs] in
 private theorem load_eq (s : Unit → ℝ) (hh : 0 < h) (hs : 0 < s ()) :
     ∫ r, Segre.load (fun _ => h) s () r ∂logHaar = h / s () := by
   rw [show h / s () = (s () / h)⁻¹ from (inv_div ..).symm,
@@ -77,7 +74,7 @@ private theorem load_eq (s : Unit → ℝ) (hh : 0 < h) (hs : 0 < s ()) :
     ← div_le_iff₀' hh, Set.indicator, Set.mem_Ici]
 
 /-- Single positive score on a vertical line. -/
-theorem exposed [Bose] (hb : Tendsto b u atTop) (s : Unit → ℝ)
+theorem exposed (hb : Tendsto b u atTop) (s : Unit → ℝ)
     (hd : d < h) (hs : 0 < s ()) :
     Exposed u L b S (up d) (fun _ => up h) s (fun _ => (h-d)*S.mass/s ()) := by
   rintro ⟨⟩
@@ -172,7 +169,7 @@ private theorem env (S : Sector) (Y : Type) :
     Env.pi (fun _ : Unit => Env.atom S Y) = Env.atom S (Unit → Y) :=
   Env.ext fun _ _ _ => ⟨fun h e => funext (fun i => h i e), fun h i e => congrFun (h e) i⟩
 
-public theorem penaltyTheory [Costs] [Bose] : PenaltyTheory where
+@[instance] public theorem penaltyTheory : PenaltyTheory where
   bound {B} _ _ {p} {Ω} u L b rate {X} _ _ A c S Z d h s hd hs pen G ct ok := by
     let t := (h-d)*S.mass/s
     let T : Trial B p Ω Unit Unit := {
@@ -228,3 +225,5 @@ public theorem penaltyTheory [Costs] [Bose] : PenaltyTheory where
       (model_av _ hs i) h0 hm hb σ hσ (up d) h
 
 end OAI.NumberTheory.Beal.Degree
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

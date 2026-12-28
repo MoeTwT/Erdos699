@@ -69,7 +69,7 @@ def Realizes (R : Read L A) (b : ∀ i, Body (L.lab i) (X i)) : Prop :=
     Γ.Assigns A x →
     Γ.eval R x = (Γ.more (fun i => (b i).comap (x i))).price - Γ.price
 
-variable [Costs] {x : ∀ i, D i → X i}
+variable {x : ∀ i, D i → X i}
 
 /-- Can evaluate a sup by adding the realizing body first. -/
 theorem Realizes.eval_sup (h : R.Realizes b) (hx : Γ.Assigns A x) (S : Read L A) :
@@ -138,7 +138,6 @@ theorem Realizes.add_tap_zero (h : R.Realizes b) (f : ∀ i, X i → Y i) :
     R.Realizes (fun i => Body.tap (L.lab i) 0 (f i) + b i) :=
   (realizes_add_tap_zero_iff f).mpr h
 
-omit [Costs] in
 theorem Realizes.congr (h : R.Realizes b) (hbc : ∀ᶠ i in u, b i = c i) :
     R.Realizes c := by
   intro D _ _ Γ x hx
@@ -187,7 +186,7 @@ variable {b : ∀ i, Body (L.lab i) (Y i)}
 abbrev ProbeRequest.ofBody (h : Valid L b) (f : ∀ i, X i → Y i) : ProbeRequest L X :=
   ⟨_, Raw.ofBody h, f⟩
 
-theorem Read.realizes_mk_ofBody [Costs] [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+theorem Read.realizes_mk_ofBody [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
     (h : Valid L b) (f : ∀ i, X i → Y i) :
     (mk A (ProbeRequest.ofBody h f)).Realizes (fun i => (b i).comap (f i)) := by
   intro D _ _ Γ x hx
@@ -250,8 +249,6 @@ def Read.tapSeq (s : ι → Plane) (f : ∀ i, X i → Y i) : Read L A :=
 
 def Read.tap (a : Plane) (f : ∀ i, X i → Y i) : Read L A :=
   tapSeq (fun _ => a) f
-
-variable [Costs]
 
 namespace World
 
@@ -324,3 +321,5 @@ theorem comap_tapSeq (s : ι → Plane) (g : ∀ i, X i → Z i) :
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

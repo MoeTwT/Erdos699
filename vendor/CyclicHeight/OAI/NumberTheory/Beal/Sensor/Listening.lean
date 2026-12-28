@@ -67,7 +67,7 @@ end
 
 variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] {t : ℝ}
 
-theorem Read.cost_tap_drift [Costs] (ht : 0 ≤ t) :
+theorem Read.cost_tap_drift (ht : 0 ≤ t) :
     (tap (up t) (fun _ => id) : Read L A).cost =
       Asymptotic.mk u (fun i => (A i).drift (up t)) := by
   have hz : (tap (-up t) (fun _ => id) : Read L A) = ⊥ := by
@@ -172,3 +172,5 @@ theorem has_mul_auto (hf : Radial 0 f)
 end Listen
 
 end OAI.NumberTheory.Beal.Sensor
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

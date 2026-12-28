@@ -97,11 +97,7 @@ lemma RealizesRow.of_flag {F : Flag} (hk : 0 < κ) (σ : Gal(K/ℚ))
   refine RealizesRow.of_linearCombination _ a _ (fun i => (D.scale κ hk).window_up ..)
     (fun i => ScaledModel.RealizesProfile.up_of_exact (tapped_conj σ (hy i)) _) ?_ ?_
   · intro j ω
-    have e (z : ℤ) : σ • (z : 𝓞 K) = z := by
-      apply RingOfIntegers.ext
-      change σ ((z : 𝓞 K) : K) = _
-      simp
-    simp [flagBox, Fin.sum_univ_two, e]
+    simp [flagBox, Fin.sum_univ_two]
     ring!
   intro i hai r hr
   rw [(D.scale κ hk).up_of_mem _ _ hr]

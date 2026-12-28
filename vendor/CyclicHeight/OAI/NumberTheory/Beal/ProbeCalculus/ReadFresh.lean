@@ -33,7 +33,7 @@ variable {Γ : Ctx L D} {Δ : Ctx L H}
 abbrev grid (x : ∀ i, D i → X i) (y : ∀ i, H i → Y i) (i) (z : D i × H i) :=
   (x i z.1, y i z.2)
 
-theorem Ctx.Assigns.prod [Costs] {x : ∀ i, D i → X i} {y : ∀ i, H i → Y i}
+theorem Ctx.Assigns.prod {x : ∀ i, D i → X i} {y : ∀ i, H i → Y i}
     (hx : Γ.Assigns A x) (hy : Δ.Assigns B y) :
     (Γ.prod Δ).Assigns (fun i => (A i).prod (B i)) (grid x y) := by
   refine ⟨?_, (hx.2.ext (Γ.prod_ext_left Δ)).pair (hy.2.ext (Γ.prod_ext_right Δ))⟩
@@ -65,8 +65,6 @@ theorem Ctx.base_prod (L : Series u) (A : ∀ i, Env (X i)) (B : ∀ i, Env (Y i
   funext i
   simp only [prod_b, base_b, Body.comap_tap, Function.id_comp, ← Body.tap_pair]
   rfl
-
-variable [Costs]
 
 namespace Ctx
 open Read
@@ -109,7 +107,6 @@ end Ctx
 namespace Read
 open Ctx
 
-omit [Costs] in
 theorem cost_on_prod (R : Read L (fun i => (A i).prod (B i))) :
     R.cost = ((base L A).prod (base L B)).eval R (grid (fun _ => id) (fun _ => id)) := by
   rw [cost, base_prod]; rfl
@@ -136,7 +133,6 @@ abbrev ProbeRequest.pi (p : ∀ j, ProbeRequest L (X j)) :
     ProbeRequest L (fun i => ∀ j, X j i) :=
   ⟨_, Raw.pi (fun j => (p j).P), fun i x j => (p j).f i (x j)⟩
 
-omit [Costs] in
 theorem Ctx.base_pi (L : Series u) (A : ∀ j i, Env (X j i)) :
     base L (fun i => Env.pi (fun j => A j i)) =
       pi (fun j => base L (A j)) := by
@@ -199,7 +195,6 @@ variable {x : ∀ i, D i → X i}
 
 variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
 variable {y : ∀ i, H i → Y i}
-variable [Costs]
 
 namespace Ctx
 
@@ -322,3 +317,5 @@ theorem bound_fresh {D : Read L A} {T : Read L B}
 end Read
 
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

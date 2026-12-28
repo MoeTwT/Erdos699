@@ -61,11 +61,11 @@ theorem FLE.add_left (h : FLE L b c) (d : ∀ i, Body (L.lab i) (X i)) :
     FLE L (fun i => d i + b i) (fun i => d i + c i) :=
   (fle_eq (Eventually.of_forall fun _ => rfl)).add h
 
-theorem FLE.shift [Costs] (h : FLE L b c) (s : ι → Plane) :
+theorem FLE.shift (h : FLE L b c) (s : ι → Plane) :
     FLE L (fun i => (b i).shift (s i)) (fun i => (c i).shift (s i)) :=
   fun ε hε => (h ε hε).mono fun _ hi => hi.shift _
 
-theorem Ctx.price_le_of_fle [Costs]
+theorem Ctx.price_le_of_fle
     [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] {Γ Δ : Ctx L X}
     (he : Γ.A = Δ.A) (h : FLE L Γ.b Δ.b) :
     Γ.price ≤ Δ.price := by
@@ -193,7 +193,7 @@ theorem weak_sum {κ : Type*} (p : Finset κ) {b : κ → ∀ i, Body (L.lab i) 
     simp only [Finset.sum_insert hj]
     exact (h j).add ih
 
-theorem Weak.shift [Costs] (h : Weak L b) (s : ι → Plane) :
+theorem Weak.shift (h : Weak L b) (s : ι → Plane) :
     Weak L (fun i => (b i).shift (s i)) where
   taps := by
     filter_upwards [h.taps] with i hi
@@ -314,7 +314,7 @@ theorem valid_tap (s : ι → Plane) :
     Valid L (fun i => Body.tap (L.lab i) (s i) (id : X i → X i)) :=
   (weak_tap s).valid <| Eventually.of_forall fun _ => Body.sep_tap _
 
-theorem valid_shift [Costs] (hb : Valid L b) (s : ι → Plane) :
+theorem valid_shift (hb : Valid L b) (s : ι → Plane) :
     Valid L (fun i => (b i).shift (s i)) :=
   ((weak hb).shift s).valid <| (valid_sep hb).mono fun _ hs => hs.shift _
 
@@ -331,7 +331,7 @@ abbrev ofBody (hb : Valid L b) : Raw L X where
 abbrev tap (s : ι → Plane) : Raw L X :=
   ofBody (valid_tap s)
 
-abbrev shift [Costs] (P : Raw L X) (s : ι → Plane) : Raw L X :=
+abbrev shift (P : Raw L X) (s : ι → Plane) : Raw L X :=
   { P with b := fun i => (P.b i).shift (s i), valid := valid_shift P.valid s }
 
 abbrev prod (P : Raw L X) (Q : Raw L Y) :
@@ -472,8 +472,6 @@ theorem local_const (Γ : Ctx L C) (A : ∀ i, Env (X i)) (x : ∀ i, X i) :
 
 /-! ### Price -/
 
-variable [Costs]
-
 /-- Version for eventual bijections presented as maps. -/
 theorem price_iso_of_eventually
     (h : ∀ᶠ i in u, ∃ e : D i ≃ C i, (Δ.A i).IsIso (Γ.A i) e ∧
@@ -508,8 +506,7 @@ end Ctx
 
 section
 
-variable [Costs]
-  (K : PriceModel)
+variable (K : PriceModel)
   {X Y : Type} [Finite X] [Nonempty X] [Finite Y] [Nonempty Y]
 
 include K
@@ -620,8 +617,6 @@ theorem Assigns.ext (h : Γ.Assigns A x) (k : Γ.Ext Δ f) :
 theorem at_const (Γ : Ctx L C) (s : ι → Plane) (x : ∀ i, X i) :
     Γ.At s (fun i _ => x i) := by
   simpa only [At,Body.tap_const] using free_zero Γ
-
-variable [Costs]
 
 theorem price_mono {Δ : Ctx L C} (e : Γ.A = Δ.A) (h : ∀ᶠ i in u, Γ.b i ≤ Δ.b i) :
     Γ.price ≤ Δ.price := by
@@ -798,15 +793,15 @@ variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
 variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
 variable {P : Raw L X} {Q : Raw L Y}
 
-theorem Raw.shift_zero [Costs] (P : Raw L X) : P.shift 0 = P := by
+theorem Raw.shift_zero (P : Raw L X) : P.shift 0 = P := by
   cases P
   simp [shift]
 
-theorem Raw.shift_shift [Costs] (P : Raw L X) (s t : ι → Plane) :
+theorem Raw.shift_shift (P : Raw L X) (s t : ι → Plane) :
     (P.shift s).shift t = P.shift (s+t) := by
   simp [shift]
 
-theorem Raw.seed_shift [Costs] (P : Raw L X) (s : ι → Plane) :
+theorem Raw.seed_shift (P : Raw L X) (s : ι → Plane) :
     (P.shift s).seed = P.seed.shift s :=
   Ctx.ext rfl (funext fun _ => Body.comap_shift ..)
 
@@ -902,8 +897,6 @@ theorem att_zero (Γ : Ctx L C) (P : Raw L X) :
   simp only [att_b,prod_b,Raw.seed_b,Body.comap_comap]
   rfl
 
-variable [Costs]
-
 theorem shift_att (Γ : Ctx L C) (P : Raw L X) (x : ∀ i, C i → X i) (s : ι → Plane) :
     (Γ.att P x).shift s = (Γ.shift s).att (P.shift s) x := by
   refine Ctx.ext rfl ?_
@@ -984,3 +977,5 @@ theorem Supplies.att (h : Γ.Supplies P x) :
 
 end Ctx
 end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

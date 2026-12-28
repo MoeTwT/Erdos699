@@ -136,7 +136,7 @@ private theorem fastA (h : L.Fast row) (P : L.CutParams)
   · exact ((ticket_easy (.const true) (.id _) (fun _ => -1) (by decide)).inl _).mono
       (by diag_bound s)
 
-theorem exists_soup [HasMeso] (h : L.Fast row) (hr : L.Regular) :
+theorem exists_soup (hMeso : HasMeso) (h : L.Fast row) (hr : L.Regular) :
     ∃ A : Soup s, A.SmallA ∧ A.FastA ∧ ∀ x, A.val x = L.val x := by
   have hm : 2^row.len ≤ s.mesoNames :=
     Nat.pow_le_pow_right (by decide) h.row_fast.len_le
@@ -322,3 +322,5 @@ end Small
 end Bus
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.

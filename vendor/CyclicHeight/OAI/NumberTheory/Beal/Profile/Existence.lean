@@ -23,7 +23,7 @@ public section
 namespace OAI.NumberTheory.Beal
 open OAI.NumberTheory.Beal.ScaledModel.Zooming
 
-theorem profiles [Bose] : Profiles where
+@[instance] theorem profiles : Profiles where
   laws Z := {
     win_const := win_const Z
     win_mono_ae := win_mono_ae Z
@@ -46,3 +46,5 @@ theorem profiles [Bose] : Profiles where
   }
 
 end OAI.NumberTheory.Beal
+
+-- Adapted for Lean and Mathlib 4.37.1 in the Erdos699 project.
