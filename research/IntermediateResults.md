@@ -10,7 +10,7 @@ The [earlier guide](SolvedColumns.md) groups the methods by their role in a proo
 | [Small primes in the row](../Erdos699/RowPowers.lean) and [divisibility at a shifted position](../Erdos699/RowSlope.lean) | [Cubic bounds for rational approximations and two whole-row tests](../Erdos699/ShiftedSlope.lean) | 4, 5 |
 | [Pair inequalities in earlier placement proofs](../Erdos699/ProjectedPowers.lean) and [the index factor](../Erdos699/PeakDivisor.lean) | [A stronger lower bound on the second index](../Erdos699/SixProjectedEdge.lean) | 6, large rows |
 | [Twelve large primes](../Erdos699/EightTwelveFactors.lean) and [the last position](../Erdos699/EightLastPrimes.lean) | [Simultaneous divisibility across mixed products](../Erdos699/MixedFactors.lean) | 8 |
-| [The three differences defining a cell](../Erdos699/EightAbsProfile.lean) and [the upper side of its frame](../Erdos699/WindowFloor.lean) | [342 possible cells](../Erdos699/ProjectedCells.lean) and [at most 4,211 exceptional rows](../Erdos699/ProjectedCount.lean) | All failures with $i\ge7$ combined |
+| [The three differences defining a cell](../Erdos699/EightAbsProfile.lean) and [the upper side of its frame](../Erdos699/WindowFloor.lean) | [342 possible cells](../Erdos699/ProjectedCells.lean) and [at most 3,857 exceptional rows](../Erdos699/EightSpanTotal.lean) | All failures with $i\ge7$ combined |
 | [The cut used for 1602](../Erdos699/EightEarlySides1602Pairs.lean) and [the genus inequality](../Erdos699/JetDimension.lean) | [An excluded test point and six conditional degree bounds](../Erdos699/JetBoundary.lean) | 2015, 5102, 1025 |
 | [Adjacent labels](../Erdos699/RowSlope.lean) and [position one in the original table](../Erdos699/OffsetOneEight.lean) | [A criterion on two adjacent integers](../Erdos699/OffsetTwoRows.lean) | All columns |
 
@@ -141,11 +141,13 @@ Use the [common lower bound](../Erdos699/WindowFloor.lean) $L$ computed with the
 | Counting argument | Cells | Upper bound on distinct exceptional rows |
 |---|---:|---:|
 | [Previous order budget](../Erdos699/EightExactCount.lean) | 354 | 4,425 |
-| [New projections and translated levels](../Erdos699/ProjectedCount.lean) | 342 | **4,211** |
+| [New projections and translated levels](../Erdos699/ProjectedCount.lean) | 342 | 4,211 |
+| [Additional common depth](../Erdos699/EightSpanCount.lean) | 342 | 4,102 |
+| [Separate Taylor orders](../Erdos699/EightSpanTotal.lean) | 342 | **3,857** |
 
 As a numerical cross-check, removing the twelve cells from the old sum leaves 4,296. Updating the lower bounds gives 4,290, and using the translated ceilings gives 4,211.
 
-The finite addition in `total_cost` sums proved bounds on the sizes of the cells. In `count_ge_seven` the input is an arbitrary finite set of distinct rows, each with any failing pair $7\le i<j\le n/2$. A collection of more than 4,211 distinct exceptional rows would contain a finite subset of size 4,212. No bound on the row numbers was used. The argument neither identifies the largest possible row nor deletes a new residue class.
+The finite addition in `total_cost` sums proved bounds on the sizes of the cells. In `count_ge_seven` the input is an arbitrary finite set of distinct rows, each with any failing pair $7\le i<j\le n/2$. A collection of more than 3,857 distinct exceptional rows would contain a finite subset of size 3,858. No bound on the row numbers was used. The argument neither identifies the largest possible row nor deletes a new residue class.
 
 ## 6. Revisiting the interpolation tests for 2015, 5102 and 1025
 
@@ -396,7 +398,7 @@ These diagnostics do not enter the Lean proof. Run them from the repository root
   pattern cannot be realized by a nonzero polynomial of degree at most 46
   in characteristic zero.
 
-The last example identifies a gap in the numerical tests. It does not
+The [independent Lean proof](../Erdos699/EightJetSevenApply.lean) in Section 14 uses forced lines to exclude this same pattern. It does not
 exclude other multiplicity patterns, and none of the three placements is settled.
 
 ## 10. The seventeen-point case
@@ -565,3 +567,154 @@ lake env lean -DwarningAsError=true "$example_dir/Example.lean"
 All four variants use the same 17-point example by default. Checking
 that example illustrates the certificate format. It leaves the global
 coverage question open.
+
+## 12. Counting rows and triples
+
+The set in [`all_triples`](../Erdos699/EightJointTotal.lean) consists of all failures
+$(n,i,j)$ with $7\le i<j\le\lfloor n/2\rfloor$. The theorem proves finiteness
+as well as a bound on the natural cardinality. This distinction matters because
+Lean assigns natural cardinality zero to an infinite set.
+
+### A larger sieve on one row
+
+Fix a failing row. For each prime $p\ge8$ dividing $\binom n8$, let $Q_p$
+be the largest power of $p$ dividing one of $n,n-1,\ldots,n-7$, and put
+$t_p=n\bmod p$. By [the digit lemma](../Erdos699/EightPairMass.lean),
+$t_p\le7$. Every failing $j$ and its reflection $n-j$ have labels
+$r_p(x)=x\bmod p\le t_p$ and satisfy $Q_p\mid x-r_p(x)$.
+
+Take $S$ to consist of both endpoints, all failing second indices and all
+their reflections. The middle is excluded, so [its size](../Erdos699/EightJointColumns.lean)
+is $R=2+2J$, where $J$ counts the failing second indices in the first half.
+For each prime, count ordered pairs of distinct elements with the same label
+and denote this number by $C_p$. Cauchy–Schwarz gives
+
+$$
+R^2\le(t_p+1)(C_p+R).
+$$
+
+Every collision contributes $Q_p$ to the corresponding nonzero difference.
+Multiplying over primes uses coprimality, then multiplying over ordered pairs
+gives $\prod_p Q_p^{C_p}\le n^{R(R-1)}$. Since every $t_p+1$ divides 840,
+we obtain the following [integer-weight inequality](../Erdos699/EightSplitWeight.lean).
+
+$$
+\prod_p Q_p^{\max(0,840R/(t_p+1)-840)}\le n^{840(R-1)}.
+$$
+
+A [comparison with the available prime powers](../Erdos699/EightSplitSieve.lean)
+rules out $R\ge167$, giving $J\le82$. The [placement bounds](../Erdos699/EightSplitCaps.lean)
+and [cell bounds](../Erdos699/EightSplitProfile.lean) use different information
+about the same four small primes. The sum 1,491 of the placement bounds
+counts at most one row per placement. It cannot serve as the total over all rows.
+
+### Counting without a row cutoff
+
+Let $x$ be the four integer levels, in millionths. Write $H(x)$ for the
+largest coordinate and $P(x)$ for the largest sum over two distinct coordinate positions.
+The [degree-125 argument](../Erdos699/EightSpanWeights.lean) gives
+
+$$
+343999359\le 125\sum_i x_i +17H(x)+13P(x).
+$$
+
+Every placement admits a coordinatewise majorant obtained by permuting
+$(155,138,125,125)$. The last inequality follows by giving the top two
+coordinates 13 extra units and the largest another 17. In 134 of the 342
+cells, the [resulting lower bound](../Erdos699/EightSpanSurplus.lean)
+recovers a positive common part of all four levels. This improves the
+endpoint comparison and the separation between successive rows in a cell.
+The [first sum](../Erdos699/EightSpanCount.lean) is 4,102.
+
+The [next comparison](../Erdos699/EightSpanJets.lean) charges each of the
+Taylor coefficients of orders zero, one and two separately. A coefficient
+of order $i$ has a lower degree and retains $\max(K_p-i,0)$ local orders.
+The [integer allocation](../Erdos699/EightSpanAllocation.lean) uses these
+two changes together. Let $N_t$ be the resulting row cap for cell $t$ and
+$J_t$ the sieve cap for one row in that cell. Lean proves
+[$\sum_t N_t=3857$](../Erdos699/EightSpanTotal.lean) and
+[$\sum_t N_tJ_t=127283$](../Erdos699/EightSplitTotal.lean).
+
+The argument applies to every finite subset of the exceptional triples.
+An infinite set would contain a finite subset of size 127,284, contradicting
+the same bound. No numerical upper limit on $n$ follows.
+
+### Relations between two failing columns
+
+For a pair of allowed columns write $t=n\bmod p$, $r=x\bmod p$ and
+$s=y\bmod p$. There are $\sum_{t=0}^7(t+1)^2=204$ possible triples.
+Suppose $0\le a\le b$, $b>0$, $0\le 2c\le a+b$ and
+$d=ax+by-cn$. Then $Q_p$ divides $ar+bs-ct-d$.
+The [projection lemma](../Erdos699/EightJointProjection.lean) puts the
+zero-error triples in five consecutive levels of one of $t,s,r+s-t$.
+The other prime powers divide the [product of the nonzero errors](../Erdos699/EightJointErrors.lean).
+For $y\ge8$ and $x+y\ne n$ the projected factors are nonzero.
+Together these bounds force
+[$n<\max(b,|d|)^{3000}$](../Erdos699/EightJointForm.lean).
+
+For distinct failing indices $j<k$, the [spacing bound](../Erdos699/EightJointGap.lean)
+uses the fifteen possible labels of $k-j$. The common prime at offset zero
+ensures $k-j>7$. Consequently $(k-j)^{1000000}>n^{338127}$.
+
+For $ak=bj$ with $0<a\le b$, charge the primes with $j\bmod p=0$
+to $j$. The other label pairs reduce to [36 primitive directions](../Erdos699/EightJointRaysData.lean).
+On each direction $(u,v)$ the first bound rules out $av=bu$.
+A common multiplier 420 absorbs all possible scaling factors from 1 through 7.
+With [the full product estimate](../Erdos699/EightJointRays.lean) this yields
+$n^{4071909}<b^{36000000}$. In particular
+[$n\gcd(j,k)^9<k^9$](../Erdos699/EightJointRaysGCD.lean).
+
+## 13. Affine congruences on the digit set
+
+This restriction already applies to **one** failing column. Use the origin at
+offset zero and a point at offset one. For the column or reflection whose
+digit vanishes at offset one, some pair among $(2,3),(4,5),(6,7)$ must occur
+in full. Otherwise five labels suffice to carry all prime powers. The
+offset-one point and a difference between the two selected points have
+[determinant one](../Erdos699/EightJointLattice.lean). Hence if
+$A t_p+B r_p+C\equiv0\pmod m$ at every digit point, then $m$ divides
+$A,B,C$ separately.
+
+There is a [quantitative version](../Erdos699/EightJointModular.lean).
+For any modulus $m\ge2$, consider $r_p\equiv a t_p+b\pmod m$ or
+$t_p\equiv b\pmod m$. The product $M$ of the $Q_p$ **outside** the
+chosen congruence satisfies $M^{1000000}>n^{71910}$.
+Reflecting the column as necessary gives an equivalent constraint on
+$c t_p-r_p(x)$ with $1\le c$ and $2c\le m+1$. The label lies in
+$[0,7c]$ and $7c<5m$, so the congruence allows at most five values.
+For $c>7$ each such value determines $t_p$ by ceiling division.
+This [projection](../Erdos699/EightJointEscape.lean) keeps all five factors
+bounded by $16n$ independently of $m$. The estimate works for composite
+moduli and requires no primality assumption on the slope.
+
+## 14. Certificates in two characteristics
+
+The degree-46 pattern in Section 9 now has an independent
+[Lean proof of impossibility](../Erdos699/EightJetSevenApply.lean).
+A line is forced when the prescribed orders along it exceed the remaining
+degree. In characteristic seven the relevant incidences change, and
+[47 forced lines](../Erdos699/EightJetSeven46.lean) suffice. The
+[integer matrix of translated monomials](../Erdos699/EightJetTransfer.lean)
+transfers this obstruction to every field of characteristic zero.
+
+For a nonzero polynomial $F$ in characteristic zero, suppose that all grid
+points in row $t$ have vanishing order at least $r_t$. Put
+$L=r_3+r_4+r_6+r_7$. For every natural number $k$ the [truncation theorem](../Erdos699/EightJetTruncate.lean) gives
+
+$$
+kL+\min(kr_0,65)+\min(kr_1,51)+\min(kr_2,41)+\min(kr_5,22)
+\le k\deg F+127.
+$$
+
+The key [degree-177 certificate](../Erdos699/EightJetCore177.lean)
+uses orders $(65,51,41,44,35,22,25,22)$. Removing 127 lines leaves degree
+50. After reduction modulo seven, 25 further lines leave degree 25.
+Three saturated horizontal lines have first moments 45, 51 and 62.
+Their second difference is nonzero modulo seven, which
+[forces another line](../Erdos699/EightJetResidue.lean). The remaining
+line removals give a contradiction. Moving one free order at a time
+[removes the degree cutoff](../Erdos699/EightJetToCore.lean).
+Applying this result to $F^k$ and filling deficient rows yields the formula.
+
+These are restrictions on possible polynomials. The existence of a single
+exceptional row in any of the five special placements remains open.

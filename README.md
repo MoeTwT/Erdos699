@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **4,211** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/ProjectedCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
+| $i=8$ | At most **3,857 rows** and **127,283 triples** in total. At most **64** of the 68 listed placements can occur together. | [Rows](Erdos699/EightSpanTotal.lean) · [Triples](Erdos699/EightJointTotal.lean) · [Placements](Erdos699/EightOrders64.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -120,16 +120,35 @@ Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lo
 
 ### Combining the two groups
 
-The five classes together can contain at most two exceptional rows. Keep one class from each group and the 63 classes outside both. [One of these six 65-class lists](Erdos699/EightThreeCount.lean) works for every exceptional row with $i\ge7$. The argument does not identify which list works, so the explicit table still contains all 68 candidates.
+**At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).
 
-- Every block of $210^k$ consecutive rows contains at most **65** exceptional rows for $3\le k\le1{,}500{,}000$.
-- Below $2^{100000000\cdot 2^t}$ the [weighted chain bound](Erdos699/LayerPotential.lean) gives at most $63\lceil(137t+8)/100\rceil+2$ exceptional rows. For example, at $t=10$ the bound falls from 1,073 to 884. At $t=0$ the initial range theorem gives zero.
+The [joint proof](Erdos699/EightSpanCrossUnique.lean) treats both orders of each pair drawn from different groups. For two exceptional rows $n<m$, the [lower bound](Erdos699/EightSpanCrossLow.lean) gives $n^{1650}\le m^{1000}$ and the [upper bound](Erdos699/EightSpanCrossUpper.lean) gives $m<n^{10}$. The [69 interval certificates](Erdos699/EightSplitCrossMiddle.lean) exclude the overlap for all twelve ordered pairs.
 
-A separate argument bounds the total number of exceptional rows. The [interval certificates](Erdos699/EightProfileBoxRows.lean) left 354 groups of exponent ranges. The successive bounds were [5,854](Erdos699/EightProfileCount5854.lean), [4,746](Erdos699/EightTransferCount.lean) and [4,425](Erdos699/EightExactCount.lean) rows. A sharper estimate for the primes 2 and 5 [eliminates 12 groups](Erdos699/ProjectedCells.lean). Subtracting a common integer from four levels preserves the group and [improves the interpolation estimates](Erdos699/CenteredLevels.lean). Summing over the remaining 342 groups gives [at most 4,211 distinct exceptional rows for all $i\ge7$ combined](Erdos699/ProjectedCount.lean). No last possible row is known.
+Consequently [one of five 64-class lists](Erdos699/EightOrders64.lean) covers every failure with $i\ge7$. Which four entries can be dropped remains unknown. The explicit list still has 68 entries.
+
+| Range of rows | Exceptional rows | Exceptional triples |
+|---|---:|---:|
+| Any $210^k$ consecutive rows, $3\le k\le1{,}500{,}000$ | 64 | 1,448 |
+| $n<2^{100000000\cdot2^t}$, $K=\lceil(137t+8)/100\rceil$ | $63K+1$ | $1436K+12$ |
+| No restriction | 3,857 | 127,283 |
+
+All entries are upper bounds. At $t=0$ the initial range theorem gives zero. The [local estimates](Erdos699/EightJointLocal.lean) count the other 63 placements separately. The [global result](Erdos699/EightJointTotal.lean) uses a different partition and gives no upper bound on the last possible exceptional row.
+
+### Counting second indices on a fixed row
+
+At a prime $p>7$ dividing $\binom n8$, set $t=n\bmod p$. Every failing second index has a label $j\bmod p$ in $\{0,\ldots,t\}$. Two failing indices with the same label coincide modulo the full prime power associated to $p$. A [larger-sieve argument](Erdos699/EightSplitCollision.lean) counts these coincidences and bounds their product by the product of column differences. Including both endpoints and all reflections gives [at most 82 failing second indices per row](Erdos699/EightJointColumns.lean).
+
+Even a single failure must satisfy [a congruence restriction](research/IntermediateResults.md#13-affine-congruences-on-the-digit-set). For every $m\ge2$, the points $(n\bmod p,j\bmod p)$ cannot all lie on any line $y\equiv ax+b\pmod m$ or $x\equiv b\pmod m$. Lean also bounds the product of the prime powers outside the line.
+
+For two failing indices $j<k$ on a single row, [the gap](Erdos699/EightJointGap.lean) satisfies $(k-j)^{1000000}>n^{338127}$. In addition, [the reduced ratio](Erdos699/EightJointRaysGCD.lean) satisfies $k^9>n\gcd(j,k)^9$. Both results allow arbitrary row size.
+
+The [342 groups of exponent ranges](Erdos699/ProjectedCells.lean) previously gave [4,211 rows](Erdos699/ProjectedCount.lean). Reusing a degree-125 inequality gives [4,102](Erdos699/EightSpanCount.lean). Accounting separately for three Taylor coefficients gives [3,857](Erdos699/EightSpanTotal.lean). Multiplying each group's row bound by its own column bound and [summing](Erdos699/EightSplitTotal.lean) gives 127,283 triples. See the [derivation and proof files](research/IntermediateResults.md#12-counting-rows-and-triples).
 
 [The first four methods](research/TransferMethods.md) · [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
 
 ### What polynomial interpolation can prove
+
+A [proof over the field of seven elements](Erdos699/EightJetSevenApply.lean) excludes the previously tested degree-46 pattern in characteristic zero. A [degree-177 certificate](Erdos699/EightJetCore177.lean) gives an [inequality for every degree](Erdos699/EightJetTruncate.lean) by changing whole-row multiplicities. This restricts polynomial constructions for the three placements. It leaves each placement open.
 
 The [finite interpolation test](Erdos699/JetDegree.lean) turns one simultaneous interpolation result into a bound for polynomials of every degree. On the 36 points $x,y\ge0$ with integer coordinates and $x+y<8$, [Lean proves](Erdos699/JetSimple.lean) that the sum of the orders of any nonzero polynomial in characteristic zero is at most eight times its degree.
 

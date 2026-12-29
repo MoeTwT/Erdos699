@@ -20,7 +20,7 @@
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列的反例行至多有 4,211 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[分组计数证明](Erdos699/ProjectedCount.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
+**第八列仍未解决。** 对全部 $i\ge7$，反例只可能出现在 $i=8$。即使行号没有上限，也至多有 [3,857 个反例行](Erdos699/EightSpanTotal.lean)和 [127,283 个反例三元组](Erdos699/EightJointTotal.lean)。[有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。目前还不知道最后一个可能的反例行有多大。
 
 **第八列又排除了 6210、7021 和 1340。** 若 $n$ 模 $9\,261\,000$ 等于 $6\,545\,126$、$5\,516\,127$ 或 $927\,129$，则全部合法的 $i\ge7$ 满足原命题。排除前两种排列后就能得到[末位判据](Erdos699/EightOrders74.lean)。只要 $8,9,25,49$ 中至少一个整除 $n-7$，结论就成立。详见[6210 和 7021 的证明](research/EightMethod.md#排除-6210-和-7021)及 [1340 的三极点估计](research/EightMethod.md#排除-1340)。
 
@@ -34,16 +34,18 @@
 
 **[0162 已排除](Erdos699/EightOrd0162.lean)。** 这覆盖 $n\equiv2\,256\,256\pmod{9\,261\,000}$ 的所有行。由[剩余排列的共同限制](Erdos699/EightOrders68.lean)，只要 $n\bmod125\ge6$、$n\bmod25=6$ 或 $n\bmod45=1$ 有一项成立，所有合法的 $i\ge7$ 都满足原命题。见[两组插值界如何配合](research/EightMethod.md#排除-0162)。
 
-**第八列的 68 种候选排列中，至多 65 种能同时出现反例。** 以下两个结论均适用于所有 $i\ge7$，允许不同行取不同的 $j$。
+**第八列的 68 种候选排列中，至多 64 种能同时出现反例。** [五类联合唯一性](Erdos699/EightSpanCrossUnique.lean)把下面两组联系起来。五类合计至多有一个反例行，这一行至多有 12 个失败的第二下标 $j$。
 
 * [0612 和 0216](Erdos699/EightOrdTwo.lean) 合计至多有一个反例行。两类对应 $n$ 模 $9\,261\,000$ 的余数 $143\,376$ 和 $6\,376\,376$。
 * [2015、5102 和 1025](Erdos699/EightThreeClasses.lean) 合计也至多有一个反例行，至少两类整类成立。三个余数依次为 $8\,419\,626$、$5\,303\,125$、$1\,377$。这三类和 0216 的潜在反例行都[至少为 $2^{500000000}$](Erdos699/Eight025Height.lean)。
 
-[六份 65 项表中至少有一份覆盖所有反例行](Erdos699/EightThreeCount.lean)。目前还不能指定删去哪三项。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 65 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，由[带权行距估计](Erdos699/LayerPotential.lean)得到至多 $63\lceil(137t+8)/100\rceil+2$ 个反例行。详见[联合计数的证明](research/EightMethod.md#20155102-和-1025-合计至多一行)。
+[五份 64 项表中至少有一份覆盖所有反例行](Erdos699/EightOrders64.lean)。目前还不能指定删去哪四项。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 64 个反例行、1,448 个反例三元组。若 $n<2^{100000000\cdot2^t}$，令 $K=\lceil(137t+8)/100\rceil$，则至多有 $63K+1$ 个反例行、$1436K+12$ 个反例三元组。详见[五类的联合证明](research/EightMethod.md#五种排列合计至多一个反例行)。
+
+[同一行的筛法](Erdos699/EightJointColumns.lean)给出每行至多 82 个失败的 $j$。其中 [5102、2015、1025](Erdos699/EightSplitCaps.lean) 分别至多有 9、11、12 个。若同一行有两个失败下标 $j<k$，则有 [$(k-j)^{1000000}>n^{338127}$](Erdos699/EightJointGap.lean) 和 [$k^9>n\gcd(j,k)^9$](Erdos699/EightJointRaysGCD.lean)。
 
 **[旧证明中可复用的中间结论](research/IntermediateResults.md)** 覆盖剩下的五列。第 3 列可以[同时限制行号的奇因子和下标中的 2 的幂](Erdos699/CubicMixedPart.lean)。第 4、5 列若有反例，须满足 [$n-2\le B_i(|3j-n|+1)^3$](Erdos699/ShiftedSlope.lean)，其中 $B_4=1$、$B_5=5$。第 6 列在 $n\ge2^{100000000}$ 时须满足 [$4^{150000}6^{25000}n^{94237}<(4j-5)^{150000}$](Erdos699/SixProjectedEdge.lean)。
 
-第 8 列的旧证明里有 143 条只依赖行号大小的成对估计。合并后，质数 2 和 5 对应的指数和上界从 1,581,666 降为 1,545,400，直接[排除 12 个指数分组](Erdos699/ProjectedCells.lean)。再利用[保持分组的平移](Erdos699/CenteredLevels.lean)，反例行总上界从 4,425 降至 4,211。68 种位置排列仍保留。另一方面，[混合乘积定理](Erdos699/MixedFactors.lean)证明了同一批大质数如何分布在两端二项式系数的乘积中。
+第 8 列的旧证明里有 143 条只依赖行号大小的成对估计。合并后，质数 2 和 5 对应的指数和上界从 1,581,666 降为 1,545,400，直接[排除 12 个指数分组](Erdos699/ProjectedCells.lean)。再利用[保持分组的平移](Erdos699/CenteredLevels.lean)，反例行总上界从 4,425 降至 4,211。[复用 125 次插值约束](Erdos699/EightSpanCount.lean)后降至 4,102，再[分别估计前三个泰勒系数](Erdos699/EightSpanTotal.lean)得到 3,857。另一方面，[混合乘积定理](Erdos699/MixedFactors.lean)证明了同一批大质数如何分布在两端二项式系数的乘积中。
 
 **[已解决下标的证明工具索引](research/SolvedColumns.md)** 按数学作用整理了 18 类方法，并给出 7 组进一步推导。把第 9 列用在相邻两行，便可证明第 8 列若有反例，$n+1$ 和 $n-8$ 必须各有一个至少为 11 的质因子，且这两个质因子不同。因此当 $n+1$ 的质因子都不超过 7 时，第 8 列成立。[重新分配插值阶数](Erdos699/ExactOrders.lean)并[改进各坐标下界](Erdos699/EightWindowCaps.lean)后，当时 354 组的反例行总上界从 4,746 降至 4,425。最新的 4,211 行上界只需 342 组。
 
