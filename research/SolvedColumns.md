@@ -4,6 +4,8 @@ The [original question](../Erdos699/Target.lean) is open. The [reduction](../Erd
 
 The [first four arguments](TransferMethods.md) were a selection. This inventory starts from each solved range, identifies the mathematical step behind the certificates and follows it to a reusable statement. A row of the inventory groups related results by what they prove. It makes no claim about historical priority. The Lean files retain the credits for earlier work.
 
+The [review of intermediate results](IntermediateResults.md) follows specific lemmas into all five remaining columns. It lowers the combined bound at and above seven to [4,211 rows](../Erdos699/ProjectedCount.lean).
+
 ## Where the solved cases enter
 
 | Smaller index | Entry point | What survives a change of index |
@@ -186,6 +188,7 @@ The [general counting lemma](../Erdos699/EightTransferCount.lean) accepts a span
 |---|---:|
 | [Common span](../Erdos699/EightProfileCount5854.lean) | 5,854 |
 | [Redistribution with extra orders](../Erdos699/EightTransferCount.lean) | 4,746 |
-| [Exact order budget and shorter spans](../Erdos699/EightExactCount.lean) | **4,425** |
+| [Exact order budget and shorter spans](../Erdos699/EightExactCount.lean) | 4,425 |
+| [Pair estimates and translation within a cell](../Erdos699/ProjectedCount.lean) | **4,211** |
 
-This last theorem bounds every finite set of distinct exceptional rows. A set containing more rows would have a finite subset of size 4,426, which is impossible. It gives no last possible row number and eliminates no individual placement. The list of 68 candidates and the joint bound of 65 therefore remain in force.
+This last theorem bounds every finite set of distinct exceptional rows. A set containing more rows would have a finite subset of size 4,212, which is impossible. It gives no last possible row number and eliminates no individual placement. The list of 68 candidates and the joint bound of 65 therefore remain in force.

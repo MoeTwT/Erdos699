@@ -28,7 +28,7 @@ A **row** is exceptional if at least one admissible pair $(i,j)$ fails. A **colu
 | $i=7$ | Every admissible row and second index | [SevenClosure](Erdos699/SevenClosure.lean) |
 | $i=9$ | The last possible configuration, `0312`, is excluded | [NineClosure](Erdos699/NineClosure.lean) · [NineCase0312](Erdos699/NineCase0312.lean) |
 | $i\ge10$ | Every admissible triple, including the separate proof for $i=14$ | [Reduction](Erdos699/Reduction.lean) · [FourteenClosure](Erdos699/FourteenClosure.lean) |
-| $i=8$ | At most **4,425** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/EightExactCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
+| $i=8$ | At most **4,211** exceptional rows overall. At most **65** of the 68 listed residue classes can occur together. | [Row count](Erdos699/ProjectedCount.lean) · [Joint restriction](Erdos699/EightThreeCount.lean) |
 | All $i$ | Every row divisible by none of $4,9,25,49$, including every squarefree row | [Reduction](Erdos699/Reduction.lean) |
 | All $i$ | Every pair with $j\le12i$, either of the two central choices for $j$, or $n-2\le3j\le n+i+1$ | [Ratio bound](Erdos699/OmaBand.lean) · [Middle](Erdos699/Middle.lean) · [Third](Erdos699/Third.lean) |
 
@@ -44,6 +44,8 @@ and either $3j+2<n$ or $n+i+1<3j$. There is no general upper bound on $n$ in thi
 ### Reusing the solved columns
 
 The [guide to the solved columns](research/SolvedColumns.md) groups the earlier proofs into 18 methods and explains seven further applications. For example, [pairing the outer factors](Erdos699/CenteredRatio.lean) gives $\gcd(\binom ni,\binom nj)>2^i$ whenever $2\le i\le j\le n/2$. Applying the ninth column in two consecutive rows shows that [a failure at eight](Erdos699/ColumnBorderCases.lean) requires distinct primes of size at least 11 dividing $n+1$ and $n-8$, respectively. This proves the eighth column whenever all prime factors of $n+1$ are at most 7.
+
+A [follow-up review of intermediate results](research/IntermediateResults.md) traces the hypotheses of individual lemmas. For example, many two-prime estimates used to exclude particular placements apply without any assumption on the placement. Using them together improves the bounds at six and eight.
 
 ### Restrictions from three consecutive offsets
 
@@ -119,7 +121,7 @@ The five classes together can contain at most two exceptional rows. Keep one cla
 - Every block of $210^k$ consecutive rows contains at most **65** exceptional rows for $3\le k\le1{,}500{,}000$.
 - Below $2^{100000000\cdot 2^t}$ the [weighted chain bound](Erdos699/LayerPotential.lean) gives at most $63\lceil(137t+8)/100\rceil+2$ exceptional rows. For example, at $t=10$ the bound falls from 1,073 to 884. At $t=0$ the initial range theorem gives zero.
 
-A separate argument gives an absolute bound. The [interval certificates](Erdos699/EightProfileBoxRows.lean) leave 354 groups of exponent ranges. Using one span for all groups gave [5,854 rows](Erdos699/EightProfileCount5854.lean). Redistributing the interpolation orders within each group lowered the bound to [4,746](Erdos699/EightTransferCount.lean). An [exact order budget](Erdos699/ExactOrders.lean) and [sharper lower bounds on each coordinate](Erdos699/EightWindowCaps.lean) now give [at most 4,425 distinct exceptional rows for all $i\ge7$ combined](Erdos699/EightExactCount.lean). The proof does not locate the last possible row.
+A separate argument bounds the total number of exceptional rows. The [interval certificates](Erdos699/EightProfileBoxRows.lean) left 354 groups of exponent ranges. The successive bounds were [5,854](Erdos699/EightProfileCount5854.lean), [4,746](Erdos699/EightTransferCount.lean) and [4,425](Erdos699/EightExactCount.lean) rows. A sharper estimate for the primes 2 and 5 [eliminates 12 groups](Erdos699/ProjectedCells.lean). Subtracting a common integer from four levels preserves the group and [improves the interpolation estimates](Erdos699/CenteredLevels.lean). Summing over the remaining 342 groups gives [at most 4,211 distinct exceptional rows for all $i\ge7$ combined](Erdos699/ProjectedCount.lean). No last possible row is known.
 
 [The first four methods](research/TransferMethods.md) · [Detailed argument and list of surviving tuples (Chinese)](research/EightMethod.md#剩余的-68-种排列)
 
@@ -127,7 +129,13 @@ A separate argument gives an absolute bound. The [interval certificates](Erdos69
 
 The [finite interpolation test](Erdos699/JetDegree.lean) turns one simultaneous interpolation result into a bound for polynomials of every degree. On the 36 points $x,y\ge0$ with integer coordinates and $x+y<8$, [Lean proves](Erdos699/JetSimple.lean) that the sum of the orders of any nonzero polynomial in characteristic zero is at most eight times its degree.
 
-For the fixed depths $(0.72,0.71,0.72,0.72)$, the [optimal line bounds](Erdos699/JetOptimum.lean) are $68057/67200$ for 2015 and 1025, and $679547/672000$ for 5102. Lean checks both the thirteen lines attaining these coefficients and a lower bound for arbitrary finite line families with nonnegative rational weights in the stated model. Both coefficients exceed one. The [higher-order interpolation test](research/jet_cover/README.md) reaches one with two rank calculations outside Lean. This analysis does not remove a placement.
+The [two-prime estimate for 3 and 5](Erdos699/ProjectedPowers.lean) rules out the old test profile in every placement. For two nearby profiles, the [degree bounds on a selected factor](research/IntermediateResults.md#6-revisiting-the-interpolation-tests-for-2015-5102-and-1025) range from 79 to 145 under the stated hypotheses on the factors. If the line bounds hold for the product itself, [five lines suffice](Erdos699/JetRowLines.lean) to rule out strict row excess at every degree. All three placements remain open.
+
+For the historical test depths $(0.72,0.71,0.72,0.72)$, the [optimal line bounds](Erdos699/JetOptimum.lean) are $68057/67200$ for 2015 and 1025, and $679547/672000$ for 5102. Lean checks both the thirteen lines attaining these coefficients and a lower bound for arbitrary finite line families with nonnegative rational weights in the stated model. Both coefficients exceed one. The [higher-order interpolation test](research/jet_cover/README.md) reaches one with two rank calculations outside Lean. This analysis does not remove a placement.
+
+### A whole-row test using two adjacent integers
+
+Suppose a prime power $P=p^e$ with $p\ge7$ divides $n-2$ and $P^2\ge 2(n-2)$. If $\gcd(n-1,210)=1$, the [original conclusion holds for every admissible pair on this row](Erdos699/OffsetTwoRows.lean). For instance, $n=210cP+2$ works for every $420c\le P$. The [proof](research/IntermediateResults.md#7-two-adjacent-integers-can-settle-a-whole-row) combines the digit test, divisibility at the preceding offset and the original table of 79 placements.
 
 ### Testing a row by its prime factors
 
@@ -139,16 +147,20 @@ $$
 
 At $K=0$ this requires [at least 16 distinct primes in the eighth coefficient](Erdos699/EightStrippedSubsets.lean). A separate result requires [at least 12 primes larger than 7](Erdos699/EightTwelveFactors.lean). There is also a test on a single integer. If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, [the row satisfies the conjecture for every admissible $i\ge7$](Erdos699/EightStripped.lean).
 
+For a failure at eight, let $M_{a,b}=\binom ja\binom{n-j}b$. The [mixed-product theorem](Erdos699/MixedFactors.lean) shows that for $a+b=8$ the same twelve distinct primes of size at least 11 divide all nine products. For $a+b=7$ every product retains at least eleven such primes in common with $\binom n8$, and at least six products retain twelve or more.
+
 The [review of the six JSP-000569 search results](research/RepositoryReview.md#jsp-000569-与-erdős-699) compares the relevant hypotheses. The prime window in [PR #5094](https://github.com/TheJustinSunPrize/awards/pull/5094) also suggests a [prime-power criterion for all indices](Erdos699/PrimePowerWindow.lean). If $j<p^{b+1}$ and $n\bmod p^e<i$ for a prime $p$ and natural numbers $b<e$, both coefficients are divisible by $p^{e-b}$. This gives the required witness whenever $p\ge i$, even if $p\le j$.
 
 ### Other open columns
 
 | Index | A necessary condition for a counterexample | Further reading |
 |---|---|---|
-| $3$ | $2^{53}$ divides $n$ | [Common power](Erdos699/CubicCommonPower.lean) · [Cubic estimates](research/CubicFarey.md) |
+| $3$ | $2^{54}\mid n$ and $n>10^{20}$ | [Frontier](Erdos699/CubicFrontier.lean) · [Joint divisor bound](Erdos699/CubicMixedPart.lean) |
 | $4$ | $32$ or $81$ divides $n$ | [Row powers](Erdos699/RowPowers.lean) |
 | $5$ | $16$ or $27$ divides $n$ | [Row powers](Erdos699/RowPowers.lean) |
 | $6$ | At least one of $8,27,25$ divides $n$ | [Row powers](Erdos699/RowSixPowers.lean) · [Method](research/SixMethod.md) |
+
+For $i=4,5$ a failure requires [$n-2\le B_i(|3j-n|+1)^3$](Erdos699/ShiftedSlope.lean) with $B_4=1$ and $B_5=5$. At six, for $n\ge2^{100000000}$ a failure requires [$4^{150000}6^{25000}n^{94237}<(4j-5)^{150000}$](Erdos699/SixProjectedEdge.lean).
 
 [MartiniRows.lean](Erdos699/MartiniRows.lean) derives the three additional row families from [Martini’s v0.6.1](https://github.com/rolottr/erdos-699-binomial-gcd/blob/v0.6.1/Solution.lean#L332-L349) using the existing results for $i=3$ and $i=4$. The [independent review](https://erdosproblemaday.com/submission/3xfdgf) concerns special cases. The full columns remain open here.
 

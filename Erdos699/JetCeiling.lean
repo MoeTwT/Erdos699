@@ -59,13 +59,13 @@ private theorem charge_lines (a : Fin 12 → ℕ) (d : ℕ) (m : Fin 36 → ℕ)
 
 /-- The first finite check verifies the cost and line totals. The second
 checks the resulting univariate inequality on the whole interval. -/
-private theorem exclude (b : Fin 36 → ℕ) (lo hi p q C A : ℕ) (a : Fin 12 → ℕ)
+private theorem exclude (S : ℕ) (b : Fin 36 → ℕ) (lo hi p q C A : ℕ) (a : Fin 12 → ℕ)
     (hc : (∑ i, cost (p * b i - ∑ l, a l * hit l i) q) = C ∧ (∑ l, a l) = A ∧ 0 < q)
     (ht : ∀ t : Fin (hi + 1), lo ≤ t.val →
-      C + q * ((t.val - 1) * (t.val - 2)) + A * t.val < p * (200 * t.val + 1))
+      C + q * ((t.val - 1) * (t.val - 2)) + A * t.val < p * (S * t.val + 1))
     (d : ℕ) (m : Fin 36 → ℕ) (hlo : lo ≤ d) (hhi : d ≤ hi)
     (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
-    (he : 200 * d < ∑ i, b i * m i) (hline : ∀ l, (∑ i, hit l i * m i) ≤ d) :
+    (he : S * d < ∑ i, b i * m i) (hline : ∀ l, (∑ i, hit l i * m i) ≤ d) :
     False := by
   obtain ⟨hC, hA, hq⟩ := hc
   have hpoint (i) : p * (b i * m i) ≤ cost (p * b i - ∑ l, a l * hit l i) q +
@@ -90,12 +90,12 @@ theorem ceilingA (d : ℕ) (m : Fin 36 → ℕ)
   have hd := genusA d m h he
   by_contra! hlo
   by_cases h90 : d ≤ 90
-  · exact exclude weightsA 86 90 21 20 154780 740 ![58,58,83,50,50,51,50,50,65,65,69,91]
+  · exact exclude 200 weightsA 86 90 21 20 154780 740 ![58,58,83,50,50,51,50,50,65,65,69,91]
       (by decide +kernel) (by decide +kernel) d m hlo h90 h he hline
   by_cases h100 : d ≤ 100
-  · exact exclude weightsA 91 100 8 7 63691 284 ![22,22,27,19,19,23,20,20,23,23,31,35]
+  · exact exclude 200 weightsA 91 100 8 7 63691 284 ![22,22,27,19,19,23,20,20,23,23,31,35]
       (by decide +kernel) (by decide +kernel) d m (by omega) h100 h he hline
-  exact exclude weightsA 101 106 5 4 42582 185 ![13,13,17,12,12,14,15,15,16,16,20,22]
+  exact exclude 200 weightsA 101 106 5 4 42582 185 ![13,13,17,12,12,14,15,15,16,16,20,22]
     (by decide +kernel) (by decide +kernel) d m (by omega) hd h he hline
 
 /-- For 5102 the corresponding ceiling is 66. -/
@@ -106,12 +106,12 @@ theorem ceilingB (d : ℕ) (m : Fin 36 → ℕ)
   have hd := genusB d m h he
   by_contra! hlo
   by_cases h71 : d ≤ 71
-  · exact exclude weightsB 67 71 8 9 42866 384 ![30,30,36,26,26,32,26,26,31,31,41,49]
+  · exact exclude 200 weightsB 67 71 8 9 42866 384 ![30,30,36,26,26,32,26,26,31,31,41,49]
       (by decide +kernel) (by decide +kernel) d m hlo h71 h he hline
   by_cases h81 : d ≤ 81
-  · exact exclude weightsB 72 81 2 2 11661 100 ![8,8,12,6,6,8,7,7,7,7,11,13]
+  · exact exclude 200 weightsB 72 81 2 2 11661 100 ![8,8,12,6,6,8,7,7,7,7,11,13]
       (by decide +kernel) (by decide +kernel) d m (by omega) h81 h he hline
-  exact exclude weightsB 82 87 1 1 6608 40 ![4,4,4,2,2,3,3,3,3,3,4,5]
+  exact exclude 200 weightsB 82 87 1 1 6608 40 ![4,4,4,2,2,3,3,3,3,3,4,5]
     (by decide +kernel) (by decide +kernel) d m (by omega) hd h he hline
 
 /-- A numerical example for 2015 and 1025 of excess four in degree 83. -/

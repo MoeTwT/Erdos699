@@ -4,6 +4,17 @@ public import Erdos699.CappedCombination
 public import Erdos699.CenteredRatio
 public import Erdos699.ColumnBorderCases
 public import Erdos699.EightExactCount
+public import Erdos699.CubicMixedPart
+public import Erdos699.MixedFactors
+public import Erdos699.ProjectedCount
+public import Erdos699.ShiftedSlope
+public import Erdos699.SixProjectedEdge
+public import Erdos699.JetBoundary
+public import Erdos699.ShiftedDivisor
+public import Erdos699.OffsetOneEight
+public import Erdos699.OffsetTwoRows
+public import Erdos699.JetRowLines
+public import Erdos699.JetFactors
 public import Erdos699.CubicColumnGap
 public import Erdos699.CubicEdgeFourteen
 public import Erdos699.Density

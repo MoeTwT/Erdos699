@@ -1,6 +1,6 @@
 # Four reusable arguments from earlier proofs
 
-The [guide to the solved columns](SolvedColumns.md) places these four arguments in a wider inventory and explains the subsequent improvement from 4,746 to [4,425 exceptional rows](../Erdos699/EightExactCount.lean).
+The [guide to the solved columns](SolvedColumns.md) places these four arguments in a wider inventory and explains the subsequent improvement from 4,746 to [4,425 exceptional rows](../Erdos699/EightExactCount.lean). A [further projection](IntermediateResults.md) reduces the bound to 4,211.
 
 The original [statement](../Erdos699/Target.lean) is open. Throughout this note a failure at index $i$ means that $i<j\le n/2$ and no prime $p\ge i$ divides both binomial coefficients. The estimates below give necessary conditions on a failure. None assumes that a failure exists.
 

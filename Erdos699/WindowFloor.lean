@@ -27,19 +27,22 @@ set_option Elab.async false
 
 /-- Each coordinate uses the fixed bound, the local bound, and all
 three ways to choose a complementary pair. -/
+def refineFloors (r lo : Quad) (ab ac ad bc bd cd : ℕ) : Quad :=
+  ⟨max (max lo.a (lower r.a))
+      (max (2470584 - bc - r.d/4)
+        (max (2470584 - bd - r.c/4) (2470584 - cd - r.b/4))),
+   max (max lo.b (lower r.b))
+      (max (2470584 - ac - r.d/4)
+        (max (2470584 - ad - r.c/4) (2470584 - cd - r.a/4))),
+   max (max lo.c (lower r.c))
+      (max (2470584 - ab - r.d/4)
+        (max (2470584 - ad - r.b/4) (2470584 - bd - r.a/4))),
+   max (max lo.d (lower r.d))
+      (max (2470584 - ab - r.c/4)
+        (max (2470584 - ac - r.b/4) (2470584 - bc - r.a/4)))⟩
+
 def floors (r : Quad) : Quad :=
-  ⟨max (max 98584 (lower r.a))
-      (max (2470584 - 1535833 - r.d/4)
-        (max (2470584 - 1878019 - r.c/4) (2470584 - 1598909 - r.b/4))),
-   max (max 152584 (lower r.b))
-      (max (2470584 - 1581666 - r.d/4)
-        (max (2470584 - 1664957 - r.c/4) (2470584 - 1598909 - r.a/4))),
-   max (max 82585 (lower r.c))
-      (max (2470584 - 1632611 - r.d/4)
-        (max (2470584 - 1664957 - r.b/4) (2470584 - 1878019 - r.a/4))),
-   max (max 169751 (lower r.d))
-      (max (2470584 - 1632611 - r.c/4)
-        (max (2470584 - 1581666 - r.b/4) (2470584 - 1535833 - r.a/4)))⟩
+  refineFloors r ⟨98584,152584,82585,169751⟩ 1632611 1581666 1664957 1535833 1878019 1598909
 
 /-- A common lower bound at the four primes. -/
 def floorAt (t : Cell) :=
@@ -67,16 +70,19 @@ private theorem upper {x : Quad} (hp : pairedBounds x) :
   simp only [reconstructed]
   exact ⟨by omega, by omega, by omega, by omega⟩
 
-private theorem combine {x : Quad} (hp : pairedBounds x)
-    (h25 : x.a + x.c ≤ 1581666) (h35 : x.b + x.c ≤ 1535833)
-    (h2 : 98584 ≤ x.a) (h3 : 152584 ≤ x.b)
-    (h5 : 82585 ≤ x.c) (h7 : 169751 ≤ x.d) :
-    (floors (reconstructed (pairedProfile x))).LE x := by
+/-- Transfer six arbitrary pair bounds and four individual lower bounds
+to a single cell. The vector need not be realized by a row. -/
+theorem refine_spec {x lo : Quad} {ab ac ad bc bd cd : ℕ} (hp : pairedBounds x)
+    (h23 : x.a+x.b ≤ ab) (h25 : x.a+x.c ≤ ac) (h27 : x.a+x.d ≤ ad)
+    (h35 : x.b+x.c ≤ bc) (h37 : x.b+x.d ≤ bd) (h57 : x.c+x.d ≤ cd)
+    (hl : lo.LE x) :
+    (refineFloors (reconstructed (pairedProfile x)) lo ab ac ad bc bd cd).LE x := by
+  obtain ⟨h2,h3,h5,h7⟩ := hl
   obtain ⟨ua,ub,uc,ud⟩ := upper hp
   obtain ⟨la,lb,lc,ld⟩ := coord hp
-  obtain ⟨hs,h23,_,h27,_,h37,h57⟩ := hp
+  have hs := hp.1
   simp only [Quad.map, cap] at la lb lc ld
-  simp only [floors, Quad.LE, max_le_iff, lower]
+  simp only [refineFloors, Quad.LE, max_le_iff, lower]
   refine ⟨⟨⟨h2,by omega⟩,?_,?_,?_⟩,⟨⟨h3,by omega⟩,?_,?_,?_⟩,
     ⟨⟨h5,by omega⟩,?_,?_,?_⟩,⟨⟨h7,by omega⟩,?_,?_,?_⟩⟩
   · exact complement hs (by unfold Quad.sum; omega) ud
@@ -106,8 +112,10 @@ theorem floors_spec {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
     heq (p:=5) (by decide), heq (p:=7) (by decide)] at htr
   have hc := Layers.triple237_of_failure hij hj hbad
   have hs := growth_sum hij hj hbad
-  refine combine (paired_bounds hij hj hbad) (pair25_of_failure hij hj hbad)
-    (pair35_of_failure hij hj hbad) ?_ ?_ ?_ (seven_floor hij hj hbad)
+  have hp := paired_bounds hij hj hbad
+  refine refine_spec hp hp.2.1 (pair25_of_failure hij hj hbad) hp.2.2.2.1
+    (pair35_of_failure hij hj hbad) hp.2.2.2.2.2.1 hp.2.2.2.2.2.2
+    ⟨?_,?_,?_,seven_floor hij hj hbad⟩
   all_goals
     clear * - htr hc hs
     simp only [Quad.sum, levels, Quad.pack] at hc hs ⊢

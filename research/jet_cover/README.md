@@ -39,6 +39,8 @@ It is nonzero at the chosen point. At any other grid point, at least one of the 
 
 ## Two applications at index eight
 
+The profile below is a historical test of the interpolation method. A [separate arithmetic inequality](../../Erdos699/ProjectedPowers.lean) derived from the estimates for 1602 now excludes it for every placement. See the [two replacement profiles and their degree bounds](../IntermediateResults.md#6-revisiting-the-interpolation-tests-for-2015-5102-and-1025).
+
 Fix the normalized depths $(0.72,0.71,0.72,0.72)$ in prime order $2,3,5,7$. The digits of a placement give the rows carrying these depths. On an occupied row put $\alpha_t=1-x_t$ for its assigned depth $x_t$, and put $\alpha_t=1$ elsewhere. An auxiliary polynomial would need $\sum_t\alpha_t m_t>d$ to win a strict degree comparison at this profile. Here $m_t$ is a lower bound for the order at **every** point of row $t$.
 
 The [placement check](../../Erdos699/JetWeights.lean) evaluates the four digits in Lean. Group A contains both placements with the prime 3 in position zero.

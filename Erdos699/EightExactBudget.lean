@@ -20,6 +20,47 @@ set_option maxHeartbeats 3000000
 
 def coarse (L : ℕ) := max 20 ((3675000+3*L)/(12600+bonus L)+1)
 
+/-- An upper bound on the donating coordinates can depend on the cell. -/
+theorem four_bounded {x y : Quad} {L T O G M : ℕ} (hM : 0 < M)
+    (ho : O ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d)
+    (hs : T ≤ x.sum) (ht : T ≤ y.sum)
+    (hg : M*G ≤ (M-L)*O + L*T)
+    (hl : (⟨L,L,L,L⟩ : Quad).LE x) (hu : x.LE ⟨M,M,M,M⟩) (h : ℕ) :
+    ∃ K : ℕ → ℕ, K 2 + K 3 + K 5 + K 7 ≤ 4*h ∧
+      G*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
+        min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) + 3*L := by
+  simp only [Quad.LE,Quad.sum] at hl hu hs ht
+  have hL : L ≤ M := by omega
+  have lower (i : Fin 4) : L ≤ Transfer.entries x i := by
+    fin_cases i
+    · exact hl.1
+    · exact hl.2.1
+    · exact hl.2.2.1
+    · exact hl.2.2.2
+  have upper (i : Fin 4) : Transfer.entries x i ≤ M := by
+    fin_cases i
+    · exact hu.1
+    · exact hu.2.1
+    · exact hu.2.2.1
+    · exact hu.2.2.2
+  obtain ⟨k,hk,hv⟩ := OrderTransfer.exact_budget Finset.univ (Transfer.entries x) (Transfer.entries y)
+    h hM hL (fun i _ _ => upper i) (fun i _ _ => lower i)
+  rw [Fin.sum_univ_four, Finset.card_univ, Fintype.card_fin] at hk
+  let K (p : ℕ) := if p = 2 then k 0 else if p = 3 then k 1 else if p = 5 then k 2 else k 3
+  refine ⟨K,?_,?_⟩
+  · change k 0 + k 1 + k 2 + k 3 ≤ 4*h
+    omega
+  · simp only [Fin.sum_univ_four] at hv
+    change h*((M-L)*(min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d) +
+      L*min (x.a+x.b+x.c+x.d) (y.a+y.b+y.c+y.d)) ≤
+      M*(min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
+        min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) + 3*L) at hv
+    refine Nat.le_of_mul_le_mul_left ?_ hM
+    refine le_trans ?_ (le_trans (Nat.mul_le_mul_left h (Nat.add_le_add
+      (Nat.mul_le_mul_left (M-L) ho) (Nat.mul_le_mul_left L (le_min hs ht)))) hv)
+    rw [← mul_assoc, mul_comm _ h]
+    exact Nat.mul_le_mul_left h hg
+
 theorem four_exact {x y : Quad} {L T O G : ℕ}
     (ho : O ≤ min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d)
     (hs : T ≤ x.sum) (ht : T ≤ y.sum)
@@ -28,37 +69,9 @@ theorem four_exact {x y : Quad} {L T O G : ℕ}
     ∃ K : ℕ → ℕ, K 2 + K 3 + K 5 + K 7 ≤ 4*h ∧
       G*h ≤ min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
         min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) + 3*L := by
-  simp only [Quad.LE,Quad.sum] at hl hu hs ht
-  have hL : L ≤ 1000000 := by omega
-  have lower (i : Fin 4) : L ≤ Transfer.entries x i := by
-    fin_cases i
-    · exact hl.1
-    · exact hl.2.1
-    · exact hl.2.2.1
-    · exact hl.2.2.2
-  have upper (i : Fin 4) : Transfer.entries x i ≤ 1000000 := by
-    fin_cases i
-    · exact hu.1.trans (by decide)
-    · exact hu.2.1.trans (by decide)
-    · exact hu.2.2.1.trans (by decide)
-    · exact hu.2.2.2.trans (by decide)
-  obtain ⟨k,hk,hv⟩ := OrderTransfer.exact_budget Finset.univ (Transfer.entries x) (Transfer.entries y)
-    h (by decide : 0 < 1000000) hL (fun i _ _ => upper i) (fun i _ _ => lower i)
-  rw [Fin.sum_univ_four, Finset.card_univ, Fintype.card_fin] at hk
-  let K (p : ℕ) := if p = 2 then k 0 else if p = 3 then k 1 else if p = 5 then k 2 else k 3
-  refine ⟨K,?_,?_⟩
-  · change k 0 + k 1 + k 2 + k 3 ≤ 4*h
-    omega
-  · simp only [Fin.sum_univ_four] at hv
-    change h*((1000000-L)*(min x.a y.a + min x.b y.b + min x.c y.c + min x.d y.d) +
-      L*min (x.a+x.b+x.c+x.d) (y.a+y.b+y.c+y.d)) ≤
-      1000000*(min (K 2*x.a) (h*y.a) + min (K 3*x.b) (h*y.b) +
-        min (K 5*x.c) (h*y.c) + min (K 7*x.d) (h*y.d) + 3*L) at hv
-    refine Nat.le_of_mul_le_mul_left ?_ (by decide : 0 < 1000000)
-    refine le_trans ?_ (le_trans (Nat.mul_le_mul_left h (Nat.add_le_add
-      (Nat.mul_le_mul_left (1000000-L) ho) (Nat.mul_le_mul_left L (le_min hs ht)))) hv)
-    rw [← mul_assoc, mul_comm _ h]
-    exact Nat.mul_le_mul_left h hg
+  apply four_bounded (M:=1000000) (by decide) ho hs ht hg hl _ h
+  simp only [Quad.LE] at hu ⊢
+  omega
 
 theorem orders {x y : Quad} {L : ℕ} (hx : pairedBounds x) (hy : pairedBounds y)
     (he : pairedProfile x = pairedProfile y)

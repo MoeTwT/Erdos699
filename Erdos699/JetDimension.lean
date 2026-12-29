@@ -9,7 +9,9 @@ public import Mathlib.Tactic.Ring
 /-!
 # Numerical limits of the dimension and genus tests on the 36-point grid
 
-The two integral weight vectors are scaled by 200. The dimension hypothesis
+The original two integral weight vectors are scaled by 200.
+The general genus inequality works at any integral scale and on any
+finite grid. Its two additional applications use scale 1000. The dimension hypothesis
 allows the larger budget `d (d + 4)`, so the same estimate applies to both
 the ordinary and symmetric dimension tests. For the genus budget, a discrete
 quadratic estimate sharpens Cauchy by one degree in each case.
@@ -109,17 +111,17 @@ private theorem genus_square (m : ℕ) : (2 * m - 1) ^ 2 ≤ 4 * (m * (m - 1)) +
     exact le_of_eq (by ring)
 
 /-- Necessary Cauchy inequality for an integral excess over the weighted bound. -/
-private theorem genus_core (b : Fin 36 → ℕ) (Q : ℕ)
-    (hs : (∑ i, b i) = 1026) (hq : (∑ i, b i ^ 2) = Q)
-    (d : ℕ) (m : Fin 36 → ℕ) (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
-    (he : 200 * d < ∑ i, b i * m i) :
-    (400 * d - 1024) ^ 2 ≤ Q * (4 * ((d - 1) * (d - 2)) + 36) := by
-  have ht : 2 * (∑ i, b i * m i) ≤ (∑ i, b i * (2 * m i - 1)) + 1026 := by
+theorem genus_cut {N : ℕ} (b : Fin N → ℕ) (S W Q : ℕ)
+    (hs : (∑ i, b i) = W) (hq : (∑ i, b i ^ 2) = Q)
+    (d : ℕ) (m : Fin N → ℕ) (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
+    (he : S * d < ∑ i, b i * m i) :
+    (2 * (S * d) + 2 - W) ^ 2 ≤ Q * (4 * ((d - 1) * (d - 2)) + N) := by
+  have ht : 2 * (∑ i, b i * m i) ≤ (∑ i, b i * (2 * m i - 1)) + W := by
     rw [Finset.mul_sum, ← hs, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun i _ => ?_
     rw [Nat.mul_left_comm, ← Nat.mul_succ]
     exact Nat.mul_le_mul_left _ (by omega)
-  have hu : (∑ i, (2 * m i - 1) ^ 2) ≤ 4 * ((d - 1) * (d - 2)) + 36 := by
+  have hu : (∑ i, (2 * m i - 1) ^ 2) ≤ 4 * ((d - 1) * (d - 2)) + N := by
     calc
       _ ≤ ∑ i, (4 * (m i * (m i - 1)) + 1) := Finset.sum_le_sum fun i _ => genus_square (m i)
       _ ≤ _ := by
@@ -129,6 +131,42 @@ private theorem genus_core (b : Fin 36 → ℕ) (Q : ℕ)
   have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ b (fun i => 2 * m i - 1)
   rw [hq] at hcs
   exact (Nat.pow_le_pow_left (by omega) 2).trans (hcs.trans (Nat.mul_le_mul_left _ hu))
+
+private theorem genus_core (b : Fin 36 → ℕ) (Q : ℕ)
+    (hs : (∑ i, b i) = 1026) (hq : (∑ i, b i ^ 2) = Q)
+    (d : ℕ) (m : Fin 36 → ℕ) (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
+    (he : 200 * d < ∑ i, b i * m i) :
+    (400 * d - 1024) ^ 2 ≤ Q * (4 * ((d - 1) * (d - 2)) + 36) := by
+  have hv := genus_cut b 200 1026 Q hs hq d m h he
+  rwa [show 2 * (200 * d) + 2 - 1026 = 400 * d - 1024 by omega] at hv
+
+/-- Degree restriction for the left side of the (3,5) cut, at scale 1000. -/
+theorem genus_left (b : Fin 36 → ℕ) (hs : (∑ i, b i) = 5134)
+    (hq : (∑ i, b i ^ 2) = 991740) (d : ℕ) (m : Fin 36 → ℕ)
+    (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
+    (he : 1000 * d < ∑ i, b i * m i) : d ≤ 263 := by
+  by_contra! hd
+  have hc := genus_cut b 1000 5134 991740 hs hq d m h he
+  obtain ⟨u, rfl⟩ := Nat.exists_eq_add_of_le (show 264 ≤ d by omega)
+  rw [show 2 * (1000 * (264 + u)) + 2 - 5134 = 522868 + 2000 * u by omega,
+    show 264 + u - 1 = 263 + u by omega, show 264 + u - 2 = 262 + u by omega] at hc
+  have hp : 991740 * (4 * ((263 + u) * (262 + u)) + 36) +
+      (33040 * u ^ 2 + 8818000 * u + 7897024) = (522868 + 2000 * u) ^ 2 := by ring
+  omega
+
+/-- Degree restriction for the right side of the (3,5) cut, at scale 1000. -/
+theorem genus_right (b : Fin 36 → ℕ) (hs : (∑ i, b i) = 5140)
+    (hq : (∑ i, b i ^ 2) = 992254) (d : ℕ) (m : Fin 36 → ℕ)
+    (h : (∑ i, m i * (m i - 1)) ≤ (d - 1) * (d - 2))
+    (he : 1000 * d < ∑ i, b i * m i) : d ≤ 280 := by
+  by_contra! hd
+  have hc := genus_cut b 1000 5140 992254 hs hq d m h he
+  obtain ⟨u, rfl⟩ := Nat.exists_eq_add_of_le (show 281 ≤ d by omega)
+  rw [show 2 * (1000 * (281 + u)) + 2 - 5140 = 556862 + 2000 * u by omega,
+    show 281 + u - 1 = 280 + u by omega, show 281 + u - 2 = 279 + u by omega] at hc
+  have hp : 992254 * (4 * ((280 + u) * (279 + u)) + 36) +
+      (30984 * u ^ 2 + 8768056 * u + 35980) = (556862 + 2000 * u) ^ 2 := by ring
+  omega
 
 /-- The maximum of `w*m - q*m*(m-1)` on natural numbers occurs at an integer
 where the two adjacent first differences have opposite signs. -/

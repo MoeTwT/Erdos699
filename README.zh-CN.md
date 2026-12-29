@@ -12,13 +12,15 @@
 
 **对行号还有一个统一结论。** 若 $4,9,25,49$ 都不整除 $n$，那么这一行的全部合法下标都满足原命题。这也覆盖了所有平方自由行。见 [`of_no_small_square`](Erdos699/Reduction.lean)。
 
+**[另一条整行判据](Erdos699/OffsetTwoRows.lean)。** 若素数 $p\ge7$ 的幂 $P=p^e$ 整除 $n-2$，且 $P^2\ge2(n-2)$、$\gcd(n-1,210)=1$，则这一行的所有合法下标都满足原命题。例如 $n=210cP+2$ 且 $420c\le P$ 时总能应用。若 $p=7$，只需 $\gcd(n-1,30)=1$。见[推导和放宽条件](research/IntermediateResults.md#7-two-adjacent-integers-can-settle-a-whole-row)。
+
 **第七列已证明。** 对任意 $7<j\le n/2$，存在素数 $p\ge7$ 同时整除 $\binom n7$ 和 $\binom nj$。定理 [`Erdos699.Seven.column_seven`](Erdos699/SevenClosure.lean) 没有行号上限。详见[第七列的证明](research/SevenMethod.md)。
 
 **第十四列已证明。** [`Erdos699.column_fourteen`](Erdos699/FourteenClosure.lean) 覆盖任意 $14<j\le n/2$。结合其他列的证明，[`Erdos699.columns_ge_ten`](Erdos699/Reduction.lean) 对所有 $i\ge10$ 成立。详见[第十四列的证明](research/FourteenMethod.md)。
 
 **第九列已证明。** [`Erdos699.column_nine`](Erdos699/NineClosure.lean) 覆盖任意 $9<j\le n/2$。反例的最高幂位置只有 [0312](Erdos699/NineLocations.lean) 一种可能，[最后一棵证明树](Erdos699/NineCase0312.lean)排除了这一排列。[由此得到](Erdos699/Reduction.lean)所有 $i\ge9$ 的结论。详见[推导过程](research/NineMethod.md)。
 
-**第八列的反例行至多有 4,425 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[分组计数证明](Erdos699/EightExactCount.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
+**第八列的反例行至多有 4,211 个，尚未证明反例为零。** [有限段定理](Erdos699/EightEarly.lean)覆盖 $n<2^{100000000}$。[分组计数证明](Erdos699/ProjectedCount.lean)适用于任意行号，允许每一行的下标不同。它没有给出最后一个可能的反例行的位置。
 
 **第八列又排除了 6210、7021 和 1340。** 若 $n$ 模 $9\,261\,000$ 等于 $6\,545\,126$、$5\,516\,127$ 或 $927\,129$，则全部合法的 $i\ge7$ 满足原命题。排除前两种排列后就能得到[末位判据](Erdos699/EightOrders74.lean)。只要 $8,9,25,49$ 中至少一个整除 $n-7$，结论就成立。详见[6210 和 7021 的证明](research/EightMethod.md#排除-6210-和-7021)及 [1340 的三极点估计](research/EightMethod.md#排除-1340)。
 
@@ -39,13 +41,19 @@
 
 [六份 65 项表中至少有一份覆盖所有反例行](Erdos699/EightThreeCount.lean)。目前还不能指定删去哪三项。对 $3\le k\le1500000$，任意连续 $210^k$ 个行号中至多有 65 个反例行。在 $n<2^{100000000\cdot2^t}$ 的范围内，由[带权行距估计](Erdos699/LayerPotential.lean)得到至多 $63\lceil(137t+8)/100\rceil+2$ 个反例行。详见[联合计数的证明](research/EightMethod.md#20155102-和-1025-合计至多一行)。
 
-**[已解决下标的证明工具索引](research/SolvedColumns.md)** 按数学作用整理了 18 类方法，并给出 7 组进一步推导。把第 9 列用在相邻两行，便可证明第 8 列若有反例，$n+1$ 和 $n-8$ 必须各有一个至少为 11 的质因子，且这两个质因子不同。因此当 $n+1$ 的质因子都不超过 7 时，第 8 列成立。[重新分配插值阶数](Erdos699/ExactOrders.lean)并[改进各坐标下界](Erdos699/EightWindowCaps.lean)后，同样 354 组的反例行总上界又从 4,746 降至 4,425。
+**[旧证明中可复用的中间结论](research/IntermediateResults.md)** 覆盖剩下的五列。第 3 列可以[同时限制行号的奇因子和下标中的 2 的幂](Erdos699/CubicMixedPart.lean)。第 4、5 列若有反例，须满足 [$n-2\le B_i(|3j-n|+1)^3$](Erdos699/ShiftedSlope.lean)，其中 $B_4=1$、$B_5=5$。第 6 列在 $n\ge2^{100000000}$ 时须满足 [$4^{150000}6^{25000}n^{94237}<(4j-5)^{150000}$](Erdos699/SixProjectedEdge.lean)。
+
+第 8 列的旧证明里有 143 条只依赖行号大小的成对估计。合并后，质数 2 和 5 对应的指数和上界从 1,581,666 降为 1,545,400，直接[排除 12 个指数分组](Erdos699/ProjectedCells.lean)。再利用[保持分组的平移](Erdos699/CenteredLevels.lean)，反例行总上界从 4,425 降至 4,211。68 种位置排列仍保留。另一方面，[混合乘积定理](Erdos699/MixedFactors.lean)证明了同一批大质数如何分布在两端二项式系数的乘积中。
+
+**[已解决下标的证明工具索引](research/SolvedColumns.md)** 按数学作用整理了 18 类方法，并给出 7 组进一步推导。把第 9 列用在相邻两行，便可证明第 8 列若有反例，$n+1$ 和 $n-8$ 必须各有一个至少为 11 的质因子，且这两个质因子不同。因此当 $n+1$ 的质因子都不超过 7 时，第 8 列成立。[重新分配插值阶数](Erdos699/ExactOrders.lean)并[改进各坐标下界](Erdos699/EightWindowCaps.lean)后，当时 354 组的反例行总上界从 4,746 降至 4,425。最新的 4,211 行上界只需 342 组。
 
 一个可以省去重复搜索的例子见[第 9 列方法在第 8 列的应用](Erdos699/CappedCombination.lean)。两个坐标各有一百万种取值。给定原来的 12 条不等式后，任意非负整数权重的线性组合都只需比较三个固定点就能求得最大值。这三个点满足该组不等式，还不能由此断定存在对应的反例行。
 
-**[首批整理的四种方法](research/TransferMethods.md)。** 把 2061 用过的插值阶数分配推广到任意有限集，同一批 354 组的总上界从 5,854 降至 4,746。固定排列时，给每行赋予 26 或 27 的权重，在 $t=10$ 的例子中把上界从 1,073 降至 884。相邻三项的整除关系还给出[第 4、5、6 列的必要条件](Erdos699/RowAdjacentLift.lean)。第 4 列若 $12\mid n$，反例必须满足 $2^{162}\mid n$。第 5、6 列若 $60\mid n$，则须有 $2^{139}\mid n$，但第 6 列还允许 $25\mid n$ 这一分支。三种情况下都必须有 $729\mid n-3$。
+**[首批整理的四种方法](research/TransferMethods.md)。** 把 2061 用过的插值阶数分配推广到任意有限集，早期 354 组的总上界从 5,854 降至 4,746。固定排列时，给每行赋予 26 或 27 的权重，在 $t=10$ 的例子中把上界从 1,073 降至 884。相邻三项的整除关系还给出[第 4、5、6 列的必要条件](Erdos699/RowAdjacentLift.lean)。第 4 列若 $12\mid n$，反例必须满足 $2^{162}\mid n$。第 5、6 列若 $60\mid n$，则须有 $2^{139}\mid n$，但第 6 列还允许 $25\mid n$ 这一分支。三种情况下都必须有 $729\mid n-3$。
 
-**[有限插值与任意次数的界](research/jet_cover/README.md)。** 在第八列的三角形中，任意特征零域上的非零二元多项式在 36 个格点的消失重数之和都不超过次数的 8 倍。固定四个指数为 $(0.72,0.71,0.72,0.72)$ 后，[Lean 证明](Erdos699/JetOptimum.lean)该直线覆盖模型的最优系数在 2015、1025 下为 $68057/67200$，在 5102 下为 $679547/672000$。两者都严格大于 1，且用 13 条直线就能达到。改用高阶插值后，把系数降至 1 的结论仍依赖 Lean 外的两项矩阵计算。三种排列是否存在反例仍未确定。
+**[从 1602 借用的限制](Erdos699/ProjectedPowers.lean)** 排除了原有插值测试向量。对两个替代向量，在给定的因子条件下，2015、5102、1025 所选点权超额因子的[次数上界](research/EightMethod.md#从-1602-迁移到三种排列的限制)分别为 120、79、120 和 145、125、128。若整个乘积都满足直线限制，[五条线](Erdos699/JetRowLines.lean)就能在所有次数下排除逐行超额。三种排列仍然开放。
+
+**[有限插值与任意次数的界](research/jet_cover/README.md)。** 在第八列的三角形中，任意特征零域上的非零二元多项式在 36 个格点的消失重数之和都不超过次数的 8 倍。对后来已被排除的历史测试向量 $(0.72,0.71,0.72,0.72)$，[Lean 证明](Erdos699/JetOptimum.lean)该直线覆盖模型的最优系数在 2015、1025 下为 $68057/67200$，在 5102 下为 $679547/672000$。两者都严格大于 1，且用 13 条直线就能达到。改用高阶插值后，把系数降至 1 的结论仍依赖 Lean 外的两项矩阵计算。三种排列是否存在反例仍未确定。
 
 每种排列的四个位置均小于 7，第三位小于 6，位置 0、1 必须出现，2 和 3 至少出现一个，2 和 4 也至少出现一个。若 $8,27,125,343$ 都不整除 $n-2$，每段连续 $210^k$ 行中的反例行至多有 4 个。若还满足 $8\mid n$，则不存在反例。详见[证明过程和剩余问题](research/EightMethod.md)。
 
@@ -99,7 +107,7 @@
 | 对所有 $i$，$j=\lfloor n/2\rfloor$ 或 $j=\lfloor n/2\rfloor-1$ 时成立 | [Middle](Erdos699/Middle.lean) |
 | 三阶反例中，$n$ 与两个二项式有共同因子 $2^a$，且 $a\ge53$，$24144n^3<27(2^a)^4$。若 $2^t\mid j$，则 $a\ge t+45$，$2^{t+53}\mid n$ 且 $2^{2t+45}\mid n$ | [直接的公共素因子判据](Erdos699/CubicCommonPower.lean) 和[推导与对照](research/RepositoryReview.md) |
 | $i=3$，$P$ 为素数幂。若 $n=cP+1$ 且 $P\ge c^2$，或 $n=2cP+2$ 且 $P>4c$，则整行成立。另有奇因子判据 | [RowComparison](Erdos699/RowComparison.lean)，与 Martini 的 [RowFamilies](https://github.com/rolottr/erdos-699-binomial-gcd/blob/v0.5.0/RowFamilies.lean) 对比见 [Audit](Audit.lean) |
-| $i=4$，$P$ 是底数至少为 5 的正指数素数幂，$0\le t<4$。若 $n=2P+t$ 或 $3P+t$，则整行成立。任意反例都满足 $n-3\le(\lvert3j-n\rvert+6)^4$ | [整行证明](Erdos699/QuarticRows.lean)和[距离估计](Erdos699/ThirdTransfer.lean) |
+| $i=4$，$P$ 是底数至少为 5 的正指数素数幂，$0\le t<4$。若 $n=2P+t$ 或 $3P+t$，则整行成立。距离估计从 $n-3\le(\lvert3j-n\rvert+6)^4$ 改进到 $n-2\le(\lvert3j-n\rvert+1)^3$ | [整行证明](Erdos699/QuarticRows.lean)、[早期距离估计](Erdos699/ThirdTransfer.lean)和[三次界](Erdos699/ShiftedSlope.lean) |
 | $i=9$ 的反例必须满足 $n-4\le4(\lvert3j-n\rvert+8)^5$。对 $J=j,n-j$ 都有 $n-5\mid\binom J6$ 和 $(n-5)(n-7)\mid\binom J8$ | [NineTransfers](Erdos699/NineTransfers.lean) 和[推导](research/NineMethod.md) |
 | $i=3$ 的反例中，令 $g=\gcd(n,j)$，则 $24144g^4<27n$，每个奇因子 $u\mid n$ 都满足 $24144u^4<27n$。若 $2^t\mid j$，则 $80(2^t)^6u^3<81n$ | [判别式界](Erdos699/CubicHessianFloor.lean)、[二进赋值](Erdos699/CubicOrderBoundary.lean) 和[证明过程](research/CubicShifted.md) |
 | $i=3$ 的反例中，$B=\gcd((n-2)/2,j-1)\ge41$。若 $B$ 为素数幂且 $2Bj(n-j)=(n-1)(n-2)$，则 $B^7<n$ | [CubicLabelLarge](Erdos699/CubicLabelLarge.lean)、[CubicMiddlePower](Erdos699/CubicMiddlePower.lean) 和 [数位提升](research/CubicMiddle.md) |

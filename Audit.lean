@@ -837,6 +837,128 @@ example {s : Finset ℕ}
     s.card ≤ 4425 :=
   Erdos699.Peaks.Eight.Exact.count_ge_seven h
 
+example {n j t u : ℕ} (hj : 3 < j) (hjn : j ≤ n/2)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (n.choose 3) (n.choose j))
+    (ht : 2^t ∣ j) (hu : u ∣ n) (ho : Odd u) :
+    Erdos699I3.columnFactor j * (2^t * u)^4 < 27*n :=
+  Erdos699I3.i3_mixed_part hj hjn hb ht hu ho
+
+example {n j : ℕ} (hij : 4 < j) (hj : j ≤ n / 2)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 4 ≤ p ∧ p ∣ Nat.gcd (n.choose 4) (n.choose j)) :
+    n-2 ≤ (Nat.dist (3*j) n + 1)^3 := by
+  simpa only [Erdos699.Row.extra, ite_eq_right (by decide : (4:ℕ) ≠ 5), one_mul] using
+    Erdos699.Row.Shift.third_distance (.inl rfl) hij hj hb
+
+set_option exponentiation.threshold 1000000000 in
+example {n j : ℕ} (hij : 6 < j) (hj : j ≤ n/2) (hn : 2^100000000 ≤ n)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 6 ≤ p ∧ p ∣ Nat.gcd (n.choose 6) (n.choose j)) :
+    6^25000*n^94237 ≤ j^150000 :=
+  Erdos699.Peaks.ProjectedPowers.six_edge hij hj hn hb
+
+example {s : Finset ℕ}
+    (h : ∀ n ∈ s, ∃ i j : ℕ, 7 ≤ i ∧ i < j ∧ j ≤ n/2 ∧
+      ¬∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (n.choose i) (n.choose j)) :
+    s.card ≤ 4211 :=
+  Erdos699.Peaks.Eight.Centered.count_ge_seven h
+
+#print axioms Erdos699.Peaks.Eight.Centered.axis_cap
+#print axioms Erdos699.Peaks.Eight.Centered.bounds
+#print axioms Erdos699.Peaks.Eight.Centered.ceiling_spec
+#print axioms Erdos699.Peaks.Eight.Centered.cost_spec
+#print axioms Erdos699.Peaks.Eight.Centered.count_ge_seven
+#print axioms Erdos699.Peaks.Eight.Centered.orders
+#print axioms Erdos699.Peaks.Eight.Centered.positive
+#print axioms Erdos699.Peaks.Eight.Centered.reduced_card
+#print axioms Erdos699.Peaks.Eight.Centered.same_cell
+#print axioms Erdos699.Peaks.Eight.Centered.span_spec
+#print axioms Erdos699.Peaks.Eight.Centered.stays_reduced
+#print axioms Erdos699.Peaks.Eight.Centered.total_cost
+#print axioms Erdos699.Peaks.Eight.Centered.trim_spec
+#print axioms Erdos699.Peaks.Eight.Centered.upper
+#print axioms Erdos699.Peaks.Eight.Exact.four_bounded
+#print axioms Erdos699.Peaks.Eight.Exact.upper_of_orders
+#print axioms Erdos699.Peaks.Eight.WindowCaps.refine_spec
+#print axioms Erdos699.Peaks.Eight.mixed_eleven
+#print axioms Erdos699.Peaks.Eight.mixed_last_power
+#print axioms Erdos699.Peaks.Eight.mixed_seven_profile
+#print axioms Erdos699.Peaks.Eight.mixed_twelve
+#print axioms Erdos699.Peaks.Eight.prefix_large
+-- Test the row criterion with all original indices quantified independently.
+example {n p e : ℕ} (hp : p.Prime) (hp7 : 7 ≤ p) (hd : p^e ∣ n-2)
+    (hlarge : 2*(n-2) ≤ (p^e)^2) (hc : Nat.Coprime (n-1) 210) :
+    ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n/2 →
+      ∃ q : ℕ, q.Prime ∧ i ≤ q ∧ q ∣ Nat.gcd (n.choose i) (n.choose j) :=
+  fun _ _ hi hij hj => Erdos699.Row.Shift.offset_two_coprime_row hp hp7 hd hlarge hc hi hij hj
+
+-- A cut used in a placement proof also applies to every other placement.
+example {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
+    (hb : ¬∃ p : ℕ, p.Prime ∧ 8 ≤ p ∧ p ∣ Nat.gcd (n.choose 8) (n.choose j)) :
+    ¬ (706579 ≤ (Erdos699.Peaks.Nine.levels n).b ∧
+      713858 ≤ (Erdos699.Peaks.Nine.levels n).c) := by
+  have := Erdos699.Peaks.ProjectedPowers.cut35_of_failure hij hj hb
+  omega
+
+#print axioms Erdos699.Peaks.ProjectedPowers.six_gcd_power
+#print axioms Erdos699.Peaks.ProjectedPowers.six_centered
+#print axioms Erdos699.Peaks.ProjectedPowers.six_shifted_edge
+#print axioms Erdos699.JetCover.Grid.Boundary.excess
+#print axioms Erdos699.JetCover.Grid.Boundary.weightsL_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.left_2015
+#print axioms Erdos699.JetCover.Grid.Boundary.left_1025
+#print axioms Erdos699.JetCover.Grid.Boundary.weightsR0_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.right_2015
+#print axioms Erdos699.JetCover.Grid.Boundary.weightsR1_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.right_5102
+#print axioms Erdos699.JetCover.Grid.Boundary.weightsR2_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.right_1025
+#print axioms Erdos699.JetCover.Grid.Boundary.weightsL1_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.left_5102
+#print axioms Erdos699.Row.Shift.prime_divisor_cube
+#print axioms Erdos699.Row.Shift.prime_divisor_square
+#print axioms Erdos699.CyclicEight.offset_one_power
+#print axioms Erdos699.CyclicEight.offset_one_coprime
+#print axioms Erdos699.Row.Shift.offset_two_of_allowed
+#print axioms Erdos699.Row.Shift.offset_two
+#print axioms Erdos699.Row.Shift.offset_two_square
+#print axioms Erdos699.Row.Shift.offset_two_square_six
+#print axioms Erdos699.Row.Shift.offset_two_row
+#print axioms Erdos699.Row.Shift.offset_two_coprime_row
+#print axioms Erdos699.Row.Shift.offset_two_seven_row
+#print axioms Erdos699.JetCover.Grid.row_line_prices
+#print axioms Erdos699.JetCover.Grid.row_line_bound
+#print axioms Erdos699.JetCover.Grid.row_line_no_excess
+#print axioms Erdos699.JetCover.Grid.row_line_sharp
+#print axioms Erdos699.JetCover.point_bound_of_factors
+#print axioms Erdos699.JetCover.exists_point_excess_factor
+#print axioms Erdos699.JetCover.exists_point_excess_factor_of_rows
+#print axioms Erdos699.JetCover.exists_bounded_excess_factor_of_rows
+#print axioms Erdos699.JetCover.Grid.Boundary.factor_criterion
+#print axioms Erdos699.JetCover.Grid.Boundary.direct_bound
+#print axioms Erdos699.JetCover.Grid.Boundary.simultaneous_66
+#print axioms Erdos699.JetCover.genus_cut
+#print axioms Erdos699.JetCover.genus_left
+#print axioms Erdos699.JetCover.genus_right
+#print axioms Erdos699.Peaks.ProjectedPowers.cut35_of_failure
+#print axioms Erdos699.Peaks.ProjectedPowers.window_cut
+#print axioms Erdos699.Peaks.ProjectedPowers.pair_of_failure
+#print axioms Erdos699.Peaks.ProjectedPowers.six_edge
+#print axioms Erdos699.Peaks.ProjectedPowers.six_mass
+#print axioms Erdos699.Peaks.ProjectedPowers.triple237
+#print axioms Erdos699.Peaks.ProjectedPowers.triple_of_failure
+#print axioms Erdos699.Row.Shift.comparison
+#print axioms Erdos699.Row.Shift.free_divisor
+#print axioms Erdos699.Row.Shift.free_offset
+#print axioms Erdos699.Row.Shift.prime_power_row
+#print axioms Erdos699.Row.Shift.prime_power_row_square
+#print axioms Erdos699.Row.Shift.rational
+#print axioms Erdos699.Row.Shift.shifted
+#print axioms Erdos699.Row.Shift.third_distance
+#print axioms Erdos699.mixed_transfer
+#print axioms Erdos699.mixed_transfer_pred
+#print axioms Erdos699.sparse_mixed_ge_seven
+#print axioms Erdos699I3.i3_mixed_part
+#print axioms Erdos699I3.i3_mixed_test
+
 #print axioms Erdos699.CappedCombination.Pair.attained
 #print axioms Erdos699.CappedCombination.Pair.bound
 #print axioms Erdos699.CappedCombination.Pair.eight
