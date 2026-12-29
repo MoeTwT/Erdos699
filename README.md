@@ -112,6 +112,10 @@ The [two possible 67-class covers](Erdos699/EightTwoCount.lean) follow by droppi
 
 The [height bound](Erdos699/Eight025Height.lean) applies to all three classes and to `0216`. An exceptional row in any of them must satisfy $n\ge2^{500000000}$. Its four residues [remain unchanged](Erdos699/Eight025Powers.lean) when the exponent 3 on each prime is replaced by a common integer $k$ with $3\le k\le92{,}900{,}000$.
 
+A failure in any of the three classes would require [at least 17 different residue points](Erdos699/Eight025Seventeen.lean) from primes larger than 7. For `5102`, the [bound on the other index](Erdos699/Eight025ColumnLimits.lean) is $j^{1000000}>n^{957001}$. Each of $j,j-1,j-2,n-j,n-j-1,n-j-2$ would also need [two prime divisors larger than 7 giving different residues of $n$](Erdos699/EightLabels5102.lean). The [proof and thresholds for all three cases](research/IntermediateResults.md#8-counting-residue-points) are available in the research notes.
+
+At equality, [a single quartic must contain all 17 points](Erdos699/Eight025SeventeenCurve.lean). Lean excludes [118 listed sets](Erdos699/EightLineCover118.lean) by line covers. [Two independent calculations](research/IntermediateResults.md#10-the-seventeen-point-case) find exactly these sets. Proving exhaustiveness in Lean remains open, so the formal lower bound is still 17. The [reduction to 17 points](research/IntermediateResults.md#11-thirteen-marks-on-the-free-rows) also applies whenever the four free rows have 13 points between them, even when the other rows add more than four points.
+
 Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lower estimate](Erdos699/EightThreeGrowth.lean) gives $n^{1900}\le m^{1000}$, with $1900$ replaced by $2719$ when the placements agree. A [variable-degree interpolation argument](Erdos699/EightThreeSpan.lean) gives $m<n^{10}$. The [uniqueness proof](Erdos699/EightTripleUnique.lean) rules out the remaining range using 59 intervals for the nine ordered pairs of placements. Each interval covers all rows in its range of logarithmic ratios.
 
 ### Combining the two groups
@@ -129,7 +133,7 @@ A separate argument bounds the total number of exceptional rows. The [interval c
 
 The [finite interpolation test](Erdos699/JetDegree.lean) turns one simultaneous interpolation result into a bound for polynomials of every degree. On the 36 points $x,y\ge0$ with integer coordinates and $x+y<8$, [Lean proves](Erdos699/JetSimple.lean) that the sum of the orders of any nonzero polynomial in characteristic zero is at most eight times its degree.
 
-The [two-prime estimate for 3 and 5](Erdos699/ProjectedPowers.lean) rules out the old test profile in every placement. For two nearby profiles, the [degree bounds on a selected factor](research/IntermediateResults.md#6-revisiting-the-interpolation-tests-for-2015-5102-and-1025) range from 79 to 145 under the stated hypotheses on the factors. If the line bounds hold for the product itself, [five lines suffice](Erdos699/JetRowLines.lean) to rule out strict row excess at every degree. All three placements remain open.
+The [new estimates at 3 and 5](Erdos699/EightPeakBoundary.lean) exclude both replacement profiles in the [earlier tests](research/IntermediateResults.md#6-revisiting-the-interpolation-tests-for-2015-5102-and-1025). A [test on parallel lines](Erdos699/JetParallel.lean) also rules out the earlier degree-66 multiplicities for a single irreducible curve. For two new numerical profiles, the [conditional degree ceilings](research/IntermediateResults.md#9-first-moments-on-parallel-lines) for a selected factor in `5102` are 80 and 175. If the line bounds hold for the product itself, [five lines suffice](Erdos699/JetRowLines.lean) to rule out strict row excess at every degree. All three placements remain open.
 
 For the historical test depths $(0.72,0.71,0.72,0.72)$, the [optimal line bounds](Erdos699/JetOptimum.lean) are $68057/67200$ for 2015 and 1025, and $679547/672000$ for 5102. Lean checks both the thirteen lines attaining these coefficients and a lower bound for arbitrary finite line families with nonnegative rational weights in the stated model. Both coefficients exceed one. The [higher-order interpolation test](research/jet_cover/README.md) reaches one with two rank calculations outside Lean. This analysis does not remove a placement.
 
@@ -139,15 +143,17 @@ Suppose a prime power $P=p^e$ with $p\ge7$ divides $n-2$ and $P^2\ge 2(n-2)$. If
 
 ### Testing a row by its prime factors
 
-Write $\omega(x)$ for the number of **distinct** prime factors of $x$. If any admissible pair with $i\ge7$ fails on row $n$, then for every integer $0\le K<1{,}500{,}000$,
+A large prime means a prime larger than 7. Record the pair $(n\bmod p,j\bmod p)$ for every large prime $p$ dividing $\binom n8$. Several primes can give the same pair. A failure for any $i\ge7$ would require $i=8$ and all of the following lower bounds.
 
-$$
-\omega\left(\frac{\binom n8}{\gcd(\binom n8,210^K)}\right)\ge16.
-$$
+| Quantity | Any placement | `5102`, `2015`, `1025` |
+|---|---:|---:|
+| [Distinct pairs](Erdos699/EightMixedMarks.lean) | 15 | [17](Erdos699/Eight025Seventeen.lean) |
+| [Large primes dividing both $\binom j8$ and $\binom{n-j}8$](Erdos699/EightMarkTests.lean) | 15 | 17 |
+| [Distinct primes left in $\binom n8/\gcd(\binom n8,210^K)$](Erdos699/EightTotalFactors.lean), $0\le K\le1{,}963{,}023$ | 19 | [21](Erdos699/EightMarkTests.lean) |
 
-At $K=0$ this requires [at least 16 distinct primes in the eighth coefficient](Erdos699/EightStrippedSubsets.lean). A separate result requires [at least 12 primes larger than 7](Erdos699/EightTwelveFactors.lean). There is also a test on a single integer. If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, [the row satisfies the conjecture for every admissible $i\ge7$](Erdos699/EightStripped.lean).
+Taking $K=0$ counts all prime factors without multiplicity. The third bound works because all four small primes survive the division. There is also a [test on a single integer](Erdos699/EightStripped.lean). If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, the row satisfies the conjecture for every admissible $i\ge7$.
 
-For a failure at eight, let $M_{a,b}=\binom ja\binom{n-j}b$. The [mixed-product theorem](Erdos699/MixedFactors.lean) shows that for $a+b=8$ the same twelve distinct primes of size at least 11 divide all nine products. For $a+b=7$ every product retains at least eleven such primes in common with $\binom n8$, and at least six products retain twelve or more.
+For $M_{a,b}=\binom ja\binom{n-j}b$, the [residue point count](Erdos699/EightMixedMarks.lean) bounds the number of large primes common to $M_{a,b}$ and $\binom n8$. The lower bounds for **every** split of $a+b=8,7,6,5$ are respectively **15, 14, 12, 9**. For the three named placements they are **17, 16, 14, 11**. The [proof](research/IntermediateResults.md#8-counting-residue-points) counts the points in a triangle that a split can miss.
 
 The [review of the six JSP-000569 search results](research/RepositoryReview.md#jsp-000569-与-erdős-699) compares the relevant hypotheses. The prime window in [PR #5094](https://github.com/TheJustinSunPrize/awards/pull/5094) also suggests a [prime-power criterion for all indices](Erdos699/PrimePowerWindow.lean). If $j<p^{b+1}$ and $n\bmod p^e<i$ for a prime $p$ and natural numbers $b<e$, both coefficients are divisible by $p^{e-b}$. This gives the required witness whenever $p\ge i$, even if $p\le j$.
 

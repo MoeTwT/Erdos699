@@ -51,7 +51,7 @@
 
 **[首批整理的四种方法](research/TransferMethods.md)。** 把 2061 用过的插值阶数分配推广到任意有限集，早期 354 组的总上界从 5,854 降至 4,746。固定排列时，给每行赋予 26 或 27 的权重，在 $t=10$ 的例子中把上界从 1,073 降至 884。相邻三项的整除关系还给出[第 4、5、6 列的必要条件](Erdos699/RowAdjacentLift.lean)。第 4 列若 $12\mid n$，反例必须满足 $2^{162}\mid n$。第 5、6 列若 $60\mid n$，则须有 $2^{139}\mid n$，但第 6 列还允许 $25\mid n$ 这一分支。三种情况下都必须有 $729\mid n-3$。
 
-**[从 1602 借用的限制](Erdos699/ProjectedPowers.lean)** 排除了原有插值测试向量。对两个替代向量，在给定的因子条件下，2015、5102、1025 所选点权超额因子的[次数上界](research/EightMethod.md#从-1602-迁移到三种排列的限制)分别为 120、79、120 和 145、125、128。若整个乘积都满足直线限制，[五条线](Erdos699/JetRowLines.lean)就能在所有次数下排除逐行超额。三种排列仍然开放。
+**[平行线一阶矩](Erdos699/JetParallel.lean)** 排除了先前通过直线和圆锥曲线数值检验的 66 次不可约因子候选。[改进的 3、5 两素数估计](Erdos699/EightPeakBoundary.lean)还排除了之前的两个替代向量。对两组新测试向量，在给定的亏格和直线条件下，5102 所选超额因子的次数上界分别为 80 和 175。详见[新向量和证明](research/EightMethod.md#从素数个数到余数点个数)。三种排列仍然开放。
 
 **[有限插值与任意次数的界](research/jet_cover/README.md)。** 在第八列的三角形中，任意特征零域上的非零二元多项式在 36 个格点的消失重数之和都不超过次数的 8 倍。对后来已被排除的历史测试向量 $(0.72,0.71,0.72,0.72)$，[Lean 证明](Erdos699/JetOptimum.lean)该直线覆盖模型的最优系数在 2015、1025 下为 $68057/67200$，在 5102 下为 $679547/672000$。两者都严格大于 1，且用 13 条直线就能达到。改用高阶插值后，把系数降至 1 的结论仍依赖 Lean 外的两项矩阵计算。三种排列是否存在反例仍未确定。
 
@@ -66,9 +66,13 @@
 * $j$ 或 $n-j$ [至多含一个不同的、至少为 11 的素因子](Erdos699/EightEndpointFactors.lean)。这里允许任意次幂的 $2,3,5,7$。
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
 * $n,n-1,\ldots,n-7$ 中[至少一个数的所有素因子都小于 8](Erdos699/EightIntervalFactors.lean)。
-* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ [含有的不同大素因子少于 12 个](Erdos699/EightTwelveFactors.lean)。这里大素因子指至少为 11 的素因子。
-* 对某个 $0\le K<1\,500\,000$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 16 个](Erdos699/EightStrippedSubsets.lean)。取 $K=0$ 就是直接数 $\binom n8$ 的不同素因子。
+* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ 所含的[不同大素因子少于 15 个](Erdos699/EightMarkTests.lean)。大素因子指至少为 11 的素因子。对 5102、2015、1025，门槛提高到 17 个。
+* 对某个 $0\le K\le1\,963\,023$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 19 个](Erdos699/EightTotalFactors.lean)。对 5102、2015、1025，门槛提高到 [21 个](Erdos699/EightMarkTests.lean)。取 $K=0$ 即可直接检验 $\binom n8$。
 * 对某个 $0\le t<8$、素数 $p$ 和自然数 $e$，[$n-t\mid210^{1499999}p^e$](Erdos699/EightStripped.lean)。
+
+更强的检验是把每个大素因子 $p\mid\binom n8$ 记成 $(n\bmod p,j\bmod p)$，重复点只数一次。反例至少要有 [15 个不同点](Erdos699/EightMixedMarks.lean)，5102、2015、1025 则至少要有 [17 个](Erdos699/Eight025Seventeen.lean)。当 $a+b=7$ 时，每个 $\binom ja\binom{n-j}b$ 与 $\binom n8$ 至少要有 14 个不同的公共大素因子，这三种排列中至少要有 16 个。
+
+对 5102、2015、1025，[恰好有 17 个余数点时](research/EightMethod.md#恰好有-17-个余数点时)，所有点都必须落在同一条四次曲线上。两种独立计算筛出的 [118 组点](Erdos699/EightLineCover118.lean)都已被 Lean 逐组排除。清单的完备性还没有通过 Lean 证明，因此正式下界仍为 17。只要四个自由行合计有 13 个点，就可以[把更多点的情形归到这份清单的完备性问题](research/EightMethod.md#不限制其他四行的点数)。
 
 [六条 JSP-000569 搜索结果的核查](research/RepositoryReview.md#jsp-000569-与-erdős-699)还引出了[适用于所有下标的素数幂判据](Erdos699/PrimePowerWindow.lean)。若 $p$ 为素数，$0\le b<e$，$j<p^{b+1}$ 且 $n\bmod p^e<i$，则两个系数都有因子 $p^{e-b}$。只要 $p\ge i$ 即可用作原题的见证，即使 $p\le j$ 也成立。
 

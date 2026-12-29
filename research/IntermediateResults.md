@@ -157,7 +157,7 @@ $$
 
 The [original interpolation profile](jet_cover/README.md) $(720000,710000,720000,720000)$ violates this disjunction. It satisfies the weaker sum bound $x_3+x_5\le1490125$. Keeping the two alternatives is essential.
 
-Keep the prime order $2,3,5,7$. The following are the [degree ceilings on a selected factor](../Erdos699/JetBoundary.lean) at two replacement profiles. The proof uses a different set of point weights for each entry, except for 2015 and 1025 in the first row, which share a set.
+[Section 9](#9-first-moments-on-parallel-lines) explains why both replacement profiles below are now excluded. Keep the prime order $2,3,5,7$. The following are the [degree ceilings on a selected factor](../Erdos699/JetBoundary.lean) at two replacement profiles. The proof uses a different set of point weights for each entry, except for 2015 and 1025 in the first row, which share a set.
 
 | Lower levels | 2015 | 5102 | 1025 |
 |---|---:|---:|---:|
@@ -224,3 +224,344 @@ The three ranges of $i$ use different parts of earlier work.
 The middle range only needs $\gcd(n-1,30)=1$. Thus the [more general version](../Erdos699/OffsetTwoRows.lean) allows divisibility by seven provided $7^k\nmid n-1$ for some $3\le k\le1500000$. When $p=7$ and the row has admissible indices, $7\mid n-2$ already rules out $7\mid n-1$.
 
 For a concrete comparison of the hypotheses, $107360=174\cdot617+2$ and $107359=7^3\cdot313$. Here $617$ is prime, $2\cdot174<617$ and $\gcd(107359,30)=1$. The test with $k=4$ applies even though the one with $k=3$ and the test with 210 both fail. The example illustrates the difference between the tests. The theorem applies without a numerical cutoff.
+
+## 8. Counting residue points
+
+Assume a failure at index eight. For every prime $p>7$ dividing $\binom n8$, put
+$t=n\bmod p$ and $s=j\bmod p$. The digit test gives $0\le s\le t<8$.
+We count $(t,s)$ **once**, even if several primes give the same pair.
+In Lean, [`marks n j t`](../Erdos699/EightGridMarks.lean) is the set of second
+coordinates in row $t$, and $B=$ `markCount n j` is the sum of its eight cardinalities.
+Here a grid row $t$ represents the offset $n-t$ in one fixed binomial row $n$.
+
+| Necessary condition | All 68 placements | 5102, 2015, 1025 |
+|---|---:|---:|
+| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [17](../Erdos699/Eight025Seventeen.lean) |
+| Different primes above 7 dividing $\binom n8$ | 15 | 17 |
+| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 17 |
+| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 21 |
+
+The [last count](../Erdos699/EightTotalFactors.lean) is exactly four more than the
+number of large prime divisors of $\binom n8$. Each of $2,3,5,7$ survives throughout
+this range. The bounds and their [contrapositives](../Erdos699/EightMarkTests.lean)
+therefore also apply to a test for failure at any $i\ge7$, since only $i=8$ can fail there.
+
+### Why a point can stand for several primes
+
+Write $g_{ts}=\gcd(n-t,j-s)$. If $p^e$ is the full power of a large prime in
+$n-t$, the digit test at $p^e$ gives $j\bmod p^e\le t<p$. Hence $j\bmod p^e=s$,
+so $p^e\mid g_{ts}$. For an offset outside the four occupied positions, the
+small-prime part divides 420. Consequently the [row divisibility lemma](../Erdos699/Eight025ConicRows.lean)
+gives $n-t\mid420Z$ whenever $Z$ is divisible by the gcd at every marked point
+of that row. This argument uses the full powers, with no size cutoff on $n$ or $j$.
+
+Call such an unoccupied row *free*. There are four free rows, with
+[only five possible sets of offsets](../Erdos699/EightFreeSets.lean).
+Each has at least two marks. Two different free rows cannot both be
+[covered by two labels](../Erdos699/Eight025Paid.lean), even allowing a
+positive multiplier up to $2^{950}$ in place of 420. The
+[conic argument](../Erdos699/EightConicAllRows.lean) interpolates the four
+specified points and one further point. Divisibility forces the conic to
+vanish at $(n,j)$ and then at other grid points with sufficiently large gcd.
+The [finite cases](../Erdos699/EightConicSieve.lean) concern grid labels only.
+They force a line factor incompatible with the separation estimates.
+With at least one mark on each occupied row, the total is at least
+$4+2+3+3+3=15$.
+
+### The two extra points in the three placements
+
+The free rows are now $3,4,6,7$. Suppose they contain at most twelve marks in total.
+
+1. If any free row is covered by two labels, the other three each need at least
+   three marks. At least two have exactly three. They give two complete triples
+   and the third provides three large gcds. The [cubic exclusion](../Erdos699/Eight025CubicAbsurd.lean)
+   treats all twelve choices of the two complete rows and the order of the
+   remaining two. The [line detected on the cubic](../Erdos699/Eight025CubicSplit.lean)
+   can be divided out. At a simple root, the resulting small nonzero value
+   cannot be divisible by the required large gcd.
+2. Otherwise [all four rows are complete triples](../Erdos699/Eight025QuarticCount.lean).
+   For each row $t$ let $S_t$ be the sum of its three labels. Two
+   [interpolating quartics](../Erdos699/Eight025Quartic.lean) $F,G$ vanish at their
+   twelve points and the origin. The four row divisibilities, the
+   [extra divisor at the origin](../Erdos699/Eight025QuarticForce.lean) and the
+   [height bound](../Erdos699/Eight025QuarticBound.lean) force both values at
+   $(n,j)$ to be zero. The polynomial
+   $$Q=\frac{G-(Y+S_3)F}{X-3}$$
+   [has integer coefficients](../Erdos699/Eight025QuarticDivide.lean).
+   Its values at the three marked points on row 3 are zero. Taking their
+   alternating sum gives [a product](../Erdos699/Eight025QuarticTrace.lean)
+   of 1008, a nonzero Vandermonde determinant and three factors
+   $T_{346}T_{347}T_{367}$, where
+   $$T_{tuv}=(u-t)S_v-(u-v)S_t-(v-t)S_u.$$
+   Thus three points $(t,S_t)$ are collinear. The
+   [three-row cubic argument](../Erdos699/Eight025CubicTrace.lean) excludes this.
+
+This proves [at least thirteen marks on the four free rows](../Erdos699/Eight025Seventeen.lean)
+and at least seventeen overall. More primes on the occupied rows cannot
+compensate for fewer than thirteen marks on the free rows.
+
+### A bound for every mixed product
+
+For $a+b=k\le8$ let $M_{a,b}=\binom ja\binom{n-j}b$ and let $N_{a,b}$ count
+the large primes dividing both $M_{a,b}$ and $\binom n8$. If a prime at
+$(t,s)$ misses $M_{a,b}$, the digit test gives $s\ge a$ and $t-s\ge b$.
+There are at most $\max(0,t+1-k)$ such points on row $t$. Summing proves
+the [loss bound](../Erdos699/EightMixedMarks.lean)
+
+$$
+N_{a,b}\ge B-\frac{(8-k)(9-k)}2.
+$$
+
+In particular, when $k=7$, only $(7,a)$ can be lost. Many prime divisors could
+share that point, which is why the bound uses distinct points. At $k=8$ every
+large prime of $\binom n8$ divides every split.
+
+### Size constraints
+
+Let $D=\gcd(\binom n8,\binom nj)$. For $p=2,3,5,7$ let $t_p$ be the corresponding
+occupied offset and set $H=\prod_p p^{\max_{s\le t_p}v_p(g_{t_p s})}$.
+The [joint estimate](../Erdos699/Eight025ColumnLimits.lean) and the
+[bound on the common divisor](../Erdos699/Eight025Ranges.lean) imply
+$j^{10^6}>n^A$, $H^{10^6}<n^C$ and $(56D)^{10^6}>n^E$.
+
+| Placement | $A$ | $C$ | $E$ |
+|---|---:|---:|---:|
+| 5102 | 957001 | 113361 | 2764900 |
+| 2015 | 955035 | 118544 | 2758500 |
+| 1025 | 942629 | 151249 | 2726000 |
+
+For these three placements [the origin](../Erdos699/EightConicCount.lean) satisfies
+$g_{00}^{10^6}\ge n^{166099}$. For [all 68 placements](../Erdos699/EightGridSeven.lean)
+at least seven of the eight offsets have some $s\le t$ with
+$g_{ts}^{10^6}>n^{11239}$. These tests leave open the existence of a row meeting them.
+
+## 9. First moments on parallel lines
+
+The [updated Padé comparison](../Erdos699/EightPeakBoundary.lean) implies
+$\min(x_3,706896)+\min(x_5,714196)<1420627$ for every failing row.
+The two replacement profiles in Section 6 give 1420774 and 1420753, so both
+are excluded. The bound improves to 1420610 for $n\ge2^{500000000}$.
+
+A separate obstruction concerns **which multiplicities can come from one
+polynomial**. Suppose $F$ has total degree $d$ and does not vanish identically
+on a line $X=c$. If the required point orders on that line sum to $d$, then
+$$
+ F(c,Y)=A\prod_s(Y-s)^{m_{cs}}.
+$$
+The coefficient of $Y^d$ is independent of $c$ and the coefficient of
+$Y^{d-1}$ is affine in $c$. Thus the first moments $\sum_s s m_{cs}$ must
+be affine on the saturated lines. The [Lean proof](../Erdos699/JetParallel.lean)
+works in characteristic zero. For the degree-66 candidate in Section 6 the
+four moments are 123, 177, 172 and 135. The first three violate this identity.
+The leading coefficient must vanish, forcing all four vertical lines to
+divide $F$. This excludes that multiplicity pattern for an irreducible factor.
+
+For the two new profiles below, the columns give bounds on the degree of
+a factor with strict point excess, under the [genus and line hypotheses](#why-the-degree-ceilings-concern-a-factor)
+and [moment compatibility](../Erdos699/JetMoment.lean). The latter is proved
+for irreducible polynomials of degree at least two in characteristic zero.
+No existence of a factor or an exceptional integer row is assumed by the numerical tests.
+
+| Lower levels in prime order $2,3,5,7$ | [5102](../Erdos699/JetMoment5102.lean) | [2015](../Erdos699/JetMomentPair.lean) | [1025](../Erdos699/JetMomentPair.lean) |
+|---|---:|---:|---:|
+| $(720000,706000,720000,720000)$ | 80 | 129 | 129 |
+| $(720000,709300,713600,720000)$ | 175 | 220 | 158 |
+
+When a direction has three saturated lines, their moments give a linear equation.
+Otherwise each direction has at least two unsaturated lines among its first four.
+This saves at least four units in the eight line inequalities. For the
+[historical profile](../Erdos699/JetMomentOriginal.lean), the bounds drop from
+66 to 61 in 5102 and from 85 to 79 in the other two placements.
+
+### Independent checks for 5102
+
+These diagnostics do not enter the Lean proof. Run them from the repository root.
+
+* [`python3 research/verify_025_peak_ranges.py`](verify_025_peak_ranges.py)
+  checks both profiles against the earlier tests and the 59 additional
+  [truncated inequalities](../Erdos699/EightPeakTable.lean). Passing the listed
+  necessary conditions does not establish that the profiles are attainable.
+* [`node research/verify_025_low_degree.js`](verify_025_low_degree.js)
+  tests the first set of point weights against lines and irreducible factors
+  through degree four. It uses the genus and line inequalities to prune
+  multiplicity patterns, then checks necessary linear conditions over two
+  prime fields. No tested factor yields strict excess.
+* [`python3 research/verify_5102_moments.py`](verify_5102_moments.py)
+  gives a symmetric degree-46 pattern at the second profile. It passes the
+  numerical genus, line and conic tests. At most two lines per direction
+  are saturated. Adding the specified axis factors brings the formal degree
+  to 172 and the weighted score to 172.0817. But the matrix of vanishing
+  conditions has 1,222 rows and 1,128 columns, with rank 1,128 modulo 7.
+  A nonzero maximal minor modulo 7 is nonzero over the integers. Thus this
+  pattern cannot be realized by a nonzero polynomial of degree at most 46
+  in characteristic zero.
+
+The last example identifies a gap in the numerical tests. It does not
+exclude other multiplicity patterns, and none of the three placements is settled.
+
+## 10. The seventeen-point case
+
+Suppose that a counterexample in 5102, 2015 or 1025 has exactly 17 marks.
+The [row counts](../Erdos699/Eight025SeventeenShape.lean) are then very rigid.
+Rows $t=0,1,2,5$ have one mark each. The four remaining rows have 13 in
+total and between two and four each. Their sizes are a permutation of
+$(3,3,3,4)$ or $(2,3,4,4)$.
+
+### Why a quartic must contain the marks
+
+* In these three placements [every row](../Erdos699/Eight025SingleMark.lean)
+  has a mark $(t,s)$ for which $g=\gcd(n-t,j-s)$ satisfies
+  $g^{1000000}>n^{15374}$. For a singleton the exponent on the right
+  improves to $122999$.
+* [A small cubic obstruction](../Erdos699/Eight025NoCubic.lean) holds even
+  without the equality assumption. A nonzero integer polynomial of total
+  degree at most three with absolute values at most $2^{150}$ on the
+  triangular grid cannot vanish at $(n,j)$. Large divisors force
+  [nine roots](../Erdos699/Eight025RichOrder.lean). To prove
+  [uniqueness up to scale](../Erdos699/Eight025SmallCubicZero.lean), cancel
+  the coefficient of $Y^3$ and remove two row factors. Three noncollinear
+  roots force the remaining affine form to vanish identically.
+* Prescribe the 13 marks on the four remaining rows and the origin.
+  Center both variables at three. For each of the 15 monomials of degree
+  $d\le4$, choose an integer coefficient in $[0,2^{137-2d})$.
+  There are $2^{1975}$ choices. After a fixed translation each evaluation
+  takes fewer than $2^{141}$ values, so the 14 evaluations have at most
+  $2^{1974}$ possible records. [Subtract two coincident choices](../Erdos699/Eight025Pigeonhole.lean)
+  to get a [nonzero polynomial](../Erdos699/Eight025FourteenPoints.lean)
+  $P$ with $|P(n,j)|\le 2^{145}n^4$ and $|P(t,s)|\le 2^{145}$ for
+  $0\le t,s\le11$.
+* The divisors from those 14 marks force $P(n,j)=0$. The singleton
+  bounds then [recover the other three roots](../Erdos699/Eight025AllMarks.lean).
+  If the coefficient of $Y^4$ vanished, a row with four roots would give
+  a factor $X-t$. The cubic quotient stays small even on the removed
+  row by the identity $Q(z)=4Q(z+1)-6Q(z+2)+4Q(z+3)-Q(z+4)$.
+  This contradicts the cubic obstruction. Five points with constant $s$
+  or constant $t-s$ would also give a linear factor and a forbidden cubic.
+
+Thus Lean proves that [all 17 marks and $(n,j)$ lie on one quartic](../Erdos699/Eight025SeventeenCurve.lean)
+with nonzero coefficient of $Y^4$, and that each line $s=a$ or $t-s=a$
+contains at most four marks.
+
+### Which sets of marks can be excluded
+
+For any positive integer $m$, [the line cover theorem](../Erdos699/EightLineCover.lean)
+excludes a list of at most $5m$ grid lines covering every mark at least
+$m$ times. A line through two distinct grid points has a nonzero integer
+determinant at $(n,j)$ of absolute value at most $16n$. Each incidence
+contributes the full corresponding prime powers to that determinant. The
+product of all these powers, taken once per prime, exceeds $(16n)^5$.
+
+Lean verifies [118 explicit sets](../Erdos699/EightLineCover118.lean).
+Of these, 100 have a cover by five lines and 18 have a double cover by ten
+lines. The theorem applies whenever every mark belongs to any one listed set.
+
+### Checking the enumeration separately
+
+The remaining **formal** step for equality is to show that the row,
+axis and quartic conditions imply membership in this list. Two independent
+calculations give the same 118 sets. Neither is used by Lean to assert
+that the list is exhaustive. No bound on $n$ or $j$ enters the calculations.
+
+1. [Explicit interpolation](verify_025_quartic.py) starts with 740,880
+   choices on the four free rows, counting reflections. When the normalized
+   quartic is unique, solving for the other three marks and checking both
+   axes gives 112 sets. For 862 choices the first 14 points admit a family
+   of normalized quartics. Testing all $862\cdot36$ completions of these
+   choices gives **six more sets**. The [certificate generator](generate_line_cover_118.py)
+   reproduces the Lean list and checks it against the source file.
+2. [The GPU test](verify_025_supports_gpu.py) takes all 16 ordered row
+   shapes without identifying reflections. Of 26,671,680 sets, 2,565,916
+   pass the axis bounds. The origin sets the constant coefficient to zero.
+   The [CUDA code](verify_025_supports.cu) checks the remaining 16 by 14
+   evaluation matrix modulo 65,521. Full column rank rules out any
+   nonzero rational solution. Exactly 118 sets survive. For each one,
+   exact elimination over the rationals confirms that removing the
+   $Y^4$ column preserves the rank, so its coefficient can be nonzero.
+
+Run the following commands from the repository root with Python 3.10 or
+later. Only the last command needs an NVIDIA GPU, a CUDA driver and NVRTC.
+Set `NVRTC_LIB` to the shared library path if needed.
+
+```sh
+python3 research/verify_025_quartic.py
+python3 research/generate_line_cover_118.py
+python3 research/verify_025_supports_gpu.py
+```
+
+For 5102 alone, the [two-label condition](../Erdos699/EightLabels5102.lean)
+leaves 88 of these 118 sets. The covers work without this extra condition,
+so they apply to all three placements. Even a formal classification of
+the 17-point case would leave larger sets to analyze.
+
+## 11. Thirteen marks on the free rows
+
+The same finite classification would settle a larger case. Assume that
+rows 3, 4, 6 and 7 have 13 marks altogether. There is **no assumption on
+the total number of marks**. Lean proves that a counterexample in any
+of the three placements would then give an [unlisted seventeen-point
+configuration](../Erdos699/Eight025Obstruction.lean).
+
+### Why the extra marks can be handled
+
+1. Keep all marks on the four free rows. On the other rows keep just
+   those with $\gcd(n-t,j-s)>2^{145}$. The [row sizes](../Erdos699/Eight025FreeShape.lean)
+   on the free rows are still between two and four. The [quartic argument](../Erdos699/Eight025FreeCurve.lean)
+   gives a polynomial vanishing at every retained mark and ensures that
+   every row still has at least one point. Its bounds imply the same
+   [two axis constraints](../Erdos699/Eight025Kept.lean) as before.
+2. A line cover of the retained marks would still contradict the
+   arithmetic estimates. Take $m>0$ and at most $5m$ lines, each through two
+   distinct triangular grid points. Let $M$ be the product of the full
+   large prime powers at points hit fewer than
+   $m$ times. Lean proves [the strict lower bound](../Erdos699/EightLineCoverLoss.lean)
+   $M^{1000000}>n^{71910}$. The omitted factors divide a product of at
+   most 36 small gcds. In fact [the argument works](../Erdos699/EightLineCoverSmall.lean)
+   with any common gcd bound up to $2^{199750}$, since $36\cdot199750=7191000$
+   and $n\ge 2^{100000000}$.
+3. Fix any retained point. [Select one point on each occupied row](../Erdos699/Eight025Selection.lean)
+   while retaining the chosen point and every free row. This gives a set
+   of 17 points on the same quartic. Only the selected points on occupied
+   rows can change as we vary the chosen point.
+4. Among the 118 listed sets, 106 have a unique free part and the other
+   twelve form six pairs. In each pair the union has 18 points. Two of
+   those unions admit a single cover by five lines and four admit a double
+   cover by ten lines. Lean [checks all six unions](../Erdos699/Eight025Extensions.lean)
+   and verifies a common choice of cover for all listed sets with identical
+   free rows. If every singleton configuration with those same free rows were
+   listed, this **one fixed cover** would cover every retained point,
+   contradicting step 2.
+
+This leaves a specific finite question. Does every `Configuration` with
+singletons on rows 0, 1, 2 and 5 satisfy `Listed`? A positive Lean proof
+would raise the free-row lower bound to 14 and the total lower bound to
+18 for all three placements. The current proof establishes the
+[disjunction](../Erdos699/Eight025Obstruction.lean) without assuming
+an answer to that question.
+
+### Checking a single excluded configuration in Lean
+
+The [modular test](../Erdos699/Eight025Modular.lean) works for any integer
+modulus greater than one. A left inverse modulo that integer forces every
+coefficient of a vanishing polynomial to be divisible by the modulus.
+Dividing the coefficients and repeating gives infinite descent on a
+nonzero coefficient. Alternatively, [one vector of integer weights](../Erdos699/Eight025ModularInverse.lean)
+can isolate the $Y^4$ coefficient by cancelling every other monomial.
+Both tests have [15-column](../Erdos699/Eight025ModularQuartic.lean)
+and [14-column](../Erdos699/Eight025ModularFourteen.lean) versions.
+The latter uses vanishing at the origin to remove the constant term.
+
+For one example, run the [witness generator](emit_quartic_witness.py)
+from the repository root after building the project. Add `--modular`
+for a left inverse modulo 65,521, or omit `--origin` to include the
+constant term. The generator writes an individual proof to standard
+output. Lean checks the supplied integer identities.
+
+```sh
+example_dir=$(mktemp -d)
+python3 research/emit_quartic_witness.py --origin > "$example_dir/Example.lean"
+lake env lean -DwarningAsError=true "$example_dir/Example.lean"
+```
+
+All four variants use the same 17-point example by default. Checking
+that example illustrates the certificate format. It leaves the global
+coverage question open.
