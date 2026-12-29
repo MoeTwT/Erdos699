@@ -238,19 +238,20 @@ Here a grid row $t$ represents the offset $n-t$ in one fixed binomial row $n$.
 
 | Necessary condition | All 68 placements | 5102, 2015, 1025 |
 |---|---:|---:|
-| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [19](../Erdos699/EightSoloNoQuartic.lean) |
-| Different primes above 7 dividing $\binom n8$ | 15 | 19 |
-| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 19 |
-| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 23 |
+| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [20](../Erdos699/EightQuintTwenty.lean) |
+| Different primes above 7 dividing $\binom n8$ | 15 | 20 |
+| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 20 |
+| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 24 |
 
 The [last count](../Erdos699/EightTotalFactors.lean) is exactly four more than the
 number of large prime divisors of $\binom n8$. Each of $2,3,5,7$ survives throughout
 this range. The bounds and their [contrapositives](../Erdos699/EightMarkTests.lean)
 therefore also apply to a test for failure at any $i\ge7$, since only $i=8$ can fail there.
 
-In the three specified placements, the [bound of 23](../Erdos699/EightSoloPrimeNineteen.lean)
+In the three specified placements, the [bound of 24](../Erdos699/EightQuintBoxTests.lean)
 holds for every $K\le92{,}899{,}998$. The proof of the improved point
-count is in [Section 15](#15-excluding-a-quartic-at-a-single-candidate).
+count combines [Section 15](#15-excluding-a-quartic-at-a-single-candidate)
+with [Section 16](#16-excluding-nineteen-strong-marks).
 
 ### Why a point can stand for several primes
 
@@ -828,11 +829,12 @@ $$
 
 The existence of even one counterexample in these placements remains open.
 
-## 16. A proposed next step with two quintics
+## 16. Excluding nineteen strong marks
 
-**Status.** This argument is a proof draft. It has not been formalized in
-Lean and is excluded from the bounds in Section 8 and both READMEs.
-Its target is the case of exactly 19 strong marks in Section 15.
+The [Lean theorem](../Erdos699/EightQuintTwenty.lean) gives at least 20
+strong marks for a single failure in 5102, 2015 or 1025. There is no
+upper bound on the row or either index. The elimination step uses a
+bounded integer relation in place of the determinant in the earlier draft.
 
 ### Producing two equations at the same candidate
 
@@ -842,7 +844,8 @@ integers. At a grid point every resulting value lies in $[0,2^{440})$,
 since $20\cdot7^5<2^{20}$. With at most 19 strong marks there are
 $2^{8400}$ coefficient choices and at most $2^{8360}$ evaluation vectors.
 Subtract two choices with identical evaluations to obtain a nonzero
-polynomial $F$. Repeat with a coefficient forced to zero where $F$ has
+polynomial $F$. [Repeat the construction](../Erdos699/EightQuintBox.lean)
+with a coefficient forced to zero where $F$ has
 a nonzero coefficient. This gives a second polynomial $G$, independent
 of $F$ over the rationals. Both have coefficient heights at most $2^{420}$.
 
@@ -853,11 +856,11 @@ $L|F(n,j)|$. Set $M=2^{425}L$. The row lower bound $n\ge2^{100000000}$
 gives $M^{1000000}\le n^{71892+5}\le n^{71910}$. If $F(n,j)\ne0$,
 the product of those prime powers is at most $M n^5$, contradicting
 [the strict lower bound](../Erdos699/EightLineCoverLoss.lean)
-$M(16n)^5$. This proves $F(n,j)=G(n,j)=0$.
+$M(16n)^5$. This [forces both values to vanish](../Erdos699/EightQuintFactorForce.lean).
 
 ### Bounding a factor without a coefficient-height theorem
 
-Choose an irreducible factor $A$ of $F$ over the integers with
+[Choose a prime factor](../Erdos699/EightQuintFactorCore.lean) $A$ of $F$ over the integers with
 $A(n,j)=0$, and write $F=AB$. At any triangular grid point $p$, choose
 a monomial of least total degree with nonzero coefficient $b$ in
 $B(p+Z)$, where $Z$ consists of two variables. Its coefficient in
@@ -867,35 +870,213 @@ $$
 |A(p)|\le 21\cdot 2^{420}\cdot 8^5<2^{440}.
 $$
 
-Here each translated monomial has sum of absolute coefficients at
+Here each [translated monomial](../Erdos699/EightQuintFactor.lean) has sum of absolute coefficients at
 most $8^5$. By the [quartic obstruction](../Erdos699/EightSoloGridEscapeRank.lean)
 the degree of $A$ is five. Hence $F$ is a constant times $A$, and $A$
 cannot divide $G$ by independence and the degree bound.
 
 ### Eliminating the second coordinate
 
-Let $d=\deg_Y F$. Over $\mathbb Z[X]$ use the coefficients of
-$1,Y,\ldots,Y^{4+d}$ as coordinates and form a square matrix with columns
+Take graded lexicographic order and write $m$ for the leading monomial
+of $A$. Its total degree is five. The [three blocks](../Erdos699/EightQuintColumns.lean)
+below have total degree at most 25.
+
+| Block | Multipliers | Number of columns |
+|---|---|---:|
+| $F$ | All monomials of degree at most 20 | 231 |
+| $G$ | The same monomials except multiples of $m$ | $231-136=95$ |
+| $1$ | $1,X,\ldots,X^{25}$ | 26 |
+
+There are 352 columns and only 351 coefficient positions. Each entry
+has absolute value at most $2^{420}$. Choose one integer in $[0,2^{160000})$
+per column. To encode signed sums in each position, replace the input
+$x$ for a negative entry by $2^{160000}-1-x$ and use the absolute value
+of the entry. This adds a fixed offset, so differences are unchanged.
+Each coordinate fits in $160000+420+9$ bits. Since
+$352\cdot160000>351\cdot160429$, a [collision](../Erdos699/EightQuintBoxLinear.lean)
+gives a nontrivial [polynomial identity](../Erdos699/EightQuintRelation.lean)
 
 $$
-F,YF,\ldots,Y^4 F,\qquad Y^i G\quad(0\le i<d).
+UF+VG+H(X)=0.
 $$
 
-The size is $5+d\le10$. Its determinant $R(X)$ is nonzero. Otherwise,
-clearing denominators over $\mathbb Q(X)$ would give $U,V\in\mathbb Z[X,Y]$,
-not both zero, with $UF+VG=0$. Nonzero multipliers satisfy $\deg_Y U<5$
-and $\deg_Y V<d$, respectively. Since $\mathbb Z[X,Y]$ is a unique
-factorization domain, $A$ is prime. Thus $A\mid V$, so $V=0$ and then $U=0$.
-For $d=0$ the second block is empty and the determinant is $F^5$.
+Evaluating at $(n,j)$ gives $H(n)=0$. Each coefficient of $H$ has
+absolute value at most $2^{160000}<n$. [Reduction modulo $n$ and
+cancellation](../Erdos699/EightQuintElimPower.lean) give $H=0$.
+Since $A$ divides $F$ but not $G$, it divides $V$. A nonzero $V$
+would have a leading monomial divisible by $m$, which the second block
+forbids. Hence [both multipliers vanish](../Erdos699/EightQuintElim.lean).
+This [contradicts the nontrivial relation](../Erdos699/EightQuintEscape.lean).
 
-At $X=n$ the row $(1,j,\ldots,j^{4+d})$ kills every column, so $R(n)=0$.
-Every entry has coefficient absolute sum at most $6\cdot 2^{420}$. The
-determinant has coefficient absolute sum at most
-$10!(6\cdot 2^{420})^{10}<2^{4252}<n$. Removing the largest power of $X$
-dividing $R$ and reducing the remaining equation modulo $n$ would make
-a nonzero constant of absolute value below $n$ divisible by $n$.
+The [prime tests](../Erdos699/EightQuintBoxTests.lean) now give 20 distinct
+primes above 7 and 24 distinct primes in total after stripping through
+$K=92{,}899{,}998$. For every split of degrees 8, 7, 6 and 5, respectively,
+the large-prime counts for the mixed products are at least 20, 19, 17 and 14.
 
-A Lean implementation would need to connect the finite evaluation maps,
-integral factorization, and the polynomial determinant to the existing
-prime-power and quartic lemmas. Cases with 20 or more strong marks do
-not follow from this argument.
+### The unique quintic at equality
+
+With exactly 20 strong marks, allowing all 21 coefficients still gives
+one nonzero small equation, since $21\cdot420>20\cdot440$.
+Its [prime factor of degree five](../Erdos699/EightQuintFactorTwenty.lean)
+retains the coefficient bound and passes through both the marks and
+$(n,j)$. Call this polynomial $F$ and choose $d$ with $F_d\ne0$.
+
+Let $G$ be any integral polynomial of degree at most five through these
+marks. If $F_dG-G_dF$ were nonzero, it would be an equation omitting the
+monomial indexed by $d$. Of the 20 remaining coefficients, one can be
+eliminated using this nonzero solution. Thus [at most 19 grid conditions
+suffice](../Erdos699/EightQuintRank.lean) to enforce all the zeros for
+equations omitting $d$. The first construction now gives a small
+nonzero equation independent of $F$, which has just been ruled out.
+Consequently [$F_dG=G_dF$](../Erdos699/EightQuintUnique.lean) with no
+height restriction on $G$. This is a necessary condition at equality.
+
+## 17. A conditional test at twenty marks for 5102
+
+**Proof draft, outside the Lean bound.** Section 16 supplies a prime
+quintic $F$ at equality. The steps below, including the finite check,
+still need Lean verification. The formal lower bound is 20. In what
+follows, multiplicities refer only to the 20 strong marks. Additional
+zeros of $F$ are allowed.
+
+### Local orders from auxiliary polynomials of degree seven
+
+Let $p=(t,s)$ be a strong mark and $\mu$ the least degree of a nonzero
+term in $F(p+Z)$. For $\mu=1,2,3$, respectively, take $r=29,15,10$.
+We seek an auxiliary polynomial $G$ of degree at most seven supported
+on the $36-6=30$ monomials that are not divisible by the leading monomial
+of $F$. Impose the vanishing of all terms of degree below $r$ in
+
+$$
+G(p+Z)+U(Z)F(p+Z),\qquad \deg U<r-\mu.
+$$
+
+This gives $\binom{r+1}{2}$ equations in
+$30+\binom{r-\mu+1}{2}$ unknowns. The differences between the unknown
+and equation counts are 1, 1 and 3. The largest system has 435 equations,
+436 unknowns and entries bounded by $2^{440}$, using the translation
+estimate in Section 16. Integer choices of width $2^{200000}$ therefore
+give a nonzero difference, since $435\cdot451<200000$ and each output
+needs at most $200000+451$ bits after a fixed shift. If $G=0$ the least
+degree of a nonzero term of $UF(p+Z)$ would be below $r$. Hence $G\ne0$.
+
+To check $G(n,j)\ne0$, repeat the elimination of Section 16 at degree
+36. There are 703 coefficient positions, 528 multiples of $F$, 140
+multiples of $G$ after deleting the multiples of the leading monomial
+of $F$, and 37 pure powers. The two extra columns pay for the larger
+coefficient height, since $703\cdot200012<2\cdot71000000$. The resulting
+univariate coefficients have absolute value at most $2^{71000000}<n$.
+If both polynomials vanished at $(n,j)$, the same leading-monomial
+argument would force the entire relation to be zero.
+
+Substitution of $Z=(n-t,j-s)$ makes $g_{ts}^r$ divide $G(n,j)$.
+Consequently
+
+$$
+g_{ts}^r\le 2^{200006} n^7,\qquad
+g_{ts}^{1000000}<n^{242000\mu}.
+$$
+
+Indeed $r\mu\ge29$ and $29\cdot0.242=7.018>7+200006/100000000$.
+Each free row has at least two strong marks. If their multiplicities
+summed to at most four, every multiplicity would be at most three.
+Their total exponent would be below $0.968$, contrary to the lower
+bound $0.984023$ in Section 15. Each vertical restriction is nonzero
+by primality and has degree at most five. Thus all four restrictions
+split completely, with the actual local multiplicities as root orders.
+
+### The four occupied rows
+
+For 5102 the primes $2,3,5,7$ occupy offsets $5,1,0,2$ respectively.
+Each has at least one strong mark. Suppose the multiplicity sum on
+a row $t$ is one. Write $P$ for the highest power of its assigned
+prime dividing $n-t$. The other small-prime powers there divide 420
+in product, since the differences between occupied offsets are nonzero
+and at most seven. All large-prime powers there divide the product of
+the gcds of the marks. Thus $n\le840P\prod_s g_{ts}$ over marked labels.
+There is one smooth strong mark and at most $t$ weak marks. In the
+[integer level convention](../Erdos699/NineJoint.lean), the assigned
+prime's level for the nine-entry window is therefore at least
+$758000-1997t-2$. This allows one unit for 840 and one for rounding.
+
+The [pair inequalities](../Erdos699/EightPeakTable.lean) exclude
+simultaneous singleton multiplicities for the following pairs. Each row
+bounds the sum of the levels truncated at the two caps strictly below
+the last column. The singleton bounds reach both caps in each row.
+
+| Primes | First cap | Second cap | Strict upper bound |
+|---|---:|---:|---:|
+| 2, 3 | 707326 | 747391 | 1416699 |
+| 2, 5 | 729987 | 756036 | 1486023 |
+| 2, 7 | 732125 | 686036 | 1418161 |
+| 3, 5 | 706896 | 714196 | 1420610 |
+| 5, 7 | 608171 | 735316 | 1342823 |
+
+At most two occupied rows have multiplicity sum one. The occupied
+rows therefore contribute at least six, and the full sum is at least 26.
+
+### Why only six double points are possible
+
+For a nonzero polynomial $B$ of degree $b\le3$, let $k_p$ denote a
+prescribed order, one or two, at each of at most nine selected points.
+If $B$ satisfies those orders, the following intersection bound suffices.
+
+$$
+\sum_p \mu_p k_p\le 5b.
+$$
+
+Here is an elementary dimension argument over the rationals. Let $V_D$
+denote the polynomials of degree at most $D$. At $D=100$ the quotient
+of $V_D$ by $FV_{D-5}+BV_{D-b}$ has dimension $5b$. In fact, $F,B$
+are coprime and the two summands intersect in $FBV_{D-5-b}$.
+At $p$ keep Taylor terms of degrees below $R=\mu_p+k_p-1$ and
+then quotient by local multiples of $F,B$. This leaves dimension at
+least
+$\binom{R+1}{2}-\binom{R-\mu_p+1}{2}-\binom{R-k_p+1}{2}=\mu_p k_p$.
+The global quotient maps onto the direct sum of these local quotients.
+For each $p$ take a linear form $L$ separating the points and multiply
+by $\prod_{q\ne p}(L-L(q))^{R_q}$. This kills the other jets and is
+a unit at $p$. Multiplying the desired jet by its truncated inverse
+beforehand realizes that jet at $p$ in degree at most $\sum_q R_q-1<100$.
+
+If the excess $\sum_p(\mu_p-1)$ were at least seven, choose nine
+marks carrying at least seven units of excess. A nonzero cubic through
+them exists by dimension, giving intersection at least 16. Thus the
+excess is exactly six. If any multiplicity $\mu$ were at least three,
+require the cubic to vanish twice there and once at six other marks,
+including all other singular marks. This costs at most nine linear
+conditions and gives intersection at least $2\mu+6+6-(\mu-1)>15$.
+Hence there are six double points and fourteen simple ones. The only
+possible pair of singleton occupied rows corresponds to primes 3 and 7.
+The sums on rows $0,1,2,5$ are therefore $2,1,1,2$.
+
+### Reproducible finite diagnostic
+
+Normalize $F$ to be monic in $Y$. With $W(X)=\prod_{t=3,4,6,7}(X-t)$
+and free sections $R_t(Y)$, interpolation gives
+
+$$
+\frac{F(X,Y)}{W(X)}=aX+bY+c+
+\sum_{t\in\{3,4,6,7\}}\frac{R_t(Y)}{(X-t)W'(t)}.
+$$
+
+The origin is double, so its value and first derivatives determine
+$a,b,c$. The [integer diagnostic](verify_quintic_5102.py) clears
+denominators by 2,116,800. It checks the partial derivatives both
+via the displayed formula and by directly multiplying out the
+interpolant. A line containing more than five orders forces a linear
+factor by restriction. Both reflected choices of labels are retained.
+
+| Stage | Four free doubles | Five free doubles |
+|---|---:|---:|
+| Free row tuples with the prescribed repeat count | 10,046,176 | 27,377,280 |
+| Affine first elementary sums | 25,360 | 59,172 |
+| Quadratic second elementary sums | 1,324 | 2,606 |
+| Required free singularities | 62 | 70 |
+| Admissible labels on rows 1, 2 and 5 | 12 | 38 |
+| Full assignments including occupied labels | 18 | 268 |
+| Assignments with every line carrying at most five orders | 0 | 0 |
+
+Run `python3 research/verify_quintic_5102.py` from the repository root.
+These counts test the stated reduction only. They do not extend the
+Lean theorem to 21 strong marks or resolve the placement.
