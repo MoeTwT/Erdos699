@@ -124,7 +124,7 @@ Exactly 21 would force a curve of degree 6 through 9. [Simultaneous contact and 
 
 For any number of marks in `5102`, a [nonzero integer polynomial of total degree at most 21](research/IntermediateResults.md#27-degree-twenty-one-in-5102) with coefficients bounded in absolute value by $2^{3848}$ cannot vanish at a candidate $(n,j)$. [Balanced row orders and projections](research/IntermediateResults.md#28-excluding-twenty-five-strong-marks-in-5102) exclude all 76 possible row counts at 25 strong marks. [The argument for three marks on one row](research/IntermediateResults.md#26-four-strong-marks-on-every-free-row-in-5102) uses contact with curves of degree up to 27. The cases with at least 26 marks in `5102` and at least 23 in the other two classes remain open.
 
-For degree 22 in `5102`, [only the row totals $(6,7,5,7)$ remain](research/IntermediateResults.md#29-one-degree-22-profile-and-two-excluded-layouts-in-5102). A separate [degree-50 interpolation](Erdos699/EightJetExcludeC.lean) rules out two reflected layouts with exactly 26 strong marks.
+In `5102`, [nonvanishing through degree 24](research/IntermediateResults.md#30-degree-24-in-5102) holds with coefficient bound $2^{3848}$. Four marks are mandatory. The [row counts $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) and [two further layouts](Erdos699/EightJetExcludeC.lean) are excluded.
 
 For $5102$ there is also [one divisor](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$ of $\binom n8$ coprime to $\binom nj$ that divides **both** $\binom n{j-k}$ and $\binom n{j+k}$ for **every** $4\le k\le87{,}308{,}240$. These necessary conditions leave the three classes open.
 

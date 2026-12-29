@@ -1790,3 +1790,19 @@ The [score bound](../Erdos699/EightJetExampleC.lean) of $50{,}001{,}827$
 gives the [contradiction for both layouts](../Erdos699/EightJetExcludeC.lean).
 The finite field calculations certify identities used for all candidate
 rows. Other 26-mark layouts remain open.
+
+## 30. Degree 24 in 5102
+
+The [last profile in Section 29](../Erdos699/EightLastPair22.lean) forces
+levels of at least 674086 and 767299 for 3 and 5. Entry 720 excludes this pair.
+[Joint estimates](../Erdos699/EightHigherProfiles.lean) leave six profiles in
+[degree 23](../Erdos699/EightUniformTwentyThree.lean) and four in
+[degree 24](../Erdos699/EightUniformTwentyFour.lean). Eliminating all ten
+gives nonvanishing at $(n,j)$ with coefficient bound $2^{3848}$ for nonzero
+integer polynomials of total degree at most 24, regardless of the mark count.
+
+The offsets [2 on row 4](../Erdos699/EightJetStrongFour.lean),
+[3 on row 6](../Erdos699/EightJetStrongSix.lean) and
+[3 and 4 on row 7](../Erdos699/EightJetStrongSeven.lean) are forced.
+The [row-count exclusion](../Erdos699/EightJetExclude74.lean) covers all
+3150 layouts of $(1,2,1,4,5,2,7,4)$. Other 26-mark layouts remain open.
