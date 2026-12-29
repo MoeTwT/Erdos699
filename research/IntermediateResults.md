@@ -1264,3 +1264,102 @@ The [prime consequences](../Erdos699/EightWidePrime.lean) give at least
 22 different primes above 7 and 26 in total, including after the stated
 division by the common part with $210^K$. For $a+b=8,7,6,5$ the mixed
 lower bounds are respectively 22, 21, 19 and 16.
+
+## 20. Excluding twenty-two strong marks
+
+The [new lower bound](../Erdos699/EightBalanceConclusion.lean) is 23 for
+each of `2015`, `5102` and `1025`. Write $g_p=\gcd(n-t,j-s)$ for
+$p=(t,s)$. Requiring order $m_p$ at a point costs $m_p(m_p+1)/2$
+linear conditions. The [weighted interpolation lemma](../Erdos699/EightWeightedBox.lean)
+allows different orders at different points. The
+[divisibility estimate](../Erdos699/EightWeightedCharge.lean) controls
+shared factors when multiplying powers of the $g_p$.
+
+Suppose there are exactly 22 strong marks. The free rows are $3,4,6,7$.
+
+* If each free row contains at most four marks, require a double zero
+  at every free mark and a simple zero elsewhere. This costs at most
+  $22+2\cdot16=54$ of the 55 coefficients in
+  [degree nine](../Erdos699/EightBalanceNine.lean).
+* Otherwise, take [two light marks](../Erdos699/EightBalancePair.lean)
+  among five on one free row. Their two gcds have product at most
+  $n^{400001/1000000}$. Start with order two throughout, lower the two
+  orders to one and raise one large mark in row 3 to order three.
+  The [new cost](../Erdos699/EightBalanceTransfer.lean) is
+  $66-4+3=65$, below the 66 coefficients in degree ten.
+
+In both cases the product forces the polynomial to vanish at $(n,j)$.
+[A prime factor through that point](../Erdos699/EightBalanceCurve.lean)
+must also vanish at all the strong marks. The
+[quintic obstruction](../Erdos699/EightBalanceQuintic.lean) leaves
+degrees 6 through 10. The last two are excluded by
+[intersection bounds in degree ten](../Erdos699/EightGeoDecic.lean) and
+[the degree-nine argument](../Erdos699/EightBalanceNonic.lean).
+The [remaining section tests](../Erdos699/EightBalanceWidth.lean)
+also give a conclusion independent of the number of marks. No nonzero
+integer polynomial of total degree at most 8 and coefficient height
+at most $2^{3000}$ can vanish at a candidate in these three classes.
+
+The [prime bounds](../Erdos699/EightBalancePrime.lean) are now 23 above
+7 and 27 in total. The mixed lower bounds for $a+b=8,7,6,5$ are
+23, 22, 20 and 17.
+
+## 21. The degree-thirteen test for 5102
+
+For `5102`, the key [nonvanishing theorem](../Erdos699/EightLongConclusion.lean)
+applies to any number of marks. At a counterexample, every nonzero
+integer polynomial of total degree at most 13 and coefficient height
+at most $2^{2710}$ has nonzero value at $(n,j)$. On any subset of
+$\{0,\ldots,7\}^2$ it implies
+
+$$
+\sum_p \frac{m_p(m_p+1)}2\le104
+\quad\Longrightarrow\quad
+\left(\prod_p g_p^{m_p}\right)^{1000000}\le n^{13000017}.
+$$
+
+Here is how to rule out a zero. A [factor height estimate](../Erdos699/EightLongHeight.lean)
+and the degree-eight test leave a prime polynomial $F$ of degree
+$9\le d\le13$. Let $\mu(t,s)$ denote its order at $(t,s)$ and set
+$S_t=\sum_{s=0}^t\mu(t,s)$. The [simultaneous contact argument](../Erdos699/EightLongSection.lean)
+uses all positions on a row, including those with order zero. It gives
+$S_3=S_4=S_6=S_7=d$. The [two intersection bounds](../Erdos699/EightContactRows.lean)
+use auxiliary polynomials that do not vanish at $(n,j)$, so neither
+can have $F$ as a factor. They give
+
+$$
+33S_5+77S_1+91S_0+58S_2\le76d,\qquad
+55S_5+116S_1+110S_0+101S_2\le116d.
+$$
+
+Combining these inequalities with [the small-prime power bounds](../Erdos699/EightLongLimit.lean)
+leaves [only degree twelve](../Erdos699/EightLongRoot.lean), with
+$(S_5,S_1,S_0,S_2)=(3,4,3,4)$. Equality in the first inequality
+[forces total order twelve](../Erdos699/EightGeoSignedBudget.lean) on
+each of the eight lines $s=i$ and $t-s=i$ for $0\le i\le3$. It also
+forces $\mu(7,0)=\mu(7,7)=0$ and
+
+$$
+\sum_{0\le s\le t\le 7}\mu(t,s)
+\big(\max(0,s-4)+\max(0,t-s-4)\big)=11.
+$$
+
+The restrictions to the four free rows and the eight lines split into
+linear factors. Comparing their values at crossings
+[modulo seven](../Erdos699/EightGeoSignedTwelve.lean) forces positive
+orders at $s=0,1,5,6$ on row 6 and $s=1,2,5,6$ on row 7.
+These contribute at least $6+6=12$, contradicting the identity.
+
+Finally, with exactly 23 marks there are between 14 and 19 free marks.
+[Choosing the orders by that count](../Erdos699/EightThirteenRoot.lean)
+and using a [centered basis](../Erdos699/EightCenteredSystem.lean) gives
+a nonzero polynomial of degree at most 13 and height at most $2^{2700}$
+vanishing at $(n,j)$. This contradicts the nonvanishing theorem.
+
+Therefore [at least 24 strong marks](../Erdos699/EightTwentyFour5102.lean)
+are necessary in `5102`, equivalently the placement with
+$n\bmod9261000=5303125$. There must be at least 28 distinct prime
+divisors of $\binom n8$, even after dividing out its gcd with $210^K$
+for $0\le K\le92899998$. The mixed bounds become 24, 23, 21 and 18.
+The case of at least 24 marks remains open. None of these arguments
+imposes a finite search limit on $n$ or $j$.

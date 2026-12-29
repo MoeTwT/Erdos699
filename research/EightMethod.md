@@ -1393,8 +1393,8 @@ $$
 设第八列存在反例。对每个整除 $\binom n8$ 的大素数 $p>7$，记 $t=n\bmod p$，$s=j\bmod p$。进位判据给出 $0\le s\le t<8$。同一个点 $(t,s)$ 上可能有多个素数，[计数时只算一个点](../Erdos699/EightGridMarks.lean)。设点数为 $B$。
 
 * 全部 68 种排列都有 [$B\ge15$](../Erdos699/EightMixedMarks.lean)。每个偏移至少有一个点，四个未占用偏移各至少两个。[二次曲线论证](../Erdos699/EightConicAllRows.lean)表明未占用偏移中至多一个能由两个标签覆盖，因此至少有 $4+2+3+3+3=15$ 个点。
-* 对 5102、2015、1025，偏移 $3,4,6,7$ 上就有[至少 14 个强标记](../Erdos699/EightSoloNoQuartic.lean)，所有偏移合计[至少有 22 个](../Erdos699/EightWideConclusion.lean)。同一点上的多个大素数只能贡献一个标记。
-* [剥离 $210^K$ 的公因子](../Erdos699/EightTotalFactors.lean)后，只要 $0\le K\le1963023$，四个小素数仍在。故不同素因子的总数在全部排列中至少为 19，在上述三种排列中[至少为 26](../Erdos699/EightWidePrime.lean)，后三种排列允许 $K$ 取到 $92\,899\,998$。
+* 对 5102、2015、1025，偏移 $3,4,6,7$ 上就有[至少 14 个强标记](../Erdos699/EightSoloNoQuartic.lean)，所有偏移合计[至少有 23 个](../Erdos699/EightBalanceConclusion.lean)，5102 [至少有 24 个](../Erdos699/EightTwentyFour5102.lean)。同一点上的多个大素数只能贡献一个标记。
+* [剥离 $210^K$ 的公因子](../Erdos699/EightTotalFactors.lean)后，只要 $0\le K\le1963023$，四个小素数仍在。故不同素因子的总数在全部排列中至少为 19，在上述三种排列中[至少为 27](../Erdos699/EightBalancePrime.lean)，5102 [至少为 28](../Erdos699/EightTwentyFour5102.lean)，后三种排列允许 $K$ 取到 $92\,899\,998$。
 
 关键在于整行整除。令 $g_{ts}=\gcd(n-t,j-s)$。若 $p^e$ 是 $n-t$ 中 $p$ 的完整幂次，则 $j\bmod p^e\le t<p$，所以 $p^e\mid g_{ts}$。在未占用偏移上，如果每个点的 $g_{ts}$ 都整除 $Z$，则 [$n-t\mid420Z$](../Erdos699/Eight025ConicRows.lean)。这个推导对任意大小的 $n,j$ 都成立。
 
@@ -1516,7 +1516,49 @@ $$
 
 Lean 内核分别核验了[六次](../Erdos699/EightWideTest6.lean)、[七次](../Erdos699/EightWideTest7.lean)、[八次](../Erdos699/EightWideTest8.lean)和[九次](../Erdos699/EightWideNine.lean)的所有必要排列。[分块拼接定理](../Erdos699/EightWideBlocks.lean)保证各段和最后的尾段覆盖完整列表。这里穷举的是已经证明足够的重数表，$n,j$ 始终没有上界。
 
-因此三种排列中的反例至少有 **22 个强标记**。[推论](../Erdos699/EightWidePrime.lean)给出至少 22 个不同的大素因子，总计至少 26 个不同的素因子。强标记达到 22 个及以上的情形仍待解决。
+因此三种排列中的反例至少有 **22 个强标记**。[推论](../Erdos699/EightWidePrime.lean)给出至少 22 个不同的大素因子，总计至少 26 个不同的素因子。后两节将继续提高下界。
+
+## 排除恰好 22 个强标记
+
+记 $p=(t,s)$，$g_p=\gcd(n-t,j-s)$。在一点要求多项式消失到 $m_p$ 阶，要用 $m_p(m_p+1)/2$ 个线性条件。[按点选重数](../Erdos699/EightWeightedBox.lean)可以把条件优先分配给 $g_p$ 大的点。[乘积整除估计](../Erdos699/EightWeightedCharge.lean)控制不同点之间重复计算的因子。
+
+假设有 22 个强标记。若自由行 $3,4,6,7$ 每行至多有四个，就在每个自由行强标记处要求二重零点，其他强标记处要求单零点。这样至多用 $22+2\cdot16=54$ 个条件，[九次多项式](../Erdos699/EightBalanceNine.lean)有 55 个系数。
+
+若有一条自由行至少有五个强标记，[其中两个点](../Erdos699/EightBalancePair.lean)满足 $(g_p g_q)^{1000000}\le n^{400001}$。先令全部重数为二，把这两个点的重数降到一，再把第 3 行一个大公因数点的重数升到三。[十次多项式](../Erdos699/EightBalanceTransfer.lean)有 66 个系数，这样只用 $66-4+3=65$ 个条件。
+
+两种分配都能迫使多项式在 $(n,j)$ 处为零。取一个在该点为零的[素因子](../Erdos699/EightBalanceCurve.lean)，它也经过全部强标记。[五次限制](../Erdos699/EightBalanceQuintic.lean)使其次数至少为六。[十次交数估计](../Erdos699/EightGeoDecic.lean)、[九次限制](../Erdos699/EightBalanceNonic.lean)和[低次截线检验](../Erdos699/EightBalanceWidth.lean)排除了余下次数。
+
+因此三种排列的反例都[至少有 23 个强标记](../Erdos699/EightBalanceConclusion.lean)。同一论证还证明，不论强标记有多少，总次数至多 8、系数绝对值至多 $2^{3000}$ 的非零二元整系数多项式不能在候选点取零值。
+
+## 用交数排除 5102 的 23 个强标记
+
+对 5102，先证明与强标记数目无关的[非消失定理](../Erdos699/EightLongConclusion.lean)。总次数至多 13、系数绝对值至多 $2^{2710}$ 的非零二元整系数多项式不可能在反例 $(n,j)$ 处取零值。于是，对 $\{0,\ldots,7\}^2$ 内任意点集及其非负整数重数，都有
+
+$$
+\sum_p \frac{m_p(m_p+1)}2\le104
+\quad\Longrightarrow\quad
+\left(\prod_p g_p^{m_p}\right)^{1000000}\le n^{13000017}.
+$$
+
+若有这样的零点，由[因子高度估计](../Erdos699/EightLongHeight.lean)和八次限制，可以取经过它的素因子 $F$，次数 $9\le d\le13$。记 $\mu(t,s)$ 为 $F$ 在网格点的消失阶，$S_t=\sum_{s=0}^t\mu(t,s)$。[同时处理整行的接触条件](../Erdos699/EightLongSection.lean)允许消失阶为零，推出 $S_3=S_4=S_6=S_7=d$。再选两个在 $(n,j)$ 处非零的辅助多项式，它们都不含因子 $F$，由此得到[两条交数不等式](../Erdos699/EightContactRows.lean)
+
+$$
+33S_5+77S_1+91S_0+58S_2\le76d,\qquad
+55S_5+116S_1+110S_0+101S_2\le116d.
+$$
+
+结合[小素数幂的限制](../Erdos699/EightLongLimit.lean)，[只剩下](../Erdos699/EightLongRoot.lean) $d=12$ 且 $(S_5,S_1,S_0,S_2)=(3,4,3,4)$。第一条不等式取等号，[迫使](../Erdos699/EightGeoSignedBudget.lean) $s=i$ 和 $t-s=i$ 在 $i=0,1,2,3$ 时的八条直线各有总重数 12，同时 $\mu(7,0)=\mu(7,7)=0$，并且
+
+$$
+\sum_{0\le s\le t\le 7}\mu(t,s)
+\big(\max(0,s-4)+\max(0,t-s-4)\big)=11.
+$$
+
+四条自由行与八条直线上的限制都完全分解。比较交点处的两种乘积，[模 7 的整除关系](../Erdos699/EightGeoSignedTwelve.lean)迫使第 6 行的 $s=0,1,5,6$ 和第 7 行的 $s=1,2,5,6$ 都有正重数。光这八个点就至少贡献 $6+6=12$，与等式矛盾。
+
+若恰有 23 个强标记，自由行占 14 至 19 个。按此数目[选取重数](../Erdos699/EightThirteenRoot.lean)，用[平移后的多项式基](../Erdos699/EightCenteredSystem.lean)构造一个次数至多 13、系数绝对值至多 $2^{2700}$ 的非零多项式，在 $(n,j)$ 处取零值。这就与非消失定理矛盾。
+
+故在 $n\bmod 9261000=5303125$ 的 5102 排列中，[至少需要 24 个强标记](../Erdos699/EightTwentyFour5102.lean)。$\binom n8$ 至少有 28 个不同素因子，即使除去与 $210^K$ 的最大公因数，这个下界在 $0\le K\le92899998$ 时仍成立。对 $a+b=8,7,6,5$，混合乘积的公共大素因子下界依次是 24、23、21、18。这里没有限制 $n,j$ 的搜索上界。5102 的至少 24 个强标记以及另两种排列的至少 23 个强标记仍待排除。
 
 ## 恰好有 17 个余数点时
 
