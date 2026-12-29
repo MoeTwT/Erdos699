@@ -1446,7 +1446,7 @@ and [denominator estimate](../Erdos699/EightNeighborDen.lean) give
 [two simultaneous restrictions](../Erdos699/EightNeighbor57.lean)
 in millionths. If $x_7\ge700000$ then $x_5<748637$, and if
 $x_7\ge721500$ then $x_5<731511$. These restrictions apply independently
-of the count of marks. Placement 5102 remains open for 25 or more marks.
+of the count of marks. Placement 5102 remains open for 26 or more marks.
 
 ## 23. A genus bound and seventeen free marks in 5102
 
@@ -1533,14 +1533,14 @@ most 20. For a prime factor through the candidate, apply the genus
 bound with chord parameter four on the free rows and parameters
 $3,2,1,0$ on rows $0,1,2,5$. All the possible occupied orders in
 degrees 16 through 20 [violate the bound](../Erdos699/EightFreeGenus.lean).
-This proves $f\ge17$. The case of 25 or more strong marks is still open.
+This proves $f\ge17$. Section 28 excludes equality at 25.
 
 ## 24. Necessary conditions at twenty-five strong marks in 5102
 
 At exactly 25 strong marks, [at least 18 are free](../Erdos699/EightEighteenFree25.lean).
 The [nonvanishing theorem](../Erdos699/EightHighTwentyAt25.lean) covers
 total degree at most 19 with the same coefficient bound $2^{3840}$.
-Excluding 25 marks still requires a further argument.
+Section 28 uses these restrictions to exclude this case.
 
 ### Counting free marks
 
@@ -1709,3 +1709,40 @@ is $10^6 k + 136$ whenever the sum of triangular costs is at most
 $22k-210$. A separate [small-prime correction](../Erdos699/EightFrobGain.lean)
 retains contributions from primes at most the determinant parameter.
 These results leave the existence of a counterexample in 5102 open.
+
+## 28. Excluding twenty-five strong marks in 5102
+
+[The new bound](../Erdos699/EightTwentySix5102.lean) is 26 strong marks
+and 30 distinct prime divisors of $\binom n8$. The second bound persists
+after dividing by $\gcd(\binom n8,210^K)$ for $K\le 92{,}899{,}998$.
+The argument below assumes exactly 25 strong marks. It is uniform in $n,j$.
+
+1. [Counting the active positions of a curve](../Erdos699/EightActiveTwentyFive.lean)
+   rules out the prime factors of degree 10 through 27 that would arise
+   from a degree 29 interpolation of score greater than $29{,}000{,}136$
+   at triangular cost at most 460. This gives an upper bound on every
+   choice of orders satisfying that budget.
+2. [On a row](../Erdos699/EightBalancedOrders.lean) with $q$ marks,
+   split the requested total order as $m=bq+r$, with $0\le r<q$.
+   Give all marks order $b$ and raise the $r$ heaviest by one. The cost
+   is $qb(b+1)/2+r(b+1)$ and the weighted score is at least $m/q$ times
+   the row score. The common denominator 840 handles every possible $q$.
+   [Combining all eight rows](../Erdos699/EightBalancedPrice.lean)
+   gives a lower bound on a linear form in the four prime exponents.
+3. [The count restrictions](../Erdos699/EightBalanceTwoCounts.lean)
+   leave 76 vectors. Nonnegative integer combinations of inequalities
+   exclude 63. [Additional arithmetic bounds](../Erdos699/EightShapePrices25.lean)
+   exclude 11 more. The two remaining vectors, in order of rows 0 to 7,
+   are `12145255` and `12245155`.
+4. For [the first vector](../Erdos699/EightClippedSingleton.lean), the
+   single mark on row 2 is either central or at an end. Each choice gives
+   a projection onto lines of constant $s$ or $t-s$. For
+   [the second vector](../Erdos699/EightClippedTwin.lean), there are
+   $3\cdot6\cdot21\cdot56=21{,}168$ supports. The
+   [coverage check](../Erdos699/EightTwinCover.lean) and the
+   [central pair](../Erdos699/EightTwinCenter.lean) exhaust them.
+   When several interpolations are combined, [each pays its own
+   triangular cost](../Erdos699/EightClippedPlans.lean).
+
+The finite checks here concern supports in the 36-point triangle.
+The proof leaves 26 through 36 marks open.
