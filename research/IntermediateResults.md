@@ -238,15 +238,19 @@ Here a grid row $t$ represents the offset $n-t$ in one fixed binomial row $n$.
 
 | Necessary condition | All 68 placements | 5102, 2015, 1025 |
 |---|---:|---:|
-| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [17](../Erdos699/Eight025Seventeen.lean) |
-| Different primes above 7 dividing $\binom n8$ | 15 | 17 |
-| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 17 |
-| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 21 |
+| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [19](../Erdos699/EightSoloNoQuartic.lean) |
+| Different primes above 7 dividing $\binom n8$ | 15 | 19 |
+| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 19 |
+| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 23 |
 
 The [last count](../Erdos699/EightTotalFactors.lean) is exactly four more than the
 number of large prime divisors of $\binom n8$. Each of $2,3,5,7$ survives throughout
 this range. The bounds and their [contrapositives](../Erdos699/EightMarkTests.lean)
 therefore also apply to a test for failure at any $i\ge7$, since only $i=8$ can fail there.
+
+In the three specified placements, the [bound of 23](../Erdos699/EightSoloPrimeNineteen.lean)
+holds for every $K\le92{,}899{,}998$. The proof of the improved point
+count is in [Section 15](#15-excluding-a-quartic-at-a-single-candidate).
 
 ### Why a point can stand for several primes
 
@@ -270,7 +274,7 @@ They force a line factor incompatible with the separation estimates.
 With at least one mark on each occupied row, the total is at least
 $4+2+3+3+3=15$.
 
-### The two extra points in the three placements
+### The first two extra points in the three placements
 
 The free rows are now $3,4,6,7$. Suppose they contain at most twelve marks in total.
 
@@ -300,7 +304,8 @@ The free rows are now $3,4,6,7$. Suppose they contain at most twelve marks in to
 
 This proves [at least thirteen marks on the four free rows](../Erdos699/Eight025Seventeen.lean)
 and at least seventeen overall. More primes on the occupied rows cannot
-compensate for fewer than thirteen marks on the free rows.
+compensate for fewer than thirteen marks on the free rows. Section 15 raises
+these two bounds to fourteen and nineteen, respectively.
 
 ### A bound for every mixed product
 
@@ -403,6 +408,10 @@ exclude other multiplicity patterns, and none of the three placements is settled
 
 ## 10. The seventeen-point case
 
+Sections 10 and 11 describe the earlier classification approach. The
+[argument in Section 15](#15-excluding-a-quartic-at-a-single-candidate)
+excludes this case independently of the classification.
+
 Suppose that a counterexample in 5102, 2015 or 1025 has exactly 17 marks.
 The [row counts](../Erdos699/Eight025SeventeenShape.lean) are then very rigid.
 Rows $t=0,1,2,5$ have one mark each. The four remaining rows have 13 in
@@ -459,7 +468,7 @@ lines. The theorem applies whenever every mark belongs to any one listed set.
 
 ### Checking the enumeration separately
 
-The remaining **formal** step for equality is to show that the row,
+To complete this particular classification one must show that the row,
 axis and quartic conditions imply membership in this list. Two independent
 calculations give the same 118 sets. Neither is used by Lean to assert
 that the list is exhaustive. No bound on $n$ or $j$ enters the calculations.
@@ -534,11 +543,10 @@ configuration](../Erdos699/Eight025Obstruction.lean).
    contradicting step 2.
 
 This leaves a specific finite question. Does every `Configuration` with
-singletons on rows 0, 1, 2 and 5 satisfy `Listed`? A positive Lean proof
-would raise the free-row lower bound to 14 and the total lower bound to
-18 for all three placements. The current proof establishes the
-[disjunction](../Erdos699/Eight025Obstruction.lean) without assuming
-an answer to that question.
+singletons on rows 0, 1, 2 and 5 satisfy `Listed`? The
+[disjunction](../Erdos699/Eight025Obstruction.lean) does not assume an
+answer. The stronger arithmetic bounds in Section 15 leave this question
+about the list itself unanswered.
 
 ### Checking a single excluded configuration in Lean
 
@@ -718,3 +726,176 @@ Applying this result to $F^k$ and filling deficient rows yields the formula.
 
 These are restrictions on possible polynomials. The existence of a single
 exceptional row in any of the five special placements remains open.
+
+## 15. Excluding a quartic at a single candidate
+
+Assume a failure at $(n,j)$ in 5102, 2015 or 1025. No second failure
+is needed. Call a residue point $(t,s)$ **strong** when
+$g_{ts}^{1000000}>n^{1997}$, with $g_{ts}=\gcd(n-t,j-s)$ as in Section 8.
+The [product of the omitted gcds](../Erdos699/EightSoloPrimeStrongDefs.lean)
+raised to the millionth power is at most $n^{71892}$, since there are
+only 36 positions. This keeps enough of the divisibility estimates to
+[force at least 13 strong marks](../Erdos699/EightSoloPrimeStrong.lean)
+on the four free rows $3,4,6,7$, with at least two on each.
+
+### Why all four vertical restrictions split
+
+Suppose a nonzero integral polynomial $P$ of total degree at most four
+satisfies $P(n,j)=0$ and $|P(x,y)|\le2^{145}$ at all integer points
+$0\le x,y<12$. Every strong mark is a zero by divisibility. One free row
+has at least four such marks. The [degree reduction](../Erdos699/EightSoloGridEscapeFree.lean)
+then rules out a zero coefficient of $Y^4$. Each free row therefore has
+at most four distinct strong marks.
+
+At a smooth point and a point of multiplicity exactly two, respectively,
+[auxiliary polynomials](../Erdos699/EightSoloGridJetApply.lean) give the
+[contact estimates](../Erdos699/EightSoloGridSmooth.lean)
+
+$$
+g_{ts}^{13}\le 2^{19570} n^4,\qquad
+g_{ts}^{7}\le 2^{19570} n^4.
+$$
+
+If a free row has $m$ strong marks, the [product on that row](../Erdos699/EightSoloPrimeStrongHeavy.lean)
+satisfies
+
+$$
+\left(\prod_{s\text{ strong on }t}g_{ts}\right)^{1000000}>
+n^{984023+1997m}.
+$$
+
+At $m=3$ the three marks cannot all be smooth. At $m=2$ either both are
+singular or one has multiplicity at least three. Consequently the
+[restriction to every free row](../Erdos699/EightSoloGridFactor.lean)
+is the same nonzero leading coefficient times four monic linear factors,
+with repeated roots allowed. All roots come from strong labels.
+
+### A finite test with no cutoff on the candidate
+
+For each $t$ write the four roots in increasing order with repetitions.
+The [sum of the roots](../Erdos699/EightSoloMoments.lean) is affine in
+$t$, and the sum of their pairwise products is quadratic. The values on
+the four rows and at the origin determine the polynomial. Indeed, two
+interpolants could differ only by a constant times
+$(X-3)(X-4)(X-6)(X-7)$, and the origin fixes that constant.
+
+Clearing denominators by 6048 gives [integer tests](../Erdos699/EightSoloPartial.lean)
+for the $X$ derivative at repeated roots and the mixed derivative at
+triple roots on row 3. Neither $Y=0$ nor $Y=X$ can contain a root on
+every free row in addition to the origin. There must also be a zero at
+$(1,0)$ or $(1,1)$. The [arithmetic implication](../Erdos699/EightSoloVerified.lean)
+forces the tests to pass. The [kernel-checked enumeration](../Erdos699/EightSoloCurveSearch.lean)
+proves they cannot pass. It runs over four sorted lists of labels in
+$\{0,\ldots,7\}$ accounting for 13 through 16 distinct free marks.
+This proves [the obstruction](../Erdos699/EightSoloNoQuartic.lean) for
+arbitrary $n,j$ without using the classification in Section 10.
+
+### Consequences for interpolation and prime divisors
+
+* The free strong marks together with the origin determine a quartic
+  uniquely. So do the strong marks off any line through two distinct
+  grid points. These [two interpolation statements](../Erdos699/EightSoloInterpolation.lean)
+  hold without a height bound on the input polynomial. A nonzero quartic
+  vanishing on the specified set would give a short one with the same
+  required zeros, and divisibility would force it to vanish at $(n,j)$.
+* There are 15 coefficients. Hence at least 14 strong marks are on the
+  free rows, and at least 15 are off any grid line. Taking a free row
+  with four or more gives **at least 19 strong marks**. The [prime tests](../Erdos699/EightSoloPrimeNineteen.lean)
+  give at least 19 different primes above 7 and 23 in total even after
+  stripping the common part with $210^{92899998}$.
+* [Fifteen marks can be selected](../Erdos699/EightSoloGridEscapeRank.lean)
+  with $g_{ts}^{1000000}>n^{48723}$ and linearly independent quartic
+  evaluations. To see the stronger threshold, enlarge a quartic's grid
+  zero set to at least 14 points if necessary and [replace it by a short
+  equation](../Erdos699/EightSoloGridEscapeWeight.lean). At most 22
+  positions remain, and $22\cdot48723=1071906<1071908$. One of them
+  must have the required weight. Thus no nonzero quartic can vanish at
+  $(n,j)$ if $|P(t,s)|^{1000000}\le n^{48723}$ everywhere on the
+  triangle $0\le s\le t<8$. A uniform bound of $2^{24361500}$ on these
+  36 absolute values suffices as well.
+
+For 5102 alone, a [common divisor for a long interval of columns](../Erdos699/EightSoloPrimeWindow.lean)
+provides a separate restriction. There exists a single $d>n^2$ with
+$d\mid\binom n8$, $\gcd(d,\binom nj)=1$ and
+$d\mid\binom n{j-k},\binom n{j+k}$ for every $4\le k\le87{,}308{,}240$.
+This covers 174,616,474 columns. A related [general divisibility](../Erdos699/EightSoloPrimeSeparated.lean)
+for $0<i\le d$ and $x+d\le n$ is
+
+$$
+i\binom ni\mid \operatorname{lcm}(1,\ldots,d+i-1)
+\operatorname{lcm}\left(\binom nx,\binom n{x+d}\right).
+$$
+
+The existence of even one counterexample in these placements remains open.
+
+## 16. A proposed next step with two quintics
+
+**Status.** This argument is a proof draft. It has not been formalized in
+Lean and is excluded from the bounds in Section 8 and both READMEs.
+Its target is the case of exactly 19 strong marks in Section 15.
+
+### Producing two equations at the same candidate
+
+There are 21 monomials of total degree at most five. Set one coefficient
+to zero and let the other 20 vary independently in $[0,2^{420})$ over the
+integers. At a grid point every resulting value lies in $[0,2^{440})$,
+since $20\cdot7^5<2^{20}$. With at most 19 strong marks there are
+$2^{8400}$ coefficient choices and at most $2^{8360}$ evaluation vectors.
+Subtract two choices with identical evaluations to obtain a nonzero
+polynomial $F$. Repeat with a coefficient forced to zero where $F$ has
+a nonzero coefficient. This gives a second polynomial $G$, independent
+of $F$ over the rationals. Both have coefficient heights at most $2^{420}$.
+
+Let $L$ be the [product of the weak factors](../Erdos699/EightSoloPrimeStrongDefs.lean).
+Each full prime power above 7 in $\binom n8$ divides $L$ or divides
+$F(n,j)$ by reduction at its strong mark. Thus their product divides
+$L|F(n,j)|$. Set $M=2^{425}L$. The row lower bound $n\ge2^{100000000}$
+gives $M^{1000000}\le n^{71892+5}\le n^{71910}$. If $F(n,j)\ne0$,
+the product of those prime powers is at most $M n^5$, contradicting
+[the strict lower bound](../Erdos699/EightLineCoverLoss.lean)
+$M(16n)^5$. This proves $F(n,j)=G(n,j)=0$.
+
+### Bounding a factor without a coefficient-height theorem
+
+Choose an irreducible factor $A$ of $F$ over the integers with
+$A(n,j)=0$, and write $F=AB$. At any triangular grid point $p$, choose
+a monomial of least total degree with nonzero coefficient $b$ in
+$B(p+Z)$, where $Z$ consists of two variables. Its coefficient in
+$F(p+Z)$ is exactly $A(p)b$. Since $b$ is a nonzero integer,
+
+$$
+|A(p)|\le 21\cdot 2^{420}\cdot 8^5<2^{440}.
+$$
+
+Here each translated monomial has sum of absolute coefficients at
+most $8^5$. By the [quartic obstruction](../Erdos699/EightSoloGridEscapeRank.lean)
+the degree of $A$ is five. Hence $F$ is a constant times $A$, and $A$
+cannot divide $G$ by independence and the degree bound.
+
+### Eliminating the second coordinate
+
+Let $d=\deg_Y F$. Over $\mathbb Z[X]$ use the coefficients of
+$1,Y,\ldots,Y^{4+d}$ as coordinates and form a square matrix with columns
+
+$$
+F,YF,\ldots,Y^4 F,\qquad Y^i G\quad(0\le i<d).
+$$
+
+The size is $5+d\le10$. Its determinant $R(X)$ is nonzero. Otherwise,
+clearing denominators over $\mathbb Q(X)$ would give $U,V\in\mathbb Z[X,Y]$,
+not both zero, with $UF+VG=0$. Nonzero multipliers satisfy $\deg_Y U<5$
+and $\deg_Y V<d$, respectively. Since $\mathbb Z[X,Y]$ is a unique
+factorization domain, $A$ is prime. Thus $A\mid V$, so $V=0$ and then $U=0$.
+For $d=0$ the second block is empty and the determinant is $F^5$.
+
+At $X=n$ the row $(1,j,\ldots,j^{4+d})$ kills every column, so $R(n)=0$.
+Every entry has coefficient absolute sum at most $6\cdot 2^{420}$. The
+determinant has coefficient absolute sum at most
+$10!(6\cdot 2^{420})^{10}<2^{4252}<n$. Removing the largest power of $X$
+dividing $R$ and reducing the remaining equation modulo $n$ would make
+a nonzero constant of absolute value below $n$ divisible by $n$.
+
+A Lean implementation would need to connect the finite evaluation maps,
+integral factorization, and the polynomial determinant to the existing
+prime-power and quartic lemmas. Cases with 20 or more strong marks do
+not follow from this argument.

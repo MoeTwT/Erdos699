@@ -68,13 +68,15 @@
 * $j$ 或 $n-j$ [至多含一个不同的、至少为 11 的素因子](Erdos699/EightEndpointFactors.lean)。这里允许任意次幂的 $2,3,5,7$。
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
 * $n,n-1,\ldots,n-7$ 中[至少一个数的所有素因子都小于 8](Erdos699/EightIntervalFactors.lean)。
-* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ 所含的[不同大素因子少于 15 个](Erdos699/EightMarkTests.lean)。大素因子指至少为 11 的素因子。对 5102、2015、1025，门槛提高到 17 个。
-* 对某个 $0\le K\le1\,963\,023$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 19 个](Erdos699/EightTotalFactors.lean)。对 5102、2015、1025，门槛提高到 [21 个](Erdos699/EightMarkTests.lean)。取 $K=0$ 即可直接检验 $\binom n8$。
+* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ 所含的[不同大素因子少于 15 个](Erdos699/EightMarkTests.lean)。大素因子指至少为 11 的素因子。对 5102、2015、1025，门槛提高到 [19 个](Erdos699/EightSoloPrimeNineteen.lean)。
+* 对某个 $0\le K\le1\,963\,023$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 19 个](Erdos699/EightTotalFactors.lean)。对 5102、2015、1025，门槛提高到 [23 个](Erdos699/EightSoloPrimeNineteen.lean)，并且 $K$ 的上限提高到 $92\,899\,998$。取 $K=0$ 即可直接检验 $\binom n8$。
 * 对某个 $0\le t<8$、素数 $p$ 和自然数 $e$，[$n-t\mid210^{1499999}p^e$](Erdos699/EightStripped.lean)。
 
-更强的检验是把每个大素因子 $p\mid\binom n8$ 记成 $(n\bmod p,j\bmod p)$，重复点只数一次。反例至少要有 [15 个不同点](Erdos699/EightMixedMarks.lean)，5102、2015、1025 则至少要有 [17 个](Erdos699/Eight025Seventeen.lean)。当 $a+b=7$ 时，每个 $\binom ja\binom{n-j}b$ 与 $\binom n8$ 至少要有 14 个不同的公共大素因子，这三种排列中至少要有 16 个。
+更强的检验是把每个大素因子 $p\mid\binom n8$ 记成 $(n\bmod p,j\bmod p)$，重复点只数一次。反例至少要有 [15 个不同点](Erdos699/EightMixedMarks.lean)，5102、2015、1025 则至少要有 [19 个](Erdos699/EightSoloNoQuartic.lean)。当 $a+b=7$ 时，每个 $\binom ja\binom{n-j}b$ 与 $\binom n8$ 至少要有 14 个不同的公共大素因子，这三种排列中至少要有 18 个。
 
-对 5102、2015、1025，[恰好有 17 个余数点时](research/EightMethod.md#恰好有-17-个余数点时)，所有点都必须落在同一条四次曲线上。两种独立计算筛出的 [118 组点](Erdos699/EightLineCover118.lean)都已被 Lean 逐组排除。清单的完备性还没有通过 Lean 证明，因此正式下界仍为 17。只要四个自由行合计有 13 个点，就可以[把更多点的情形归到这份清单的完备性问题](research/EightMethod.md#不限制其他四行的点数)。
+对 5102、2015、1025，[四次插值证明](research/EightMethod.md#单个候选点的四次插值限制)给出更具体的限制。令 $g=\gcd(n-t,j-s)$，至少 19 个点满足 $g^{1000000}>n^{1997}$。其中至少 14 个点在第 $3,4,6,7$ 行。任取两个不同网格点确定的直线，线外至少还有 15 个这样的点。证明不依赖旧的 118 组清单是否完备。
+
+对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。
 
 [六条 JSP-000569 搜索结果的核查](research/RepositoryReview.md#jsp-000569-与-erdős-699)还引出了[适用于所有下标的素数幂判据](Erdos699/PrimePowerWindow.lean)。若 $p$ 为素数，$0\le b<e$，$j<p^{b+1}$ 且 $n\bmod p^e<i$，则两个系数都有因子 $p^{e-b}$。只要 $p\ge i$ 即可用作原题的见证，即使 $p\le j$ 也成立。
 

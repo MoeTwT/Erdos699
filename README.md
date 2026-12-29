@@ -112,9 +112,11 @@ The [two possible 67-class covers](Erdos699/EightTwoCount.lean) follow by droppi
 
 The [height bound](Erdos699/Eight025Height.lean) applies to all three classes and to `0216`. An exceptional row in any of them must satisfy $n\ge2^{500000000}$. Its four residues [remain unchanged](Erdos699/Eight025Powers.lean) when the exponent 3 on each prime is replaced by a common integer $k$ with $3\le k\le92{,}900{,}000$.
 
-A failure in any of the three classes would require [at least 17 different residue points](Erdos699/Eight025Seventeen.lean) from primes larger than 7. For `5102`, the [bound on the other index](Erdos699/Eight025ColumnLimits.lean) is $j^{1000000}>n^{957001}$. Each of $j,j-1,j-2,n-j,n-j-1,n-j-2$ would also need [two prime divisors larger than 7 giving different residues of $n$](Erdos699/EightLabels5102.lean). The [proof and thresholds for all three cases](research/IntermediateResults.md#8-counting-residue-points) are available in the research notes.
+A failure in any of the three classes would require [at least 19 different residue points](Erdos699/EightSoloNoQuartic.lean) from primes larger than 7. For `5102`, the [bound on the other index](Erdos699/Eight025ColumnLimits.lean) is $j^{1000000}>n^{957001}$. Each of $j,j-1,j-2,n-j,n-j-1,n-j-2$ would also need [two prime divisors larger than 7 giving different residues of $n$](Erdos699/EightLabels5102.lean). The [proof and thresholds for all three cases](research/IntermediateResults.md#8-counting-residue-points) are available in the research notes.
 
-At equality, [a single quartic must contain all 17 points](Erdos699/Eight025SeventeenCurve.lean). Lean excludes [118 listed sets](Erdos699/EightLineCover118.lean) by line covers. [Two independent calculations](research/IntermediateResults.md#10-the-seventeen-point-case) find exactly these sets. Proving exhaustiveness in Lean remains open, so the formal lower bound is still 17. The [reduction to 17 points](research/IntermediateResults.md#11-thirteen-marks-on-the-free-rows) also applies whenever the four free rows have 13 points between them, even when the other rows add more than four points.
+Write $g=\gcd(n-t,j-s)$ at a residue point $(t,s)$. At least 19 points satisfy $g^{1000000}>n^{1997}$. At least 14 of them lie on rows $3,4,6,7$ and at least 15 lie off any line through two grid points. A [quartic interpolation argument](research/IntermediateResults.md#15-excluding-a-quartic-at-a-single-candidate) proves these bounds for a single candidate without assuming the earlier list of 118 configurations is exhaustive.
+
+For $5102$ there is also [one divisor](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$ of $\binom n8$ coprime to $\binom nj$ that divides **both** $\binom n{j-k}$ and $\binom n{j+k}$ for **every** $4\le k\le87{,}308{,}240$. These necessary conditions leave the three classes open.
 
 Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lower estimate](Erdos699/EightThreeGrowth.lean) gives $n^{1900}\le m^{1000}$, with $1900$ replaced by $2719$ when the placements agree. A [variable-degree interpolation argument](Erdos699/EightThreeSpan.lean) gives $m<n^{10}$. The [uniqueness proof](Erdos699/EightTripleUnique.lean) rules out the remaining range using 59 intervals for the nine ordered pairs of placements. Each interval covers all rows in its range of logarithmic ratios.
 
@@ -166,13 +168,13 @@ A large prime means a prime larger than 7. Record the pair $(n\bmod p,j\bmod p)$
 
 | Quantity | Any placement | `5102`, `2015`, `1025` |
 |---|---:|---:|
-| [Distinct pairs](Erdos699/EightMixedMarks.lean) | 15 | [17](Erdos699/Eight025Seventeen.lean) |
-| [Large primes dividing both $\binom j8$ and $\binom{n-j}8$](Erdos699/EightMarkTests.lean) | 15 | 17 |
-| [Distinct primes left in $\binom n8/\gcd(\binom n8,210^K)$](Erdos699/EightTotalFactors.lean), $0\le K\le1{,}963{,}023$ | 19 | [21](Erdos699/EightMarkTests.lean) |
+| [Distinct pairs](Erdos699/EightMixedMarks.lean) | 15 | [19](Erdos699/EightSoloNoQuartic.lean) |
+| [Large primes dividing both $\binom j8$ and $\binom{n-j}8$](Erdos699/EightMarkTests.lean) | 15 | 19 |
+| [Distinct primes left in $\binom n8/\gcd(\binom n8,210^K)$](Erdos699/EightTotalFactors.lean), $0\le K\le1{,}963{,}023$ | 19 | [23](Erdos699/EightSoloPrimeNineteen.lean) |
 
-Taking $K=0$ counts all prime factors without multiplicity. The third bound works because all four small primes survive the division. There is also a [test on a single integer](Erdos699/EightStripped.lean). If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, the row satisfies the conjecture for every admissible $i\ge7$.
+For the three named placements, the [bound of 23](Erdos699/EightSoloPrimeNineteen.lean) holds all the way to $K=92{,}899{,}998$. Taking $K=0$ counts all prime factors without multiplicity. The third bound works because all four small primes survive the division. There is also a [test on a single integer](Erdos699/EightStripped.lean). If $n-t$ divides $210^{1499999}p^e$ for any $0\le t<8$, prime $p$ and natural number $e$, the row satisfies the conjecture for every admissible $i\ge7$.
 
-For $M_{a,b}=\binom ja\binom{n-j}b$, the [residue point count](Erdos699/EightMixedMarks.lean) bounds the number of large primes common to $M_{a,b}$ and $\binom n8$. The lower bounds for **every** split of $a+b=8,7,6,5$ are respectively **15, 14, 12, 9**. For the three named placements they are **17, 16, 14, 11**. The [proof](research/IntermediateResults.md#8-counting-residue-points) counts the points in a triangle that a split can miss.
+For $M_{a,b}=\binom ja\binom{n-j}b$, the [residue point count](Erdos699/EightMixedMarks.lean) bounds the number of large primes common to $M_{a,b}$ and $\binom n8$. The lower bounds for **every** split of $a+b=8,7,6,5$ are respectively **15, 14, 12, 9**. For the three named placements they are [**19, 18, 16, 13**](Erdos699/EightSoloPrimeNineteen.lean). The [proof](research/IntermediateResults.md#8-counting-residue-points) counts the points in a triangle that a split can miss.
 
 The [review of the six JSP-000569 search results](research/RepositoryReview.md#jsp-000569-与-erdős-699) compares the relevant hypotheses. The prime window in [PR #5094](https://github.com/TheJustinSunPrize/awards/pull/5094) also suggests a [prime-power criterion for all indices](Erdos699/PrimePowerWindow.lean). If $j<p^{b+1}$ and $n\bmod p^e<i$ for a prime $p$ and natural numbers $b<e$, both coefficients are divisible by $p^{e-b}$. This gives the required witness whenever $p\ge i$, even if $p\le j$.
 
