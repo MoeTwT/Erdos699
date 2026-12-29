@@ -1361,5 +1361,89 @@ are necessary in `5102`, equivalently the placement with
 $n\bmod9261000=5303125$. There must be at least 28 distinct prime
 divisors of $\binom n8$, even after dividing out its gcd with $210^K$
 for $0\le K\le92899998$. The mixed bounds become 24, 23, 21 and 18.
-The case of at least 24 marks remains open. None of these arguments
-imposes a finite search limit on $n$ or $j$.
+Section 22 strengthens these bounds without imposing a finite search
+limit on $n$ or $j$.
+
+## 22. Excluding twenty-four strong marks in 5102
+
+Suppose there are exactly 24 strong marks. We first produce a small
+equation, then contradict the possible orders of a prime factor. The
+finite lists below refer to orders and supports. The argument applies
+to arbitrary admissible $n,j$ in this placement.
+
+### A small equation and its prime factor
+
+[Centered interpolation](../Erdos699/EightGeoSignedTwenty.lean) allows
+$\binom{k+2}{2}-1$ conditions for $k\le15$ and
+$\binom{k+2}{2}-2$ for $16\le k\le20$. The cost in degree 20 is
+$5725+229\cdot8=7557$ bits. Two free coefficients give a strict
+pigeonhole inequality since $2\cdot3779>7557$.
+
+If no such equation exists, the [free-row counts](../Erdos699/EightGeoSignedShapes.lean)
+must be $4,4,5,5$ up to permutation of the last three entries, or
+$4,5,5,5$, on rows $3,4,6,7$. The estimates for
+[18 free marks](../Erdos699/EightTwentyFourEighteen.lean) and
+[19 free marks](../Erdos699/EightTwentyFourHeavy.lean) rule out these
+exceptions. Thus [a nonzero equation](../Erdos699/EightHighRoot.lean)
+of degree at most 20 and coefficient height at most $2^{3825}$ vanishes
+at $(n,j)$.
+
+Independently of the number of marks, [the degree-13 test](../Erdos699/EightHighUpper.lean)
+now covers coefficient height up to $2^{3840}$.
+[Factoring the equation](../Erdos699/EightHighConclusion.lean) gives a
+prime curve of degree $14\le d\le20$ through the same candidate.
+Write $m_P$ for its orders on the strong marks, extended by zero.
+[Each free row](../Erdos699/EightHighFree.lean) has total order $d$.
+On an occupied row $t$ with $r$ strong marks, the
+[contact bound](../Erdos699/EightHighLimit.lean) charges at most
+$1997(t+1-r)$ millionths for the remaining positions.
+
+### A discrete intersection bound
+
+After lowering the occupied orders to one of the
+[necessary patterns](../Erdos699/EightHighConfig.lean), their sum
+together with the four free rows is at least $5d+2$.
+Set $q=3$ for $14\le d\le18$ and $q=4$ for $19\le d\le20$.
+The [auxiliary curve argument](../Erdos699/EightHighCharge.lean) proves
+
+$$
+\sum_P\big((q-1)m_P+\max(0,2m_P-2q-1)\big)
+\le (d-1)(d-2)/2+12q(q-1).
+$$
+
+If the inequality fails, split the points at $m_P>q$. The count and
+total order on each side give an [integer lower bound](../Erdos699/EightHighInterpolate.lean)
+for the weight of a prescribed number of highest-order points. One of
+the listed lower-degree interpolation problems then has more unknowns
+than conditions, yet forces intersection multiplicity greater than the
+product of the degrees. The prime curve cannot divide a nonzero
+polynomial of smaller degree.
+
+The [support count](../Erdos699/EightHighCounts.lean) leaves 49 cases.
+
+| Degree | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cases | 14 | 15 | 6 | 5 | 1 | 1 | 7 |
+
+On the four free rows, first moments vary affinely and second moments
+quadratically. The [moment check](../Erdos699/EightHighScan.lean) uses
+rows 3 and 4 to fix both remaining first moments. Row 6 then fixes the
+second moment on row 7. Combining these identities with the eight
+line bounds [excludes all 49 cases](../Erdos699/EightHighImpossible.lean).
+
+Consequently [at least 25 strong marks](../Erdos699/EightTwentyFive5102.lean)
+are necessary in this placement. The lower bound on distinct primes is
+29 after removal of the gcd with $210^K$ for $0\le K\le92899998$.
+For mixed products with $a+b=8,7,6,5$ the bounds are 25, 24, 22 and 19.
+
+### A separate restriction at 5 and 7
+
+A [permutation of the multiplicities](../Erdos699/EightNeighborPermute.lean)
+preserves the good-prime rank estimate. Exchanging 4565 and 3158 in
+the earlier certificate for 2 and 7 lets us use that estimate at the
+poles $0,49,50$. The [real estimate](../Erdos699/EightNeighborReal57Reuse.lean)
+and [denominator estimate](../Erdos699/EightNeighborDen.lean) give
+[two simultaneous restrictions](../Erdos699/EightNeighbor57.lean)
+in millionths. If $x_7\ge700000$ then $x_5<748637$, and if
+$x_7\ge721500$ then $x_5<731511$. These restrictions apply independently
+of the count of marks. Placement 5102 remains open for 25 or more marks.

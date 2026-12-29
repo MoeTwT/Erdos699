@@ -1393,8 +1393,8 @@ $$
 设第八列存在反例。对每个整除 $\binom n8$ 的大素数 $p>7$，记 $t=n\bmod p$，$s=j\bmod p$。进位判据给出 $0\le s\le t<8$。同一个点 $(t,s)$ 上可能有多个素数，[计数时只算一个点](../Erdos699/EightGridMarks.lean)。设点数为 $B$。
 
 * 全部 68 种排列都有 [$B\ge15$](../Erdos699/EightMixedMarks.lean)。每个偏移至少有一个点，四个未占用偏移各至少两个。[二次曲线论证](../Erdos699/EightConicAllRows.lean)表明未占用偏移中至多一个能由两个标签覆盖，因此至少有 $4+2+3+3+3=15$ 个点。
-* 对 5102、2015、1025，偏移 $3,4,6,7$ 上就有[至少 14 个强标记](../Erdos699/EightSoloNoQuartic.lean)，所有偏移合计[至少有 23 个](../Erdos699/EightBalanceConclusion.lean)，5102 [至少有 24 个](../Erdos699/EightTwentyFour5102.lean)。同一点上的多个大素数只能贡献一个标记。
-* [剥离 $210^K$ 的公因子](../Erdos699/EightTotalFactors.lean)后，只要 $0\le K\le1963023$，四个小素数仍在。故不同素因子的总数在全部排列中至少为 19，在上述三种排列中[至少为 27](../Erdos699/EightBalancePrime.lean)，5102 [至少为 28](../Erdos699/EightTwentyFour5102.lean)，后三种排列允许 $K$ 取到 $92\,899\,998$。
+* 对 5102、2015、1025，偏移 $3,4,6,7$ 上就有[至少 14 个强标记](../Erdos699/EightSoloNoQuartic.lean)，所有偏移合计[至少有 23 个](../Erdos699/EightBalanceConclusion.lean)，5102 [至少有 25 个](../Erdos699/EightTwentyFive5102.lean)。同一点上的多个大素数只能贡献一个标记。
+* [剥离 $210^K$ 的公因子](../Erdos699/EightTotalFactors.lean)后，只要 $0\le K\le1963023$，四个小素数仍在。故不同素因子的总数在全部排列中至少为 19，在上述三种排列中[至少为 27](../Erdos699/EightBalancePrime.lean)，5102 [至少为 29](../Erdos699/EightTwentyFive5102.lean)，后三种排列允许 $K$ 取到 $92\,899\,998$。
 
 关键在于整行整除。令 $g_{ts}=\gcd(n-t,j-s)$。若 $p^e$ 是 $n-t$ 中 $p$ 的完整幂次，则 $j\bmod p^e\le t<p$，所以 $p^e\mid g_{ts}$。在未占用偏移上，如果每个点的 $g_{ts}$ 都整除 $Z$，则 [$n-t\mid420Z$](../Erdos699/Eight025ConicRows.lean)。这个推导对任意大小的 $n,j$ 都成立。
 
@@ -1558,7 +1558,30 @@ $$
 
 若恰有 23 个强标记，自由行占 14 至 19 个。按此数目[选取重数](../Erdos699/EightThirteenRoot.lean)，用[平移后的多项式基](../Erdos699/EightCenteredSystem.lean)构造一个次数至多 13、系数绝对值至多 $2^{2700}$ 的非零多项式，在 $(n,j)$ 处取零值。这就与非消失定理矛盾。
 
-故在 $n\bmod 9261000=5303125$ 的 5102 排列中，[至少需要 24 个强标记](../Erdos699/EightTwentyFour5102.lean)。$\binom n8$ 至少有 28 个不同素因子，即使除去与 $210^K$ 的最大公因数，这个下界在 $0\le K\le92899998$ 时仍成立。对 $a+b=8,7,6,5$，混合乘积的公共大素因子下界依次是 24、23、21、18。这里没有限制 $n,j$ 的搜索上界。5102 的至少 24 个强标记以及另两种排列的至少 23 个强标记仍待排除。
+故在 $n\bmod 9261000=5303125$ 的 5102 排列中，[至少需要 24 个强标记](../Erdos699/EightTwentyFour5102.lean)。$\binom n8$ 至少有 28 个不同素因子，即使除去与 $210^K$ 的最大公因数，这个下界在 $0\le K\le92899998$ 时仍成立。对 $a+b=8,7,6,5$，混合乘积的公共大素因子下界依次是 24、23、21、18。这里没有限制 $n,j$ 的搜索上界。
+
+## 排除 5102 的 24 个强标记
+
+假设反例恰有 24 个强标记。[中心化插值](../Erdos699/EightGeoSignedTwenty.lean)在 $k\le15$ 时可以安排 $\binom{k+2}{2}-1$ 个条件，在 $16\le k\le20$ 时可以安排 $\binom{k+2}{2}-2$ 个条件。例如取 $k=20$，231 列的总成本加上 229 个条件的开销为 $5725+229\cdot8=7557$，小于 $2\cdot3779$。
+
+若不能得到所需方程，[四个自由行的标记数](../Erdos699/EightGeoSignedShapes.lean)只能是 $(4,4,5,5)$ 或 $(4,5,5,5)$，其中后三项可以重排。[18 个自由标记](../Erdos699/EightTwentyFourEighteen.lean)和 [19 个自由标记](../Erdos699/EightTwentyFourHeavy.lean)对应的质量估计分别排除这两种例外。因此存在[总次数至多 20、系数绝对值至多 $2^{3825}$ 的非零方程](../Erdos699/EightHighRoot.lean)，在 $(n,j)$ 取零值。
+
+独立于强标记总数，[13 次非消失定理](../Erdos699/EightHighUpper.lean)的系数界已提高到 $2^{3840}$。[取过候选点的素因子](../Erdos699/EightHighConclusion.lean)，其次数 $d$ 满足 $14\le d\le20$。只保留强标记处的消失重数 $m_P$ 后，[每个自由行](../Erdos699/EightHighFree.lean)的重数和仍为 $d$。其他四行按[所需下界](../Erdos699/EightHighConfig.lean)缩减重数，八行合计仍至少为 $5d+2$。
+
+在 $14\le d\le18$ 时取 $q=3$，在 $19\le d\le20$ 时取 $q=4$。[低次辅助曲线](../Erdos699/EightHighCharge.lean)给出以下不等式
+
+$$
+\sum_P\big((q-1)m_P+\max(0,2m_P-2q-1)\big)
+\le (d-1)(d-2)/2+12q(q-1).
+$$
+
+若不等式失效，按 $m_P>q$ 把强标记分成两组。利用每组的点数和重数和，可以[估计重数最大的若干点的重数和](../Erdos699/EightHighInterpolate.lean)。于是存在次数比 $d$ 小的非零辅助曲线，与素曲线的交数超过次数之积，矛盾。
+
+[按各行非零重数的个数分类](../Erdos699/EightHighCounts.lean)，次数从 14 至 20 分别剩下 14、15、6、5、1、1、7 组。四个自由行的一阶矩随行号呈仿射变化，二阶矩呈至多二次的变化。因此第 3、4 行决定第 6、7 行的一阶矩，再选定第 6 行即可确定第 7 行的二阶矩。把[矩条件](../Erdos699/EightHighScan.lean)和八条直线的重数界合用，便能[排除全部 49 组](../Erdos699/EightHighImpossible.lean)。这里仅对有限个重数分布分类，$n,j$ 仍可任意大。
+
+因此 5102 [至少需要 25 个强标记](../Erdos699/EightTwentyFive5102.lean)。即使去掉与 $210^K$ 的最大公因数，$0\le K\le92899998$ 时仍至少有 29 个不同素因子。对 $a+b=8,7,6,5$，混合乘积的公共大素因子下界分别提高到 25、24、22、19。
+
+另一个独立限制来自[置换插值重数](../Erdos699/EightNeighborPermute.lean)。把原来用于 2 和 7 的秩证书中的 4565 和 3158 对调，就能对极点 $0,49,50$ 复用同一秩下界。结合新的[实数估计](../Erdos699/EightNeighborReal57Reuse.lean)和[分母估计](../Erdos699/EightNeighborDen.lean)，得到[两个联合限制](../Erdos699/EightNeighbor57.lean)。以百万分之一为单位，若 $x_7\ge700000$ 则 $x_5<748637$，若 $x_7\ge721500$ 则 $x_5<731511$。这两条约束均不依赖标记数。5102 至少有 25 个强标记的情形仍待解决。
 
 ## 恰好有 17 个余数点时
 

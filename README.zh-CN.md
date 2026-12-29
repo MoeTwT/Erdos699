@@ -68,11 +68,11 @@
 * $j$ 或 $n-j$ [至多含一个不同的、至少为 11 的素因子](Erdos699/EightEndpointFactors.lean)。这里允许任意次幂的 $2,3,5,7$。
 * $\gcd(n,j)$ 的[所有素因子都小于 8](Erdos699/EightRowFactors.lean)，包括互素的情形。
 * $n,n-1,\ldots,n-7$ 中[至少一个数的所有素因子都小于 8](Erdos699/EightIntervalFactors.lean)。
-* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ 所含的[不同大素因子少于 15 个](Erdos699/EightMarkTests.lean)。大素因子指至少为 11 的素因子。对 2015、1025，门槛提高到 [23 个](Erdos699/EightBalancePrime.lean)，对 5102 则提高到 [24 个](Erdos699/EightTwentyFour5102.lean)。
-* 对某个 $0\le K\le1\,963\,023$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 19 个](Erdos699/EightTotalFactors.lean)。对 2015、1025，门槛提高到 [27 个](Erdos699/EightBalancePrime.lean)，对 5102 则提高到 [28 个](Erdos699/EightTwentyFour5102.lean)，并且 $K$ 的上限提高到 $92\,899\,998$。取 $K=0$ 即可直接检验 $\binom n8$。
+* $\binom n8$ 或 $\gcd(\binom j8,\binom{n-j}8)$ 所含的[不同大素因子少于 15 个](Erdos699/EightMarkTests.lean)。大素因子指至少为 11 的素因子。对 2015、1025，门槛提高到 [23 个](Erdos699/EightBalancePrime.lean)，对 5102 则提高到 [25 个](Erdos699/EightTwentyFive5102.lean)。
+* 对某个 $0\le K\le1\,963\,023$，$\binom n8$ 除以它与 $210^K$ 的最大公因数后，[不同素因子少于 19 个](Erdos699/EightTotalFactors.lean)。对 2015、1025，门槛提高到 [27 个](Erdos699/EightBalancePrime.lean)，对 5102 则提高到 [29 个](Erdos699/EightTwentyFive5102.lean)，并且 $K$ 的上限提高到 $92\,899\,998$。取 $K=0$ 即可直接检验 $\binom n8$。
 * 对某个 $0\le t<8$、素数 $p$ 和自然数 $e$，[$n-t\mid210^{1499999}p^e$](Erdos699/EightStripped.lean)。
 
-更强的检验是把每个大素因子 $p\mid\binom n8$ 记成 $(n\bmod p,j\bmod p)$，重复点只数一次。反例至少要有 [15 个不同点](Erdos699/EightMixedMarks.lean)，2015、1025 至少要有 [23 个](Erdos699/EightBalanceConclusion.lean)，5102 至少要有 [24 个](Erdos699/EightTwentyFour5102.lean)。当 $a+b=7$ 时，每个 $\binom ja\binom{n-j}b$ 与 $\binom n8$ 至少要有 14 个不同的公共大素因子，2015、1025 至少要有 22 个，5102 至少要有 23 个。
+更强的检验是把每个大素因子 $p\mid\binom n8$ 记成 $(n\bmod p,j\bmod p)$，重复点只数一次。反例至少要有 [15 个不同点](Erdos699/EightMixedMarks.lean)，2015、1025 至少要有 [23 个](Erdos699/EightBalanceConclusion.lean)，5102 至少要有 [25 个](Erdos699/EightTwentyFive5102.lean)。当 $a+b=7$ 时，每个 $\binom ja\binom{n-j}b$ 与 $\binom n8$ 至少要有 14 个不同的公共大素因子，2015、1025 至少要有 22 个，5102 至少要有 24 个。
 
 对 5102、2015、1025，令 $g=\gcd(n-t,j-s)$。至少 23 个点满足 $g^{1000000}>n^{1997}$。[四次插值](research/EightMethod.md#单个候选点的四次插值限制)证明其中至少 14 个点在第 $3,4,6,7$ 行，任意两个不同网格点确定的直线外至少有 15 个点。[五次多项式消元](research/EightMethod.md#用两条五次曲线排除-19-个强标记)排除了恰好 19 个强标记的情形，对 $n,j$ 没有设置上界。
 
@@ -80,7 +80,7 @@
 
 若恰有 21 个强标记，候选点必须落在一条次数为 6 至 9 的曲线上。[多点接触和交点检验](research/EightMethod.md#用多点接触排除-21-个强标记)排除了全部四种次数。[5102 的结论](Erdos699/EightWideConclusion.lean)也适用于 2015 和 1025。
 
-[按点分配消失重数](research/EightMethod.md#排除恰好-22-个强标记)又排除了三种排列中恰好 22 个强标记的情形。对于 5102，[两条交数不等式](research/EightMethod.md#用交数排除-5102-的-23-个强标记)还排除了恰好 23 个强标记。不论标记数是多少，任何总次数至多 13、系数绝对值至多 $2^{2710}$ 的非零二元整系数多项式都不能在 5102 的候选点 $(n,j)$ 取零值。5102 有至少 24 个强标记的情形，以及 2015、1025 有至少 23 个强标记的情形仍待解决。
+[按点分配消失重数](research/EightMethod.md#排除恰好-22-个强标记)又排除了三种排列中恰好 22 个强标记的情形。对于 5102，[两条交数不等式](research/EightMethod.md#用交数排除-5102-的-23-个强标记)还排除了恰好 23 个强标记。[20 次插值与 49 组重数检验](research/EightMethod.md#排除-5102-的-24-个强标记)又排除了恰好 24 个强标记。不论标记数是多少，[任何总次数至多 13、系数绝对值至多 $2^{3840}$](Erdos699/EightHighUpper.lean) 的非零二元整系数多项式都不能在 5102 的候选点 $(n,j)$ 取零值。5102 有至少 25 个强标记的情形，以及 2015、1025 有至少 23 个强标记的情形仍待解决。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。
 
