@@ -238,20 +238,21 @@ Here a grid row $t$ represents the offset $n-t$ in one fixed binomial row $n$.
 
 | Necessary condition | All 68 placements | 5102, 2015, 1025 |
 |---|---:|---:|
-| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [20](../Erdos699/EightQuintTwenty.lean) |
-| Different primes above 7 dividing $\binom n8$ | 15 | 20 |
-| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 20 |
-| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 24 |
+| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [21](../Erdos699/EightQuintTwentyOne.lean) |
+| Different primes above 7 dividing $\binom n8$ | 15 | 21 |
+| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 21 |
+| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 25 |
 
 The [last count](../Erdos699/EightTotalFactors.lean) is exactly four more than the
 number of large prime divisors of $\binom n8$. Each of $2,3,5,7$ survives throughout
 this range. The bounds and their [contrapositives](../Erdos699/EightMarkTests.lean)
 therefore also apply to a test for failure at any $i\ge7$, since only $i=8$ can fail there.
 
-In the three specified placements, the [bound of 24](../Erdos699/EightQuintBoxTests.lean)
+In the three specified placements, the [bound of 25](../Erdos699/EightFivePrime.lean)
 holds for every $K\le92{,}899{,}998$. The proof of the improved point
-count combines [Section 15](#15-excluding-a-quartic-at-a-single-candidate)
-with [Section 16](#16-excluding-nineteen-strong-marks).
+count combines [Section 15](#15-excluding-a-quartic-at-a-single-candidate),
+[Section 16](#16-excluding-nineteen-strong-marks) and
+[Section 17](#17-excluding-twenty-strong-marks).
 
 ### Why a point can stand for several primes
 
@@ -908,7 +909,7 @@ would have a leading monomial divisible by $m$, which the second block
 forbids. Hence [both multipliers vanish](../Erdos699/EightQuintElim.lean).
 This [contradicts the nontrivial relation](../Erdos699/EightQuintEscape.lean).
 
-The [prime tests](../Erdos699/EightQuintBoxTests.lean) now give 20 distinct
+At this stage the [prime tests](../Erdos699/EightQuintBoxTests.lean) give 20 distinct
 primes above 7 and 24 distinct primes in total after stripping through
 $K=92{,}899{,}998$. For every split of degrees 8, 7, 6 and 5, respectively,
 the large-prime counts for the mixed products are at least 20, 19, 17 and 14.
@@ -931,19 +932,18 @@ nonzero equation independent of $F$, which has just been ruled out.
 Consequently [$F_dG=G_dF$](../Erdos699/EightQuintUnique.lean) with no
 height restriction on $G$. This is a necessary condition at equality.
 
-## 17. A conditional test at twenty marks for 5102
+## 17. Excluding twenty strong marks
 
-**Proof draft, outside the Lean bound.** Section 16 supplies a prime
-quintic $F$ at equality. The steps below, including the finite check,
-still need Lean verification. The formal lower bound is 20. In what
-follows, multiplicities refer only to the 20 strong marks. Additional
-zeros of $F$ are allowed.
+[Lean proves](../Erdos699/EightQuintTwentyOne.lean) that a failure in
+5102, 2015 or 1025 requires at least 21 strong marks. Assume there are
+exactly 20 and take the prime quintic $F$ of Section 16. We only count
+multiplicities at strong marks. Other zeros of $F$ are allowed.
 
 ### Local orders from auxiliary polynomials of degree seven
 
 Let $p=(t,s)$ be a strong mark and $\mu$ the least degree of a nonzero
 term in $F(p+Z)$. For $\mu=1,2,3$, respectively, take $r=29,15,10$.
-We seek an auxiliary polynomial $G$ of degree at most seven supported
+[Construct an auxiliary polynomial](../Erdos699/EightContact.lean) $G$ of degree at most seven supported
 on the $36-6=30$ monomials that are not divisible by the leading monomial
 of $F$. Impose the vanishing of all terms of degree below $r$ in
 
@@ -960,7 +960,7 @@ give a nonzero difference, since $435\cdot451<200000$ and each output
 needs at most $200000+451$ bits after a fixed shift. If $G=0$ the least
 degree of a nonzero term of $UF(p+Z)$ would be below $r$. Hence $G\ne0$.
 
-To check $G(n,j)\ne0$, repeat the elimination of Section 16 at degree
+To check [$G(n,j)\ne0$](../Erdos699/EightEscape.lean), repeat the elimination of Section 16 at degree
 36. There are 703 coefficient positions, 528 multiples of $F$, 140
 multiples of $G$ after deleting the multiples of the leading monomial
 of $F$, and 37 pure powers. The two extra columns pay for the larger
@@ -969,7 +969,7 @@ univariate coefficients have absolute value at most $2^{71000000}<n$.
 If both polynomials vanished at $(n,j)$, the same leading-monomial
 argument would force the entire relation to be zero.
 
-Substitution of $Z=(n-t,j-s)$ makes $g_{ts}^r$ divide $G(n,j)$.
+[Substitution](../Erdos699/EightSepticLocal.lean) of $Z=(n-t,j-s)$ makes $g_{ts}^r$ divide $G(n,j)$.
 Consequently
 
 $$
@@ -982,8 +982,80 @@ Each free row has at least two strong marks. If their multiplicities
 summed to at most four, every multiplicity would be at most three.
 Their total exponent would be below $0.968$, contrary to the lower
 bound $0.984023$ in Section 15. Each vertical restriction is nonzero
-by primality and has degree at most five. Thus all four restrictions
-split completely, with the actual local multiplicities as root orders.
+by primality and has degree at most five. Thus [all four restrictions split completely](../Erdos699/EightFiveSection.lean),
+with the actual local multiplicities as root orders.
+
+### Interpolation using only two further zeros
+
+Write $R_t$ for the monic polynomial with the five roots on row $t$,
+counted with multiplicity, and $K\ne0$ for the common coefficient of
+$Y^5$. Thus $F(t,Y)=K R_t(Y)$. Write $S_t$ for the sum of its roots
+and $P_t$ for their second elementary sum. Comparing the coefficients
+of $Y^4$ and $Y^3$ gives [three relations](../Erdos699/EightFiveMoments.lean).
+
+$$
+S_6+2S_3=3S_4,\qquad S_7+3S_3=4S_4,\qquad P_7+2P_4=P_3+2P_6.
+$$
+
+Let $T=\{3,4,6,7\}$, $W(X)=\prod_{i\in T}(X-i)$, and put
+
+$$
+V_t(y)=\sum_{i\in T,\,i\ne t}\frac{10080\,R_i(y)}{(t-i)W'(i)}.
+$$
+
+These weights are [integers](../Erdos699/EightFiveValues.lean) at
+$t=0,1,3,4,6,7$. Subtracting the four polar terms from $10080F/W$
+leaves an affine polynomial. There is a zero at the origin and one at
+$(1,u)$ for some $u\in\{0,1\}$. These determine two coefficients.
+At a repeated root $(t,s)$, both $F$ and its $X$ derivative vanish.
+The term indexed by $t$ vanishes identically along $Y=s$. Consequently
+[the regular part at that point is zero](../Erdos699/EightFiveInterpolation.lean).
+For a single integer $b$ shared by every repeated root we get
+
+$$
+K\underbrace{(V_t(s)-tV_1(u)+(t-1)V_0(0))}_{L_{ts}}+(s-tu)b=0.
+$$
+
+For two repeated roots $(t,s)$ and $(v,w)$ this implies
+$L_{ts}(w-vu)=L_{vw}(s-tu)$. The [cross-product test](../Erdos699/EightFiveTest.lean)
+only cancels $K$, so it is valid even if $s=tu$ or $w=vu$.
+
+### The eight line bounds and the finite proof
+
+Each of $Y=i$ and $Y=X-i$, for $i=0,1,2,3$, carries
+[at most five units of order](../Erdos699/EightQuintLineOrder.lean).
+Indeed, an identically zero restriction would give a linear factor,
+and each prescribed order contributes that many roots to the
+nonzero univariate restriction. [Count](../Erdos699/EightFiveLines.lean)
+the four free rows with multiplicities and the two extra zeros once each.
+
+There are 14 to 16 distinct strong marks in the free rows. The lower
+bound comes from Section 15. The upper bound follows because the four
+other rows each have a strong mark. [Every candidate gives a tuple](../Erdos699/EightFiveBridge.lean)
+of four sorted lists of five labels satisfying the moment equations,
+the cross products and the eight line bounds. Lean enumerates rows 3
+and 4 and uses the moment equations to select rows 6 and 7. It checks
+[coverage of both lookup tables](../Erdos699/EightFiveLookup.lean)
+against the complete sorted lists. Only inclusion is required, so
+extra entries or collisions cannot remove a possible solution.
+
+[The exhaustive proof](../Erdos699/EightFiveSearch.lean) uses kernel
+reduction for every group, testing both values of $u$. No tuple
+survives. Only labels are enumerated. The proof is uniform in $n,j$.
+
+The [prime counts](../Erdos699/EightFivePrime.lean) are now at least 21
+above 7 and 25 in total, even after removing the common part with
+$210^K$ for $K\le92{,}899{,}998$. For the mixed products of Section 8
+the bounds for degrees 8, 7, 6 and 5 rise to 21, 20, 18 and 15.
+The existence of a failure with more than 20 strong marks remains open.
+
+## 18. Earlier conditional test for 5102
+
+This alternative route motivated Section 17. The
+[occupied-row bounds](../Erdos699/EightOccupied5102.lean) are checked in
+Lean under the stated singleton hypotheses. The cubic intersection
+argument and the Python diagnostic below are separate research notes.
+The theorem in Section 17 uses neither of them.
 
 ### The four occupied rows
 
@@ -1078,5 +1150,5 @@ factor by restriction. Both reflected choices of labels are retained.
 | Assignments with every line carrying at most five orders | 0 | 0 |
 
 Run `python3 research/verify_quintic_5102.py` from the repository root.
-These counts test the stated reduction only. They do not extend the
-Lean theorem to 21 strong marks or resolve the placement.
+These counts test only the alternative reduction in this section. The
+Lean proof of the lower bound of 21 is independent of this script.
