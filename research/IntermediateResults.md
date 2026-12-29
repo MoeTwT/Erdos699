@@ -1534,3 +1534,53 @@ bound with chord parameter four on the free rows and parameters
 $3,2,1,0$ on rows $0,1,2,5$. All the possible occupied orders in
 degrees 16 through 20 [violate the bound](../Erdos699/EightFreeGenus.lean).
 This proves $f\ge17$. The case of 25 or more strong marks is still open.
+
+## 24. Necessary conditions at twenty-five strong marks in 5102
+
+At exactly 25 strong marks, [at least 18 are free](../Erdos699/EightEighteenFree25.lean).
+The [nonvanishing theorem](../Erdos699/EightHighTwentyAt25.lean) covers
+total degree at most 19 with the same coefficient bound $2^{3840}$.
+Excluding 25 marks still requires a further argument.
+
+### Counting free marks
+
+Suppose 17 marks are free and eight are occupied. Give each free mark
+order four and each occupied mark order two. Raise rows zero and one to
+order three. The [peak inequalities](../Erdos699/EightPeakSeventeen5102.lean)
+allow either raising a free mark to order five or raising the origin to
+order four. In the former case set aside five marks from one long free
+row before choosing the heaviest of the remaining twelve. Each choice
+costs at most 208 conditions and forces an equation of degree at most
+19. The [genus bound at 17 free marks](../Erdos699/EightFreeGenus25.lean)
+excludes the prime factor through the candidate.
+
+### Excluding degrees eighteen and nineteen
+
+Assume at most 25 marks and allow any free count. In row order $5,1,0,2$,
+the remaining lower bounds for the four row sums are $4556,5555,5646$
+in [degree 18](../Erdos699/EightHighNineteenAt25.lean) and
+$4656,5655,5746,6565,6737$ in [degree 19](../Erdos699/EightHighTwentyAt25.lean).
+Genus, line sums and moment tests exclude the remaining order vectors.
+The finite checks concern multiplicities, with no limit on $n$ or $j$.
+
+For $21\le k\le35$, write $m_P$ for any assigned nonnegative orders and
+$w_P$ for the scores. Under the same 25-mark cap, Lean proves the
+[following implication](../Erdos699/EightRaisedCap25.lean).
+
+$$
+\sum_P \binom{m_P+1}{2}\le20k-171
+\quad\Longrightarrow\quad
+\sum_P m_P w_P\le 10^6 k+136.
+$$
+
+If the score were larger, [two interpolations](../Erdos699/EightRaisedRoot.lean)
+would give a prime factor of degree at most 19 through the candidate.
+The second interpolation omits multiples of a chosen leading monomial.
+
+### Pairs of marks
+
+At up to 29 strong marks the [sum of any two scores](../Erdos699/EightPairCap29.lean)
+is at most $987350$. In degree 15 assign order seven to the pair and two
+elsewhere. With 29 marks keep a mark of least remaining score at order one.
+A free row with only two marks exceeds this bound, so every free row
+has at least three.
