@@ -238,21 +238,22 @@ Here a grid row $t$ represents the offset $n-t$ in one fixed binomial row $n$.
 
 | Necessary condition | All 68 placements | 5102, 2015, 1025 |
 |---|---:|---:|
-| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [21](../Erdos699/EightQuintTwentyOne.lean) |
-| Different primes above 7 dividing $\binom n8$ | 15 | 21 |
-| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 21 |
-| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 25 |
+| Distinct residue points $B$ | [15](../Erdos699/EightMixedMarks.lean) | [22](../Erdos699/EightWideConclusion.lean) |
+| Different primes above 7 dividing $\binom n8$ | 15 | 22 |
+| Different primes above 7 dividing both $\binom j8$ and $\binom{n-j}8$ | 15 | 22 |
+| Distinct primes dividing $\binom n8/\gcd(\binom n8,210^K)$ for $0\le K\le1963023$ | 19 | 26 |
 
 The [last count](../Erdos699/EightTotalFactors.lean) is exactly four more than the
 number of large prime divisors of $\binom n8$. Each of $2,3,5,7$ survives throughout
 this range. The bounds and their [contrapositives](../Erdos699/EightMarkTests.lean)
 therefore also apply to a test for failure at any $i\ge7$, since only $i=8$ can fail there.
 
-In the three specified placements, the [bound of 25](../Erdos699/EightFivePrime.lean)
+In the three specified placements, the [bound of 26](../Erdos699/EightWidePrime.lean)
 holds for every $K\le92{,}899{,}998$. The proof of the improved point
 count combines [Section 15](#15-excluding-a-quartic-at-a-single-candidate),
-[Section 16](#16-excluding-nineteen-strong-marks) and
-[Section 17](#17-excluding-twenty-strong-marks).
+[Section 16](#16-excluding-nineteen-strong-marks),
+[Section 17](#17-excluding-twenty-strong-marks) and
+[Section 19](#19-excluding-twenty-one-strong-marks).
 
 ### Why a point can stand for several primes
 
@@ -1043,11 +1044,11 @@ extra entries or collisions cannot remove a possible solution.
 reduction for every group, testing both values of $u$. No tuple
 survives. Only labels are enumerated. The proof is uniform in $n,j$.
 
-The [prime counts](../Erdos699/EightFivePrime.lean) are now at least 21
+The [prime counts](../Erdos699/EightFivePrime.lean) from this step are at least 21
 above 7 and 25 in total, even after removing the common part with
 $210^K$ for $K\le92{,}899{,}998$. For the mixed products of Section 8
 the bounds for degrees 8, 7, 6 and 5 rise to 21, 20, 18 and 15.
-The existence of a failure with more than 20 strong marks remains open.
+Section 19 also excludes exactly 21 strong marks.
 
 ## 18. Earlier conditional test for 5102
 
@@ -1152,3 +1153,114 @@ factor by restriction. Both reflected choices of labels are retained.
 Run `python3 research/verify_quintic_5102.py` from the repository root.
 These counts test only the alternative reduction in this section. The
 Lean proof of the lower bound of 21 is independent of this script.
+
+## 19. Excluding twenty-one strong marks
+
+For each of `5102`, `2015` and `1025`, [Lean proves](../Erdos699/EightWideConclusion.lean)
+that a counterexample would have at least **22 strong marks**. A strong mark
+is a distinct pair $(t,s)$ from the residue construction with
+$g_{ts}^{1000000}>n^{1997}$, where $g_{ts}=\gcd(n-t,j-s)$.
+The theorem puts no upper bound on $n$ or $j$. It leaves the cases with
+22 or more marks open.
+
+### Why degree ten enters
+
+With 21 points, the space of polynomials of degree at most five has
+exactly as many coefficients as there are evaluations. In fact
+[the evaluations determine every quintic](../Erdos699/EightFullQuint.lean).
+The proof replaces a hypothetical dependence by a bounded one, then
+uses the free-row test, extended to [17 distinct free marks](../Erdos699/EightMoreCover.lean).
+
+Instead impose a double zero at every mark. Vanishing of the constant
+and two linear coefficients after translation gives at most $3\cdot21=63$
+conditions on 66 coefficients of degree at most ten. The
+[bounded construction](../Erdos699/EightDoubleBox.lean) can even force
+two prescribed coefficients to vanish. Each double zero contributes a
+square of a grid gcd, counted through the prime powers belonging to the
+mark. The [arithmetic estimate](../Erdos699/EightJetCharge.lean) forces
+these small equations to vanish at $(n,j)$ as well.
+
+Choose a [prime factor](../Erdos699/EightDecicRoot.lean) $F$ vanishing at
+$(n,j)$. The factor-height estimate and the strong gcds force $F$ to
+vanish at every strong mark. Write $d=\deg F$. Quintic interpolation
+gives $d\ge6$. [Elimination](../Erdos699/EightDoubleEscape.lean) shows
+that $F$ divides every small auxiliary equation used here that vanishes
+at the candidate. The [residual equations](../Erdos699/EightDoubleResidual.lean)
+exclude degree ten. In degree nine every mark must be a multiple point.
+In degree eight the residual conics [restrict the distribution of simple
+points](../Erdos699/EightDoublePattern.lean) across the four free rows.
+
+### Simultaneous contact
+
+Let $\mu_p$ be the least degree of a nonzero term of $F(p+Z)$.
+For a set $P$ of marks, seek a single polynomial $G$ of degree at most $b$
+and a separate polynomial $U_p$ for each $p\in P$, such that
+
+$$
+G(p+Z)+U_p(Z)F(p+Z)\equiv 0\pmod{(Z_1,Z_2)^{46}}.
+$$
+
+Use only monomials of $G$ outside the ideal of the leading monomial of $F$.
+There are $T(b)-T(b-d)$ such monomials, with $T(a)=(a+1)(a+2)/2$.
+A multiplier of degree at most $45-\mu_p$ leaves at most $46\mu_p$
+net conditions at $p$. These are the two applications of the
+[dimension estimate](../Erdos699/EightMultiSize.lean).
+
+| Set $P$ | Assumption for contradiction | $b$ | Minimum surplus for $6\le d\le9$ |
+|---|---|---:|---:|
+| One of rows $3,4,6,7$ | $\sum_P\mu_p\le d-1$ | 45 | 10 |
+| Rows $0,1,2,5$ together | $\sum_P\mu_p\le d$ | 50 | 9 |
+
+The [block construction](../Erdos699/EightMultiContact.lean) gives
+$G\ne0$. A nonzero multiplier alone would leave a nonzero term of
+degree at most 45. Since $F$ cannot divide $G$, elimination implies
+$G(n,j)\ne0$. Substitution gives $g_p^{46}\mid G(n,j)$ for each $p$.
+Different grid gcds overlap only at divisors of 420. For at most 12 points
+[combining the divisibilities](../Erdos699/EightMoreOverlap.lean) costs
+at most a factor $420^{6624}$.
+
+With $H=\prod_{p\in P}g_p$, the [height estimate](../Erdos699/EightMultiPower.lean)
+gives $H^{46}\le 2^{8100000}n^b$. As $n\ge 2^{100000000}$, raising to
+the millionth power makes the constant smaller than $n^{90000}$.
+The [arithmetic lower bounds](../Erdos699/EightMorePoints.lean) on
+$H^{1000000}$ have exponents at least $984023$ and $1098870$,
+respectively. Both contradict the upper bound, since
+
+$$
+46\cdot984023>45090000,\qquad 46\cdot1098870>50090000.
+$$
+
+Restriction to a vertical line gives the reverse bound $\sum\mu_p\le d$
+on each free row. Thus [each free row has total order exactly $d$](../Erdos699/EightMultiOrders.lean)
+and the occupied rows together have order at least $d+1$.
+[Single-point contact](../Erdos699/EightMultiSingle.lean) gives additional
+lower bounds on individual occupied rows.
+
+### Checking the remaining sections
+
+Only occupied multiplicities are [trimmed](../Erdos699/EightWideLineTrim.lean)
+to a total of $d+1$, preserving the required row minima. The four free
+rows keep their actual orders. Their restrictions are now completely
+split. The first sums of roots are affine in the row number and the
+second power sums are quadratic. These identities allow two
+[checked lookups](../Erdos699/EightDoubleApply.lean) instead of a product
+of four full lists.
+
+On each graph $Y=i$ or $Y=X-i$ the total multiplicity is at most $d$.
+When equality holds, that restriction also splits. At a crossing with a
+free vertical, both products of linear factors must give the same value
+after multiplying by the respective leading coefficients. The coefficients
+are common within each parallel family. [Cross multiplication](../Erdos699/EightWideLineCross.lean)
+checks compatibility without dividing by possibly zero values.
+[Reflection](../Erdos699/EightDoubleOrient.lean) exchanges the two graph
+directions and preserves the necessary conditions.
+
+The Lean kernel checks the finite sections for degrees
+[6](../Erdos699/EightWideTest6.lean), [7](../Erdos699/EightWideTest7.lean),
+[8](../Erdos699/EightWideTest8.lean) and [9](../Erdos699/EightWideNine.lean).
+The [block join](../Erdos699/EightWideBlocks.lean) reconstructs each
+complete list from consecutive pieces and a final suffix.
+The [prime consequences](../Erdos699/EightWidePrime.lean) give at least
+22 different primes above 7 and 26 in total, including after the stated
+division by the common part with $210^K$. For $a+b=8,7,6,5$ the mixed
+lower bounds are respectively 22, 21, 19 and 16.
