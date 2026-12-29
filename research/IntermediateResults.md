@@ -1447,3 +1447,90 @@ and [denominator estimate](../Erdos699/EightNeighborDen.lean) give
 in millionths. If $x_7\ge700000$ then $x_5<748637$, and if
 $x_7\ge721500$ then $x_5<731511$. These restrictions apply independently
 of the count of marks. Placement 5102 remains open for 25 or more marks.
+
+## 23. A genus bound and seventeen free marks in 5102
+
+In placement 5102 every hypothetical counterexample has
+[at least seventeen strong marks](../Erdos699/EightSeventeenFree.lean)
+on rows $3,4,6,7$. Also, if a nonzero integral polynomial vanishes at
+$(n,j)$ and every coefficient has absolute value at most $2^{3840}$,
+its [total degree is at least eighteen](../Erdos699/EightHighEighteen.lean).
+Neither result assumes an upper bound on the number of marks.
+
+### The genus bound
+
+Let $F$ be a prime plane polynomial of degree $d\ge2$ over a field.
+Prescribe lower bounds $m_i$ for its orders at distinct rational
+points $P_i$. Suppose it has a further rational zero $Q$.
+The [field theorem](../Erdos699/EightGenusField.lean) gives
+
+$$
+\sum_i \binom{m_i}{2}\le g=\binom{d-1}{2}.
+$$
+
+Here is the argument, including the case where $Q$ is singular.
+Write $T(r)=r(r+1)/2$ and $C=T(d)-1=d(d-1)-g$.
+If the bound fails, [trim the orders](../Erdos699/EightGenusNumbers.lean)
+to $0\le v_i\le m_i-1$ for positive $m_i$, with
+$g<S=\sum T(v_i)\le C$. Omit points of order zero.
+Let $k$ be the order at $Q$ and take $r$ least with $kr\ge C-S$.
+For a polynomial $G$ of degree at most $d-1$ impose order $v_i$ at
+$P_i$ and order $r$ at $Q$ modulo $F$. The latter uses at most
+$T(r)-T(\max(0,r-k))\le C-S$ conditions. The
+[linear system](../Erdos699/EightGenusInterpolate.lean) has a solution
+with $G\ne0$. Intersection with $F$ now costs at least
+$2S+kr\ge S+C>d(d-1)$, a contradiction.
+
+The [integral version](../Erdos699/EightGeoGenus.lean) applies with
+$Q=(n,j)$. On at most 25 points and for every $d\ge15$,
+[the resulting order sum is at most $5d+5$](../Erdos699/EightGenusTwentyFive.lean).
+Use $2am\le m(m-1)+a(a+1)$ at each point with
+$a=\lfloor(d+1)/5\rfloor$. More generally, the
+[weighted inequality](../Erdos699/EightGenusDual.lean) permits different
+integer coefficients at different points and a bound on the size of
+the support.
+
+### Excluding small equations
+
+The [degree fourteen and fifteen proof](../Erdos699/EightHighSixteen.lean)
+uses the four saturated rows and the first and second moments of the
+roots on parallel lines. Missing intersections are accounted for before
+applying the moment identities. For [degree sixteen](../Erdos699/EightGeoSignedAll16.lean),
+the genus bound also limits the sum of squared orders. The proof splits
+the possible deficits on the lines $s=i$ and $t-s=i$ and checks the
+remaining integer inequalities.
+
+For degree seventeen, the new estimates use the neighboring integers
+$4374=2\cdot3^7$ and $4375=7\cdot5^4$.
+The [joint inequality](../Erdos699/EightNeighbor35Second.lean) gives
+$x_3<678472$ or $x_5<750000$ in millionths. Orders at most five on
+row one and at most four at the origin would force $x_3\ge688937$
+and $x_5\ge752737$. With the degree-87 inequality, the
+[remaining lower patterns](../Erdos699/EightRefinedSeventeen.lean)
+are $3556,5636,5645,6373$ in row order $5,1,0,2$.
+The [first case](../Erdos699/EightGenusSeventeenAll.lean) and
+[the other three](../Erdos699/EightGenusSeventeenUniform.lean) are
+excluded on the full grid of 36 points. The finite checks concern the
+orders and deficits of every possible curve, with no cutoff on $n$ or $j$.
+
+### Counting the free marks
+
+Let $f$ count free marks. With order three on every free mark and
+one on every occupied mark, the score forces a small equation in
+degree 12 for $f\le13$ and in degree 13 for $14\le f\le15$.
+This [gives $f\ge16$](../Erdos699/EightSixteenFree.lean).
+For $f=16$, any three free marks have total score at most $974636$,
+so the [only possible row counts](../Erdos699/EightFreeShape.lean)
+are $4,4,4,4$.
+
+More directly, when $f=16$, start at order four on the free marks
+and raise the nine heaviest to five. Among the occupied marks choose
+a triple containing rows zero and one. Its
+[total score is at least $450000$](../Erdos699/EightOccupiedMass.lean).
+Assign orders $3,3,2$ in decreasing order of score and one elsewhere.
+The cost is at most $205+15+9=229$, forcing an equation of degree at
+most 20. For a prime factor through the candidate, apply the genus
+bound with chord parameter four on the free rows and parameters
+$3,2,1,0$ on rows $0,1,2,5$. All the possible occupied orders in
+degrees 16 through 20 [violate the bound](../Erdos699/EightFreeGenus.lean).
+This proves $f\ge17$. The case of 25 or more strong marks is still open.
