@@ -84,6 +84,8 @@
 
 对于 5102，无论标记数是多少，[总次数至多 21、系数绝对值至多 $2^{3848}$](research/EightMethod.md#5102-的-21-次非零性) 的非零二元整系数多项式都不能在候选点 $(n,j)$ 取零值。[按行分配重数并沿两个方向投影](research/EightMethod.md#排除-5102-的-25-个强标记)，排除了恰有 25 个强标记的全部 76 种行计数。[逐行排除三标记](research/EightMethod.md#5102-的每个自由行至少有四个强标记)用到了次数至多 27 的曲线。5102 有至少 26 个强标记的情形，以及 2015、1025 有至少 23 个强标记的情形仍待解决。
 
+在 5102 的 22 次曲线中，[四个占用行的重数只剩 $(6,7,5,7)$](research/EightMethod.md#5102-的-22-次曲线与两个-26-点布局)。另一条[50 次插值证明](Erdos699/EightJetExcludeC.lean)排除了恰有 26 个强标记时的两个镜像布局。
+
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。
 
 [六条 JSP-000569 搜索结果的核查](research/RepositoryReview.md#jsp-000569-与-erdős-699)还引出了[适用于所有下标的素数幂判据](Erdos699/PrimePowerWindow.lean)。若 $p$ 为素数，$0\le b<e$，$j<p^{b+1}$ 且 $n\bmod p^e<i$，则两个系数都有因子 $p^{e-b}$。只要 $p\ge i$ 即可用作原题的见证，即使 $p\le j$ 也成立。

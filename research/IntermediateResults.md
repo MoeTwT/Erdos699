@@ -1746,3 +1746,47 @@ The argument below assumes exactly 25 strong marks. It is uniform in $n,j$.
 
 The finite checks here concern supports in the 36-point triangle.
 The proof leaves 26 through 36 marks open.
+
+## 29. One degree-22 profile and two excluded layouts in 5102
+
+Suppose a prime polynomial of total degree 22 with coefficients bounded
+in absolute value by $2^{4000}$ vanishes at a candidate $(n,j)$. Write
+$(a,b,c,d)$ for the sums of its local orders on rows $5,1,0,2$, respectively.
+These sums include points without a strong mark.
+
+[Variable contact orders](../Erdos699/EightVariableEstimate.lean) impose
+order 28 on the four free rows and an independent order on one occupied
+row. For a local order $m$, the multiplier has $T(k-m)$ coefficients,
+where $T(r)=(r+1)(r+2)/2$. A [supporting line through two consecutive
+integer arguments](../Erdos699/EightVariableColumns.lean) bounds the
+sum using only the row total.
+
+[Seven parameter choices](../Erdos699/EightVariablePrice22.lean) exclude
+each pair of simultaneous inequalities below.
+
+| First inequality | Second inequality |
+|---|---|
+| $a\le6$ | $c\le4$ |
+| $a\le7$ | $b\le5$ |
+| $c\le4$ | $d\le7$ |
+| $b\le4$ | $c\le9$ |
+
+The two intersection bounds now leave [seven vectors](../Erdos699/EightVariableProfiles22.lean).
+The genus inequality, line moments and compatibility of the restrictions
+at crossings then [leave only $(6,7,5,7)$](../Erdos699/EightSingleProfile22.lean).
+This reasoning works for any number of marks.
+
+Independently, list the marked offsets on rows 0 through 7 with a slash
+between rows. Two excluded layouts are `0/01/02/0123/01234/12/12345/23456`
+and `0/01/02/0123/01234/34/12345/12345`.
+There are 1326 monomials of degree at most 50. The [chosen multiplicities](../Erdos699/EightJetExampleCBase.lean)
+impose 1324 local Taylor conditions. Over $\mathbb F_{1009}$ a sequence of
+56 lines and 23 explicit interpolation witnesses proves surjectivity.
+Two solutions of the homogeneous conditions have coprime leading forms.
+[Integral lifting](../Erdos699/EightJetIntegralPair.lean) preserves those
+forms up to nonzero scalars modulo 1009. [Eliminating the leading terms](../Erdos699/EightTopEscape.lean)
+rules out simultaneous vanishing at such a large point.
+The [score bound](../Erdos699/EightJetExampleC.lean) of $50{,}001{,}827$
+gives the [contradiction for both layouts](../Erdos699/EightJetExcludeC.lean).
+The finite field calculations certify identities used for all candidate
+rows. Other 26-mark layouts remain open.
