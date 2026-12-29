@@ -1584,3 +1584,61 @@ is at most $987350$. In degree 15 assign order seven to the pair and two
 elsewhere. With 29 marks keep a mark of least remaining score at order one.
 A free row with only two marks exceeds this bound, so every free row
 has at least three.
+
+## 25. Degree twenty without a mark cap in 5102
+
+The [uniform nonvanishing theorem](../Erdos699/EightUniformTwenty.lean)
+has no hypothesis on the number of strong marks. In a counterexample
+in placement 5102, every nonzero polynomial in two variables with
+integer coefficients of absolute value at most $2^{3840}$ and total
+degree at most 20 has nonzero value at $(n,j)$.
+
+### The larger row bound
+
+The [modular inverse argument](../Erdos699/EightHeightLarge.lean)
+raises the lower bound for $n$ from $2^{500000000}$ to $2^{1100000000}$
+in 5102, 2015, 1025 and 0216. The five steps end at exponents
+588, 690, 810, 950 and 1100 million. In the
+[last step](../Erdos699/EightHeightBand1100.lean), splitting a factor
+into two parts and reducing before recombination keeps the intermediate
+integers small. Lean verifies the modular product identity for all inputs.
+The chain excludes a bounded interval and is used only to obtain a
+lower bound. The rest of the argument applies to arbitrarily large rows.
+
+### Three degrees
+
+The [elimination argument](../Erdos699/EightLargeEscape.lean) now
+permits a second polynomial of degree up to 1000 with coefficients of
+absolute value up to $2^{54000000}$. This improves the
+[contact estimates on occupied rows](../Erdos699/EightLargeSection.lean).
+As before, record the sums of multiplicities on rows $5,1,0,2$.
+
+* In degree 18 [only $(5,5,5,5)$ could remain](../Erdos699/EightExactEighteen.lean).
+  The new estimates force the levels at 3 and 5 to be at least
+  710870 and 714177. The sum after truncation at 706896 and
+  714196 is at least 1421073, contradicting the strict upper bound
+  1420610.
+* In degree 19 [the exact vectors](../Erdos699/EightLargeClassify.lean)
+  are 5656, 5746, 6565 and 7483. In degree 20 they are 5756, 6747
+  and 7484. The [seven exclusions](../Erdos699/EightGeoSignedWide1920.lean)
+  all allow the full grid.
+
+For $21\le k\le35$, any nonnegative orders with
+$\sum_P\binom{m_P+1}{2}\le21k-190$ now satisfy
+$\sum_P m_P w_P\le10^6 k+136$ for every number of marks.
+Otherwise [two interpolations](../Erdos699/EightRaisedComplete.lean)
+force a prime factor of degree at most 20 with coefficient bound
+$2^{4000}$. The proof excludes that factor directly.
+
+### Free rows
+
+Every free row [contains at least three strong marks](../Erdos699/EightThreeEach.lean).
+The tight case is row three. Keep its higher-scoring mark, and lower
+the order on six other rows along a line through this mark. The loss
+of score is at most 502007, which leaves enough for the degree-17
+contradiction. For row four, [using both directions together](../Erdos699/EightProjectedFour.lean)
+gives at least four marks.
+
+With exactly 25 strong marks, [each free row has at least four](../Erdos699/EightTripleAt25.lean).
+If 18 are free, the [counts on rows zero, one, two and five](../Erdos699/EightFree18At25.lean)
+are $(1,2,2,2)$ or $(1,2,3,1)$. These restrictions leave 5102 open.
