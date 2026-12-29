@@ -1642,3 +1642,40 @@ gives at least four marks.
 With exactly 25 strong marks, [each free row has at least four](../Erdos699/EightTripleAt25.lean).
 If 18 are free, the [counts on rows zero, one, two and five](../Erdos699/EightFree18At25.lean)
 are $(1,2,2,2)$ or $(1,2,3,1)$. These restrictions leave 5102 open.
+
+## 26. Four strong marks on every free row in 5102
+
+For a putative counterexample in 5102, [each of rows 3, 4, 6 and 7 has
+at least four strong marks](../Erdos699/EightAllFour.lean). In particular
+the set on row 3 is exactly $\{0,1,2,3\}$. There is no assumption on
+the total number of marks.
+
+[Row 4](../Erdos699/EightProjectedFour.lean) was already known. For
+each remaining row, suppose it has just three marks. On rows 6 and 7,
+[projections in two directions](../Erdos699/EightProjectedCenter.lean)
+leave only $\{2,3,4\}$ on row 6 and that set or its reflection on row 7.
+On row 3 all four triples are considered.
+
+In each case a [degree-29 construction](../Erdos699/EightCentralHorner.lean)
+uses at most 460 conditions and scores more than 29000136. The space
+has dimension 465. Avoiding the leading multiples of a factor of degree
+at least 28 costs at most three more dimensions. A second interpolation
+therefore [forces a prime factor of degree at most 27](../Erdos699/EightCentralFactor.lean)
+through $(n,j)$, with coefficient bound $2^{4000}$.
+
+[Contact of order 900](../Erdos699/EightExtendedFree.lean), with
+auxiliary degree $879+2r$ for $r$ marks, forces the multiplicities on
+each free row to sum to the full degree $d$. The resulting contradictions
+use the genus bound and the moments of these four sections.
+
+* [Row 6](../Erdos699/EightCentralSix.lean) gives a linear form of
+  squared norm 2202 whose value is at least $50d$.
+* [Row 7](../Erdos699/EightCentralSeven.lean) uses the additional
+  [strict half-degree bound](../Erdos699/EightExtendedPair.lean)
+  on the sum of the orders on rows 0 and 1.
+* [Row 3](../Erdos699/EightCentralThree.lean) uses the
+  [lower bounds for the four occupied rows](../Erdos699/EightExtendedCases.lean)
+  for $21\le d\le 27$ and rules out a missing position.
+
+These arguments apply to the curves forced by the three-mark
+hypothesis. They leave the general 5102 case open.
