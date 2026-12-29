@@ -1679,3 +1679,33 @@ use the genus bound and the moments of these four sections.
 
 These arguments apply to the curves forced by the three-mark
 hypothesis. They leave the general 5102 case open.
+
+## 27. Degree twenty-one in 5102
+
+For a hypothetical counterexample in placement 5102,
+[`degree_twentyone`](../Erdos699/EightUniformTwentyOne.lean) excludes
+every nonzero polynomial in two variables over the integers of total degree
+at most 21 and coefficient magnitudes at most $2^{3848}$ through $(n,j)$.
+The number of strong marks is unrestricted.
+
+* [Factor heights](../Erdos699/EightCenteredFactor.lean) use the 33 nodes
+  from $-16$ to $16$ in each variable. Translating a polynomial of degree
+  at most 32 costs at most 140 bits. Interpolation costs at most 12 more.
+  This leaves the chosen prime factor within the $2^{4000}$ bound.
+* The [weighted bound](../Erdos699/EightHighTotal5102.lean) and the
+  [order restrictions](../Erdos699/EightExactProfile21.lean) leave nine
+  possibilities in degree 21. In row order $(5,1,0,2)$ these are
+  `5667`, `5757`, `6847`, `7494`, `7666`, `7756`, `8493`, `6666` and `6756`.
+* For [the last profile](../Erdos699/EightGeoSignedWide21R6756.lean),
+  the linear constraints can leave integer vectors on the boundary.
+  A [sum of squares bound](../Erdos699/EightGeoSignedSphereChart.lean)
+  exhausts the residual multiplicities. The
+  [crossing tests for the symmetric deficit](../Erdos699/EightGeoSigned21Last.lean)
+  then rule out the corresponding curve. This finite step concerns
+  multiplicities on a fixed grid and places no upper bound on $n$ or $j$.
+
+For $24\le k\le32$, [the resulting score bound](../Erdos699/EightBeyondScore.lean)
+is $10^6 k + 136$ whenever the sum of triangular costs is at most
+$22k-210$. A separate [small-prime correction](../Erdos699/EightFrobGain.lean)
+retains contributions from primes at most the determinant parameter.
+These results leave the existence of a counterexample in 5102 open.
