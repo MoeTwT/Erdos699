@@ -2568,6 +2568,12 @@ public import Erdos699.EightAdaptBudget
 public import Erdos699.EightAdaptSeven
 public import Erdos699.EightAdaptCount
 public import Erdos699.EightAdaptRow
+public import Erdos699.EightBlockSum
+public import Erdos699.EightBlockDigits
+public import Erdos699.EightBlockSize
+public import Erdos699.EightBlockJoint
+public import Erdos699.EightBlockHarmonic
+public import Erdos699.EightBlockConstant
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight

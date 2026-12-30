@@ -2801,3 +2801,62 @@ This last cell adds at least one more prime even if it is already selected.
 The estimates leave open the possibility of many distinct prime factors
 or many large second blocks in a single row. They apply to all layouts
 without excluding all of them.
+
+## 52. A simultaneous congruence for the second blocks at offset three
+
+The second blocks cannot be chosen independently, even when all of
+them exceed the direction bound in §51. Suppose 5102 fails, put
+$m=(n-3)/2$, and write $r=\omega(m)$ and $C=\omega(\binom n8)$, where
+$\omega$ counts distinct prime factors. For each $p\mid m$, let
+$q_p=p^{v_p(m)}$ and
+
+$$d_p=\left\lfloor\frac{n\bmod q_p^2}{q_p}\right\rfloor
+     =\left(2\frac{m}{q_p}\right)\bmod q_p.$$
+
+All these primes exceed eight. The [block formula](../Erdos699/EightBlockDigits.lean)
+uses $n=2m+3$ and $q_p>3$. Each $d_p$ is positive, since $p$ divides
+neither $2$ nor $m/q_p$. The [central gap](../Erdos699/EightLiftLine.lean)
+gives $8<j<m$. If $m$ were a prime power, then $n\bmod m=3$ while
+$j\bmod m=j>8$. That prime would divide both binomial coefficients.
+In particular $r\ge2$.
+
+### A restriction for arbitrary second blocks
+
+Let $D$ be **any positive common multiple** of the $d_p$, and set
+$w_p=D/d_p$. The [joint congruence](../Erdos699/EightBlockSum.lean)
+and [strict lower bound](../Erdos699/EightBlockJoint.lean) give
+
+$$T=\sum_{p\mid m}2w_p\frac m{q_p},\qquad T\equiv D\pmod m,\qquad T>D.$$
+
+Indeed, modulo $q_p$ the summand for $p$ is congruent to $w_pd_p=D$,
+and every other summand vanishes. The full prime powers are pairwise
+coprime and their product is $m$. Also, each summand is at least $D$.
+
+Thus $T\ge m+D$. If $q_p>2r w_p$ for every $p$, the
+[upper bound](../Erdos699/EightBlockSize.lean) would give $T<m$.
+Consequently, for some $p\mid m$,
+
+$$q_p d_p\le 2r D.$$
+
+One may take $D$ to be the least common multiple. This test involves
+the row index alone and has no fixed upper cutoff on the digits.
+
+### When the blocks are all equal
+
+If every $d_p$ is the same, all $w_p$ can be taken equal to one.
+Then $r\ge12$. In fact, for at most eleven primes, the
+[reciprocal bound](../Erdos699/EightBlockHarmonic.lean) gives
+$1000T\le(11\cdot43+502)m=975m$. Each prime at least 47 contributes
+at most $43m$ on this scale. For the ten primes strictly between
+8 and 47, the sum of the extra charges $\lceil2000/p\rceil-43$ is 502.
+The proof covers arbitrarily large primes and all their exponents.
+
+All $r$ primes have a label among the four cells at offset three.
+The [count at that offset](../Erdos699/EightBlockConstant.lean) gives
+$C\ge27+r$. The other cells account for at least $27-4$ strong marks,
+and the four small primes are separate. Thus equal blocks require
+**both $r\ge12$ and $C\ge39$**, whatever their common value.
+
+The general congruence still permits unequal blocks with a large least
+common multiple. The argument also leaves the equal-block case above
+these two thresholds open.

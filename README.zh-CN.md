@@ -104,6 +104,8 @@
 
 任意六个格点都可以改用完整消失条件，由此证明[至少七个不同强标记](research/EightMethod.md#5102-的七个不同强标记)满足统一的双方向下界。记 $C$ 为 $\binom n8$ 的不同素因子个数，$N_k$ 为其中满足 $p>8$、$\lfloor(n\bmod q^2)/q\rfloor>2^{40}$ 和 $q^{1000000}>n^k$ 的个数。[加权行判据](Erdos699/EightAdaptRow.lean)给出 $C+N_{1036}+N_{2073}\ge45$。若 $C=31$，则 $N_{2073}\ge7$。若 $N_{1036}=0$，则 $C\ge46$。5102 仍未完全排除。
 
+[偏移 3 的跨素数同余](research/EightMethod.md#5102-偏移三的跨素数同余)不要求数字块有固定上限。令 $m=(n-3)/2$，$r=\omega(m)$。对 $p\mid m$，令 $q_p=p^{v_p(m)}$，$d_p=\lfloor(n\bmod q_p^2)/q_p\rfloor$。若 $D$ 是这些数字块的任意正公倍数，就必有某个 $p$ 满足 $q_pd_p\le2rD$。若所有数字块相同，反例[必须同时满足](Erdos699/EightBlockConstant.lean) $r\ge12$ 和 $C\ge39$。
+
 对 5102，系数绝对值不超过 $2^{3848}$ 的非零整系数多项式已有[总次数至多 27 的非消失结论](research/EightMethod.md#5102-的-27-次界)。除了四个必有强标记，[第 7 行的 2 和 5 至少有一个是强标记](Erdos699/EightJetStrongFlankSeven.lean)。已排除[行计数 $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) 和[另外两个布局](Erdos699/EightJetExcludeC.lean)。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。

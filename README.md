@@ -150,6 +150,8 @@ A [row test independent of the column](research/IntermediateResults.md#50-a-row-
 
 Allowing any six cells to have full vanishing conditions forces [seven distinct strong marks](research/IntermediateResults.md#51-seven-strong-marks-by-varying-the-interpolation-conditions) with a uniform two-direction bound. Write $C$ for the number of distinct prime factors of $\binom n8$. Among these primes, let $N_k$ count those with $p>8$, $\lfloor(n\bmod q^2)/q\rfloor>2^{40}$ and $q^{1000000}>n^k$. The [weighted row test](Erdos699/EightAdaptRow.lean) gives $C+N_{1036}+N_{2073}\ge45$. If $C=31$, at least seven primes meet the higher threshold. If $N_{1036}=0$, then $C\ge46$. These restrictions still leave 5102 open.
 
+A [simultaneous congruence at offset three](research/IntermediateResults.md#52-a-simultaneous-congruence-for-the-second-blocks-at-offset-three) links the second blocks without a fixed cutoff. Put $m=(n-3)/2$ and $r=\omega(m)$. For $p\mid m$ let $q_p=p^{v_p(m)}$ and $d_p=\lfloor(n\bmod q_p^2)/q_p\rfloor$. For every positive common multiple $D$ of the $d_p$, some $p$ satisfies $q_pd_p\le2rD$. If all the blocks are equal, [a failure requires both](Erdos699/EightBlockConstant.lean) $r\ge12$ and $C\ge39$.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).
