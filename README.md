@@ -138,6 +138,8 @@ A [row test for 5102](research/IntermediateResults.md#44-a-digit-test-for-5102) 
 
 In any remaining failure, [the primes in a set of 14 cells must supply higher digits](research/IntermediateResults.md#45-forced-higher-digits-in-5102) at which a block $d$ splits as $u+(d-u)$ with $0<u<d$ and $2u\ne d$. Counting each such missing level once gives the [two-column product bound](Erdos699/EightLiftPaired.lean) $M^{11000000}>n^{495842}$. This restriction and a [second row test](Erdos699/EightLiftJoint76.lean) leave 5102 open.
 
+The [two-direction test](research/IntermediateResults.md#46-two-directions-at-a-strong-mark-in-5102) forces a fixed strong mark outside row 5 in any failure at 5102. At that mark every two directions $(d,u)$ with $1\le d\le1024$ and $0\le u\le1024$ leave a product $M_{ts}$ satisfying $M_{ts}^{44000000}>n^{89841}$. A [test using only the digits of the row](Erdos699/EightTangentTwo.lean) allows up to two primes per offset and deducts the extra levels that their digits guarantee.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).

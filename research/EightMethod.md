@@ -2047,3 +2047,46 @@ $$n^{495842}<(DD')^{1000000}\le M^{11000000}.$$
 * 对每个 $p$，取最大的 $1\le k\le e$ 使 $n\bmod p^{e+k}$ 等于 $q+t$ 或 $2q+t$，不存在时取零。令 $b=(5,6,5,6,5,6,5,0)$，$R=\prod_p p^{b_t(e-k)}$。由于 1 和 2 只能分到端点或中点，[整行的乘积 $R$](../Erdos699/EightLiftRows.lean) 是 $D$ 的倍数。若 $R^{1000000}\le n^{247921}$，整行都能排除。
 
 还有[任意组平行线的估计](../Erdos699/EightLiftParallel.lean)。当 $d=3$ 时，内部的两种分法对应斜率 $1/3,2/3$。在 $(s,t-s)=(0,0),(1,2),(2,1),(3,3)$ 上总共只用到[四条直线](../Erdos699/EightLiftThirdLines.lean)，可以[合并估计](../Erdos699/EightLiftThirdBound.lean)。目前还不能排除多个素数同时提供足够多的非端点、非中点分裂，5102 仍未完全解决。
+
+### 5102 的双方向插值
+
+仍假设 5102 有反例。对每个 $p>8$ 且 $p\mid\binom n8$，记
+$e=\max_{0\le i<8}v_p(n-i)$，$q=p^e$，$t=n\bmod q$，$s=j\bmod q$。
+在每个格点 $(t,s)$ 独立选两对整数 $(d,u)$，满足 $1\le d\le1024$、$0\le u\le1024$。
+对每个素数，取两对中任意一对能达到的最大层数 $1\le r\le e$，条件为
+
+$$p\nmid d,\qquad p^{e+r}\mid d(j-s)-u(n-t).$$
+
+若两对都不能多取得一层，记 $r=0$。定义
+$M_{ts}=\prod_{p\text{ 在 }(t,s)}p^{e-r}$，
+$m=(6,4,3,9,6,2,4,4)$，$b_t=\lfloor m_t/3\rfloor$。
+[总量下界](../Erdos699/EightTangentCompare.lean)为
+
+$$Z=\prod_{t=0}^7\prod_{s=0}^t M_{ts}^{b_t},\qquad Z^{1000000}>n^{89841}.$$
+
+存在一个[固定的强标记](../Erdos699/EightTangentStrong.lean) $(t,s)$，$t\ne5$，使得无论在该格选哪两对，均有
+
+$$M_{ts}^{44000000}>n^{89841},\qquad M_{ts}^{1000000}>n^{2041}.$$
+
+若每个正权重格都能选到使第一个严格不等式失效的两对，就[同时选出它们](../Erdos699/EightTangentSelect.lean)，由 $\sum_t(t+1)b_t=44$ 得到矛盾。这里 $M_{ts}$ [整除该格的最大公因数](../Erdos699/EightTangentCellGcd.lean)，所以这个位置一定是强标记。
+
+令 $A=n-t$、$B=j-s$、$D=dB-uA$。将多项式平移到该格后，把 $k$ 次齐次部分写成 $P_k(A,B)=\sum_{i=0}^k c_iA^{k-i}B^i$。有
+
+$$d^kP_k(A,B)=\sum_{z=0}^k T_zA^{k-z}D^z,\qquad
+T_z=\sum_{i=z}^k c_i\binom iz d^{k-i}u^{i-z}.$$
+
+当 $k<m_t$ 时，可以令全部 $k+1$ 个系数为零，或对两个方向分别令前 $m_t-k$ 个 $T_z$ 为零，取方程数较少者。总次数至多 27 时有 406 个未知数，[方程表](../Erdos699/EightTangentBoxDefs.lean)有 397 项。[逐项估计](../Erdos699/EightTangentBoxHeight.lean)给出的额外位数为 $34538<9\cdot3848$。[抽屉原理](../Erdos699/EightTangentBoxLinear.lean)得到系数绝对值不超过 $2^{3848}$ 的非零整数多项式，由[非消失定理](../Erdos699/EightTangentValues.lean)知 $0<|F(n,j)|\le2^{3900}n^{27}$。
+
+低于 $m_t-b_t$ 次的部分全部消失。对 $m_t-b_t\le k<m_t$，余项满足 $z\ge m_t-k$，故 $ek+rz\ge em_t-(e-r)b_t$。由此有[局部整除关系](../Erdos699/EightTangentLocal.lean) $q^{m_t}\mid |F(n,j)|p^{(e-r)b_t}$。当 $r=0$ 时，只需低次部分消失。
+
+记 $Q_p=\max_{0\le i<8}p^{v_p(n-i)}$。[合并各行](../Erdos699/EightTangentPrice.lean)得到
+
+$$n^{11}\le840^{38}2^{3900}ZQ_2^2Q_3^4Q_5^6Q_7^3.$$
+
+将[四条峰值不等式](../Erdos699/EightTangentPriceStrong.lean)分别乘以 $53,27,61,1305$ 后相加，得到加权层数上界 $10910101$。若 $Z^{1000000}\le n^{89841}$，计入取整的 15 和常数项的 42，会推出 $11000000\le10910101+15+42+89841=10999999$。
+
+还有一个[只需检查行号的判据](../Erdos699/EightTangentTwo.lean)。取最大的 $0\le k_p\le e$ 使 $\lfloor(n\bmod p^{e+k_p})/q\rfloor\le1024$。若 $k_p>0$，这个高位数 $d$ 与 $p$ 互素，[无进位分裂](../Erdos699/EightTangentDigit.lean)会给出 $u\le d$，达到至少 $k_p$ 层。每个偏移 $t$ 任选至多两个素数，令选中的 $c_p=k_p$，其余的 $c_p=0$。若
+
+$$\left(\prod_p p^{(e-c_p)b_t}\right)^{1000000}\le n^{89841},$$
+
+则这一行的每个允许下标 $j$ 都满足原题。尚待解决的是高位数很大或同一格需要多个方向时，如何控制剩余乘积。

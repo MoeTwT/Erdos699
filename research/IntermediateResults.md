@@ -2404,3 +2404,84 @@ $(360S Q^2J)^{9000000}(2^{856} S_*)^{1000000}< n^{38750265}$.
 A complete exclusion still needs to prevent enough noncentral splits from
 occurring simultaneously. The two row tests are sufficient conditions.
 Neither has been proved to hold on every candidate row.
+
+## 46. Two directions at a strong mark in 5102
+
+Assume a failure as in §45 and keep its notation $p,e,q,t,s$. Choose
+**two** pairs $(d,u)$ in each cell, independently of the choices in all
+other cells. Allow $1\le d\le1024$ and $0\le u\le1024$. Let $r$ be the
+largest $1\le r\le e$ for which either pair satisfies
+
+$$p\nmid d,\qquad p^{e+r}\mid d(j-s)-u(n-t).$$
+
+Set $r=0$ if there is no such level. Define
+
+$$M_{ts}=\prod_{p\text{ in }(t,s)}p^{e-r},\qquad
+m=(6,4,3,9,6,2,4,4),\qquad b_t=\lfloor m_t/3\rfloor,\qquad
+Z=\prod_{t=0}^7\prod_{s=0}^t M_{ts}^{b_t}.$$
+
+The [global inequality](../Erdos699/EightTangentCompare.lean) is
+$Z^{1000000}>n^{89841}$. There is a [fixed strong mark](../Erdos699/EightTangentStrong.lean)
+$(t,s)$ with $t\ne5$ for which **every** choice of the two pairs satisfies
+
+$$M_{ts}^{44000000}>n^{89841},\qquad M_{ts}^{1000000}>n^{2041}.$$
+
+Indeed, if each cell with $b_t>0$ admitted two directions violating
+the first inequality, one could [choose them simultaneously](../Erdos699/EightTangentSelect.lean).
+The identity $\sum_t(t+1)b_t=44$ would contradict the global inequality.
+The [prime power divisibilities](../Erdos699/EightTangentCellGcd.lean)
+give $M_{ts}\mid\gcd(n-t,j-s)$. The product of the full $q$ over primes
+that fail to reach $r=e$ is also a multiple of $M_{ts}$.
+
+### Why two directions fit
+
+Write $A=n-t$, $B=j-s$ and $D=dB-uA$. For the degree-$k$ part of the
+translated polynomial write $P_k(A,B)=\sum_{i=0}^k c_i A^{k-i}B^i$. Then
+
+$$d^kP_k(A,B)=\sum_{z=0}^k T_z A^{k-z}D^z,\qquad
+T_z=\sum_{i=z}^k c_i\binom iz d^{k-i}u^{i-z}.$$
+
+For $k<m_t$ set either all $k+1$ coefficients to zero or the first
+$m_t-k$ values of $T_z$ for each of the two directions, whichever takes
+fewer equations. This [system](../Erdos699/EightTangentBoxDefs.lean)
+has 397 listed equations on 406 coefficients of total degree at most 27.
+Charging [each equation separately](../Erdos699/EightTangentBoxHeight.lean)
+costs $34538<9\cdot3848$ extra bits. The [pigeonhole argument](../Erdos699/EightTangentBoxLinear.lean)
+produces a nonzero integral polynomial with coefficients of absolute value
+at most $2^{3848}$. The [nonvanishing theorem](../Erdos699/EightTangentValues.lean)
+gives $0<|F(n,j)|\le 2^{3900}n^{27}$.
+
+All layers $k<m_t-b_t$ vanish. In higher layers with $k<m_t$, each
+surviving term has $z\ge m_t-k$, so its order at $p$ is at least
+$ek+rz\ge em_t-(e-r)b_t$. Since $p\nmid d$, the [local divisibility](../Erdos699/EightTangentLocal.lean)
+is $q^{m_t}\mid |F(n,j)|p^{(e-r)b_t}$. At $r=0$ the vanishing layers
+alone suffice.
+
+For $Q_p=\max_{0\le i<8}p^{v_p(n-i)}$ the [product comparison](../Erdos699/EightTangentPrice.lean)
+gives
+
+$$n^{11}\le840^{38}2^{3900} Z Q_2^2 Q_3^4 Q_5^6 Q_7^3.$$
+
+On the millionth-power scale, the four [peak inequalities](../Erdos699/EightTangentPriceStrong.lean)
+with multipliers $53,27,61,1305$ bound the weighted sum of lower levels
+by $10910101$. Allowing 15 for rounding and 42 for the numerical constant,
+$Z^{1000000}\le n^{89841}$ would give
+$11000000\le10910101+15+42+89841=10999999$.
+
+### A test using only the row digits
+
+Let $k_p$ be the largest $0\le k\le e$ with
+$\lfloor(n\bmod p^{e+k})/q\rfloor\le1024$. When $k_p>0$, this block
+$d$ is prime to $p$ by maximality of $e$. A [carry-free split](../Erdos699/EightTangentDigit.lean)
+supplies $0\le u\le d$ reaching at least $k_p$ levels. For each offset $t$
+select up to two primes. Put $c_p=k_p$ for selected primes and $c_p=0$
+otherwise. The [row test](../Erdos699/EightTangentTwo.lean) excludes
+every allowed $j$ in the row $n$ if
+
+$$\left(\prod_p p^{(e-c_p)b_t}\right)^{1000000}\le n^{89841}.$$
+
+At the fixed strong mark, selecting any two primes within the cell still
+leaves $\left(\prod_{p\text{ in }(t,s)}p^{e-c_p}\right)^{44000000}>n^{89841}$.
+The carry restriction does not yet give a sufficiently small remaining
+product for all $n$. In particular, the argument allows large high blocks
+and more than two different directions at a single mark.
