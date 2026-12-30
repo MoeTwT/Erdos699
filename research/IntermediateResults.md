@@ -2017,3 +2017,37 @@ $$
 also rule out twenty upper regions of the level vector. A
 [second estimate at 5 and 7](../Erdos699/EightNeighborReal57Reserve.lean)
 gives $x_5<771225$ or $x_7<684488$. Other level vectors remain possible.
+
+## 37. Ten marks on the last two rows
+
+In 5102 the last two rows satisfy $q_6+q_7\ge10$ for every total.
+If $q_6=4$, Section 36 gives $q_7\ge6$. If $q_6=5$,
+[a new interpolation test and the reflected cases](../Erdos699/EightJetRimDirect.lean)
+give $q_7\ge5$. For $q_6\ge6$, four marks on row 7 suffice.
+
+Each mark comes from a prime at least 11. Distinct marks in one row
+require distinct primes, and the consecutive integers $n-6$ and $n-7$
+are coprime. Hence their [product has at least ten distinct prime
+factors of size at least 11](../Erdos699/EightLastPairPrimes.lean).
+
+There is also an [independent implication](../Erdos699/EightJetSecondSeventh.lean)
+$q_2\le2\Rightarrow q_7\ge5$. It uses the two central marks of row 7
+and a mark at position 2 or 5. For each way of choosing two positions
+on row 2 and four on row 7 that meets these requirements, one of five
+forbidden sets of missing positions or its reflection applies.
+
+At exactly 26 marks, the four full rows contribute 12 and rows 2 and 5
+each contribute at least two. Equality forces $q_2=q_5=2$ and $q_6+q_7=10$.
+The second implication removes $(q_6,q_7)=(6,4)$, leaving
+**12245246** and **12245255**. A separate [proof of these two possibilities](../Erdos699/EightTwoRows26.lean)
+uses only [conditional bounds for row 7](../Erdos699/EightJetRimSeven.lean).
+
+The [initial row bounds](../Erdos699/EightAllTotals5102.lean) and
+[the two new inequalities](../Erdos699/EightRimTotals5102.lean) give the
+following numbers of row-count vectors. The list counts necessary
+patterns, without claiming any is realized by a counterexample.
+
+| Total marks | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Before | 5 | 12 | 20 | 27 | 31 | 30 | 24 | 16 | 9 | 4 | 1 |
+| After | 2 | 8 | 16 | 23 | 28 | 29 | 24 | 16 | 9 | 4 | 1 |
