@@ -1800,6 +1800,16 @@ $2^{4000}$。
 
 另有一条与总数无关的[素数 3 和 5 的联合限制](../Erdos699/EightNeighbor35Third.lean)。在 5102 中，必有 $x_3<670876$ 或 $x_5<770656$。上面的计数没有使用这条限制。
 
+## 5102 两侧列号的 7 进赋值界
+
+记 $[z]_7=7^{v_7(z)}$，$A(x)=[x(x-1)(x-2)]_7$。参考[关于 1302 的进位限制](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/index_8_carry_constraint)，可以在 5102 中用已有的剩余幂次下界证明
+$[\binom nj]_7>n^{0.6227}$，且 $A(j),A(n-j)<n^{0.2219}$。
+[证明](../Erdos699/EightSevenPower5102.lean)所用的峰值上界为 $n^{0.8446}$，减去剩余幂次对应的指数就得到 $0.2219$。三个连续整数中至多有一个被 7 整除，故还能把[两侧的乘积](../Erdos699/EightSevenSquare5102.lean)一起限制在 $\sqrt{n-7}$ 之下。
+
+另一组[联合估计](../Erdos699/EightNeighborHighScale.lean)表明，若 $x_5\ge771214$，则 $x_7<684724$ 且 $x_3<670719$。
+
+[55 次插值](../Erdos699/EightJetRimCenterSix.lean)证明第 6 行的 2、4 两个位置必为强标记，结合已有的[中心点](../Erdos699/EightJetStrongSix.lean)得到三个必有位置，无需假设总数。[四行计数推论](../Erdos699/EightJetFourRowTarget.lean)仍带有额外前提，尚未据此排除恰好 26 个强标记。
+
 ## 恰好有 17 个余数点时
 
 下两节记录此前的分类方法。上面的四次插值证明已经独立排除了 17 点和 18 点情形。

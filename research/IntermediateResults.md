@@ -1891,3 +1891,41 @@ shows that $x_3 < 670876$ or $x_5 < 770656$ for any counterexample
 in placement 5102. The proof uses the existing rank estimate with a
 new bound on the three real integrals. The count of 15 does not rely
 on this additional estimate.
+
+## 34. A 7-adic restriction on both columns
+
+Write $[z]_7=7^{v_7(z)}$ and $A(x)=[x(x-1)(x-2)]_7$. In placement
+5102, [the two column bounds](../Erdos699/EightSevenPower5102.lean) give
+
+$$
+[\tbinom{n}{j}]_7>n^{0.6227},\qquad
+A(j),A(n-j)<n^{0.2219}.
+$$
+
+The 7-part of the peak at $n-2$ is at most $n^{0.8446}$.
+Its residual factor divides the binomial coefficient and exceeds
+$n^{0.6227}$. At the next power of 7 above the shared factor, neither
+column can have residue 0, 1 or 2. At most one of three consecutive
+integers is divisible by 7. This controls each falling product by the
+shared factor. In particular, [the product of the two 7-parts](../Erdos699/EightSevenSquare5102.lean)
+satisfies $(A(j)A(n-j))^2<n-7$, whereas $n<[\binom nj]_7^2$.
+The [column argument for 1302](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/index_8_carry_constraint)
+motivated checking this related conclusion for 5102.
+
+The [new rank estimates](../Erdos699/EightNeighborHighRank.lean) also give
+[a joint restriction](../Erdos699/EightNeighborHighScale.lean). If
+$x_5\ge771214$, then $x_7<684724$ and $x_3<670719$.
+
+### Row six and the four variable rows
+
+An independent [degree-55 interpolation test](../Erdos699/EightJetRimCenterSix.lean)
+forces positions 2 and 4 on row 6 for every total mark count.
+Position 3 was [already forced](../Erdos699/EightJetStrongSix.lean).
+[Grouped checks](../Erdos699/EightJetBatchLine.lean) verify the same
+coefficient equalities using a certified table of binomial coefficients.
+
+The [counting lemma](../Erdos699/EightJetCountBridge.lean) considers rows
+2, 5, 6 and 7. Under its explicit hypotheses their counts either sum
+to at least 15 or equal $(2,2,5,5)$. The [reduction to 27 marks](../Erdos699/EightJetFourRowTarget.lean)
+takes further row conditions as hypotheses. A proof of all these
+conditions for 5102 is still needed.
