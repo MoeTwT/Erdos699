@@ -86,6 +86,8 @@
 
 在 5102 中，[四行联合检验](research/EightMethod.md#排除恰好-26-个强标记)排除了恰好 26 个强标记时的最后一种行计数。恰好 27 个时[只剩三种行计数](research/EightMethod.md#27-个强标记时的三种行计数)，即 12245256、12245265 和 12345255。[第 7 行的端点限制](research/EightMethod.md#第-7-行的端点限制)又排除了 12345255 中两个互为镜像的布局。[第 5 行与第 7 行的联合限制](research/EightMethod.md#第-5-行与第-7-行的联合限制)同时适用于 12245265 和 12345255。无论总数如何，第 1 行和第 4 行的所有位置都是强标记，第 2 行和第 5 行各至少有两个，第 6 行和第 7 行合计至少有十个。第 6 行的 2、3、4 三个位置[必为强标记](research/EightMethod.md#5102-两侧列号的-7-进赋值界)。
 
+[整行乘积与帕斯卡递推](research/EightMethod.md#整行乘积与帕斯卡递推)在所有位置都是强标记时仍然适用。在 5102 中，第 4 行和第 7 行所有格点的最大公因数乘积满足 $G_7(n-4)=24G_4(n-7)$。
+
 对 5102，系数绝对值不超过 $2^{3848}$ 的非零整系数多项式已有[总次数至多 27 的非消失结论](research/EightMethod.md#5102-的-27-次界)。除了四个必有强标记，[第 7 行的 2 和 5 至少有一个是强标记](Erdos699/EightJetStrongFlankSeven.lean)。已排除[行计数 $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) 和[另外两个布局](Erdos699/EightJetExcludeC.lean)。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。

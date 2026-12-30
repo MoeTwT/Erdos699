@@ -132,6 +132,8 @@ Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lo
 
 The [four-row argument](research/IntermediateResults.md#39-excluding-exactly-26-strong-marks) eliminates the last row vector at 26 marks in 5102. At 27 marks the [three remaining row vectors](research/IntermediateResults.md#40-three-row-vectors-at-27-marks) are 12245256, 12245265 and 12345255. A [restriction on row 7](research/IntermediateResults.md#41-the-ends-of-row-seven) excludes two reflected layouts in 12345255. A [second restriction](research/IntermediateResults.md#42-linked-positions-on-rows-five-and-seven) links the middle of row 5 to the flanks of row 7. For any mark count, rows 1 and 4 are full. Rows 2 and 5 each contain at least two marks. Rows 6 and 7 together contain at least ten. On row 6, positions 2, 3 and 4 are [always strong](research/IntermediateResults.md#34-a-7-adic-restriction-on-both-columns).
 
+[Exact row products and a normalized Pascal block](research/IntermediateResults.md#43-exact-row-products-and-a-normalized-pascal-block) give necessary conditions even when every grid position is strong. In 5102, the products of all grid gcds in rows 4 and 7 satisfy $G_7(n-4)=24G_4(n-7)$.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).

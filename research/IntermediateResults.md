@@ -2145,3 +2145,59 @@ The [same certificate](../Erdos699/EightJetLater5272Price.lean) proves one
 entry in each of the lists for 12245265 and 12345255. Along with Section 41
 this leaves 34, 31 and 24 entries to prove in the three lists. Some entries
 are shared. None of the three row vectors has been excluded completely.
+
+## 43. Exact row products and a normalized Pascal block
+
+The following identities use all grid positions. They impose no upper
+bound on the number of strong marks.
+
+For a hypothetical failure at index eight, put
+$G_t=\prod_{s=0}^t\gcd(n-t,j-s)$ for $0\le t<8$.
+If $n-t=Ad$ with $A$ supported on primes at least eight and
+$\gcd(A,d)=1$, then the [exact product](../Erdos699/EightExactRowProduct.lean) is
+
+$$G_t=A\prod_{s=0}^t\gcd(d,j-s).$$
+
+Indeed, each prime power in $A$ must divide some $j-s$ by the carry
+condition, and a prime larger than $t$ cannot divide two such terms.
+In 5102 let $c=3$ if $j\bmod 3<2$, and $c=1$ otherwise.
+Taking $d=2,3,1,6$ on the four free rows gives
+[all four values](../Erdos699/EightFreeRowProducts5102.lean).
+
+$$G_3=2(n-3),\qquad G_4=c(n-4),\qquad G_6=n-6,\qquad G_7=24c(n-7).$$
+
+Eliminating $c$ gives $G_7(n-4)=24G_4(n-7)$.
+
+A second description links consecutive rows. For any $i\le j\le n/2$
+write $(n)_i$ for the falling factorial, and set
+
+$$M=\gcd\left(\binom nj,(n)_i\right),\quad
+L=\binom nj/M,\quad Q_{k,a}=\binom{n-k}{j-a}/L
+\quad(0\le a\le k\le i).$$
+
+The [block identities](../Erdos699/EightPascalBlock.lean) prove integrality,
+positivity and $Q_{0,0}=M$. For $a\le k<i$,
+
+$$Q_{k,a}=Q_{k+1,a}+Q_{k+1,a+1},\qquad
+(n-k)Q_{k+1,a+1}=(j-a)Q_{k,a}.$$
+
+For $a<b\le k<i$ the two-by-two minor satisfies
+
+$$(n-k)(Q_{k+1,a+1}Q_{k+1,b}-Q_{k+1,a}Q_{k+1,b+1})
+=(b-a)Q_{k,a}Q_{k,b}.$$
+
+Now specialize to a failure at $i=8$. For any $A\mid n-k$ supported
+on primes at least eight, the [complementary gcds](../Erdos699/EightPascalResidues.lean)
+satisfy, for $a\le k<8$,
+
+$$\gcd(A,Q_{k,a})\gcd(A,j-a)=A,\qquad
+\prod_{a=0}^k\gcd(A,Q_{k,a})=A^k.$$
+
+To see why a prime cannot divide both gcds, suppose $p\mid A$ divides
+$j-a$. The recurrence forces $p\mid Q_{k,b}$ for all $b\ne a$ in that
+row. If $p$ also divided $Q_{k,a}$, Pascal's rule would give $p\mid M$.
+This is impossible since $M\mid8!\gcd(\binom n8,\binom nj)$.
+
+For 5102 we may take $k=6$ and $A=n-6$, so the last product is exactly
+$(n-6)^6$. These equations hold even for full support. A contradiction
+from the simultaneous equations is still needed.

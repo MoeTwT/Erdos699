@@ -1914,3 +1914,38 @@ $$1\in S_7\quad\text{或}\quad 6\in S_7\quad\text{或}\quad \{0,7\}\subseteq S_7
 $$ (2\in S_5\ \lor\ 2\in S_7)\quad\land\quad (3\in S_5\ \lor\ 5\in S_7). $$
 
 因此，若第 5 行的两个中心位置都没有强标记，第 7 行的位置 2 和 5 就都必须是强标记。[这份证书](../Erdos699/EightJetLater5272Price.lean)在 12245265 和 12345255 的清单中各证明一项。加上上一节的结果，三份清单分别还需证明 34、31、24 项，部分项目可以共用。三种行计数均未完全排除。
+
+### 整行乘积与帕斯卡递推
+
+令 $G_t=\prod_{s=0}^t\gcd(n-t,j-s)$，保留每一个位置。假设第八列有反例，且 $n-t=Ad$，其中 $A$ 的素因子都至少为 8，$A$ 与 $d$ 互素。无进位条件使 $A$ 的每个素数幂都落在某个 $j-s$ 上。因 $t<8$，同一个大素数不能落在两个位置。[整行乘积公式](../Erdos699/EightExactRowProduct.lean)为
+
+$$G_t=A\prod_{s=0}^t\gcd(d,j-s).$$
+
+在 5102 中，若 $j\bmod 3<2$ 则取 $c=3$，否则取 $c=1$。四个自由行分别取 $d=2,3,1,6$，得出[精确值](../Erdos699/EightFreeRowProducts5102.lean)
+
+$$G_3=2(n-3),\qquad G_4=c(n-4),\qquad G_6=n-6,\qquad G_7=24c(n-7).$$
+
+消去 $c$ 即得 $G_7(n-4)=24G_4(n-7)$。
+
+要同时利用相邻各行，令 $(n)_i$ 为下降阶乘。对任意 $i\le j\le n/2$，取
+
+$$M=\gcd\left(\binom nj,(n)_i\right),\quad L=\binom nj/M,\quad
+Q_{k,a}=\binom{n-k}{j-a}/L\quad(0\le a\le k\le i).$$
+
+[归一化后的各项](../Erdos699/EightPascalBlock.lean)都是正整数，$Q_{0,0}=M$。当 $a\le k<i$ 时，
+
+$$Q_{k,a}=Q_{k+1,a}+Q_{k+1,a+1},\qquad (n-k)Q_{k+1,a+1}=(j-a)Q_{k,a}.$$
+
+取 $a<b\le k<i$，消去公共项可得二阶行列式恒等式
+
+$$(n-k)(Q_{k+1,a+1}Q_{k+1,b}-Q_{k+1,a}Q_{k+1,b+1})
+=(b-a)Q_{k,a}Q_{k,b}.$$
+
+在第八列反例假设下，若 $A\mid n-k$ 且 $A$ 的所有素因子都至少为 8，则对 $a\le k<8$ 有[互补关系](../Erdos699/EightPascalResidues.lean)
+
+$$\gcd(A,Q_{k,a})\gcd(A,j-a)=A,\qquad
+\prod_{a=0}^k\gcd(A,Q_{k,a})=A^k.$$
+
+若 $p\mid A$ 且 $p\mid j-a$，则递推强制同行其余各项都被 $p$ 整除。若 $p$ 还整除 $Q_{k,a}$，向上相加就得到 $p\mid M$，与 $M\mid8!\gcd(\binom n8,\binom nj)$ 及反例假设矛盾。
+
+在 5102 中，第 6 行可以直接取 $A=n-6$，故上述乘积恰为 $(n-6)^6$。这些等式在所有位置都有强标记时仍然成立，尚未从它们推出反例不存在。

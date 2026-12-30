@@ -2443,6 +2443,10 @@ public import Erdos699.EightJetLater5272Kernel
 public import Erdos699.EightJetLater5272
 public import Erdos699.EightJetLater5272Price
 public import Erdos699.EightJointFifthSeventh
+public import Erdos699.EightExactRowProduct
+public import Erdos699.EightPascalBlock
+public import Erdos699.EightFreeRowProducts5102
+public import Erdos699.EightPascalResidues
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight
