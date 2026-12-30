@@ -1929,3 +1929,39 @@ The [counting lemma](../Erdos699/EightJetCountBridge.lean) considers rows
 to at least 15 or equal $(2,2,5,5)$. The [reduction to 27 marks](../Erdos699/EightJetFourRowTarget.lean)
 takes further row conditions as hypotheses. A proof of all these
 conditions for 5102 is still needed.
+
+## 35. Filling row 4 in 5102
+
+[All five positions in row 4](../Erdos699/EightJetFilledFour.lean) are strong.
+The central position was already known. The new tests exclude a missing
+endpoint or a missing neighbour of the centre, in either orientation.
+This holds for any total count. At exactly 26 marks it leaves
+[nine row-count vectors](../Erdos699/EightFullFourth26.lean) from the
+15 in Section 33. Writing the counts on rows 0 through 7 in order, these are
+
+$$
+11345255,\ 11345264,\ 12245246,\ 12245255,\ 12245264,\
+12245345,\ 12245354,\ 12345245,\ 12345254.
+$$
+
+### A stronger bound on the two columns
+
+Combining the existing weighted level bound $185750000$ with the degree-87
+estimate gives a [higher lower bound on the column](../Erdos699/EightColumnHigh5102.lean)
+and tighter control of the powers shared with it. In particular,
+$j^{1000000}>n^{968387}$, an improvement on the exponent 957001.
+The upper exponent for the product of the four shared powers drops
+from 113361 to 83342 on the same scale. The 7-part has weight 58, so
+its upper exponent is only 47419.
+
+In the notation of Section 34 this gives
+$A(j),A(n-j)<n^{0.047419}$. The [joint tenth-power bound](../Erdos699/EightSevenTenth5102.lean)
+is therefore
+
+$$
+(A(j)A(n-j))^{10}<n-7.
+$$
+
+Finally, using separate heights for the real and denominator estimates
+[sharpens two arithmetic bounds](../Erdos699/EightNeighborShiftedScale.lean).
+If $x_5\ge771239$ then $x_7<684676$ and $x_3<670676$.
