@@ -2485,3 +2485,78 @@ leaves $\left(\prod_{p\text{ in }(t,s)}p^{e-c_p}\right)^{44000000}>n^{89841}$.
 The carry restriction does not yet give a sufficiently small remaining
 product for all $n$. In particular, the argument allows large high blocks
 and more than two different directions at a single mark.
+
+## 47. Reduced slopes in the fourteen active cells
+
+Suppose 5102 fails at $(n,j)$ and take $p,e,q,t,s$ as in §45. Read the
+next $e$ digits of the two numbers, so
+
+$$n\bmod q^2=d_p q+t,\qquad j\bmod q^2=u_p q+s.$$
+
+Maximality of $e$ gives $p\nmid d_p$. The absence of a carry gives
+$0\le u_p\le d_p$. Write the reduced fraction $u_p/d_p$ as $b_p/a_p$,
+including $0/1$ when $u_p=0$. These are the [reduced slopes](../Erdos699/EightFocusReduce.lean).
+
+**There is a strong mark among the fourteen active cells of §45 at which
+either a denominator exceeds $2^{40}$ or at least three distinct reduced
+slopes occur.** The alternatives can overlap. Thus the [exclusion theorem](../Erdos699/EightFocusSlopes.lean)
+applies whenever every active strong mark has at most two slopes, each of
+denominator at most $2^{40}$. There is no bound on the number of primes
+sharing a slope. This mark and the one from §46 may differ.
+
+More precisely, fix that mark and choose any two fractions with positive
+denominators and nonnegative numerators, all at most $2^{40}$. Remove
+every prime having either reduced pair. The product $R$ of the full
+powers $q$ of the remaining primes satisfies
+
+$$R^{21000000}>n^{76715}.$$
+
+This follows from a stronger [order estimate](../Erdos699/EightFocusSelect.lean)
+that also credits partial lifts. Use the definition of $M_{ts}$ from §46
+with the new direction bound. The same mark works for **every** pair of
+directions and satisfies $M_{ts}^{21000000}>n^{76715}$. In particular,
+$M_{ts}^{1000000}>n^{3653}$. For a prime with reduced pair $(a_p,b_p)$,
+the equality $a_p u_p=b_p d_p$ gives $q^2\mid a_p(j-s)-b_p(n-t)$ and
+$p\nmid a_p$. Such a prime contributes 1 to $M_{ts}$ if its direction
+was chosen. This proves $M_{ts}\mid R$.
+
+### Concentrating the missing factors
+
+Set $w=(19,15,11,13,11,5,7,6)$ and $A=(6,4,2,0,0,0,0,0)$.
+At each cell prescribe $h_{ts}=\max(0,w_t-A_s-A_{t-s})$. Use
+$c_{ts}=\lfloor h_{ts}/3\rfloor$ on the fourteen cells and zero elsewhere.
+The [weights](../Erdos699/EightFocusDefs.lean) sum to 21. Their positive
+entries, displayed with row coordinate $s$ and column coordinate $t-s$, are
+
+| $s$ \ $t-s$ | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| 0 | 2 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 2 | 2 |
+| 2 | 1 | 2 | 2 | 1 |
+| 3 | 0 | 2 | 1 | 2 |
+
+In the translated polynomial of §46 set all coefficients below degree
+$h_{ts}-c_{ts}$ to zero. For $h_{ts}-c_{ts}\le k<h_{ts}$ impose the two
+directional conditions through order $h_{ts}-k-1$. The [interpolation system](../Erdos699/EightFocusBox.lean)
+uses 396 equations and $38303<10\cdot3848$ extra bits for directions
+up to $2^{40}$. Its nonzero solution again has degree at most 27 and
+coefficients bounded by $2^{3848}$ in absolute value.
+
+Put $Z_*=\prod_{t,s} M_{ts}^{c_{ts}}$. The [local estimate](../Erdos699/EightFocusOrder.lean)
+gives $q^{h_{ts}}\mid |F(n,j)|Z_*$. Multiply by the [column product](../Erdos699/EightFocusSides.lean)
+
+$$S=\prod_{i=0}^7 (j-i)^{A_i}(n-j-i)^{A_i}\le n^{24}.$$
+
+Since $q$ divides both $j-s$ and $n-j-(t-s)$, this supplies the rest of
+$w_t$. The sum of the eight orders is 87, leaving $87-27-24=36$ powers of
+$n$ in the comparison with the four peaks. The [four-peak estimate](../Erdos699/EightFocusPrice.lean)
+combines four upper bounds with multipliers $46,15,375,37$. Their sum
+bounds 927 times the price with weights $(5,15,19,11)$. The integer
+price is at most $35923187$. Since
+$35923187+50+47+76715=35999999$, the [global comparison](../Erdos699/EightFocusGlobal.lean)
+forces $Z_*^{1000000}>n^{76715}$. Independent choice of the two directions
+at each active cell now gives the fixed mark, as in §46.
+
+The argument still allows a large reduced denominator or three slopes
+at that mark. The count of fourteen locates a necessary obstruction.
+It does not count the remaining layouts.

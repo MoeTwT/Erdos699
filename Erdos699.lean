@@ -2531,6 +2531,15 @@ public import Erdos699.EightTangentSelect
 public import Erdos699.EightTangentStrong
 public import Erdos699.EightTangentDigit
 public import Erdos699.EightTangentTwo
+public import Erdos699.EightFocusDefs
+public import Erdos699.EightFocusBox
+public import Erdos699.EightFocusOrder
+public import Erdos699.EightFocusSides
+public import Erdos699.EightFocusPrice
+public import Erdos699.EightFocusGlobal
+public import Erdos699.EightFocusSelect
+public import Erdos699.EightFocusReduce
+public import Erdos699.EightFocusSlopes
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight
