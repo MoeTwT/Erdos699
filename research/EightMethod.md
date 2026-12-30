@@ -1949,3 +1949,40 @@ $$\gcd(A,Q_{k,a})\gcd(A,j-a)=A,\qquad
 若 $p\mid A$ 且 $p\mid j-a$，则递推强制同行其余各项都被 $p$ 整除。若 $p$ 还整除 $Q_{k,a}$，向上相加就得到 $p\mid M$，与 $M\mid8!\gcd(\binom n8,\binom nj)$ 及反例假设矛盾。
 
 在 5102 中，第 6 行可以直接取 $A=n-6$，故上述乘积恰为 $(n-6)^6$。这些等式在所有位置都有强标记时仍然成立，尚未从它们推出反例不存在。
+
+### 5102 的高位判据
+
+设 $(n\bmod8,n\bmod27,n\bmod125,n\bmod343)=(5,1,0,2)$，令 $m=(n-3)/2$。对每个素因子 $p\mid m$，只取一次完整幂 $q_p=p^{v_p(m)}$。把未通过同余检验的幂相乘，记作
+
+$$B=\prod_{p\mid m,\ n\not\equiv q_p+3\pmod{q_p^2}}q_p.$$
+
+若存在自然数 $c$ 使 $B\le480c$ 且 $c^{9000000}\le n^{6249682}$，[digit_exclusion](../Erdos699/EightPascalDigitBound.lean) 就给出原题要求的公共素因子。这个条件只依赖 $n$，可同时处理该行所有 $8<j\le n/2$，对强标记数量没有要求。
+
+**从任意一列恢复整行信息。** 沿用上节的整数 $Q_{k,a}$。令 $g_k=\gcd_{a\le k}Q_{k,a}$，$X_{k,a}=Q_{k,a}/g_k$，$u_k=g_k/g_{k+1}$，并令 $C_k=\operatorname{lcm}_{a\le k}\gcd(n-k,j-a)$。对任意 $i\le j\le n/2$ 和 $0\le a\le k<i$，[相邻两行的关系](../Erdos699/EightPascalTransfer.lean)为
+
+$$C_ku_k=n-k,\qquad u_kX_{k,a}=X_{k+1,a}+X_{k+1,a+1},\qquad
+ C_kX_{k+1,a+1}=(j-a)X_{k,a}.$$
+
+由于 $u_k$ 与下一行每一项都互素，[任取一列](../Erdos699/EightPascalSignal.lean)就有 $\gcd(n-k,(j-a)X_{k,a})=C_k$。连续应用还得到[任意可容纳阶数的行列式公式](../Erdos699/EightPascalVandermonde.lean)。
+
+假设第八列有反例。依次对 $p=2,3,5,7$，取 $t_p=5,1,0,2$，记 $S_p=p^{v_p(C_{t_p})}$，$S=\prod_p S_p$，$P_p=p^{v_p(n-t_p)}/S_p$。当 $j\bmod4<2$ 时取 $b=1$，否则取 $b=2$。[八个行公因子的比值](../Erdos699/EightPascalLoss5102.lean)满足
+
+$$(u_0,\ldots,u_7)=(P_5,bP_3,P_7,1,1,P_2,1,1).$$
+
+四个峰位各自[独立选列](../Erdos699/EightPascalSignal5102.lean) $a_p\le t_p$ 后，都有 $v_p(S_p)=v_p(j-a_p)+v_p(X_{t_p,a_p})$。令 $d=\gcd(\binom n8,\binom nj)$，使 $\prod_pP_p\mid zd$ 的[最小正整数](../Erdos699/EightPascalCarry5102.lean)为 $z=2^{[j\bmod8>5]}7^{[j\bmod7>2]}$，所以统一取 14 就足够。
+
+**中央项的上下界。** 对 $x=j,n-j$，取 $\gcd(x-s,(n-s)_{8-s})$ 中所有大于 7 的素因子的完整幂之积 $H(x,s)$，令 $R(x,s)=(x-s)/H(x,s)$，并记
+
+$$U_a=\prod_{s<a}R(j,s)\prod_{s<8-a}R(n-j,s)\qquad(0\le a\le8).$$
+
+对每个格点 $(s,t-s)$，由 $t<8$ 得 $s<a$ 或 $t-s<8-a$，因而两段前缀[覆盖下降阶乘的每个大素数幂](../Erdos699/EightPascalCover.lean)。约去这些因子后，得到[第八行的九项恒等式](../Erdos699/EightPascalTerminal.lean)
+
+$$720S\mid bU_a,\qquad bU_a\mid720S X_{8,a},\qquad b\gcd_{0\le a\le8}U_a=720S.$$
+
+若 $n\equiv q_p+3\pmod{q_p^2}$，[高位无进位条件](../Erdos699/EightLiftDigit.lean)迫使某一侧的 $x-s$ 被 $q_p^2$ 整除，其中 $s\le3$。对应的 $H(x,s)$ 只消去一个 $q_p$，因此 $q_p\mid U_4$。又因 $m$ 的每个素因子都大于 7，$m$ 与 $720S$ 互素。[合并整除关系](../Erdos699/EightPascalDigitCut.lean)得到 $m\cdot720S\mid BbU_4$。由 $n\le3m$ 和 $b\le2$，可知 $n\cdot120S\le BU_4$。
+
+对 $A=(35,26,17,9)$，令 $V=\prod_{s=0}^3(R(j,s)R(n-j,s))^{A_s}$。因 $U_4^9\mid V$，[87 次估计](../Erdos699/EightLiftBudget5102.lean)给出 $U_4^{9000000}\le V^{1000000}<n^{2750318}$。与下界合并后得到
+
+$$n^{6249682}(120S)^{9000000}<B^{9000000}.$$
+
+最后用 $S\ge4$ 即得开头的判据。另有[联合估计](../Erdos699/EightLiftPeaks5102.lean)保留了所有大素因子对应的两个递推子项，以及 $S_2^{26}S_3^{61}S_5^{70}S_7^{52}$。目前仍缺少让所有候选行的 $B$ 都足够小的证明，5102 尚未完全排除。

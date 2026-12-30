@@ -88,6 +88,8 @@
 
 [整行乘积与帕斯卡递推](research/EightMethod.md#整行乘积与帕斯卡递推)在所有位置都是强标记时仍然适用。在 5102 中，第 4 行和第 7 行所有格点的最大公因数乘积满足 $G_7(n-4)=24G_4(n-7)$。
 
+[5102 的高位判据](research/EightMethod.md#5102-的高位判据)适用于所有布局。将 $(n-3)/2$ 分解成各个素数的完整幂 $q$，把满足 $n\not\equiv q+3\pmod{q^2}$ 的那些 $q$ 相乘得到 $B$。若存在自然数 $c$ 满足 $B\le480c$ 且 $c^{9000000}\le n^{6249682}$，[Lean 已证明](Erdos699/EightPascalDigitBound.lean)这一行的每个 $8<j\le n/2$ 都有原题要求的公共素因子。该判据尚未覆盖所有行。
+
 对 5102，系数绝对值不超过 $2^{3848}$ 的非零整系数多项式已有[总次数至多 27 的非消失结论](research/EightMethod.md#5102-的-27-次界)。除了四个必有强标记，[第 7 行的 2 和 5 至少有一个是强标记](Erdos699/EightJetStrongFlankSeven.lean)。已排除[行计数 $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) 和[另外两个布局](Erdos699/EightJetExcludeC.lean)。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。

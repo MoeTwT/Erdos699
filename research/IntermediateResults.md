@@ -2201,3 +2201,82 @@ This is impossible since $M\mid8!\gcd(\binom n8,\binom nj)$.
 For 5102 we may take $k=6$ and $A=n-6$, so the last product is exactly
 $(n-6)^6$. These equations hold even for full support. A contradiction
 from the simultaneous equations is still needed.
+
+## 44. A digit test for 5102
+
+Assume $8<j\le n/2$ and $(n\bmod8,n\bmod27,n\bmod125,n\bmod343)=(5,1,0,2)$.
+Let $m=(n-3)/2$. For every prime $p\mid m$ take $q_p=p^{v_p(m)}$, and set
+
+$$B=\prod_{p\mid m,\ n\not\equiv q_p+3\pmod{q_p^2}}q_p.$$
+
+If there is a natural number $c$ such that $B\le480c$ and
+$c^{9000000}\le n^{6249682}$, then some prime $p\ge8$ divides both
+$\binom n8$ and $\binom nj$. The [theorem digit_exclusion](../Erdos699/EightPascalDigitBound.lean)
+applies to all such $j$ at once. No strong mark or support count occurs in its hypotheses.
+
+### Reading the four powers from primitive rows
+
+Use the block $Q$ in §43. Let $g_k=\gcd_{a\le k}Q_{k,a}$,
+$X_{k,a}=Q_{k,a}/g_k$, $u_k=g_k/g_{k+1}$, and
+$C_k=\operatorname{lcm}_{0\le a\le k}\gcd(n-k,j-a)$.
+The [primitive recurrence](../Erdos699/EightPascalPrimitive.lean) and
+[transfer identities](../Erdos699/EightPascalTransfer.lean) hold for general $i\le j\le n/2$.
+For $0\le a\le k<i$ they give
+
+$$C_k u_k=n-k,\quad
+u_k X_{k,a}=X_{k+1,a}+X_{k+1,a+1},\quad
+C_kX_{k+1,a+1}=(j-a)X_{k,a}.$$
+
+Each entry on row $k+1$ is coprime to $u_k$. Thus
+$\gcd(n-k,(j-a)X_{k,a})=C_k$ for [any one column](../Erdos699/EightPascalSignal.lean).
+Iteration also gives [determinant identities](../Erdos699/EightPascalVandermonde.lean)
+of every order fitting the block.
+
+Suppose the required prime does not exist. For $p=2,3,5,7$ let $t_p=5,1,0,2$
+respectively. Write $S_p=p^{v_p(C_{t_p})}$, $S=\prod_p S_p$,
+$P_p=p^{v_p(n-t_p)}/S_p$, and $b=1$ if $j\bmod4<2$, otherwise $b=2$.
+The [eight successive quotients](../Erdos699/EightPascalLoss5102.lean) are
+
+$$(u_0,\ldots,u_7)=(P_5,bP_3,P_7,1,1,P_2,1,1).$$
+
+The peak bounds imply $p\mid u_{t_p}$. Hence at each prime we can
+[independently select any column](../Erdos699/EightPascalSignal5102.lean) $a_p\le t_p$ and recover
+$v_p(S_p)=v_p(j-a_p)+v_p(X_{t_p,a_p})$.
+For $F=\prod_pP_p$ and $d=\gcd(\binom n8,\binom nj)$, the
+[least positive multiplier](../Erdos699/EightPascalCarry5102.lean) $z$ with $F\mid zd$
+is $2^{[j\bmod8>5]}7^{[j\bmod7>2]}$. In particular $F\mid14d$.
+
+### Why the third offset gives a test on n alone
+
+For $x=j,n-j$, define $H(x,s)$ as the part supported on primes above seven
+of $\gcd(x-s,(n-s)_{8-s})$. Write $R(x,s)=(x-s)/H(x,s)$ and
+
+$$U_a=\prod_{s<a}R(j,s)\prod_{s<8-a}R(n-j,s)\qquad(0\le a\le8).$$
+
+For every cut $a$, a grid point $(s,t-s)$ with $t<8$ satisfies
+$s<a$ or $t-s<8-a$. Thus the two initial segments
+[cover every large prime power](../Erdos699/EightPascalCover.lean) of $(n)_8$.
+Cancellation gives the [exact terminal identities](../Erdos699/EightPascalTerminal.lean)
+
+$$720S\mid bU_a,\qquad bU_a\mid720S X_{8,a},\qquad b\gcd_{0\le a\le8}U_a=720S.$$
+
+Each prime of $m$ exceeds seven. If $n\equiv q_p+3\pmod{q_p^2}$, the
+[carry condition at the next digits](../Erdos699/EightLiftDigit.lean) forces $q_p^2$
+into one of the shifts on the two sides with $s\le3$. The corresponding
+aligned factor removes only $q_p$. Consequently $q_p\mid U_4$.
+Since $m$ is coprime to $720S$, [combining the divisors](../Erdos699/EightPascalDigitCut.lean)
+gives $m\cdot720S\mid B b U_4$. Now $n\le3m$ and $b\le2$, so
+$n\cdot120S\le BU_4$.
+
+The [degree-87 estimate](../Erdos699/EightLiftBudget5102.lean) bounds
+$V=\prod_{s=0}^3 (R(j,s)R(n-j,s))^{A_s}$, with $A=(35,26,17,9)$.
+We have $U_4^9\mid V$ and $V^{1000000}<n^{2750318}$. It follows that
+
+$$n^{6249682}(120S)^{9000000}<B^{9000000}.$$
+
+Since $S\ge4$, this contradicts the two inequalities on $c$ above.
+A separate [joint estimate](../Erdos699/EightLiftPeaks5102.lean) retains
+the orders of the two Pascal children at every prime above seven dividing
+$\binom n8$, alongside $S_2^{26}S_3^{61}S_5^{70}S_7^{52}$.
+The digit test does not force enough prime powers to satisfy the congruence
+in every row. The placement and index eight remain open.

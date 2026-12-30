@@ -134,6 +134,8 @@ The [four-row argument](research/IntermediateResults.md#39-excluding-exactly-26-
 
 [Exact row products and a normalized Pascal block](research/IntermediateResults.md#43-exact-row-products-and-a-normalized-pascal-block) give necessary conditions even when every grid position is strong. In 5102, the products of all grid gcds in rows 4 and 7 satisfy $G_7(n-4)=24G_4(n-7)$.
 
+A [row test for 5102](research/IntermediateResults.md#44-a-digit-test-for-5102) applies to all layouts. For each prime dividing $(n-3)/2$, take its full power $q$ in that integer. Multiply the powers for which $n\not\equiv q+3\pmod{q^2}$ to get $B$. If $B\le480c$ and $c^{9000000}\le n^{6249682}$ for some natural number $c$, [Lean proves](Erdos699/EightPascalDigitBound.lean) the required common prime exists for every $8<j\le n/2$. This test leaves some rows open.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).
