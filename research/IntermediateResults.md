@@ -1965,3 +1965,55 @@ $$
 Finally, using separate heights for the real and denominator estimates
 [sharpens two arithmetic bounds](../Erdos699/EightNeighborShiftedScale.lean).
 If $x_5\ge771239$ then $x_7<684676$ and $x_3<670676$.
+
+## 36. Rows 1, 6 and 7 in 5102
+
+Suppose row 6 has at most four strong marks and row 7 has at most five.
+Enlarge the two sets of marked positions to sizes four and five. The first
+set must include position 3, and the second must include 3 and 4. There
+are $\binom63\binom63=400$ pairs of enlarged sets. For each pair,
+[one of thirteen tests or its reflection](../Erdos699/EightJetFourFive.lean)
+rules out the missing positions. Positions absent from an enlarged set
+were also absent before enlargement. Thus $q_6\le4$ implies $q_7\ge6$.
+
+Independently, [the test for position $(1,0)$](../Erdos699/EightJetFill10Price.lean)
+and its reflection force [both marks on row 1](../Erdos699/EightJetFilledOne.lean).
+Both restrictions hold for any total. At exactly 26 marks the first leaves
+[seven of the nine vectors](../Erdos699/EightSevenRows26.lean) in Section 35.
+The second removes the two starting with 11, giving the following
+[five necessary possibilities](../Erdos699/EightFiveRows26.lean).
+
+$$
+12245246,\quad 12245255,\quad 12245264,\quad 12245354,\quad 12345254.
+$$
+
+### Recovering the shared powers on either side
+
+For a prime $p$ with offset $t$ put
+
+$$
+B_p(x,t)=\max_{1\le k\le t+1}v_p\left(k\binom{x}{k}\right).
+$$
+
+If the shared order $a$ is below the peak order, then
+[the two maxima](../Erdos699/EightPrefixOrders.lean) satisfy
+$B_p(j,t)=B_p(n-j,t)=a$. The first carry beyond $a$ excludes
+$p^{a+1}$ from each of the $t+1$ consecutive factors on either side.
+For each $k$, the carry levels in Kummer's formula lie in $(v_p(k),a]$.
+This bounds the order of $k\binom{x}{k}$ by $a$. Conversely, an offset
+$u$ attaining the shared order gives the factor $x-u$ in
+$(u+1)\binom{x}{u+1}=(x-u)\binom{x}{u}$. The reflected offset is $t-u$.
+
+In 5102, 2015 and 1025 all four peaks meet the strict order hypothesis.
+Choose $y_p$ independently from $j$ and $n-j$ at each prime. The
+[product of the four powers](../Erdos699/EightPrefixMass.lean) is
+exactly the shared mass. In 5102 this gives
+
+$$
+\prod_{p\in\{2,3,5,7\}}p^{B_p(y_p,t_p)}<n^{0.083342}.
+$$
+
+[Five simultaneous inequalities](../Erdos699/EightNeighborInterior.lean)
+also rule out twenty upper regions of the level vector. A
+[second estimate at 5 and 7](../Erdos699/EightNeighborReal57Reserve.lean)
+gives $x_5<771225$ or $x_7<684488$. Other level vectors remain possible.

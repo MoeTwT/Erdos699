@@ -130,7 +130,7 @@ For $5102$ there is also [one divisor](Erdos699/EightSoloPrimeWindow.lean) $d>n^
 
 Suppose that two rows $n<m$ violate the conjecture in the three classes. The [lower estimate](Erdos699/EightThreeGrowth.lean) gives $n^{1900}\le m^{1000}$, with $1900$ replaced by $2719$ when the placements agree. A [variable-degree interpolation argument](Erdos699/EightThreeSpan.lean) gives $m<n^{10}$. The [uniqueness proof](Erdos699/EightTripleUnique.lean) rules out the remaining range using 59 intervals for the nine ordered pairs of placements. Each interval covers all rows in its range of logarithmic ratios.
 
-If `5102` has exactly 26 strong marks, [nine row-count vectors remain](research/IntermediateResults.md#35-filling-row-4-in-5102) from an initial list of 161. For any mark count, either row 1 or row 2 must contain every possible strong mark. Row 4 is full. Rows 2 and 5 each contain at least two. On row 6, positions 2, 3 and 4 are [always strong](research/IntermediateResults.md#34-a-7-adic-restriction-on-both-columns).
+If `5102` has exactly 26 strong marks, [five row-count vectors remain](research/IntermediateResults.md#36-rows-1-6-and-7-in-5102) from an initial list of 161. For any mark count, rows 1 and 4 are full. Rows 2 and 5 each contain at least two. On row 6, positions 2, 3 and 4 are [always strong](research/IntermediateResults.md#34-a-7-adic-restriction-on-both-columns).
 
 ### Combining the two groups
 
