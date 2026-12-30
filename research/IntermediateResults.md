@@ -2860,3 +2860,37 @@ and the four small primes are separate. Thus equal blocks require
 The general congruence still permits unequal blocks with a large least
 common multiple. The argument also leaves the equal-block case above
 these two thresholds open.
+
+## 53. The Nekocafe theorem
+
+Take $r\ge2$ pairwise coprime bases $q_i>1$, let $M=\prod_i q_i$
+and take a positive integer $A$ coprime to $M$. Write $Q=\min_i q_i$.
+The second digit of $AM$ from the right in base $q_i$ is the positive
+residue $d_i=A(M/q_i)\bmod q_i$. Put $U=\{d_i\}$, $k=|U|$ and
+$H=\max U$. For $D=\prod_{u\in U}u$, the [Nekocafe theorem](../Erdos699/Nekocafe.lean)
+gives
+
+$$
+\gcd(A,D) Q < A\sum_i D/d_i
+  \le Ar H^{\underline{k-1}}\le Ar H^{k-1}.
+$$
+
+Here $H^{\underline j}$ denotes the product of the $j$ largest positive
+integers at most $H$, with empty product one. The strict inequality
+works for **any** positive common multiple $D$ of the digits.
+Indeed $T=\sum_i (D/d_i) A(M/q_i)$ equals $D$ modulo every $q_i$.
+Also $T\ge rD>D$. Thus $T-D$ is a positive multiple of $M$ and of
+$g=\gcd(A,D)$. Since $g$ is coprime to $M$, we have
+$gM<T$ and $QT\le AM\sum_i D/d_i$. For the displayed choice of $D$,
+each weight is a product of $k-1$ distinct positive digits.
+For a common residue, compare [Lagarias, Lemma 2.1](https://arxiv.org/pdf/0712.3954#page=6).
+The name here is a project convention.
+
+For $A=2$ and three bases, $Q<6H^2$ has best possible leading
+constant. For $s$ a positive multiple of 60 the [quartic construction](../Erdos699/NekoSharp.lean)
+has $6-19/s<Q/H^2<6$. The same proof works on
+$s\equiv3180654\pmod{4630500}$. There $n=2M+3$ reduces to
+$5303125$ modulo $9261000$. These are pairwise coprime bases,
+with no primality requirement. In the [application to 5102](../Erdos699/EightNekocafe.lean)
+the bases must be the full prime powers of $(n-3)/2$.
+Neither the row congruence nor the sharp family supplies a counterexample.

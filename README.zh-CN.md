@@ -116,6 +116,12 @@
 
 对任意 $0\le a\le b$、$b>0$，若 $b\le n^{0.133980}$ 且 $|bj-an|\le n^{0.633980}$，则[有理近似定理](Erdos699/EightKrawtchoukDen.lean)给出第八列所需的公共素因子。另有[适用于更大分母的区域](Erdos699/EightTwistDen.lean)，允许 $b$ 和 $|bj-an|$ 同时达到 $n^{0.230210}$。[高位数位限制](Erdos699/EightHighDigits.lean)对每个整除 $\binom n8$ 的素数 $p\ge 8$ 及每个不超过 $n$ 的幂 $p^e$，同时限制 $n$ 除以该幂的商与余数。结合第七列和第九列以上的证明，可取[同一个行号门槛](Erdos699/EightUniform.lean)覆盖全部 $i\ge 7$，但门槛的数值尚不明确。
 
+## Nekocafe 定理
+
+取 $r\ge 2$ 个两两互素且大于 1 的整数作底数，乘积记作 $M$，正整数 $A$ 与 $M$ 互素。把 $AM$ 分别写成这些进制，观察从右往左第二位。若共有 $k$ 种数字，最大值为 $H$，则最小底数满足 $Q<ArH^{k-1}$。相同的数字无论出现几次，都只计一种。[Lean 证明](Erdos699/Nekocafe.lean)还给出了更强的上界。
+
+当 $A=2$ 且有三个底数时，[无穷构造](Erdos699/NekoSharp.lean)证明 $Q/H^2$ 能任意接近 6，甚至可以同时满足 5102 的行同余。[对 5102 的应用](Erdos699/EightNekocafe.lean)给出反例必须满足的条件。构造没有给出让第 699 题失败的第二下标。
+
 ## 剩余范围
 
 [等价化简 `reduction_le_eight`](Erdos699/Reduction.lean) 把主命题限制到 $i\in\{3,4,5,6,8\}$、$12i<j$、$j+1<\lfloor n/2\rfloor$、$n\le j^2$ 且满足额外算术条件的三元组。还须满足 $3j+2<n$ 或 $n+i+1<3j$。一般的 $n$ 仍然没有上界。这些必要条件不能保证存在反例。

@@ -2574,6 +2574,9 @@ public import Erdos699.EightBlockSize
 public import Erdos699.EightBlockJoint
 public import Erdos699.EightBlockHarmonic
 public import Erdos699.EightBlockConstant
+public import Erdos699.Nekocafe
+public import Erdos699.NekoSharp
+public import Erdos699.EightNekocafe
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight

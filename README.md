@@ -210,6 +210,12 @@ For $M_{a,b}=\binom ja\binom{n-j}b$, the [residue point count](Erdos699/EightMix
 
 The [review of the six JSP-000569 search results](research/RepositoryReview.md#jsp-000569-与-erdős-699) compares the relevant hypotheses. The prime window in [PR #5094](https://github.com/TheJustinSunPrize/awards/pull/5094) also suggests a [prime-power criterion for all indices](Erdos699/PrimePowerWindow.lean). If $j<p^{b+1}$ and $n\bmod p^e<i$ for a prime $p$ and natural numbers $b<e$, both coefficients are divisible by $p^{e-b}$. This gives the required witness whenever $p\ge i$, even if $p\le j$.
 
+### How many different second digits are needed?
+
+The [Nekocafe theorem](Erdos699/Nekocafe.lean) applies to any $r\ge 2$ pairwise coprime bases $q_i>1$ with product $M$. Let $A$ be positive and coprime to $M$. If the second digits of $AM$ in those bases take $k$ distinct values, all at most $H$, then $\min_i q_i < ArH^{k-1}$. The [proof and sharper bound](research/IntermediateResults.md#53-the-nekocafe-theorem) count each distinct value once.
+
+For three bases and $A=2$, an [explicit family](Erdos699/NekoSharp.lean) approaches the constant $6$ in $\min_i q_i < 6H^2$. It can also satisfy the row congruence for 5102. The [application to prime powers](Erdos699/EightNekocafe.lean) gives a necessary condition for a counterexample. The constructed rows have no asserted failing second index.
+
 ### Other open columns
 
 | Index | A necessary condition for a counterexample | Further reading |

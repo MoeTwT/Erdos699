@@ -10336,6 +10336,17 @@ example {n j : ℕ} (hij : 8 < j) (hj : j ≤ n/2)
 #print axioms Erdos699.BlockSum.constant_requires_twelve
 #print axioms Erdos699.BlockSum.constant_requires_thirty_nine
 #print axioms Erdos699.BlockSum.constant_exclusion
+#print axioms Erdos699.Nekocafe.weighted
+#print axioms Erdos699.Nekocafe.product_bound
+#print axioms Erdos699.Nekocafe.nekocafe
+#print axioms Erdos699.Nekocafe.sharp_identities
+#print axioms Erdos699.Nekocafe.sharp_order
+#print axioms Erdos699.Nekocafe.sharp_residues
+#print axioms Erdos699.Nekocafe.sharp_bounds
+#print axioms Erdos699.Nekocafe.sharp_coprime_classes
+#print axioms Erdos699.Nekocafe.sharp_coprime
+#print axioms Erdos699.Nekocafe.sharp_row_5102
+#print axioms Erdos699.BlockSum.nekocafe_5102
 #print axioms Erdos699.JetCover.genus_cut
 #print axioms Erdos699.JetCover.genus_left
 #print axioms Erdos699.JetCover.genus_right
