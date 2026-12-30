@@ -2092,3 +2092,21 @@ The [result for 5102](../Erdos699/EightTwentySeven5102.lean) is at least
 27 strong marks and at least 31 distinct prime factors of $\binom n8$.
 Both conclusions are necessary conditions. The six possible row vectors
 at exactly 27 marks still require separate arguments.
+
+## 40. Three row vectors at 27 marks
+
+Three implications in 5102 remove three of the six row-count vectors
+listed in Section 38. The implications themselves apply at every total.
+
+| If | Then | Vector excluded at 27 |
+|---|---|---|
+| $q_2\le2$ and $q_6\le5$ | [$q_7\ge6$](../Erdos699/EightJetDirectNarrow.lean) | 12245355 |
+| $q_6\le4$ | [$q_7\ge7$](../Erdos699/EightJetSevenForFour.lean) | 12345246 |
+| $q_6\le6$ | [$q_7\ge5$](../Erdos699/EightJetRimEndpoint.lean) | 12345264 |
+
+The first implication does not use row 5. The [remaining vectors](../Erdos699/EightThreeRows27.lean)
+are **12245256**, **12245265** and **12345255**. The corresponding counts
+on rows 2, 5, 6 and 7 are $(2,2,5,6)$, $(2,2,6,5)$ and $(3,2,5,5)$.
+The theorem `twenty_eight_of_three` still has three explicit hypotheses, one
+for each of these possibilities. It does not establish a lower bound of
+28 unconditionally.
