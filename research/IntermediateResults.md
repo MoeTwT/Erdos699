@@ -2613,3 +2613,71 @@ all the corresponding prime powers, giving $N_{ts}\mid R$.
 Both this test and §47 apply independently of the number of strong marks.
 A complete argument must still rule out the simultaneous occurrence of
 the two necessary conditions.
+
+
+## 49. Two distinct marks and a conditional prime count
+
+For 5102 the proof now forces **two distinct strong marks** at which
+every pair of directions of height at most $2^{40}$ leaves a large product.
+One lies in the fourteen cells of §47. The other lies in the following
+[twelve cells](../Erdos699/EightOuterDefs.lean), all outside the first set.
+
+| Offset $t$ | Eligible $s$ |
+|---|---|
+| $3$ | $0,3$ |
+| $4$ | $0,4$ |
+| $6$ | $1,2,4,5$ |
+| $7$ | $2,3,4,5$ |
+
+The [two bounds](../Erdos699/EightOuterSelect.lean) are
+$M_{ts}^{21000000}>n^{76715}$ at the first mark and
+$M_{ab}^{20000000}>n^{124653}$ at the second, with $M$ as in §47.
+
+### Counting the primes
+
+Suppose no strong mark in the union of these 26 cells has a reduced
+denominator above $2^{40}$. Each of the two marks then requires at least
+three slopes. The 21 cells from §48 are contained in the same union.
+One of them must have at least four slopes. Even if this is one of
+the first two marks, there are two different labels with at least
+four and three primes respectively.
+
+Every strong mark has a prime in its cell, since the two residues modulo
+$p$ at that mark agree with the residues modulo its full power $q$.
+The [counting argument](../Erdos699/EightOuterCount.lean) uses the
+27 strong marks guaranteed by [the earlier result](../Erdos699/EightTwentySeven5102.lean).
+Removing the primes in the two labels loses at most two marks. This leaves
+at least $27-2+4+3=32$ different primes greater than eight in $\binom n8$.
+
+Adding the four small primes yields the following [alternative](../Erdos699/EightOuterAlternative.lean).
+For any failure at 5102, at least one of the following holds.
+
+* A strong mark in the indicated 26 cells has a reduced denominator above $2^{40}$.
+* At least 36 distinct primes divide $\binom n8$. Under the same denominator
+  bound this count still holds after dividing by $\gcd(\binom n8,210^K)$
+  for every $0\le K\le92899998$.
+
+The unconditional lower bound of 31 remains in force. Neither a large
+denominator nor a count of 36 primes has been ruled out.
+
+### How to force the second mark
+
+The new row weights are $(29,24,19,22,17,10,12,11)$ and the column
+weights are $(11,9,6,3,0,0,0,0)$. Form $h_{ts}$ as in §47. Set
+$c_{ts}=0$ on the fourteen active cells, and $c_{ts}=\lfloor h_{ts}/3\rfloor$
+elsewhere. Its support is the twelve cells above and its sum is 20.
+All the missing factors therefore come from outside the first region.
+
+The [general two-direction interpolation lemma](../Erdos699/EightOuterBox.lean)
+accepts a table of orders and a table of losses satisfying its size
+and multiplicity conditions. Here it uses 395 equations, and the extra
+cost is $39077<11\cdot3848$ bits. The [column factors](../Erdos699/EightOuterOrder.lean)
+cost 58 powers of $n$, leaving $144-58-27=59$ for the comparison.
+The [peak weights](../Erdos699/EightOuterPrice.lean) satisfy
+
+$$4(10,24,29,19)=2(1,1,1,1)+(33,77,91,58)+(5,17,23,16).$$
+
+The corresponding level bound $58831961$, together with allowances
+82 and 53, gives the [product estimate](../Erdos699/EightOuterGlobal.lean)
+$\left(\prod_{t,s}M_{ts}^{c_{ts}}\right)^{1000000}>n^{124653}$.
+Choosing directions independently yields the second fixed mark.

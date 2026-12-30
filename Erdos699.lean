@@ -2548,6 +2548,14 @@ public import Erdos699.EightTrioPrice
 public import Erdos699.EightTrioGlobal
 public import Erdos699.EightTrioSelect
 public import Erdos699.EightTrioSlopes
+public import Erdos699.EightOuterDefs
+public import Erdos699.EightOuterBox
+public import Erdos699.EightOuterOrder
+public import Erdos699.EightOuterPrice
+public import Erdos699.EightOuterGlobal
+public import Erdos699.EightOuterSelect
+public import Erdos699.EightOuterCount
+public import Erdos699.EightOuterAlternative
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight
