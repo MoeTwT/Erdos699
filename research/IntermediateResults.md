@@ -2110,3 +2110,23 @@ on rows 2, 5, 6 and 7 are $(2,2,5,6)$, $(2,2,6,5)$ and $(3,2,5,5)$.
 The theorem `twenty_eight_of_three` still has three explicit hypotheses, one
 for each of these possibilities. It does not establish a lower bound of
 28 unconditionally.
+
+## 41. The ends of row seven
+
+Let $S_t$ be the set of positions of strong marks in row $t$. In placement
+5102, [a degree-52 interpolation](../Erdos699/EightJetLater505154556066707176Price.lean)
+gives the following [restriction](../Erdos699/EightMiddleSeventh.lean) at every total.
+If $S_5\subseteq\{2,3\}$ and $S_6\subseteq\{1,2,3,4,5\}$, then
+
+$$1\in S_7\quad\text{or}\quad 6\in S_7\quad\text{or}\quad \{0,7\}\subseteq S_7.$$
+
+In 12345255 the two hypotheses force equality. This rules out the two
+reflected choices $S_7=\{2,3,4,5,7\}$ and $S_7=\{0,2,3,4,5\}$
+under those hypotheses.
+
+The [three conditional reductions](../Erdos699/EightJetSplit27.lean)
+separate the remaining work. Their lists contain 34, 32 and 26 tests for
+12245256, 12245265 and 12345255 respectively, with some tests shared.
+Lean checks that the tests cover all the required positions. Each reduction
+still requires a proof of every test in its list. The result above proves
+one test for 12345255. All three row vectors remain open.
