@@ -2067,3 +2067,28 @@ still permits multiple choices of positions within the rows. The same
 implication works for [all totals](../Erdos699/EightLastTotals5102.lean).
 At 27 marks the six vectors are
 12245256, 12245265, 12245355, 12345246, 12345255 and 12345264.
+
+## 39. Excluding exactly 26 strong marks
+
+Section 38 leaves the counts $(2,2,5,5)$ on rows 2, 5, 6 and 7.
+The [four-row exclusion](../Erdos699/EightJetNarrow.lean) also rules
+out smaller sets of marks on these rows. Enlarge the sets to those four
+sizes. Row 6 must include positions 2, 3 and 4, and row 7 must include
+positions 3 and 4.
+
+1. Temporarily omit row 5. The other three sets have
+   $\binom32\binom42\binom63=360$ possible layouts. The first family
+   of interpolation tests covers all but two reflected layouts.
+2. Restoring the two marks on row 5 gives $\binom62=15$ possibilities
+   for each layout. Two further tests cover 28 of the 30 cases, and
+   the [remaining test](../Erdos699/EightJetNarrowExample.lean)
+   covers the last reflected pair.
+
+The [finite part](../Erdos699/EightJetNarrowCover.lean) ranges only over
+sets of positions. The interpolation inequalities apply to arbitrary
+$n,j$ under the original counterexample assumptions.
+
+The [result for 5102](../Erdos699/EightTwentySeven5102.lean) is at least
+27 strong marks and at least 31 distinct prime factors of $\binom n8$.
+Both conclusions are necessary conditions. The six possible row vectors
+at exactly 27 marks still require separate arguments.
