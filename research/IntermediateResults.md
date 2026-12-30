@@ -2681,3 +2681,57 @@ The corresponding level bound $58831961$, together with allowances
 82 and 53, gives the [product estimate](../Erdos699/EightOuterGlobal.lean)
 $\left(\prod_{t,s}M_{ts}^{c_{ts}}\right)^{1000000}>n^{124653}$.
 Choosing directions independently yields the second fixed mark.
+
+## 50. A row test using the second block of one or two prime powers
+
+The count in §49 can be used even when the reduced denominators are
+unknown. For a prime $p>8$ dividing $\binom n8$, write
+$q=\max_{0\le t<8}p^{v_p(n-t)}$ and $d=\lfloor(n\bmod q^2)/q\rfloor$.
+Say that $p$ [passes the row test](../Erdos699/EightSparseAlternative.lean)
+if all three inequalities hold.
+
+$$q^{1000000}>n^{1633},\qquad 2^{40}<d<q,\qquad 2^{40}q<n.$$
+
+Write $C$ for the number of distinct prime factors of $\binom n8$.
+For any failure in 5102, the following conditions hold simultaneously.
+
+| Condition on the row | Necessary number of distinct primes passing the test |
+|---|---:|
+| $C<36$ | At least one |
+| $C<33$ | At least two |
+
+Neither test uses $j$. If a row fails either requirement, every allowed
+column has the common prime in the original conjecture.
+
+### Why a single large factor is necessary
+
+Consider a cell that satisfies the two-direction bound of §47 and
+contains at most two primes. Delete all slopes with reduced denominator
+at most $2^{40}$.
+There are at most two such directions. The remaining product $R$
+satisfies $R^{21000000}>n^{76715}$. If every remaining prime power
+satisfied $q^{1000000}\le n^{1633}$, the exponents would give
+$76715<1633\cdot 2\cdot 21$, which is false. The corresponding argument
+for the three-direction bound in a cell with at most three primes uses
+$1633\cdot 3\cdot 24=117576<117613$.
+The [formal proof](../Erdos699/EightSparseDirections.lean) picks successive
+directions and uses the same estimates after each deletion.
+
+Consequently the **same** prime has both a large power $q$ and a
+reduced denominator greater than $2^{40}$. Since the denominator is
+at most $d$, the [row inequalities](../Erdos699/EightSparseRow.lean)
+follow from $dq\le n\bmod q^2\le n$.
+
+### Counting without a denominator assumption
+
+Let $m$ be the number of strong marks. If two different cells contain
+$x$ and $y$ primes, the [label count](../Erdos699/EightSparseCount.lean)
+gives $C\ge m+x+y+2$. A mark satisfying the three-direction bound and
+a different one satisfying the two-direction bound exist by §49.
+If $C<m+9$, their sizes cannot both be at least four and three respectively.
+This gives one qualifying prime. If $C<m+6$, the two distinct marks
+satisfying the two-direction bound each contain at least one and at most
+two primes. They give two different qualifying primes. Now use $m\ge27$.
+
+These arguments allow rows with enough qualifying primes, and they do
+not impose an upper bound on $C$. Placement 5102 remains open.

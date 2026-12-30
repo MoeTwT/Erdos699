@@ -2556,6 +2556,10 @@ public import Erdos699.EightOuterGlobal
 public import Erdos699.EightOuterSelect
 public import Erdos699.EightOuterCount
 public import Erdos699.EightOuterAlternative
+public import Erdos699.EightSparseCount
+public import Erdos699.EightSparseDirections
+public import Erdos699.EightSparseRow
+public import Erdos699.EightSparseAlternative
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight

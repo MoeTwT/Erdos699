@@ -146,6 +146,8 @@ Allowing [three directions](research/IntermediateResults.md#48-three-directions-
 
 A [disjoint set of twelve cells](research/IntermediateResults.md#49-two-distinct-marks-and-a-conditional-prime-count) forces a second strong mark outside the fourteen active cells. Combining the two marks with the three-direction test gives a [new alternative](Erdos699/EightOuterAlternative.lean). Either one of the 26 cells has a strong mark with a reduced denominator above $2^{40}$, or $\binom n8$ has at least 36 distinct prime divisors. The unconditional bound remains 31.
 
+A [row test independent of the column](research/IntermediateResults.md#50-a-row-test-using-the-second-block-of-one-or-two-prime-powers) follows. In any failure with fewer than 36 distinct prime factors of $\binom n8$, some prime $p>8$ dividing it has full power $q=\max_{0\le t<8}p^{v_p(n-t)}$ satisfying $q^{1000000}>n^{1633}$ and $2^{40}<\lfloor(n\bmod q^2)/q\rfloor<q$. With fewer than 33 factors, [two different primes](Erdos699/EightSparseAlternative.lean) must meet the same requirements.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).
