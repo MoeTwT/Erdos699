@@ -2051,3 +2051,19 @@ patterns, without claiming any is realized by a counterexample.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Before | 5 | 12 | 20 | 27 | 31 | 30 | 24 | 16 | 9 | 4 | 1 |
 | After | 2 | 8 | 16 | 23 | 28 | 29 | 24 | 16 | 9 | 4 | 1 |
+
+## 38. A single row vector at 26 marks
+
+The [joint test on rows 2 and 6](../Erdos699/EightJetTwoSix.lean) proves
+$q_2\le2\Rightarrow q_6\ge5$. If we had both
+$q_2\le2$ and $q_6\le4$, we could enlarge the sets of strong marks to
+sizes 2 and 4. The second set contains position 3. This gives
+$\binom32\binom63=60$ pairs of sets. Eight forbidden patterns of missing
+positions and their reflections cover all 60.
+
+Consequently [12245246 is excluded](../Erdos699/EightUniqueRows26.lean),
+leaving **12245255** at exactly 26 marks. This fixes the row counts but
+still permits multiple choices of positions within the rows. The same
+implication works for [all totals](../Erdos699/EightLastTotals5102.lean).
+At 27 marks the six vectors are
+12245256, 12245265, 12245355, 12345246, 12345255 and 12345264.
