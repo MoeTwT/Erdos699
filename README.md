@@ -142,6 +142,8 @@ The [two-direction test](research/IntermediateResults.md#46-two-directions-at-a-
 
 A [second interpolation argument](research/IntermediateResults.md#47-reduced-slopes-in-the-fourteen-active-cells) locates an obstruction within the 14 active cells. Write $n\bmod q^2=dq+t$ and $j\bmod q^2=uq+s$ for each full prime power $q$ in the cell. In any failure at 5102, at least one active strong mark must have a reduced fraction $u/d$ of denominator greater than $2^{40}$ or at least three distinct fractions. The [Lean proof](Erdos699/EightFocusSlopes.lean) allows arbitrarily many primes to share a fraction.
 
+Allowing [three directions](research/IntermediateResults.md#48-three-directions-at-one-mark-in-5102) gives a separate condition on 21 cells. At least one strong mark there has a denominator greater than $2^{40}$ or at least four different reduced slopes. The two marks need not coincide. Neither test excludes every layout.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).

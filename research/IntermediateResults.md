@@ -2560,3 +2560,56 @@ at each active cell now gives the fixed mark, as in §46.
 The argument still allows a large reduced denominator or three slopes
 at that mark. The count of fourteen locates a necessary obstruction.
 It does not count the remaining layouts.
+
+## 48. Three directions at one mark in 5102
+
+Use the same reduced slopes as in §47. There is a [second necessary condition](../Erdos699/EightTrioSlopes.lean)
+for any failure in 5102. Among the following 21 cells at least one strong
+mark has a reduced denominator greater than $2^{40}$ or at least **four**
+different reduced slopes.
+
+| Offset $t$ | Eligible $s$ |
+|---|---|
+| $0,1,3,4$ | All $0\le s\le t$ |
+| $6$ | $1,2,3,4,5$ |
+| $7$ | $2,3,4,5$ |
+
+At this mark, deleting all primes belonging to any three bounded reduced
+directions leaves a product $R$ of full prime powers with
+$R^{24000000}>n^{117613}$. The mark may differ from the one in §47.
+In particular, one cannot combine the two results to claim four slopes
+within the fourteen active cells.
+
+### Proof
+
+For each cell choose three directions of height at most $2^{40}$.
+Write $N_{ts}=\prod p^{e-r}$ for its remaining product after giving each
+prime the largest extra order obtained by any one of the three choices,
+as in §46. Use [row weights](../Erdos699/EightTrioDefs.lean)
+$w=(26,20,15,18,14,7,10,8)$ and column weights $A=(9,6,4,2,0,0,0,0)$.
+Set $h_{ts}=\max(0,w_t-A_s-A_{t-s})$, $c_{ts}=\lfloor h_{ts}/4\rfloor$.
+The positive entries of $c$ have exactly the support in the table,
+and $\sum_{t,s}c_{ts}=24$.
+
+Set every coefficient to zero in the layers below $h_{ts}-c_{ts}$.
+In each remaining layer $k<h_{ts}$ use $h_{ts}-k$ equations per direction.
+The [394 equations](../Erdos699/EightTrioBox.lean) require 43670 extra
+bits, below $12\cdot3848$. This retains the same degree and coefficient
+bounds as in §47. Let $Z_3=\prod_{t,s}N_{ts}^{c_{ts}}$.
+The [local factors](../Erdos699/EightTrioOrder.lean) supply
+$q^{h_{ts}}\mid |F(n,j)|Z_3$. The [two column products](../Erdos699/EightTrioSides.lean)
+cost 42 powers of $n$. Since the row weights sum to 118, this leaves
+$118-42-27=49$ powers against the four peaks.
+
+Combining three [peak bounds](../Erdos699/EightTrioPrice.lean) gives
+$2(9,25,33,19)+(10,26,33,20)+(7,24,31,17)=5(7,20,26,15)$.
+The price is at most $48882268$. The allowances for rounding and constants
+are 68 and 50, so the [weighted inequality](../Erdos699/EightTrioGlobal.lean)
+is $Z_3^{1000000}>n^{117613}$. By [independent selection](../Erdos699/EightTrioSelect.lean),
+the same cell satisfies $N_{ts}^{24000000}>n^{117613}$ for every triple.
+There $N_{ts}^{1000000}>n^{4900}$. Each selected reduced direction removes
+all the corresponding prime powers, giving $N_{ts}\mid R$.
+
+Both this test and §47 apply independently of the number of strong marks.
+A complete argument must still rule out the simultaneous occurrence of
+the two necessary conditions.

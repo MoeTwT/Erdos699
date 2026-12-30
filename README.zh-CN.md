@@ -96,6 +96,8 @@
 
 [十四格约分判据](research/EightMethod.md#5102-的十四格约分判据)将一个新限制定位在 14 个活跃格内。对格内每个完整素数幂 $q$，写 $n\bmod q^2=dq+t$、$j\bmod q^2=uq+s$。若 5102 有反例，必有一个活跃强标记出现约分分母大于 $2^{40}$ 的 $u/d$，或至少三种不同的 $u/d$。[Lean 证明](Erdos699/EightFocusSlopes.lean)允许任意多个素数对应同一分数。
 
+[三方向判据](research/EightMethod.md#5102-的三方向判据)给出另一条限制。在指定的 21 格中，至少一个强标记有超过 $2^{40}$ 的约分分母，或至少四种不同的约分斜率。两次选出的强标记可能不同，5102 仍未完全排除。
+
 对 5102，系数绝对值不超过 $2^{3848}$ 的非零整系数多项式已有[总次数至多 27 的非消失结论](research/EightMethod.md#5102-的-27-次界)。除了四个必有强标记，[第 7 行的 2 和 5 至少有一个是强标记](Erdos699/EightJetStrongFlankSeven.lean)。已排除[行计数 $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) 和[另外两个布局](Erdos699/EightJetExcludeC.lean)。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。

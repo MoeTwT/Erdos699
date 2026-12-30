@@ -2540,6 +2540,14 @@ public import Erdos699.EightFocusGlobal
 public import Erdos699.EightFocusSelect
 public import Erdos699.EightFocusReduce
 public import Erdos699.EightFocusSlopes
+public import Erdos699.EightTrioDefs
+public import Erdos699.EightTrioBox
+public import Erdos699.EightTrioOrder
+public import Erdos699.EightTrioSides
+public import Erdos699.EightTrioPrice
+public import Erdos699.EightTrioGlobal
+public import Erdos699.EightTrioSelect
+public import Erdos699.EightTrioSlopes
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight
