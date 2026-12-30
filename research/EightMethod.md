@@ -1986,3 +1986,64 @@ $$720S\mid bU_a,\qquad bU_a\mid720S X_{8,a},\qquad b\gcd_{0\le a\le8}U_a=720S.$$
 $$n^{6249682}(120S)^{9000000}<B^{9000000}.$$
 
 最后用 $S\ge4$ 即得开头的判据。另有[联合估计](../Erdos699/EightLiftPeaks5102.lean)保留了所有大素因子对应的两个递推子项，以及 $S_2^{26}S_3^{61}S_5^{70}S_7^{52}$。目前仍缺少让所有候选行的 $B$ 都足够小的证明，5102 尚未完全排除。
+
+### 5102 的高位分裂与四峰估计
+
+假设 $8<j\le n/2$，$n$ 在模 $8,27,125,343$ 下的余数为 $5,1,0,2$，且不存在题目要求的公共素因子。下面的结论与强标记的个数和布局无关。
+
+**哪些高位必须出现。** 对每个整除 $\binom n8$ 的素数 $p>8$，令 $e=\max_{0\le i<8}v_p(n-i)$，$q=p^e$，$t=n\bmod q$，$s=j\bmod q$。由无进位条件，$0\le s\le t<8$。记
+
+$$X=j-s,\qquad Y=n-j-(t-s),\qquad L=Y-X.$$
+
+这三个数都被 $q$ 整除，[中央间距](../Erdos699/EightLiftLine.lean)保证 $L>0$。只需在 $s,t-s<4$ 且 $|2s-t|\le2$ 的 14 格继续追踪高位。在这些格子中，取最大的 $0\le r_p\le e$ 使 $p^{e+r_p}$ 整除 $X,Y,L$ 中至少一个。在其余格子令 $r_p=e$。将各个素数缺失的层数[各计一次](../Erdos699/EightLiftSupport.lean)，得到
+
+$$M=\prod_p p^{e-r_p},\qquad M^{11000000}>n^{495842}.$$
+
+对上述乘积中有贡献的每个素数，以及每个 $r_p<k\le e$，写成 $n\bmod p^{e+k}=dq+t$，$j\bmod p^{e+k}=uq+s$。[Lean 证明](../Erdos699/EightLiftForced.lean)
+
+$$3\le d<p^k,\qquad 0<u<d,\qquad 2u\ne d,\qquad
+ p^{e+k}\mid d(j-s)-u(n-t).$$
+
+原因是[无进位分裂](../Erdos699/EightLiftDirections.lean)把 $d$ 分为 $u$ 和 $d-u$。若 $u$ 在端点，则 $X,Y$ 至少一个被 $p^{e+k}$ 整除。若 $u$ 在中点，则 $L$ 被它整除。三种情形都与 $r_p<k$ 矛盾。此外对每个 $h\le k$，[方向判据](../Erdos699/EightLiftProfile.lean)给出 $p^{e+h}\mid a(j-s)-b(n-t)$ 当且仅当 $au\equiv bd\pmod{p^h}$。
+
+**怎样得到缺失量的下界。** 令 $L_v=n-2j+v$，使用权重
+
+$$A=(34,23,13,6),\quad B'=(32,22,12,5),\quad
+(W_{-2},W_{-1},W_0,W_1,W_2)=(1,5,5,6,1).$$
+
+表外权重取零，记
+
+$$T=\prod_{s=0}^3(j-s)^{A_s}(n-j-s)^{B'_s}
+       \prod_{v=-2}^2 L_v^{W_v}\le n^{165}.$$
+
+在 $(t,s)$ 取 $a=A_s,b=B'_{t-s},w=W_{2s-t}$，$c=\min(a,b,w)$，$H=a+b+w+c$。上面的 14 格恰是 $c>0$ 的位置。使所有 $q^H\mid TZ$ 同时成立的[最小正整数](../Erdos699/EightLiftArrears.lean)是
+
+$$Z=\prod_p p^{\max(0,eH-v_p(T))}.$$
+
+每个额外整除层至少提供 $c$ 次，故 $Z\mid D=\prod_p p^{c(e-r_p)}$，并且 $D\le M^6$。只记三个权重的最小值时，[补偿量 $D$ 也有最小性](../Erdos699/EightLiftDeficit.lean)。
+
+[76 次插值](../Erdos699/EightJoint76.lean)利用[模 13 的证书](../Erdos699/EightJetJoint76.lean)和两个互素的最高次齐次部分，产生正整数 $G\le2^{2000013}n^{76}$，使 36 格同时满足 $\gcd(n-t,j-s)^{h_{ts}}\mid G$。对 $m=(91,77,58,61,46,33,33,28)$，[逐格核验](../Erdos699/EightLiftTable.lean)给出 $m_t\le H+h_{ts}$，从而每个大素数都满足 $q^{m_t}\mid TZG$。有限检查只用于验证多项式证书和权重表，整除论证适用于任意 $n,j,p$。
+
+四个峰值的乘积满足
+
+$$P=2^{33v_2(n-5)}3^{77v_3(n-1)}5^{91v_5(n)}7^{58v_7(n-2)},
+\qquad P^{1000000}\le n^{185750259}.$$
+
+除去各自的峰值，小素数在八行中留下的因子依次为 $1,4,1,2,3,5,1,6$。用 $3n\le4(n-t)$ 逐项估计，[乘积比较](../Erdos699/EightLiftSharp.lean)得到
+
+$$n^{427-76}\le8^{427}2^{2000013}P\,TZ.$$
+
+由 $n\ge2^{1100000000}$，常数的百万次幂严格小于 $n^{1820}$。[联合下界](../Erdos699/EightLiftJoint76.lean)随之成立
+
+$$(TZ)^{1000000}>n^{165247921},\qquad Z^{1000000}>n^{247921}.$$
+
+代入 $Z\le D\le M^6$ 先得到 $M^{6000000}>n^{247921}$。进一步[在另一列计算插值多项式](../Erdos699/EightLiftMirror.lean)，仍令 $j\le n/2$，将插值阶数中的 $s$ 换成 $t-s$，交换 $A,B'$，并把 $W_v$ 反射为 $W_{-v}$。两列满足 $\gcd(n-t,j-s)=\gcd(n-t,n-j-(t-s))$，所以可以使用同一批素数幂。新权重 $c'$ 与 $c$ 在相同的格子为正，且每格都有 $c+c'\le11$。令 $D'=\prod_p p^{c'(e-r_p)}$，它满足与 $D$ 相同的下界。[合并两列](../Erdos699/EightLiftPaired.lean)得到
+
+$$n^{495842}<(DD')^{1000000}\le M^{11000000}.$$
+
+**两个整行判据。**
+
+* 上一节关于 $B$ 的充分条件放宽为 $B\le2^{119}c$ 且 $c^{9000000}\le n^{6249735}$。从 $V$ 中取走 $U_4^9$ 后，[四个共享幂](../Erdos699/EightPascalJointPeaks.lean)仍留下 $S_2^8 S_3^{43} S_5^{52} S_7^{34}$。[更紧的估计](../Erdos699/EightPascalTightBudget.lean)给出 $(2^{874}V)^{1000000}<n^{2750265}$，再计入[小素数因子](../Erdos699/EightPascalBaseUnits.lean)得到上述常数。
+* 对每个 $p$，取最大的 $1\le k\le e$ 使 $n\bmod p^{e+k}$ 等于 $q+t$ 或 $2q+t$，不存在时取零。令 $b=(5,6,5,6,5,6,5,0)$，$R=\prod_p p^{b_t(e-k)}$。由于 1 和 2 只能分到端点或中点，[整行的乘积 $R$](../Erdos699/EightLiftRows.lean) 是 $D$ 的倍数。若 $R^{1000000}\le n^{247921}$，整行都能排除。
+
+还有[任意组平行线的估计](../Erdos699/EightLiftParallel.lean)。当 $d=3$ 时，内部的两种分法对应斜率 $1/3,2/3$。在 $(s,t-s)=(0,0),(1,2),(2,1),(3,3)$ 上总共只用到[四条直线](../Erdos699/EightLiftThirdLines.lean)，可以[合并估计](../Erdos699/EightLiftThirdBound.lean)。目前还不能排除多个素数同时提供足够多的非端点、非中点分裂，5102 仍未完全解决。

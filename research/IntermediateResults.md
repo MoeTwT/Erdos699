@@ -2280,3 +2280,127 @@ the orders of the two Pascal children at every prime above seven dividing
 $\binom n8$, alongside $S_2^{26}S_3^{61}S_5^{70}S_7^{52}$.
 The digit test does not force enough prime powers to satisfy the congruence
 in every row. The placement and index eight remain open.
+
+## 45. Forced higher digits in 5102
+
+Here $n$ has residues $(5,1,0,2)$ modulo $(8,27,125,343)$, and $8<j\le n/2$.
+Suppose there is no common prime as in the target. The conclusions below apply
+regardless of how many strong marks there are.
+
+### Which digits have to occur?
+
+Take any prime $p>8$ dividing $\binom n8$. Write $e=\max_{0\le i<8}v_p(n-i)$,
+$q=p^e$, $t=n\bmod q$ and $s=j\bmod q$. Then $0\le s\le t<8$. Set
+
+$$X=j-s,\qquad Y=n-j-(t-s),\qquad L=Y-X.$$
+
+All three numbers are divisible by $q$. The [central gap](../Erdos699/EightLiftLine.lean)
+makes $L$ positive. The **14 active cells** have $s,t-s<4$ and $|2s-t|\le2$.
+At each such prime let $r_p$ be the largest $0\le r\le e$ for which
+$p^{e+r}$ divides at least one of $X,Y,L$. At all other cells set $r_p=e$.
+The [unweighted product](../Erdos699/EightLiftSupport.lean) satisfies
+
+$$M=\prod_p p^{e-r_p},\qquad M^{11000000}>n^{495842}.$$
+
+For every $p$ contributing to this product and **every** $r_p<k\le e$,
+write $n\bmod p^{e+k}=dq+t$ and $j\bmod p^{e+k}=uq+s$.
+The [forced split](../Erdos699/EightLiftForced.lean) gives
+
+$$3\le d<p^k,\qquad 0<u<d,\qquad 2u\ne d,\qquad
+p^{e+k}\mid d(j-s)-u(n-t).$$
+
+Indeed, the [carry restriction](../Erdos699/EightLiftDirections.lean)
+splits the higher block into $u$ and $d-u$. An endpoint would lift one of
+$X,Y$, and a midpoint would lift $L$. The determinant follows by eliminating
+the common factor $q$ from the two residue formulas. For each shorter block
+of length $h\le k$, the [exact direction test](../Erdos699/EightLiftProfile.lean)
+for $p^{e+h}\mid a(j-s)-b(n-t)$ is $au\equiv bd\pmod{p^h}$.
+
+### Why the missing product must be large
+
+For a fixed shift $v$ let $L_v=n-2j+v$. Use the weights
+
+$$A=(34,23,13,6),\qquad B'=(32,22,12,5),\qquad
+(W_{-2},W_{-1},W_0,W_1,W_2)=(1,5,5,6,1),$$
+
+extended by zero. Define
+
+$$T=\prod_{s=0}^3(j-s)^{A_s}(n-j-s)^{B'_s}
+       \prod_{v=-2}^2 L_v^{W_v}\le n^{165}.$$
+
+At $(t,s)$ put $a=A_s$, $b=B'_{t-s}$, $w=W_{2s-t}$,
+$c=\min(a,b,w)$ and $H=a+b+w+c$. Precisely the active cells have $c>0$.
+The [least extra multiplier](../Erdos699/EightLiftArrears.lean) that makes
+$q^H\mid TZ$ hold at all the primes is
+
+$$Z=\prod_p p^{\max(0,eH-v_p(T))}.$$
+
+In particular $Z\mid D=\prod_p p^{c(e-r_p)}$. Each available higher level
+adds at least $c$ to the valuation of $T$. This also explains why
+$D\le M^6$. The [minimality result for $D$](../Erdos699/EightLiftDeficit.lean)
+uses only the least of the three weights, whereas $Z$ uses the full valuation.
+
+The [degree 76 witness](../Erdos699/EightJoint76.lean) supplies a positive integer
+$G\le2^{2000013}n^{76}$ divisible by $\gcd(n-t,j-s)^{h_{ts}}$ at all 36 cells.
+Its construction uses [interpolation modulo 13](../Erdos699/EightJetJoint76.lean)
+and two coprime leading forms. Lean checks the [finite table](../Erdos699/EightLiftTable.lean)
+$m_t\le H+h_{ts}$ for $m=(91,77,58,61,46,33,33,28)$. It follows for every
+large prime under consideration that $q^{m_t}\mid TZG$. The finite calculation
+checks the table and polynomial certificates. The divisibility proof applies
+to arbitrary $n,j,p$.
+
+The four small prime powers contribute
+
+$$P=2^{33v_2(n-5)}3^{77v_3(n-1)}5^{91v_5(n)}7^{58v_7(n-2)},
+\qquad P^{1000000}\le n^{185750259}.$$
+
+Away from their own peaks the small primes contribute factors
+$(1,4,1,2,3,5,1,6)$ in the eight rows. Using $3n\le4(n-t)$, the
+[weighted product comparison](../Erdos699/EightLiftSharp.lean) gives
+
+$$n^{427-76}\le8^{427}2^{2000013}P\,TZ.$$
+
+Since $n\ge2^{1100000000}$, the millionth power of the constant is
+strictly less than $n^{1820}$. Thus the [joint bound](../Erdos699/EightLiftJoint76.lean) is
+
+$$(TZ)^{1000000}>n^{165247921},\qquad Z^{1000000}>n^{247921}.$$
+
+Using $D\le M^6$ already yields $M^{6000000}>n^{247921}$.
+We can sharpen it by [evaluating the polynomial at the other column](../Erdos699/EightLiftMirror.lean).
+Keep $j$ in the lower half, replace $s$ by $t-s$ in the interpolation orders,
+exchange $A$ and $B'$, and use $W_{-v}$ on $L_v$. The same prime powers occur
+because $\gcd(n-t,j-s)=\gcd(n-t,n-j-(t-s))$. The new least weight $c'$
+has the same support as $c$, and $c+c'\le11$ in each cell. Its product
+$D'=\prod_p p^{c'(e-r_p)}$ satisfies the same lower bound as $D$.
+The [paired comparison](../Erdos699/EightLiftPaired.lean) now gives
+
+$$n^{495842}<(DD')^{1000000}\le M^{11000000}.$$
+
+### Two tests that do not require the column
+
+* In §44 the sufficient conditions improve to $B\le2^{119}c$ and
+  $c^{9000000}\le n^{6249735}$. The [four shared powers](../Erdos699/EightPascalJointPeaks.lean)
+  still contribute $S_2^8 S_3^{43} S_5^{52} S_7^{34}$ after removing $U_4^9$
+  from $V$. The [tighter estimate](../Erdos699/EightPascalTightBudget.lean)
+  gives $(2^{874}V)^{1000000}<n^{2750265}$, and the
+  [small prime factors](../Erdos699/EightPascalBaseUnits.lean) give the stated constant.
+* For each $p$ above, take the largest $1\le k\le e$ for which
+  $n\bmod p^{e+k}$ equals $q+t$ or $2q+t$. Set $k=0$ if there is none.
+  Form $R=\prod_p p^{b_t(e-k)}$ with $b=(5,6,5,6,5,6,5,0)$.
+  A split of one or two is always an endpoint or a midpoint.
+  Consequently [the row product](../Erdos699/EightLiftRows.lean) is a multiple
+  of $D$, and $R^{1000000}\le n^{247921}$ suffices to exclude the whole row.
+
+There are also [simultaneous bounds for parallel lines](../Erdos699/EightLiftParallel.lean).
+For $d=3$ the two interior splits have slopes $1/3$ and $2/3$.
+On $(s,t-s)=(0,0),(1,2),(2,1),(3,3)$ they use just
+[four lines](../Erdos699/EightLiftThirdLines.lean). If $\mathcal P$ is a set of
+such primes with block lengths $k_p$ as in
+[thirdAllowed](../Erdos699/EightLiftThirdBundle.lean), put $Q=\prod_{\mathcal P}p^e$,
+$J=\prod_{\mathcal P}p^{k_p}$ and $S_* = S_2^8 S_3^{43} S_5^{52} S_7^{34}$.
+The [combined estimate](../Erdos699/EightLiftThirdBound.lean) gives
+$(360S Q^2J)^{9000000}(2^{856} S_*)^{1000000}< n^{38750265}$.
+
+A complete exclusion still needs to prevent enough noncentral splits from
+occurring simultaneously. The two row tests are sufficient conditions.
+Neither has been proved to hold on every candidate row.

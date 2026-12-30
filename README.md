@@ -134,7 +134,9 @@ The [four-row argument](research/IntermediateResults.md#39-excluding-exactly-26-
 
 [Exact row products and a normalized Pascal block](research/IntermediateResults.md#43-exact-row-products-and-a-normalized-pascal-block) give necessary conditions even when every grid position is strong. In 5102, the products of all grid gcds in rows 4 and 7 satisfy $G_7(n-4)=24G_4(n-7)$.
 
-A [row test for 5102](research/IntermediateResults.md#44-a-digit-test-for-5102) applies to all layouts. For each prime dividing $(n-3)/2$, take its full power $q$ in that integer. Multiply the powers for which $n\not\equiv q+3\pmod{q^2}$ to get $B$. If $B\le480c$ and $c^{9000000}\le n^{6249682}$ for some natural number $c$, [Lean proves](Erdos699/EightPascalDigitBound.lean) the required common prime exists for every $8<j\le n/2$. This test leaves some rows open.
+A [row test for 5102](research/IntermediateResults.md#44-a-digit-test-for-5102) applies to all layouts. For each prime dividing $(n-3)/2$, take its full power $q$ in that integer. Multiply the powers for which $n\not\equiv q+3\pmod{q^2}$ to get $B$. If $B\le2^{119}c$ and $c^{9000000}\le n^{6249735}$ for some natural number $c$, the [four-peak estimate](Erdos699/EightPascalBaseUnits.lean) proves the required common prime exists for every $8<j\le n/2$.
+
+In any remaining failure, [the primes in a set of 14 cells must supply higher digits](research/IntermediateResults.md#45-forced-higher-digits-in-5102) at which a block $d$ splits as $u+(d-u)$ with $0<u<d$ and $2u\ne d$. Counting each such missing level once gives the [two-column product bound](Erdos699/EightLiftPaired.lean) $M^{11000000}>n^{495842}$. This restriction and a [second row test](Erdos699/EightLiftJoint76.lean) leave 5102 open.
 
 ### Combining the two groups
 
