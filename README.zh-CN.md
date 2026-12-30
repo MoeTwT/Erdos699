@@ -84,6 +84,8 @@
 
 对于 5102，无论标记数是多少，[总次数至多 21、系数绝对值至多 $2^{3848}$](research/EightMethod.md#5102-的-21-次非零性) 的非零二元整系数多项式都不能在候选点 $(n,j)$ 取零值。[按行分配重数并沿两个方向投影](research/EightMethod.md#排除-5102-的-25-个强标记)，排除了恰有 25 个强标记的全部 76 种行计数。[逐行排除三标记](research/EightMethod.md#5102-的每个自由行至少有四个强标记)用到了次数至多 27 的曲线。5102 有至少 26 个强标记的情形，以及 2015、1025 有至少 23 个强标记的情形仍待解决。
 
+在 5102 中，第 1 行和第 2 行至少有一行的所有位置都是强标记。若总数恰好为 26，则 [161 种行计数已缩至 46 种](research/EightMethod.md#5102-的-26-个强标记)。
+
 对 5102，系数绝对值不超过 $2^{3848}$ 的非零整系数多项式已有[总次数至多 27 的非消失结论](research/EightMethod.md#5102-的-27-次界)。除了四个必有强标记，[第 7 行的 2 和 5 至少有一个是强标记](Erdos699/EightJetStrongFlankSeven.lean)。已排除[行计数 $(1,2,1,4,5,2,7,4)$](Erdos699/EightJetExclude74.lean) 和[另外两个布局](Erdos699/EightJetExcludeC.lean)。
 
 对 5102，另有[同一个整数](Erdos699/EightSoloPrimeWindow.lean) $d>n^2$，它整除 $\binom n8$，与 $\binom nj$ 互素，且对每一个 $4\le k\le87\,308\,240$ 同时整除 $\binom n{j-k}$ 和 $\binom n{j+k}$。三种排列都尚未完全排除。

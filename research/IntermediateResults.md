@@ -1844,3 +1844,31 @@ These finite lists classify multiplicities for arbitrary $n,j$.
 Independently, [a degree-39 interpolation and its reflection](../Erdos699/EightJetStrongFlankSeven.lean)
 force at least one of $(7,2)$ and $(7,5)$ to be strong. Both $(7,3)$
 and $(7,4)$ were already required. The placement itself remains open.
+
+## 32. Counting 26 strong marks in 5102
+
+Let $q_t$ count the strong marks on row $t$. If the total is 26, then
+$q_0=1$, $q_3=4$, and each free row has at least four marks. Every
+other row has between 1 and $t+1$ marks. These constraints give 161
+vectors. Three arguments reduce this list.
+
+1. For any support in the grid and multiplicities $m_P$ of total cost
+   $\sum_P m_P(m_P+1)/2\le460$, the [weighted score](../Erdos699/EightUniformCap29.lean)
+   is at most $29{,}000{,}136$. Any excess would force a prime polynomial
+   of degree at most 27 through $(n,j)$, contradicting Section 31.
+   Distributing orders as evenly as possible within each row and combining
+   the resulting inequalities with [upper bounds on the four levels](../Erdos699/EightBalance26Bounds.lean)
+   excludes 92 vectors in four groups of 23.
+2. The [earlier exclusion](../Erdos699/EightJetExclude74.lean) of $(1,2,1,4,5,2,7,4)$
+   removes one more, leaving [68 vectors](../Erdos699/EightBalance26.lean).
+3. If neither row 1 nor row 2 is full, reflection allows us to suppose
+   that $(1,0)$ is missing. The missing position on row 2 would have to
+   be $(2,0)$, $(2,1)$ or $(2,2)$. The [three interpolation tests](../Erdos699/EightJetNearRows.lean)
+   rule out all of them. Hence $q_1=2$ or $q_2=3$. This leaves
+   [46 vectors](../Erdos699/EightShortRows26.lean).
+
+The short-row alternative holds for any total. Another [restriction on
+row 6](../Erdos699/EightJetSixWindow.lean) also works without fixing the total.
+If $q_6=4$, offsets 2, 3 and 4 are strong. If additionally $q_7\le5$,
+the four offsets are $1,2,3,4$ or $2,3,4,5$. These are necessary conditions.
+The case of exactly 26 marks remains open.
