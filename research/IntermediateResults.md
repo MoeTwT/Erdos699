@@ -1806,3 +1806,41 @@ The offsets [2 on row 4](../Erdos699/EightJetStrongFour.lean),
 [3 and 4 on row 7](../Erdos699/EightJetStrongSeven.lean) are forced.
 The [row-count exclusion](../Erdos699/EightJetExclude74.lean) covers all
 3150 layouts of $(1,2,1,4,5,2,7,4)$. Other 26-mark layouts remain open.
+
+## 31. Degree 27 in 5102
+
+Suppose a counterexample has placement $(5,1,0,2)$. Every nonzero
+$G \in \mathbb Z[X,Y]$ of total degree at most 27 with
+$|[X^aY^b]G|\le 2^{3848}$ for all $a,b$ satisfies $G(n,j)\ne0$.
+The proof passes to a prime factor vanishing at $(n,j)$, for which
+the coefficient bound is $2^{4000}$. It works for every mark count.
+
+The [joint contact estimate](../Erdos699/EightVariableTogether.lean)
+allows different orders $u_p=v_p+1$ on the four occupied rows.
+Write $x_p$ for the level of prime $p$. Whenever the dimension and
+height checks in `Together.valid` hold for auxiliary degree $b$, one has
+
+$$
+112\cdot999999+999998\sum_p u_p
+<70000+10^6 b+\sum_p u_p x_p.
+$$
+
+The [profile $(6,8,6,8)$](../Erdos699/EightTogether25.lean) would give this
+inequality with $u=(524,28,804,28)$ and $b=456$. But $x_2<747000$,
+$x_5<756742$ and $\sum x_p\le2872500$ give a contradiction. The
+[profile $(7,9,5,8)$](../Erdos699/EightTogether7958.lean) uses three choices of
+orders, splitting the range of $x_5$ at 797369 and 799586.
+
+| Prime degree | Profiles after the first cuts | Removed by pair tests | Other arithmetic exclusions | Excluded by local orders |
+|---|---:|---:|---:|---:|
+| [25](../Erdos699/EightUniformTwentyFive.lean) | 8 | 1 | 2 | 5 |
+| [26](../Erdos699/EightUniformTwentySix.lean) | 10 | 4 | 0 | 6 |
+| [27](../Erdos699/EightUniformTwentySeven.lean) | 16 | 6 | 2 | 8 |
+
+[Two arithmetic exclusions](../Erdos699/EightTogether27.lean)
+in the last row concern $(7,9,6,9)$ and $(8,8,8,7)$.
+These finite lists classify multiplicities for arbitrary $n,j$.
+
+Independently, [a degree-39 interpolation and its reflection](../Erdos699/EightJetStrongFlankSeven.lean)
+force at least one of $(7,2)$ and $(7,5)$ to be strong. Both $(7,3)$
+and $(7,4)$ were already required. The placement itself remains open.
