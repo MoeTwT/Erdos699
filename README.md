@@ -148,6 +148,8 @@ A [disjoint set of twelve cells](research/IntermediateResults.md#49-two-distinct
 
 A [row test independent of the column](research/IntermediateResults.md#50-a-row-test-using-the-second-block-of-one-or-two-prime-powers) follows. In any failure with fewer than 36 distinct prime factors of $\binom n8$, some prime $p>8$ dividing it has full power $q=\max_{0\le t<8}p^{v_p(n-t)}$ satisfying $q^{1000000}>n^{1633}$ and $2^{40}<\lfloor(n\bmod q^2)/q\rfloor<q$. With fewer than 33 factors, [two different primes](Erdos699/EightSparseAlternative.lean) must meet the same requirements.
 
+Allowing any six cells to have full vanishing conditions forces [seven distinct strong marks](research/IntermediateResults.md#51-seven-strong-marks-by-varying-the-interpolation-conditions) with a uniform two-direction bound. Write $C$ for the number of distinct prime factors of $\binom n8$. Among these primes, let $N_k$ count those with $p>8$, $\lfloor(n\bmod q^2)/q\rfloor>2^{40}$ and $q^{1000000}>n^k$. The [weighted row test](Erdos699/EightAdaptRow.lean) gives $C+N_{1036}+N_{2073}\ge45$. If $C=31$, at least seven primes meet the higher threshold. If $N_{1036}=0$, then $C\ge46$. These restrictions still leave 5102 open.
+
 ### Combining the two groups
 
 **At most one exceptional row can occur across all five placements** `0612`, `0216`, `2015`, `5102` and `1025`. On that row there are [at most 12 failing values of $j$](Erdos699/EightOrders64.lean). The separate caps in that order are [12, 11, 11, 9 and 12](Erdos699/EightSplitCaps.lean).

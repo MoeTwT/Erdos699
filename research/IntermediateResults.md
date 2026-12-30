@@ -2735,3 +2735,69 @@ two primes. They give two different qualifying primes. Now use $m\ge27$.
 
 These arguments allow rows with enough qualifying primes, and they do
 not impose an upper bound on $C$. Placement 5102 remains open.
+
+## 51. Seven strong marks by varying the interpolation conditions
+
+At least **seven distinct strong marks** in a 5102 failure satisfy the
+following bound. At each of them, every pair of directions with coordinates
+at most $2^{40}$ and positive first coordinate leaves
+
+$$M_{ts}^{37000000}>n^{76715}.$$
+
+Here $M_{ts}$ counts the missing powers after partial lifts as in §46.
+The [set of marks](../Erdos699/EightAdaptSeven.lean) is fixed before
+choosing the two directions. This result uses a different product threshold
+from §§47 and 49.
+
+### Why six exceptions are allowed
+
+Use $h_{ts}$ and the two column factors of §47. For an arbitrary set $S$
+of cells, set $c_{ts}=0$ on $S$ and $c_{ts}=\lfloor h_{ts}/3\rfloor$
+everywhere else. Thus each cell in $S$ receives full ordinary vanishing,
+independent of its higher digits. With $S$ empty the sum of the loss
+weights is 37. The [interpolation cost](../Erdos699/EightAdaptBudget.lean)
+is $354\cdot3848+41997=1404189$, leaving $158099$ below the limit
+$406\cdot3848$. Restoring full vanishing at any single cell increases
+the cost by at most 26201. Even six such increases leave 893 to spare.
+
+Whenever the total increase is less than 158099, the same
+[four-peak comparison](../Erdos699/EightAdaptGlobal.lean) gives
+$(\prod M_{ts}^{c_{ts}})^{1000000}>n^{76715}$. Choosing the two directions
+independently [forces a strong mark outside $S$](../Erdos699/EightAdaptSelect.lean)
+that satisfies the displayed bound for every pair. Apply this with $S$
+equal to the whole set of such strong marks with positive initial weight.
+Their combined cost increase must be at least 158099. Since
+$6\cdot26201<158099$, there are at least seven of them.
+
+### Two counts that use only the row
+
+Keep $p,q,d$ and $C$ from §50. Let $N_k$ count the primes $p>8$ dividing
+$\binom n8$ with $d>2^{40}$ and $q^{1000000}>n^k$. All counts are of
+distinct primes. A prime counted by $N_{2073}$ is also counted by $N_{1036}$.
+The [row inequalities](../Erdos699/EightAdaptRow.lean) are
+
+$$C+N_{1036}+N_{2073}\ge45,\qquad
+N_{1036}=0\ \Longrightarrow\ C\ge46,\qquad
+C=31\ \Longrightarrow\ N_{2073}\ge7.$$
+
+In particular, if a row violates any of these requirements then every
+allowed column has the common prime in the original question.
+
+To see how the counts arise, let $m$ denote the number of strong marks
+and $r$ the number selected by the new test. In a selected cell with one
+prime, [the product bound](../Erdos699/EightAdaptFactor.lean) forces that
+prime to count towards $N_{2073}$. With two primes it forces at least one
+to count towards $N_{1036}$. Indeed, $2073\cdot37$ and $1036\cdot2\cdot37$
+are both at most $76715$. A prime has just one cell label, so this
+accounting cannot charge either count twice for the same prime.
+The [label estimate](../Erdos699/EightAdaptCount.lean) therefore gives
+$C+N_{1036}+N_{2073}\ge m+2r+4$. Here $m\ge27$ and $r\ge7$.
+
+When $C=31$, every selected cell must contain exactly one prime.
+When $N_{1036}=0$, every selected cell must contain at least three,
+and the three-direction cell of §48 must contain at least four by §50.
+This last cell adds at least one more prime even if it is already selected.
+
+The estimates leave open the possibility of many distinct prime factors
+or many large second blocks in a single row. They apply to all layouts
+without excluding all of them.

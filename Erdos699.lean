@@ -2560,6 +2560,14 @@ public import Erdos699.EightSparseCount
 public import Erdos699.EightSparseDirections
 public import Erdos699.EightSparseRow
 public import Erdos699.EightSparseAlternative
+public import Erdos699.EightAdaptDefs
+public import Erdos699.EightAdaptSelect
+public import Erdos699.EightAdaptFactor
+public import Erdos699.EightAdaptGlobal
+public import Erdos699.EightAdaptBudget
+public import Erdos699.EightAdaptSeven
+public import Erdos699.EightAdaptCount
+public import Erdos699.EightAdaptRow
 public import Erdos699.JetBoundary
 public import Erdos699.ShiftedDivisor
 public import Erdos699.OffsetOneEight
