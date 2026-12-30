@@ -1872,3 +1872,22 @@ row 6](../Erdos699/EightJetSixWindow.lean) also works without fixing the total.
 If $q_6=4$, offsets 2, 3 and 4 are strong. If additionally $q_7\le5$,
 the four offsets are $1,2,3,4$ or $2,3,4,5$. These are necessary conditions.
 The case of exactly 26 marks remains open.
+
+## 33. Two marks on each of rows 2 and 5
+
+Every row has at least one strong mark. If a row has just one, reflection
+of the grid sends its label $s$ to $t-s$. For [row 2](../Erdos699/EightJetStrongTwo.lean)
+this leaves labels 0 and 1 to test. For [row 5](../Erdos699/EightJetStrongFive.lean)
+it leaves 0, 1 and 2. The interpolation certificates forbid each singleton
+and its reflection. The argument makes no assumption on the total count.
+
+For exactly 26 strong marks, imposing $q_2,q_5\ge 2$ on the 46 vectors
+from Section 32 leaves [15 vectors](../Erdos699/EightMiddleRows26.lean).
+The count is an upper bound on possible row patterns. None of these
+tests establishes that a surviving pattern occurs.
+
+A separate [estimate at 3 and 5](../Erdos699/EightNeighbor35Third.lean)
+shows that $x_3 < 670876$ or $x_5 < 770656$ for any counterexample
+in placement 5102. The proof uses the existing rank estimate with a
+new bound on the three real integrals. The count of 15 does not rely
+on this additional estimate.
