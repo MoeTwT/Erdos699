@@ -2130,3 +2130,18 @@ separate the remaining work. Their lists contain 34, 32 and 26 tests for
 Lean checks that the tests cover all the required positions. Each reduction
 still requires a proof of every test in its list. The result above proves
 one test for 12345255. All three row vectors remain open.
+
+## 42. Linked positions on rows five and seven
+
+A [degree-83 interpolation](../Erdos699/EightJetLater5272.lean) excludes a
+simultaneous gap at position 2 in rows 5 and 7. Reflecting each position
+$s$ to $t-s$ in its own row $t$ gives the second restriction. In 5102,
+[the two conclusions](../Erdos699/EightJointFifthSeventh.lean) hold at every total.
+
+$$ (2\in S_5\ \lor\ 2\in S_7)\quad\land\quad (3\in S_5\ \lor\ 5\in S_7). $$
+
+If row 5 misses both central positions, row 7 must contain both 2 and 5.
+The [same certificate](../Erdos699/EightJetLater5272Price.lean) proves one
+entry in each of the lists for 12245265 and 12345255. Along with Section 41
+this leaves 34, 31 and 24 entries to prove in the three lists. Some entries
+are shared. None of the three row vectors has been excluded completely.
